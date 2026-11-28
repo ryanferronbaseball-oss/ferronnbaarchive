@@ -47,3 +47,6 @@
 .pitching-table-wrap{overflow-x:auto}.pitching-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.pitching-table th{background:#edf7fc;color:#395a70;font-size:11px;text-align:left;letter-spacing:.05em;padding:11px}.pitching-table td{padding:12px 11px;border-bottom:1px solid #e0eaf0;white-space:nowrap}.pitching-table td:first-child{font-weight:700}.pitching-table a{color:var(--burgundy);font-weight:850;text-decoration:none}.pitching-table a:hover{text-decoration:underline}
 
 .inductee-sort{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:750;color:var(--navy);flex-wrap:wrap}.inductee-sort select{font:inherit;color:var(--navy);background:white;border:1px solid var(--border);border-radius:9px;padding:10px 12px;max-width:100%}.inductee-sort select:focus-visible{outline:2px solid var(--burgundy);outline-offset:2px}@media(max-width:600px){.inductee-sort{width:100%}.inductee-sort select{flex:1;min-width:0}}
+
+.member:has(a[href*="player=miguel-berry"]) .member-portrait{background:#24465c url('./IMG_0656.webp') center 40%/cover no-repeat}
+.member:has(a[href*="player=miguel-berry"]) .member-monogram{display:none}

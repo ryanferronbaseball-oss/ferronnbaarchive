@@ -2,10 +2,10 @@
   "summary": {
     "games": 100,
     "team_lineups": 200,
-    "verified": 198,
+    "verified": 200,
     "corrected": 180,
-    "unresolved": 2,
-    "unresolved_games": 2
+    "unresolved": 0,
+    "unresolved_games": 0
   },
   "lineups": {
     "1|2541": {
@@ -8841,7 +8841,7 @@
       "team": "Vanderbilt",
       "opponent": "Wake Forest",
       "team_id": "238",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Berke Buyuktuncel",
         "Sebastian Williams-Adams",
@@ -8850,7 +8850,31 @@
         "Ace Glass III"
       ],
       "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401909726",
-      "reason": "Starter not uniquely mapped to archived player: Ace Glass"
+      "starter_ids": [
+        "official:vanderbilt:chandler-bing",
+        "official:vanderbilt:sebastian-williams-adams",
+        "official:vanderbilt:berke-buyuktuncel",
+        "official:vanderbilt:ace-glass-iii",
+        "official:vanderbilt:tyler-tanner"
+      ],
+      "starter_names": [
+        "Chandler Bing",
+        "Sebastian Williams-Adams",
+        "Berke Buyuktuncel",
+        "Ace Glass III",
+        "Tyler Tanner"
+      ],
+      "source_starters": {
+        "espn:5311759": "Chandler Bing",
+        "espn:5095154": "Sebastian Williams-Adams",
+        "espn:5174982": "Berke Buyuktuncel",
+        "espn:5313054": "Ace Glass",
+        "espn:5187600": "Tyler Tanner"
+      },
+      "changed": false,
+      "removed": [],
+      "added": [],
+      "evidence": "ESPN explicit starter flag or explicitly labeled starting group"
     },
     "96|2565": {
       "game_id": "96",
@@ -9237,7 +9261,7 @@
       "team": "Vanderbilt",
       "opponent": "Eastern Illinois",
       "team_id": "238",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Tyler Tanner",
         "Chandler Bing",
@@ -9246,7 +9270,31 @@
         "Sebastian Williams-Adams"
       ],
       "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401921826",
-      "reason": "Starter not uniquely mapped to archived player: Ace Glass"
+      "starter_ids": [
+        "official:vanderbilt:chandler-bing",
+        "official:vanderbilt:sebastian-williams-adams",
+        "official:vanderbilt:berke-buyuktuncel",
+        "official:vanderbilt:ace-glass-iii",
+        "official:vanderbilt:tyler-tanner"
+      ],
+      "starter_names": [
+        "Chandler Bing",
+        "Sebastian Williams-Adams",
+        "Berke Buyuktuncel",
+        "Ace Glass III",
+        "Tyler Tanner"
+      ],
+      "source_starters": {
+        "espn:5311759": "Chandler Bing",
+        "espn:5095154": "Sebastian Williams-Adams",
+        "espn:5174982": "Berke Buyuktuncel",
+        "espn:5313054": "Ace Glass",
+        "espn:5187600": "Tyler Tanner"
+      },
+      "changed": false,
+      "removed": [],
+      "added": [],
+      "evidence": "ESPN explicit starter flag or explicitly labeled starting group"
     }
   }
 }

@@ -30,6 +30,8 @@
 <div class="section-heading"><h2>Explore more</h2><a class="action-link secondary" href="./stats.html">College Football player leaderboards ↗</a></div>
 <footer class="footer">Courtside Archive · Historical College Football box score and scoring play source: ESPN.</footer>
 </main><script>
+function caRankName(g,side,name){const rank=Number(g[side+"_rank"]);return Number.isInteger(rank)&&rank>=1&&rank<=25?"#"+rank+" "+(name??g[side]):(name??g[side]);}
+
 document.addEventListener("DOMContentLoaded",async()=>{
  const A=window.CFBArchive,el=id=>document.getElementById(id),params=new URLSearchParams(location.search);
  el("navigation").innerHTML=A.nav("game");
@@ -115,7 +117,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
   const event=score[selected.id];
   el("scoringCount").textContent=(event?.plays.length||0)+" scoring plays";
   el("scoring").innerHTML=A.scoring(event?.plays||[],selected);
-  document.title=selected.away_abbr+" at "+selected.home_abbr+" · "+selected.date+" | College Football Courtside Archive";
+  document.title=caRankName(selected,'away',selected.away_abbr)+" at "+caRankName(selected,'home',selected.home_abbr)+" · "+selected.date+" | College Football Courtside Archive";
   history.replaceState(null,"","./game.html?id="+encodeURIComponent(selected.id));
   const gamePpr=ppr.filter(x=>x.game_id===selected.id);
   el("playerOfGame").innerHTML=playerOfGame(gamePpr);
@@ -127,7 +129,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
   const [data,alumni]=await Promise.all([A.load(),fetch("./data/nfl_crosswalk.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("NFL alumni registry unavailable");return r.json()})]);games=data.games;rows=data.rows;score=data.scoring;ppr=data.ppr.performances;nflAlumni=alumni;
   try{const response=await fetch("./data/game_recaps.json",{cache:"no-store"});if(response.ok){const payload=await response.json();if(payload&&typeof payload==="object"&&!Array.isArray(payload))recaps=payload}}catch(e){console.warn("Curated CFB recaps unavailable",e)}
   try{const response=await fetch("./data/game_photos.json",{cache:"no-store"});if(response.ok){const payload=await response.json();if(payload&&typeof payload==="object"&&!Array.isArray(payload))gamePhotos=payload}}catch(e){console.warn("CFB game photos unavailable",e)}
-  el("gameSelect").innerHTML=games.map(g=>'<option value="'+A.esc(g.id)+'">'+A.esc(A.date(g.date))+' · '+A.esc(g.away_abbr)+' at '+A.esc(g.home_abbr)+'</option>').join("");
+  el("gameSelect").innerHTML=games.map(g=>'<option value="'+A.esc(g.id)+'">'+A.esc(A.date(g.date))+' · '+A.esc(caRankName(g,'away',g.away_abbr))+' at '+A.esc(caRankName(g,'home',g.home_abbr))+'</option>').join("");
   el("gameSelect").addEventListener("change",e=>setGame(e.target.value));
   el("statTabs").querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{group=btn.dataset.group;renderTabs()}));
   setGame(urlGame);

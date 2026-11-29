@@ -378,7 +378,8 @@ function recapPanel(entry){
   +'<p>'+esc(p.line)+'</p><p class="mlb-note">Curated from the official gamebook.</p></section>'};
 }
 function score(g){return g.away_score==null||g.home_score==null?"Score pending":fmt(g.away_score)+" – "+fmt(g.home_score)}
-function gameLabel(g){return g.away+" @ "+g.home}
+function caRankName(g,side,name){const rank=Number(g[side+"_rank"]);return Number.isInteger(rank)&&rank>=1&&rank<=25?"#"+rank+" "+(name??g[side]):(name??g[side]);}
+function gameLabel(g){return caRankName(g,'away')+" @ "+caRankName(g,'home')}
 function sourceLabel(g){return g.verification==="official_boxscore_verified"?"Official player box score verified":g.verification==="official_scoreboard_verified"?"Official score & innings verified · player stats pending":g.away_score!=null?"Score from attendance list · source check pending":"Attendance logged · box score pending"}
 function gameName(g){return '<a href="'+gameUrl(g)+'">'+esc(date(g.date))+" · "+esc(gameLabel(g))+'</a>'}
 function gameCard(g){
@@ -538,7 +539,7 @@ async function renderGames(d){
   const {recap,potg}=recapPanel(d.recaps.get(g.id));
   const photo=typeof gamePhotos[g.id]==="string"&&/^\.\/assets\/game-photos\/[a-zA-Z0-9._-]+$/.test(gamePhotos[g.id])
    ?'<div class="cb-game-photo"><img src="'+esc(gamePhotos[g.id])+'" alt="'+esc(gameLabel(g)+' game photo')+'" loading="lazy"></div>':"";
-  $("cb-game-details").innerHTML=window.CAGameScore.render({date:g.date,venue:g.ballpark||"Ballpark pending",away:g.away,home:g.home,awayLogo:window.CAGameLogos?.resolve('college',g.away,g.date),homeLogo:window.CAGameLogos?.resolve('college',g.home,g.date),awayScore:actual?g.away_score:null,homeScore:actual?g.home_score:null,context:[g.regional_game_number?'Regional Game '+g.regional_game_number:'',g.game_number?'Doubleheader Game '+g.game_number:'',g.postseason_round].filter(Boolean).join(' · '),metaHtml:[g.city,g.state].filter(Boolean).map(esc).join(', ')+((g.city||g.state)?' · ':'')+esc(sourceLabel(g))+(source?' · <a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Official college gamebook ↗</a>':'')})
+  $("cb-game-details").innerHTML=window.CAGameScore.render({date:g.date,venue:g.ballpark||"Ballpark pending",away:caRankName(g,'away'),home:caRankName(g,'home'),awayLogo:window.CAGameLogos?.resolve('college',g.away,g.date),homeLogo:window.CAGameLogos?.resolve('college',g.home,g.date),awayScore:actual?g.away_score:null,homeScore:actual?g.home_score:null,context:[g.regional_game_number?'Regional Game '+g.regional_game_number:'',g.game_number?'Doubleheader Game '+g.game_number:'',g.postseason_round].filter(Boolean).join(' · '),metaHtml:[g.city,g.state].filter(Boolean).map(esc).join(', ')+((g.city||g.state)?' · ':'')+esc(sourceLabel(g))+(source?' · <a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Official college gamebook ↗</a>':'')})
    +photo
    +(Array.isArray(g.innings)&&g.innings.length?renderInnings(g):"")
    +decisions

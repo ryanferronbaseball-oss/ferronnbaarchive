@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded",async function app(){
  const id=decodeURIComponent((location.search.match(/[?&]id=([^&]+)/)||[])[1]||"");
  if(mode==="index"){out.innerHTML=hero("Your volleyball history.","Official match results, box scores and witnessed player performances.")+metric([["Matches",games.length],["Sets witnessed",games.reduce((n,g)=>n+g.away_sets.length,0)],["Players",players.length],["Programs",new Set(games.flatMap(g=>[g.home,g.away])).size]])+panel("Recent matches",cards())+panel("Signature performances",features(rows))+panel("Match history",history());return;}
  if(mode==="game"){
- const options=active=>'<div class="soccer-filters vb-match-selector"><label for="vbGameSelect">Select a match<select id="vbGameSelect"><option value="">All attended matches</option>'+games.map(g=>'<option value="'+e(g.id)+'"'+(g.id===active?' selected':'')+'>'+e(g.date+' · '+g.away+' @ '+g.home)+'</option>').join("")+'</select></label></div>';
+ const options=active=>'<div class="soccer-filters vb-match-selector"><label for="vbGameSelect">Select a match<select id="vbGameSelect"><option value="">All attended matches</option>'+games.map(g=>'<option value="'+e(g.id)+'"'+(g.id===active?' selected':'')+'>'+e(g.date+' · '+team(g,'away')+' @ '+team(g,'home'))+'</option>').join("")+'</select></label></div>';
  const bind=()=>{$("vbGameSelect").addEventListener("change",()=>{const next=$("vbGameSelect").value;location.href=next?'./game.html?id='+encodeURIComponent(next):'./game.html';});};
  if(!id){out.innerHTML=hero("Match history.","All attended matches.")+options("")+cards()+history();bind();return;}
  const g=byGame.get(id);if(!g)throw Error("Match not found");
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded",async function app(){
  const highlights='<div class="vb-highlights">'+defs.map(([l,key])=>{const p=rank(rs,key)[0];return '<article class="soccer-tile vb-highlight"><small>'+e(l)+'</small><div class="soccer-feature"><a class="soccer-avatar" href="'+e(pl(p))+'" aria-label="'+e(p.player)+' profile">'+portrait(p)+'</a><div class="data"><strong>'+e(p[key])+'</strong><div>'+playerLink(p)+'</div><small>'+e(p.team)+'</small></div></div></article>'}).join("")+'</div>';
  const idx=games.findIndex(x=>x.id===g.id);
  const pagination='<nav class="vb-pagination" aria-label="Adjacent matches">'+(idx>0?a(gl(games[idx-1]),"← Previous match"):"<span></span>")+a("./game.html","All matches")+(idx<games.length-1?a(gl(games[idx+1]),"Next match →"):"<span></span>")+'</nav>';
- document.title=g.away+" @ "+g.home+" · "+g.date+" | Courtside Archive";
+ document.title=team(g,"away")+" @ "+team(g,"home")+" · "+g.date+" | Courtside Archive";
  out.innerHTML=hero("Match details.","Revisit every attended volleyball match with verified set scores and individual statistics.")+options(g.id)+score+panel("Set-by-set scoring",setTable)+recap+panel("Standout performances",highlights+'<p class="soccer-note">Category leaders; Player of the Match scoring criteria pending.</p>')+'<div class="vb-box-heading"><h2>Player box score</h2></div>'+box("away")+box("home")+panel("Team statistics",comparison)+'<p class="soccer-note">Points = K + SA + BS + ½ BA. Hitting % = (K − E) / TA. No attempts are shown as —. Official team totals are preserved separately. Player rows follow source order; starting lineups are not inferred.</p>'+(g.date==="2019-09-07"?'<p class="soccer-note">USD official assists: 61; individual rows total 62.</p>':"")+pagination;
  bind();return;
  }

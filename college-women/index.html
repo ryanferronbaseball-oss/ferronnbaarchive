@@ -77,10 +77,11 @@ const chart=(target,entries)=>{
 let games=[],players=[],headshots={};
 const recentEsc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const recentDate=value=>{const [year,month,day]=String(value).split('-').map(Number);return year&&month&&day?new Date(year,month-1,day).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):String(value??'')};
+function caRankName(g,side,name){const rank=Number(g[side+"_rank"]);return Number.isInteger(rank)&&rank>=1&&rank<=25?"#"+rank+" "+(name??g[side]):(name??g[side]);}
 function renderRecentGames(list){
  const recent=list.slice().sort((a,b)=>b.date.localeCompare(a.date)||Number(b.id)-Number(a.id)).slice(0,3);
  document.getElementById('recentGames').innerHTML=recent.map(g=>{
-  const away=recentEsc(g.away),home=recentEsc(g.home),arena=recentEsc(g.arena||'Venue not verified');
+  const away=recentEsc(caRankName(g,'away')),home=recentEsc(caRankName(g,'home')),arena=recentEsc(g.arena||'Venue not verified');
   const scored=g.away_score!==''&&g.home_score!==''&&g.away_score!=null&&g.home_score!=null;
   return '<article class="game-card"><div class="game-date">'+recentEsc(recentDate(g.date))+'</div><h3>'+away+' at '+home+'</h3>'+
    '<div class="game-score">'+(scored?away+' '+recentEsc(g.away_score)+' <span>—</span> '+home+' '+recentEsc(g.home_score):'Final score unavailable')+'</div>'+
@@ -92,7 +93,7 @@ function gameTable(){
  const q=$('search').value.trim().toLowerCase(),year=$('yearFilter').value,sort=$('sort').value;
  const list=games.filter(g=>(!year||g.date.startsWith(year))&&[g.away,g.home,g.arena,g.date].join(' ').toLowerCase().includes(q))
    .sort((a,b)=>sort==='asc'?a.date.localeCompare(b.date)||Number(a.id)-Number(b.id):b.date.localeCompare(a.date)||Number(b.id)-Number(a.id));
- $('games').innerHTML=list.map(g=>'<tr><td><a href="./game.html?id='+encodeURIComponent(g.id)+'" style="color:#87c9ff;font-weight:800">'+esc(g.date)+'</a></td><td>'+esc(g.away)+'</td><td><strong>'+esc(g.home)+'</strong></td><td>'+esc(g.arena||'Not yet verified')+'</td><td><a class="badge" href="./game.html?id='+encodeURIComponent(g.id)+'">View game →</a></td></tr>').join('')||'<tr><td colspan="5">No matching games.</td></tr>';
+ $('games').innerHTML=list.map(g=>'<tr><td><a href="./game.html?id='+encodeURIComponent(g.id)+'" style="color:#87c9ff;font-weight:800">'+esc(g.date)+'</a></td><td>'+esc(caRankName(g,'away'))+'</td><td><strong>'+esc(caRankName(g,'home'))+'</strong></td><td>'+esc(g.arena||'Not yet verified')+'</td><td><a class="badge" href="./game.html?id='+encodeURIComponent(g.id)+'">View game →</a></td></tr>').join('')||'<tr><td colspan="5">No matching games.</td></tr>';
  $('showing').textContent='Showing '+list.length+' of '+games.length+' games.';
 }
 ['search','yearFilter','sort'].forEach(id=>$(id).addEventListener('input',gameTable));
@@ -102,10 +103,10 @@ function renderCollegeMilestones(list){
  $('collegeMilestoneGrid').innerHTML=milestones.map(n=>{
   const g=ordered[n-1];
   const suffix=n%100>=11&&n%100<=13?'th':n%10===1?'st':n%10===2?'nd':n%10===3?'rd':'th';
-  return '<a class="milestone-card" href="./game.html?id='+encodeURIComponent(g.id)+'" aria-label="Women’s women’s college basketball game '+n+', '+esc(g.away)+' at '+esc(g.home)+'">'+
+  return '<a class="milestone-card" href="./game.html?id='+encodeURIComponent(g.id)+'" aria-label="Women’s women’s college basketball game '+n+', '+esc(caRankName(g,'away'))+' at '+esc(caRankName(g,'home'))+'">'+
    '<div class="milestone-card-number"><strong>'+n+'</strong>'+suffix+' game</div>'+
    '<div class="milestone-card-date">'+esc(recentDate(g.date))+'</div>'+
-   '<div class="milestone-card-matchup">'+esc(g.away)+' at '+esc(g.home)+'</div>'+
+   '<div class="milestone-card-matchup">'+esc(caRankName(g,'away'))+' at '+esc(caRankName(g,'home'))+'</div>'+
    '<div class="milestone-card-sport">'+esc(g.arena||'Women’s women’s college basketball')+'</div>'+
    '<div class="milestone-card-link">View game box score →</div></a>';
  }).join('')||'<p class="milestone-loading">No attended games recorded yet.</p>';

@@ -95,7 +95,8 @@ function nav(active){
    '<nav class="archive-nav" aria-label="College Football archive navigation">'+links.map(([href,title,name])=>'<a href="./'+href+'"'+((active===name||((active==='milestones'||active==='highlights')&&name==='records'))?' aria-current="page"':'')+'>'+title+'</a>').join("")+
    '</nav><a class="back-link" href="../index.html">All archives ↗</a></header>';
 }
-function gameTitle(g){return g.away+" at "+g.home}
+function caRankName(g,side,name){const rank=Number(g[side+"_rank"]);return Number.isInteger(rank)&&rank>=1&&rank<=25?"#"+rank+" "+(name??g[side]):(name??g[side]);}
+function gameTitle(g){return caRankName(g,'away')+" at "+caRankName(g,'home')}
 function gameCard(g){
  return '<article class="game-card"><div class="game-date">'+esc(date(g.date))+' · '+(g.overtime?'Overtime':'Regulation')+'</div>'+
   '<h3>'+esc(gameTitle(g))+'</h3><div class="game-score">'+esc(g.away_abbr)+' '+g.away_score+' <span>—</span> '+esc(g.home_abbr)+' '+g.home_score+'</div>'+
@@ -115,7 +116,7 @@ function scoreboard(g){
  const a=g.quarters.away,h=g.quarters.home,max=Math.max(a.length,h.length);
  const head=Array.from({length:max},(_,i)=>'<th scope="col">'+period(i+1)+'</th>').join("");
  const row=(name,arr,total)=>'<tr><td>'+esc(name)+'</td>'+Array.from({length:max},(_,i)=>'<td>'+esc(arr[i]??"—")+'</td>').join("")+'<td><strong>'+total+'</strong></td></tr>';
- if(window.CAGameScore)return window.CAGameScore.render({date:g.date,venue:g.stadium,context:g.week?'Week '+g.week:'',away:g.away,home:g.home,awayLogo:window.CAGameLogos?.resolve('college',g.away,g.date),homeLogo:window.CAGameLogos?.resolve('college',g.home,g.date),awayScore:g.away_score,homeScore:g.home_score,status:g.overtime?'FINAL / OT':'FINAL',metaHtml:g.boxscore_url&&/^https?:\/\//i.test(g.boxscore_url)?'<a href="'+esc(g.boxscore_url)+'" target="_blank" rel="noopener">View official source ↗</a>':''})+'<section class="panel" aria-label="Score by quarter"><h2>Score by quarter</h2>'+
+ if(window.CAGameScore)return window.CAGameScore.render({date:g.date,venue:g.stadium,context:g.week?'Week '+g.week:'',away:caRankName(g,'away'),home:caRankName(g,'home'),awayLogo:window.CAGameLogos?.resolve('college',g.away,g.date),homeLogo:window.CAGameLogos?.resolve('college',g.home,g.date),awayScore:g.away_score,homeScore:g.home_score,status:g.overtime?'FINAL / OT':'FINAL',metaHtml:g.boxscore_url&&/^https?:\/\//i.test(g.boxscore_url)?'<a href="'+esc(g.boxscore_url)+'" target="_blank" rel="noopener">View official source ↗</a>':''})+'<section class="panel" aria-label="Score by quarter"><h2>Score by quarter</h2>'+
  '<div class="table-wrap" style="margin-top:20px"><table class="quarters"><thead><tr><th>Team</th>'+head+'<th>Final</th></tr></thead><tbody>'+row(g.away_abbr,a,g.away_score)+row(g.home_abbr,h,g.home_score)+'</tbody></table></div></section>';
  return '<div class="scoreboard"><div class="game-date">'+esc(date(g.date))+(g.week?' · Week '+g.week:'')+' · '+esc(g.stadium)+'</div>'+
  '<div class="scoreline"><div><div class="team-scoreline"><span class="team-name">'+esc(g.away)+'</span><span class="team-score">'+g.away_score+'</span></div>'+

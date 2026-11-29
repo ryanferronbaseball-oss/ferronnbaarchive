@@ -101,7 +101,8 @@ if(page==="player"){
 const goals=matches.flatMap(m=>A.scored(m).map(e=>({...e,m})));
 const latest=matches.slice().sort((a,b)=>b.date.localeCompare(a.date));
 const one=(id)=>byId.get(id)||latest[0];
-const homeTeam=g=>g.home,awayTeam=g=>g.away;
+function caRankName(g,side,name){const rank=Number(g[side+"_rank"]);return Number.isInteger(rank)&&rank>=1&&rank<=25?"#"+rank+" "+(name??g[side]):(name??g[side]);}
+const homeTeam=g=>caRankName(g,'home'),awayTeam=g=>caRankName(g,'away');
 const playerByName=name=>players.find(p=>A.slug(p.name)===A.slug(name));
 const summary=(m)=>esc(m.home)+' '+m.home_score+'–'+m.away_score+' '+esc(m.away);
 const badge=(t)=>'<span class="soccer-micro">'+esc(t)+'</span>';
@@ -181,8 +182,8 @@ function playerOfMatch(m){
 function gameView(m){
  const statline=(m.home_score+m.away_score)+' total goals · '+m.competition;
  return '<div class="eyebrow">Soccer · Games / Match Reports</div><h1>Match details.</h1><p class="lead">Match reports with starting lineups, scoring plays, verified player events and team statistics.</p>'
- +'<div class="soccer-filters"><label>Select a match<select id="gameSelect">'+matches.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===m.id?" selected":"")+'>'+dt(x.date)+' · '+esc(x.home_abbr)+' vs '+esc(x.away_abbr)+'</option>').join("")+'</select></label></div>'
- +window.CAGameScore.render({date:m.date,venue:m.venue,context:m.competition,away:m.away,home:m.home,awayLogo:window.CAGameLogos?.resolve('college',m.away,m.date),homeLogo:window.CAGameLogos?.resolve('college',m.home,m.date),awayScore:m.away_score,homeScore:m.home_score,status:m.finish==="OT"?"FINAL · OT":"FULL TIME",metaHtml:esc(m.city)+(m.attendance?' · '+A.fmt(m.attendance)+' announced attendance':'')+(m.source_url?' · <a href="'+esc(m.source_url)+'" target="_blank" rel="noopener">Original match report ↗</a>':'')})
+ +'<div class="soccer-filters"><label>Select a match<select id="gameSelect">'+matches.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===m.id?" selected":"")+'>'+dt(x.date)+' · '+esc(caRankName(x,'home',x.home_abbr))+' vs '+esc(caRankName(x,'away',x.away_abbr))+'</option>').join("")+'</select></label></div>'
+ +window.CAGameScore.render({date:m.date,venue:m.venue,context:m.competition,away:caRankName(m,'away'),home:caRankName(m,'home'),awayLogo:window.CAGameLogos?.resolve('college',m.away,m.date),homeLogo:window.CAGameLogos?.resolve('college',m.home,m.date),awayScore:m.away_score,homeScore:m.home_score,status:m.finish==="OT"?"FINAL · OT":"FULL TIME",metaHtml:esc(m.city)+(m.attendance?' · '+A.fmt(m.attendance)+' announced attendance':'')+(m.source_url?' · <a href="'+esc(m.source_url)+'" target="_blank" rel="noopener">Original match report ↗</a>':'')})
  +curatedRecap(m)
  +playerOfMatch(m)
  +metricCards([["Goals",m.home_score+m.away_score],["Scorers",new Set(A.scored(m).filter(e=>e.type!=="own_goal").map(e=>e.player)).size],["Events logged",m.events.length],["Players appeared",new Set([...m.home_starters,...m.away_starters,...(m.home_subs_used||[]),...(m.away_subs_used||[])]).size]])
@@ -206,7 +207,7 @@ function statsTable(list,key,isSingle=false){
 function leaderboards(){
  app.innerHTML='<div class="eyebrow">Pro soccer · Personal player statistics</div><h1>Player leaderboards.</h1>'
  +'<p class="lead">Rank players across only the matches you witnessed. Goals, assists, appearances and clean sheets are grounded in verified match reports; card counts are incomplete.</p>'
- +'<div class="soccer-panel"><div class="soccer-filters"><label>Category<select id="category">'+columns.map(([l,k])=>'<option value="'+k+'">'+l+'</option>').join("")+'</select></label><label>Match<select id="matchFilter"><option value="all">All attended matches</option>'+matches.map(x=>'<option value="'+esc(x.id)+'">'+dt(x.date)+' · '+esc(x.home_abbr)+' vs '+esc(x.away_abbr)+'</option>').join("")+'</select></label></div><h2 id="boardHeading"></h2><div id="board"></div></div>'
+ +'<div class="soccer-panel"><div class="soccer-filters"><label>Category<select id="category">'+columns.map(([l,k])=>'<option value="'+k+'">'+l+'</option>').join("")+'</select></label><label>Match<select id="matchFilter"><option value="all">All attended matches</option>'+matches.map(x=>'<option value="'+esc(x.id)+'">'+dt(x.date)+' · '+esc(caRankName(x,'home',x.home_abbr))+' vs '+esc(caRankName(x,'away',x.away_abbr))+'</option>').join("")+'</select></label></div><h2 id="boardHeading"></h2><div id="board"></div></div>'
  +warn('These are personal attendance totals, not full career or season statistics. Advanced individual shooting, defensive and passing metrics are excluded until independently verified; an unavailable value is not a zero.');
  const draw=()=>{let key=el("category").value,match=el("matchFilter").value;
  let scope=players;

@@ -76,6 +76,8 @@
 <a class="action-link" href="./stats.html">Open all College Football leaderboards ↗</a></div>
 <footer class="footer">Courtside Archive · Independent College Football attendance statistics. Game scores and player box scores sourced from official school gamebooks and source documents.</footer>
 </main><script>
+function caRankName(g,side,name){const rank=Number(g[side+"_rank"]);return Number.isInteger(rank)&&rank>=1&&rank<=25?"#"+rank+" "+(name??g[side]):(name??g[side]);}
+
 document.addEventListener("DOMContentLoaded",async()=>{
  const A=window.CFBArchive;
  document.getElementById("navigation").innerHTML=A.nav("home");
@@ -106,7 +108,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
    const year=document.getElementById('yearFilter').value;
    const sort=document.getElementById('sort').value;
    const matches=games.filter(g=>(!year||g.date.startsWith(year))&&[g.away,g.home,g.stadium,g.city,g.state,g.date].join(' ').toLowerCase().includes(query)).slice().sort((a,b)=>sort==='asc'?a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id)):b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id)));
-   document.getElementById('gameHistoryRows').innerHTML=matches.map(g=>'<tr><td><a href="./game.html?id='+encodeURIComponent(g.id)+'">'+nflEsc(g.date)+'</a></td><td>'+nflEsc(g.away)+'</td><td><strong>'+nflEsc(g.home)+'</strong></td><td>'+nflEsc(g.stadium)+'</td><td><a class="badge" href="./game.html?id='+encodeURIComponent(g.id)+'">View game →</a></td></tr>').join('')||'<tr><td colspan="5">No matching games.</td></tr>';
+   document.getElementById('gameHistoryRows').innerHTML=matches.map(g=>'<tr><td><a href="./game.html?id='+encodeURIComponent(g.id)+'">'+nflEsc(g.date)+'</a></td><td>'+nflEsc(caRankName(g,'away'))+'</td><td><strong>'+nflEsc(caRankName(g,'home'))+'</strong></td><td>'+nflEsc(g.stadium)+'</td><td><a class="badge" href="./game.html?id='+encodeURIComponent(g.id)+'">View game →</a></td></tr>').join('')||'<tr><td colspan="5">No matching games.</td></tr>';
    document.getElementById('showing').textContent='Showing '+matches.length+' of '+games.length+' games.';
   };
   for(const id of ['search','yearFilter','sort'])document.getElementById(id).addEventListener('input',renderHistory);

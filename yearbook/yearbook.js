@@ -1,4 +1,4 @@
-/* Courtside Archive Yearbook — annual game attendance across all nine sports.
+/* Courtside Archive Yearbook — annual game attendance across all twelve sports.
    Counts use the same college-baseball attendance-only exclusion as homepage milestones.
    Great Games nominations are editorial; closest finishes are statistical, not personal ratings. */
 (()=>{'use strict';
@@ -30,7 +30,10 @@ const sources=[
  ['MLB','../mlb/data/games.json',json,'../mlb/game.html?id='],
  ['MiLB','../milb/data/games.json',json,'../milb/game.html?id='],
  ['College Baseball','../college-baseball/data/games.json',json,'../college-baseball/game.html?id='],
- ['NHL','../nhl/data/games.json',json,'../nhl/game.html?id=']
+ ['NHL','../nhl/data/games.json',json,'../nhl/game.html?id='],
+ ['Women’s College Basketball','../college-women/data/games.csv',csv,'../college-women/game.html?id='],
+ ['Men’s College Soccer','../college-soccer/data/matches.json',json,'../college-soccer/game.html?id='],
+ ['Women’s College Volleyball','../college-volleyball/data/matches.json',json,'../college-volleyball/game.html?id=']
 ];
 /* Nominated matches in the Museum Greatest Games directory (not rankings). */
 const nominated=[
@@ -108,7 +111,7 @@ function renderMemories(list){
   .sort((a,b)=>Math.abs(a.awayScore-a.homeScore)-Math.abs(b.awayScore-b.homeScore)||a.date.localeCompare(b.date));
  if(decided.length){
   const narrow=decided[0],margin=Math.abs(narrow.awayScore-narrow.homeScore);
-  entries.push(memory('By the numbers','The narrowest decided finish',fmtDate(narrow.date)+' · '+matchup(narrow)+' · '+narrow.sport+' · '+margin+'-'+(narrow.sport==='MLB'||narrow.sport==='MiLB'||narrow.sport==='College Baseball'?'run':narrow.sport==='Soccer'?'goal':'point')+' margin',narrow.href));
+  entries.push(memory('By the numbers','The narrowest decided finish',fmtDate(narrow.date)+' · '+matchup(narrow)+' · '+narrow.sport+' · '+margin+'-'+(narrow.sport==='MLB'||narrow.sport==='MiLB'||narrow.sport==='College Baseball'?'run':(narrow.sport==='Soccer'||narrow.sport==='Men’s College Soccer')?'goal':narrow.sport==='Women’s College Volleyball'?'set':'point')+' margin',narrow.href));
  }
  if(first!==last)entries.push(memory('The closing game','The year ended here',fmtDate(last.date)+' · '+matchup(last)+' · '+last.sport,last.href));
  byId('year-memories').innerHTML=entries.join('');
@@ -193,12 +196,12 @@ async function init(){
  byYear=new Map();
  games.forEach(g=>{if(!byYear.has(g.year))byYear.set(g.year,[]);byYear.get(g.year).push(g)});
  years=[...byYear.keys()].sort((a,b)=>b.localeCompare(a));
- if(!years.length)throw Error('There are no dated attended games in the eight archives.');
+ if(!years.length)throw Error('There are no dated attended games in the sport archives.');
  const from=years[years.length-1],to=years[0];
  byId('hero-years').textContent=years.length;
  byId('hero-range').textContent=from+'–'+to;
  byId('yearbook-data-note').textContent=numFmt(games.length)+' attended games currently indexed across '+plural(years.length,'calendar year')+
-  '. Entries use all nine sport logs; college baseball excludes attendance-only records, matching homepage milestones. Same-day games use archive/source order when start times are unavailable.';
+  '. Entries use all twelve sport logs; college baseball excludes attendance-only records, matching homepage milestones. Same-day games use archive/source order when start times are unavailable.';
  const requested=new URLSearchParams(location.search).get('year');
  current=byYear.has(requested)?requested:years[0];
  tilesForYear();renderEdition();
@@ -214,6 +217,6 @@ init().catch(err=>{
  byId('year-shelf-grid').innerHTML='<p class="empty">The annual editions could not be loaded. '+esc(err.message)+' Please refresh to retry.</p>';
  byId('edition-title').textContent='Yearbook temporarily unavailable';
  byId('games-list').innerHTML='<p class="empty">The yearly game log was not loaded.</p>';
- byId('yearbook-data-note').textContent='The Yearbook requires the game logs from all nine sports to load successfully; incomplete counts are not shown.';
+ byId('yearbook-data-note').textContent='The Yearbook requires the game logs from all twelve sports to load successfully; incomplete counts are not shown.';
 });
 })();

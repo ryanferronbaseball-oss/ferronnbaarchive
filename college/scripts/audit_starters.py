@@ -81,6 +81,8 @@ def verify_game(game, rows):
             matched = []
             for pid, name in source_starters.items():
                 exact = [p for p in team_rows if p["player_id"] == pid]
+                if not exact and tid == "238" and norm(name) == "aceglass":
+                    exact = [p for p in team_rows if p["player_id"] == "official:vanderbilt:ace-glass-iii"]
                 if not exact and norm(name):
                     exact = [p for p in team_rows if p["player_id"].startswith("official:") and norm(p["player"]) == norm(name)]
                 if len(exact) != 1:
@@ -110,6 +112,26 @@ def main():
     with ThreadPoolExecutor(max_workers=6) as pool:
         for result in pool.map(lambda g: verify_game(g, rows), games):
             lineups.update(result)
+    # Preserve source-verified recovery lineups across future ESPN audits.
+    manual_path = DATA / "starter_overrides.json"
+    if manual_path.exists():
+        for key, override in json.loads(manual_path.read_text()).items():
+            item = lineups.get(key)
+            if not item or str(item["event_id"]) != str(override["event_id"]):
+                continue
+            team_rows = rows[(item["game_id"], item["team_id"])]
+            ids = override["starter_ids"]
+            index = {p["player_id"]: p for p in team_rows}
+            if len(ids) != 5 or len(set(ids)) != 5 or any(pid not in index for pid in ids):
+                continue
+            old_ids = {p["player_id"] for p in team_rows[:5]}
+            item.update(status="verified", starter_ids=ids,
+                        starter_names=[index[pid]["player"] for pid in ids],
+                        source=override["source"], evidence=override["evidence"],
+                        changed=set(ids)!=old_ids,
+                        removed=[p["player"] for p in team_rows[:5] if p["player_id"] not in ids],
+                        added=[index[pid]["player"] for pid in ids if pid not in old_ids])
+            item.pop("reason", None)
     assert len(lineups) == 2 * len(games), "Expected two lineups per game"
     verified = [x for x in lineups.values() if x["status"]=="verified"]
     unresolved = [x for x in lineups.values() if x["status"]!="verified"]

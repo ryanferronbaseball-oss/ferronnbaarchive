@@ -2,10 +2,10 @@
   "summary": {
     "games": 100,
     "team_lineups": 200,
-    "verified": 178,
-    "corrected": 160,
-    "unresolved": 22,
-    "unresolved_games": 20
+    "verified": 198,
+    "corrected": 180,
+    "unresolved": 2,
+    "unresolved_games": 2
   },
   "lineups": {
     "1|2541": {
@@ -675,7 +675,7 @@
       "team": "Life Pacific",
       "opponent": "San Diego",
       "team_id": "109670",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Jonathan Cortez",
         "Elijah Todd",
@@ -683,8 +683,31 @@
         "Mark Eden",
         "Elias Zedan"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/400987001",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://basketball.realgm.com/ncaa/boxscore/2017-12-22/Life-Pacific-at-San-Diego/284781",
+      "starter_ids": [
+        "espn:3953198",
+        "espn:4074873",
+        "espn:4283707",
+        "espn:3957759",
+        "official:life-pacific:adam-saavedra"
+      ],
+      "starter_names": [
+        "Jonathan Cortez",
+        "Mark Eden",
+        "Trey Huckabay",
+        "James Noble",
+        "Adam Saavedra"
+      ],
+      "evidence": "RealGM explicit starter status, matched to archived official box score player identities",
+      "changed": true,
+      "removed": [
+        "Elijah Todd",
+        "Elias Zedan"
+      ],
+      "added": [
+        "Trey Huckabay",
+        "Adam Saavedra"
+      ]
     },
     "8|301": {
       "game_id": "8",
@@ -1585,7 +1608,7 @@
       "team": "Colorado",
       "opponent": "San Diego",
       "team_id": "38",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Namon Wright",
         "Deleon Brown",
@@ -1593,8 +1616,33 @@
         "Lucas Siewert",
         "Shane Gatling"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401087079",
-      "reason": "Source supplies 2 unambiguous starter designations, expected five"
+      "source": "https://usdtoreros.com/sports/mens-basketball/stats/2018-19/colorado/boxscore/8128",
+      "starter_ids": [
+        "official:colorado-2018-19:mckinley-wright-iv",
+        "espn:4067340",
+        "espn:4066352",
+        "official:colorado-2018-19:tyler-bey",
+        "official:colorado-2018-19:dshawn-schwartz"
+      ],
+      "starter_names": [
+        "McKinley Wright IV",
+        "Shane Gatling",
+        "Lucas Siewert",
+        "Tyler Bey",
+        "D'Shawn Schwartz"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Namon Wright",
+        "Deleon Brown",
+        "Alexander Strating"
+      ],
+      "added": [
+        "McKinley Wright IV",
+        "Tyler Bey",
+        "D'Shawn Schwartz"
+      ]
     },
     "18|301": {
       "game_id": "18",
@@ -2571,7 +2619,7 @@
       "team": "San Diego State",
       "opponent": "San Diego",
       "team_id": "21",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "KJ Feagin",
         "Malachi Flynn",
@@ -2579,8 +2627,29 @@
         "Matt Mitchell",
         "Jordan Schakel"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401173663",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://usdtoreros.com/sports/mens-basketball/stats/2019-20/san-diego-state/boxscore/9520",
+      "starter_ids": [
+        "espn:4077221",
+        "espn:4066668",
+        "espn:4397371",
+        "espn:3936174",
+        "espn:4278707"
+      ],
+      "starter_names": [
+        "Yanni Wetzell",
+        "Malachi Flynn",
+        "Nate Mensah",
+        "KJ Feagin",
+        "Jordan Schakel"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Matt Mitchell"
+      ],
+      "added": [
+        "Nate Mensah"
+      ]
     },
     "29|301": {
       "game_id": "29",
@@ -3253,7 +3322,7 @@
       "team": "San Diego State",
       "opponent": "Boise State",
       "team_id": "21",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "KJ Feagin",
         "Nolan Narain",
@@ -3261,8 +3330,31 @@
         "Yanni Wetzell",
         "Adam Seiko"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401173731",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://broncosports.com/sports/mens-basketball/stats/2019/san-diego-state/boxscore/14335",
+      "starter_ids": [
+        "espn:3936174",
+        "espn:4077221",
+        "espn:4066668",
+        "espn:4278706",
+        "espn:4278707"
+      ],
+      "starter_names": [
+        "KJ Feagin",
+        "Yanni Wetzell",
+        "Malachi Flynn",
+        "Matt Mitchell",
+        "Jordan Schakel"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Nolan Narain",
+        "Adam Seiko"
+      ],
+      "added": [
+        "Matt Mitchell",
+        "Jordan Schakel"
+      ]
     },
     "37|2541": {
       "game_id": "37",
@@ -3271,7 +3363,7 @@
       "team": "Santa Clara",
       "opponent": "San Diego",
       "team_id": "2541",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "DJ Mitchell",
         "Tahj Eaddy",
@@ -3279,8 +3371,33 @@
         "Juan Ducasse",
         "Keshawn Justice"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401175259",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://usdtoreros.com/sports/mens-basketball/stats/2019-20/santa-clara/boxscore/9536",
+      "starter_ids": [
+        "espn:4280250",
+        "espn:4593803",
+        "espn:4397751",
+        "official:santa-clara:trey-wertz",
+        "espn:4431889"
+      ],
+      "starter_names": [
+        "Josip Vrankic",
+        "Jalen Williams",
+        "Keshawn Justice",
+        "Trey Wertz",
+        "Jaden Bediako"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "DJ Mitchell",
+        "Tahj Eaddy",
+        "Juan Ducasse"
+      ],
+      "added": [
+        "Jalen Williams",
+        "Trey Wertz",
+        "Jaden Bediako"
+      ]
     },
     "37|301": {
       "game_id": "37",
@@ -3767,7 +3884,7 @@
       "team": "San Diego",
       "opponent": "La Verne",
       "team_id": "301",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Josh Parrish",
         "Terrell Brown-Soares",
@@ -3775,8 +3892,31 @@
         "Joey Calcaterra",
         "Marcellus Earlington"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401386473",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://usdtoreros.com/sports/mens-basketball/stats/2021-22/la-verne/boxscore/12401",
+      "starter_ids": [
+        "official:san-diego:jase-townsend",
+        "espn:4278018",
+        "espn:4280214",
+        "espn:4397124",
+        "espn:4703677"
+      ],
+      "starter_names": [
+        "Jase Townsend",
+        "Terrell Brown-Soares",
+        "Joey Calcaterra",
+        "Marcellus Earlington",
+        "Bryce Monroe"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Josh Parrish",
+        "Vladimir Pinchuk"
+      ],
+      "added": [
+        "Jase Townsend",
+        "Bryce Monroe"
+      ]
     },
     "43|27": {
       "game_id": "43",
@@ -3833,7 +3973,7 @@
       "team": "San Diego",
       "opponent": "UC Riverside",
       "team_id": "301",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Josh Parrish",
         "Terrell Brown-Soares",
@@ -3841,8 +3981,31 @@
         "Joey Calcaterra",
         "Marcellus Earlington"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401373631",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://usdtoreros.com/sports/mens-basketball/stats/2021-22/uc-riverside/boxscore/12405",
+      "starter_ids": [
+        "official:san-diego:jase-townsend",
+        "espn:4278018",
+        "espn:4280214",
+        "espn:4397124",
+        "espn:4703677"
+      ],
+      "starter_names": [
+        "Jase Townsend",
+        "Terrell Brown-Soares",
+        "Joey Calcaterra",
+        "Marcellus Earlington",
+        "Bryce Monroe"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Josh Parrish",
+        "Vladimir Pinchuk"
+      ],
+      "added": [
+        "Jase Townsend",
+        "Bryce Monroe"
+      ]
     },
     "44|9": {
       "game_id": "44",
@@ -3949,7 +4112,7 @@
       "team": "Cal State Fullerton",
       "opponent": "San Diego",
       "team_id": "2239",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "E.J. Anosike",
         "Damari Milstead",
@@ -3957,8 +4120,31 @@
         "Tray Maddox Jr.",
         "Latrell Wrightsell Jr."
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401378824",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://fullertontitans.com/sports/mens-basketball/stats/2021-22/san-diego/boxscore/2198",
+      "starter_ids": [
+        "espn:4279647",
+        "espn:4702487",
+        "espn:4280171",
+        "official:cal-state-fullerton:tory-san-antonio",
+        "espn:4397342"
+      ],
+      "starter_names": [
+        "E.J. Anosike",
+        "Dante Maddox Jr.",
+        "Damari Milstead",
+        "Tory San Antonio",
+        "Vincent Lee"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Tray Maddox Jr.",
+        "Latrell Wrightsell Jr."
+      ],
+      "added": [
+        "Dante Maddox Jr.",
+        "Tory San Antonio"
+      ]
     },
     "45|301": {
       "game_id": "45",
@@ -3967,7 +4153,7 @@
       "team": "San Diego",
       "opponent": "Cal State Fullerton",
       "team_id": "301",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Josh Parrish",
         "Terrell Brown-Soares",
@@ -3975,8 +4161,31 @@
         "Joey Calcaterra",
         "Marcellus Earlington"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401378824",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://fullertontitans.com/sports/mens-basketball/stats/2021-22/san-diego/boxscore/2198",
+      "starter_ids": [
+        "official:san-diego:jase-townsend",
+        "espn:4278018",
+        "espn:4280214",
+        "espn:4397124",
+        "espn:4703677"
+      ],
+      "starter_names": [
+        "Jase Townsend",
+        "Terrell Brown-Soares",
+        "Joey Calcaterra",
+        "Marcellus Earlington",
+        "Bryce Monroe"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Josh Parrish",
+        "Vladimir Pinchuk"
+      ],
+      "added": [
+        "Jase Townsend",
+        "Bryce Monroe"
+      ]
     },
     "46|250": {
       "game_id": "46",
@@ -4127,7 +4336,7 @@
       "team": "San Diego",
       "opponent": "Cal State Northridge",
       "team_id": "301",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Josh Parrish",
         "Terrell Brown-Soares",
@@ -4135,8 +4344,31 @@
         "Joey Calcaterra",
         "Marcellus Earlington"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401384953",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://usdtoreros.com/boxscore.aspx?id=12409&path=mbball",
+      "starter_ids": [
+        "official:san-diego:jase-townsend",
+        "espn:4278018",
+        "espn:4280214",
+        "espn:4397124",
+        "espn:4703677"
+      ],
+      "starter_names": [
+        "Jase Townsend",
+        "Terrell Brown-Soares",
+        "Joey Calcaterra",
+        "Marcellus Earlington",
+        "Bryce Monroe"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Josh Parrish",
+        "Vladimir Pinchuk"
+      ],
+      "added": [
+        "Jase Townsend",
+        "Bryce Monroe"
+      ]
     },
     "48|13": {
       "game_id": "48",
@@ -4145,7 +4377,7 @@
       "team": "Cal Poly",
       "opponent": "San Diego",
       "team_id": "13",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Jacob Davison",
         "Ajani Kennedy",
@@ -4153,8 +4385,33 @@
         "Kyle Colvin",
         "Julien Franklin"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401374297",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://usdtoreros.com/sports/mens-basketball/stats/2021-22/cal-poly/boxscore/12411",
+      "starter_ids": [
+        "espn:4592922",
+        "espn:4702351",
+        "espn:4431954",
+        "official:cal-poly:trevon-taylor",
+        "espn:4397366"
+      ],
+      "starter_names": [
+        "Alimamy Koroma",
+        "Camren Pierce",
+        "Julien Franklin",
+        "Trevon Taylor",
+        "Kyle Colvin"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Jacob Davison",
+        "Ajani Kennedy",
+        "Tuukka Jaakkola"
+      ],
+      "added": [
+        "Alimamy Koroma",
+        "Camren Pierce",
+        "Trevon Taylor"
+      ]
     },
     "48|301": {
       "game_id": "48",
@@ -4163,7 +4420,7 @@
       "team": "San Diego",
       "opponent": "Cal Poly",
       "team_id": "301",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Josh Parrish",
         "Vladimir Pinchuk",
@@ -4171,8 +4428,31 @@
         "Marcellus Earlington",
         "TJ Berger"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401374297",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://usdtoreros.com/sports/mens-basketball/stats/2021-22/cal-poly/boxscore/12411",
+      "starter_ids": [
+        "espn:4397124",
+        "official:san-diego:jase-townsend",
+        "espn:4703677",
+        "espn:4280214",
+        "espn:4278701"
+      ],
+      "starter_names": [
+        "Marcellus Earlington",
+        "Jase Townsend",
+        "Bryce Monroe",
+        "Joey Calcaterra",
+        "Vladimir Pinchuk"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Josh Parrish",
+        "TJ Berger"
+      ],
+      "added": [
+        "Jase Townsend",
+        "Bryce Monroe"
+      ]
     },
     "49|2239": {
       "game_id": "49",
@@ -4181,7 +4461,7 @@
       "team": "Cal State Fullerton",
       "opponent": "San Diego State",
       "team_id": "2239",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Ibrahim Famouke Doumbia",
         "E.J. Anosike",
@@ -4189,8 +4469,29 @@
         "Vincent Lee",
         "Tray Maddox Jr."
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401372473",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://bigwest.org/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjVYg6D0KfPp31nT122ARuneT2vycwtveFRCctcGElibpWiSwNGM89sokk%2F2x5I%2F%2FsVR4SNoI5Zlyj4atEIDl3QLCZKDRPCOwrEmZsXGQLvnu6Zj2X6ZZeU2ykr9SueRFLpyy1Dw4GdzlnCAWJ%2FSkTcY%3D&path=mbball",
+      "starter_ids": [
+        "espn:4397779",
+        "espn:4279647",
+        "espn:4397342",
+        "espn:4280171",
+        "official:cal-state-fullerton:tory-san-antonio"
+      ],
+      "starter_names": [
+        "Tray Maddox Jr.",
+        "E.J. Anosike",
+        "Vincent Lee",
+        "Damari Milstead",
+        "Tory San Antonio"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Ibrahim Famouke Doumbia"
+      ],
+      "added": [
+        "Tory San Antonio"
+      ]
     },
     "49|21": {
       "game_id": "49",
@@ -4857,7 +5158,7 @@
       "team": "San Diego",
       "opponent": "Florida Gulf Coast",
       "team_id": "301",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Eric Williams Jr.",
         "Jaiden Delaire",
@@ -4865,8 +5166,31 @@
         "Nic Lynch",
         "Yavuz Gultekin"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401485296",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://usdtoreros.com/boxscore.aspx?id=13875&path=mbball",
+      "starter_ids": [
+        "official:san-diego:jase-townsend",
+        "espn:4278490",
+        "espn:4593773",
+        "espn:4397124",
+        "espn:4397112"
+      ],
+      "starter_names": [
+        "Jase Townsend",
+        "Eric Williams Jr.",
+        "Seikou Sisoho Jawara",
+        "Marcellus Earlington",
+        "Jaiden Delaire"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Nic Lynch",
+        "Yavuz Gultekin"
+      ],
+      "added": [
+        "Jase Townsend",
+        "Seikou Sisoho Jawara"
+      ]
     },
     "57|252": {
       "game_id": "57",
@@ -5113,7 +5437,7 @@
       "team": "San Diego",
       "opponent": "Utah State",
       "team_id": "301",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Eric Williams Jr.",
         "Jaiden Delaire",
@@ -5121,8 +5445,31 @@
         "Nic Lynch",
         "Yavuz Gultekin"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401487401",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://usdtoreros.com/sports/mens-basketball/stats/2022-23/utah-state/boxscore/13877",
+      "starter_ids": [
+        "official:san-diego:jase-townsend",
+        "espn:4278490",
+        "espn:4593773",
+        "espn:4397124",
+        "espn:4397112"
+      ],
+      "starter_names": [
+        "Jase Townsend",
+        "Eric Williams Jr.",
+        "Seikou Sisoho Jawara",
+        "Marcellus Earlington",
+        "Jaiden Delaire"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Nic Lynch",
+        "Yavuz Gultekin"
+      ],
+      "added": [
+        "Jase Townsend",
+        "Seikou Sisoho Jawara"
+      ]
     },
     "60|2463": {
       "game_id": "60",
@@ -5277,7 +5624,7 @@
       "team": "San Diego",
       "opponent": "Longwood",
       "team_id": "301",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Eric Williams Jr.",
         "Jaiden Delaire",
@@ -5285,8 +5632,31 @@
         "Nic Lynch",
         "Yavuz Gultekin"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401498751",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://usdtoreros.com/sports/mens-basketball/stats/2022-23/longwood/boxscore/13881",
+      "starter_ids": [
+        "official:san-diego:jase-townsend",
+        "espn:4397112",
+        "espn:4593773",
+        "espn:4278490",
+        "espn:4398119"
+      ],
+      "starter_names": [
+        "Jase Townsend",
+        "Jaiden Delaire",
+        "Seikou Sisoho Jawara",
+        "Eric Williams Jr.",
+        "Nic Lynch"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Marcellus Earlington",
+        "Yavuz Gultekin"
+      ],
+      "added": [
+        "Jase Townsend",
+        "Seikou Sisoho Jawara"
+      ]
     },
     "62|300": {
       "game_id": "62",
@@ -5447,7 +5817,7 @@
       "team": "San Diego",
       "opponent": "UNLV",
       "team_id": "301",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Eric Williams Jr.",
         "Jaiden Delaire",
@@ -5455,8 +5825,31 @@
         "Nic Lynch",
         "Seikou Sisoho Jawara"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401487393",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfkcwcSqNen%2FceiRvq66h13fhqQP3ka0BbnJX%2Bm5Iew539Kc359ha46DZXyj8k%2BMDhAygPeKRMQk64MyK6%2BTRweA%3D&path=mbball",
+      "starter_ids": [
+        "espn:4278490",
+        "official:san-diego:jase-townsend",
+        "espn:4397112",
+        "espn:4897202",
+        "espn:4593773"
+      ],
+      "starter_names": [
+        "Eric Williams Jr.",
+        "Jase Townsend",
+        "Jaiden Delaire",
+        "Wayne McKinney III",
+        "Seikou Sisoho Jawara"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Marcellus Earlington",
+        "Nic Lynch"
+      ],
+      "added": [
+        "Jase Townsend",
+        "Wayne McKinney III"
+      ]
     },
     "64|2172": {
       "game_id": "64",
@@ -5713,7 +6106,7 @@
       "team": "San Diego",
       "opponent": "Pacific",
       "team_id": "301",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Eric Williams Jr.",
         "Marcellus Earlington",
@@ -5721,8 +6114,31 @@
         "Seikou Sisoho Jawara",
         "Deuce Turner"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401470400",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://usdtoreros.com/boxscore.aspx?id=13855&path=mbball",
+      "starter_ids": [
+        "espn:4397124",
+        "espn:4593773",
+        "official:san-diego:jase-townsend",
+        "espn:4278490",
+        "espn:4897202"
+      ],
+      "starter_names": [
+        "Marcellus Earlington",
+        "Seikou Sisoho Jawara",
+        "Jase Townsend",
+        "Eric Williams Jr.",
+        "Wayne McKinney III"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Nic Lynch",
+        "Deuce Turner"
+      ],
+      "added": [
+        "Jase Townsend",
+        "Wayne McKinney III"
+      ]
     },
     "67|2440": {
       "game_id": "67",
@@ -5873,7 +6289,7 @@
       "team": "San Diego",
       "opponent": "Pepperdine",
       "team_id": "301",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Eric Williams Jr.",
         "Marcellus Earlington",
@@ -5881,8 +6297,31 @@
         "Seikou Sisoho Jawara",
         "Deuce Turner"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401470409",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://usdtoreros.com/sports/mens-basketball/stats/2022-23/pepperdine/boxscore/13857",
+      "starter_ids": [
+        "official:san-diego:jase-townsend",
+        "espn:4278490",
+        "espn:4397124",
+        "espn:4593773",
+        "espn:4897202"
+      ],
+      "starter_names": [
+        "Jase Townsend",
+        "Eric Williams Jr.",
+        "Marcellus Earlington",
+        "Seikou Sisoho Jawara",
+        "Wayne McKinney III"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Nic Lynch",
+        "Deuce Turner"
+      ],
+      "added": [
+        "Jase Townsend",
+        "Wayne McKinney III"
+      ]
     },
     "69|167": {
       "game_id": "69",
@@ -6215,7 +6654,7 @@
       "team": "San Diego",
       "opponent": "San Francisco",
       "team_id": "301",
-      "status": "unresolved",
+      "status": "verified",
       "previous_first_five": [
         "Eric Williams Jr.",
         "Marcellus Earlington",
@@ -6223,8 +6662,31 @@
         "Seikou Sisoho Jawara",
         "Deuce Turner"
       ],
-      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401470429",
-      "reason": "Source supplies 4 unambiguous starter designations, expected five"
+      "source": "https://usdtoreros.com/sports/mens-basketball/stats/2022-23/san-francisco/boxscore/13861",
+      "starter_ids": [
+        "espn:4397124",
+        "official:san-diego:jase-townsend",
+        "espn:4278490",
+        "espn:4593773",
+        "espn:5105417"
+      ],
+      "starter_names": [
+        "Marcellus Earlington",
+        "Jase Townsend",
+        "Eric Williams Jr.",
+        "Seikou Sisoho Jawara",
+        "Steven Jamerson II"
+      ],
+      "evidence": "Official university or conference box score explicit GS asterisks",
+      "changed": true,
+      "removed": [
+        "Nic Lynch",
+        "Deuce Turner"
+      ],
+      "added": [
+        "Jase Townsend",
+        "Steven Jamerson II"
+      ]
     },
     "73|300": {
       "game_id": "73",

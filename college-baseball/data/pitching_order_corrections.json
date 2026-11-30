@@ -1,0 +1,1167 @@
+{
+  "summary": {
+    "manual_review": 6,
+    "verified": 17,
+    "changed_rows": 85,
+    "verified_teams": 18
+  },
+  "games": [
+    {
+      "game_id": "cb-2018-02-17-california-cincinnati-att0004",
+      "date": "2018-02-17",
+      "source_url": "https://calbears.com/sports/baseball/stats/2018/cincinnati/boxscore/19884",
+      "teams": [
+        {
+          "team": "California",
+          "old_order": [
+            {
+              "player": "Tanner Dodson",
+              "index": 0
+            },
+            {
+              "player": "Matt Ladrech",
+              "index": 1
+            },
+            {
+              "player": "Rogelio Reyes",
+              "index": 2
+            }
+          ],
+          "official_order": [
+            "Matt Ladrech",
+            "Rogelio Reyes",
+            "Tanner Dodson"
+          ],
+          "play_by_play_evidence": [
+            "Dodson to p."
+          ],
+          "status": "manual_review",
+          "reason": "PBP substitutions incomplete or conflict with official table; observed ['cb-california-tanner-dodson'] conflicts []"
+        }
+      ],
+      "status": "manual_review"
+    },
+    {
+      "game_id": "cb-2018-03-04-indiana-san-diego-att0016",
+      "date": "2018-03-04",
+      "source_url": "https://iuhoosiers.com/sports/baseball/stats/2018/-13-san-diego/boxscore/13860",
+      "teams": [
+        {
+          "team": "Indiana",
+          "old_order": [
+            {
+              "player": "Matt Lloyd",
+              "index": 0
+            },
+            {
+              "player": "Cameron Beauchamp",
+              "index": 1
+            },
+            {
+              "player": "Nick Eaton",
+              "index": 2
+            },
+            {
+              "player": "Cal Krueger",
+              "index": 3
+            },
+            {
+              "player": "Tim Herrin",
+              "index": 4
+            }
+          ],
+          "official_order": [
+            "Cameron Beauchamp",
+            "Nick Eaton",
+            "Cal Krueger",
+            "Tim Herrin",
+            "Matt Lloyd"
+          ],
+          "play_by_play_evidence": [
+            "Eaton to p for Beauchamp.",
+            "Krueger to p for Eaton.",
+            "Herrin to p for Krueger.",
+            "Lloyd to p."
+          ],
+          "status": "verified",
+          "changed_rows": 5,
+          "starter": "Cameron Beauchamp"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2019-03-05-san-diego-uc-riverside-att0046",
+      "date": "2019-03-05",
+      "source_url": "https://usdtoreros.com/boxscore.aspx?id=9239&path=baseball",
+      "teams": [
+        {
+          "team": "UC Riverside",
+          "old_order": [
+            {
+              "player": "A Garcia",
+              "index": 0
+            },
+            {
+              "player": "C Cannon",
+              "index": 1
+            },
+            {
+              "player": "A Arnone",
+              "index": 2
+            },
+            {
+              "player": "H Petrovick",
+              "index": 3
+            },
+            {
+              "player": "A Granillo",
+              "index": 4
+            },
+            {
+              "player": "T Bateson",
+              "index": 5
+            },
+            {
+              "player": "C Tucker",
+              "index": 6
+            },
+            {
+              "player": "D Mckesson",
+              "index": 7
+            },
+            {
+              "player": "P Sanchez",
+              "index": 8
+            }
+          ],
+          "official_order": [
+            "C Cannon",
+            "H Petrovick",
+            "A Granillo",
+            "T Bateson",
+            "C Tucker",
+            "D Mckesson",
+            "P Sanchez",
+            "A Arnone",
+            "A Garcia"
+          ],
+          "play_by_play_evidence": [
+            "Petrovick,H to p.",
+            "Granillo,A to p for Petrovick,H.",
+            "Bateson,T to p for Granillo,A.",
+            "Tucker,C to p for Bateson,T.",
+            "Mckesson,D to p for Tucker,C.",
+            "Sanchez,P to p for Mckesson,D.",
+            "Arnone,A to p.",
+            "Garcia,A to p."
+          ],
+          "status": "verified",
+          "changed_rows": 9,
+          "starter": "C Cannon"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2019-03-26-san-diego-uc-irvine-att0055",
+      "date": "2019-03-26",
+      "source_url": "https://usdtoreros.com/boxscore.aspx?id=9249&path=baseball",
+      "teams": [
+        {
+          "team": "San Diego",
+          "old_order": [
+            {
+              "player": "Jeff Houghtby",
+              "index": 0
+            },
+            {
+              "player": "Jack Dolak",
+              "index": 1
+            },
+            {
+              "player": "Nigel Ward",
+              "index": 2
+            },
+            {
+              "player": "Nicola Mislinski",
+              "index": 3
+            },
+            {
+              "player": "Anthony Donatella",
+              "index": 4
+            },
+            {
+              "player": "Louie Crow",
+              "index": 5
+            },
+            {
+              "player": "Grady Miller",
+              "index": 6
+            },
+            {
+              "player": "Cade Brown",
+              "index": 7
+            }
+          ],
+          "official_order": [
+            "Jack Dolak",
+            "Nigel Ward",
+            "Nicola Mislinski",
+            "Anthony Donatella",
+            "Louie Crow",
+            "Grady Miller",
+            "Cade Brown",
+            "Jeff Houghtby"
+          ],
+          "play_by_play_evidence": [
+            "WARD, Nigel to p for DOLAK, J.",
+            "MISLINSKI, N to p for WARD, Nigel.",
+            "DONATELLA, A to p for MISLINSKI, N.",
+            "CROW, Louie to p for DONATELLA, A.",
+            "MILLER, G to p for CROW, Louie.",
+            "BROWN, C to p for MILLER, G.",
+            "HOUGHTBY, J to p."
+          ],
+          "status": "verified",
+          "changed_rows": 8,
+          "starter": "Jack Dolak"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2019-04-04-byu-san-diego-att0056",
+      "date": "2019-04-04",
+      "source_url": "https://usdtoreros.com/boxscore.aspx?id=9255&path=baseball",
+      "teams": [
+        {
+          "team": "BYU",
+          "old_order": [
+            {
+              "player": "Austin DEMING",
+              "index": 0
+            },
+            {
+              "player": "Jordan WOOD",
+              "index": 1
+            },
+            {
+              "player": "Ben WEESE",
+              "index": 2
+            },
+            {
+              "player": "Ayden CALLAHAN",
+              "index": 3
+            }
+          ],
+          "official_order": [
+            "Jordan WOOD",
+            "Ben WEESE",
+            "Ayden CALLAHAN",
+            "Austin DEMING"
+          ],
+          "play_by_play_evidence": [
+            "WEESE to p for WOOD.",
+            "CALLAHAN to p for WEESE.",
+            "DEMING to p."
+          ],
+          "status": "verified",
+          "changed_rows": 4,
+          "starter": "Jordan WOOD"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2019-04-05-byu-san-diego-att0057",
+      "date": "2019-04-05",
+      "source_url": "https://usdtoreros.com/boxscore.aspx?id=9254&path=baseball",
+      "teams": [
+        {
+          "team": "BYU",
+          "old_order": [
+            {
+              "player": "Mitch MCINTYRE",
+              "index": 0
+            },
+            {
+              "player": "Easton WALKER",
+              "index": 1
+            },
+            {
+              "player": "Reid MCLAUGHLIN",
+              "index": 2
+            },
+            {
+              "player": "Drew ZIMMERMAN",
+              "index": 3
+            }
+          ],
+          "official_order": [
+            "Easton WALKER",
+            "Reid MCLAUGHLIN",
+            "Mitch MCINTYRE",
+            "Drew ZIMMERMAN"
+          ],
+          "play_by_play_evidence": [
+            "MCLAUGHLIN to p for WALKER.",
+            "MCINTYRE to p.",
+            "ZIMMERMAN to p for HALL."
+          ],
+          "status": "verified",
+          "changed_rows": 3,
+          "starter": "Easton WALKER"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2019-04-23-san-diego-state-san-diego-att0063",
+      "date": "2019-04-23",
+      "source_url": "https://usdtoreros.com/boxscore.aspx?id=9265&path=baseball",
+      "teams": [
+        {
+          "team": "San Diego State",
+          "old_order": [
+            {
+              "player": "Casey SCHMITT",
+              "index": 0
+            },
+            {
+              "player": "Brian LEONHARDT",
+              "index": 1
+            },
+            {
+              "player": "Aaron EDEN",
+              "index": 2
+            },
+            {
+              "player": "Adrian MARDUENO",
+              "index": 3
+            },
+            {
+              "player": "Justi GOOSSEN-BROWN",
+              "index": 4
+            }
+          ],
+          "official_order": [
+            "Aaron EDEN",
+            "Brian LEONHARDT",
+            "Adrian MARDUENO",
+            "Justi GOOSSEN-BROWN",
+            "Casey SCHMITT"
+          ],
+          "play_by_play_evidence": [
+            "LEONHARDT to p.",
+            "MARDUENO to p.",
+            "SCHMITT to p."
+          ],
+          "status": "manual_review",
+          "reason": "PBP substitutions incomplete or conflict with official table; observed ['cb-san-diego-state-brian-leonhardt', 'cb-san-diego-state-adrian-mardueno', 'cb-san-diego-state-casey-schmitt'] conflicts []"
+        }
+      ],
+      "status": "manual_review"
+    },
+    {
+      "game_id": "cb-2021-02-21-san-diego-state-san-diego-att0086",
+      "date": "2021-02-21",
+      "source_url": "https://usdtoreros.com/sports/baseball/stats/2021/san-diego-state/boxscore/12047",
+      "teams": [
+        {
+          "team": "San Diego State",
+          "old_order": [
+            {
+              "player": "Brian LEONHARDT",
+              "index": 0
+            },
+            {
+              "player": "Michael PAREDES",
+              "index": 1
+            },
+            {
+              "player": "Avery JONES",
+              "index": 2
+            },
+            {
+              "player": "Kyle PETRI",
+              "index": 3
+            },
+            {
+              "player": "Bradley COLLINS",
+              "index": 4
+            },
+            {
+              "player": "Casey O'SULLIVAN",
+              "index": 5
+            },
+            {
+              "player": "Kelena SAUER",
+              "index": 6
+            }
+          ],
+          "official_order": [
+            "Michael PAREDES",
+            "Brian LEONHARDT",
+            "Avery JONES",
+            "Kyle PETRI",
+            "Bradley COLLINS",
+            "Casey O'SULLIVAN",
+            "Kelena SAUER"
+          ],
+          "play_by_play_evidence": [
+            "LEONHARDT to p.",
+            "PETRI to p for JONES, Av..",
+            "COLLINS, B. to p for PETRI.",
+            "SAUER to p for O'SULLIVAN."
+          ],
+          "status": "manual_review",
+          "reason": "PBP substitutions incomplete or conflict with official table; observed ['cb-san-diego-state-brian-leonhardt', 'cb-san-diego-state-kyle-petri', 'cb-san-diego-state-bradley-collins', 'cb-san-diego-state-kelena-sauer'] conflicts []"
+        }
+      ],
+      "status": "manual_review"
+    },
+    {
+      "game_id": "cb-2023-02-18-nebraska-san-diego-att0179",
+      "date": "2023-02-18",
+      "source_url": "https://usdtoreros.com/sports/baseball/stats/2023/nebraska/boxscore/13892",
+      "teams": [
+        {
+          "team": "San Diego",
+          "old_order": [
+            {
+              "player": "Austin Smith",
+              "index": 0
+            },
+            {
+              "player": "Garrett Rennie",
+              "index": 1
+            },
+            {
+              "player": "Aídan Gonzalez",
+              "index": 2
+            },
+            {
+              "player": "Tristan LaMaison",
+              "index": 3
+            }
+          ],
+          "official_order": [
+            "Garrett Rennie",
+            "Aídan Gonzalez",
+            "Tristan LaMaison",
+            "Austin Smith"
+          ],
+          "play_by_play_evidence": [
+            "GONZALEZ, A to p for RENNIE, G.",
+            "LAMAISON, T to p for GONZALEZ, A.",
+            "SMITH, A to p."
+          ],
+          "status": "verified",
+          "changed_rows": 4,
+          "starter": "Garrett Rennie"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2023-03-07-san-diego-oregon-state-att0191",
+      "date": "2023-03-07",
+      "source_url": "https://usdtoreros.com/sports/baseball/stats/2023/oregon-state/boxscore/13902",
+      "teams": [
+        {
+          "team": "San Diego",
+          "old_order": [
+            {
+              "player": "Austin Smith",
+              "index": 0
+            },
+            {
+              "player": "Ivran Romero",
+              "index": 1
+            },
+            {
+              "player": "Mikiah Negrete",
+              "index": 2
+            },
+            {
+              "player": "Drake Frize",
+              "index": 3
+            }
+          ],
+          "official_order": [
+            "Ivran Romero",
+            "Mikiah Negrete",
+            "Drake Frize",
+            "Austin Smith"
+          ],
+          "play_by_play_evidence": [
+            "NEGRETE, M to p for ROMERO, I.",
+            "FRIZE, D to p for NEGRETE, M.",
+            "SMITH, A to p."
+          ],
+          "status": "verified",
+          "changed_rows": 4,
+          "starter": "Ivran Romero"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2023-03-19-pacific-san-diego-att0194",
+      "date": "2023-03-19",
+      "source_url": "https://usdtoreros.com/sports/baseball/stats/2023/pacific/boxscore/13908",
+      "teams": [
+        {
+          "team": "San Diego",
+          "old_order": [
+            {
+              "player": "Austin Smith",
+              "index": 0
+            },
+            {
+              "player": "Ryan Kysar",
+              "index": 1
+            },
+            {
+              "player": "Ivran Romero",
+              "index": 2
+            },
+            {
+              "player": "Ryan Robinson",
+              "index": 3
+            }
+          ],
+          "official_order": [
+            "Ryan Kysar",
+            "Ivran Romero",
+            "Ryan Robinson",
+            "Austin Smith"
+          ],
+          "play_by_play_evidence": [
+            "ROMERO, I to p for KYSAR, R.",
+            "ROBINSON, R to p for ROMERO, I.",
+            "SMITH, A to p."
+          ],
+          "status": "verified",
+          "changed_rows": 4,
+          "starter": "Ryan Kysar"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2023-04-01-pepperdine-san-diego-att0197",
+      "date": "2023-04-01",
+      "source_url": "https://usdtoreros.com/sports/baseball/stats/2023/pepperdine/boxscore/13915",
+      "teams": [
+        {
+          "team": "San Diego",
+          "old_order": [
+            {
+              "player": "Austin Smith",
+              "index": 0
+            },
+            {
+              "player": "Garrett Rennie",
+              "index": 1
+            }
+          ],
+          "official_order": [
+            "Garrett Rennie",
+            "Austin Smith"
+          ],
+          "play_by_play_evidence": [
+            "SMITH, A to p."
+          ],
+          "status": "verified",
+          "changed_rows": 2,
+          "starter": "Garrett Rennie"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2023-04-25-cal-state-northridge-san-diego-att0211",
+      "date": "2023-04-25",
+      "source_url": "https://usdtoreros.com/sports/baseball/stats/2023/csun/boxscore/13928",
+      "teams": [
+        {
+          "team": "San Diego",
+          "old_order": [
+            {
+              "player": "Andrew Semo",
+              "index": 0
+            },
+            {
+              "player": "Peter Michael",
+              "index": 1
+            },
+            {
+              "player": "James Sashin",
+              "index": 2
+            },
+            {
+              "player": "Drake Frize",
+              "index": 3
+            },
+            {
+              "player": "Chase Minor",
+              "index": 4
+            },
+            {
+              "player": "JD Goodcase",
+              "index": 5
+            },
+            {
+              "player": "Nick Suspenzi",
+              "index": 6
+            },
+            {
+              "player": "Mason Schmidt",
+              "index": 7
+            },
+            {
+              "player": "Aídan Gonzalez",
+              "index": 8
+            }
+          ],
+          "official_order": [
+            "Peter Michael",
+            "James Sashin",
+            "Drake Frize",
+            "Chase Minor",
+            "JD Goodcase",
+            "Nick Suspenzi",
+            "Mason Schmidt",
+            "Aídan Gonzalez",
+            "Andrew Semo"
+          ],
+          "play_by_play_evidence": [
+            "SASHIN, J to p for MICHAEL, P.",
+            "FRIZE, D to p for SASHIN, J.",
+            "MINOR, C to p for FRIZE, D.",
+            "GOODCASE, J to p for MINOR, C.",
+            "SUSPENZI, N to p for GOODCASE, J.",
+            "SCHMIDT, M to p for SUSPENZI, N.",
+            "GONZALEZ, A to p for SCHMIDT, M.",
+            "SEMO, A to p."
+          ],
+          "status": "verified",
+          "changed_rows": 9,
+          "starter": "Peter Michael"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2023-05-06-byu-san-diego-att0217",
+      "date": "2023-05-06",
+      "source_url": "https://usdtoreros.com/sports/baseball/stats/2023/byu/boxscore/13934",
+      "teams": [
+        {
+          "team": "BYU",
+          "old_order": [
+            {
+              "player": "Cutter CLAWSON",
+              "index": 0
+            },
+            {
+              "player": "Ben HANSEN",
+              "index": 1
+            },
+            {
+              "player": "Peyton COLE",
+              "index": 2
+            },
+            {
+              "player": "Boston MABEUS",
+              "index": 3
+            }
+          ],
+          "official_order": [
+            "Ben HANSEN",
+            "Peyton COLE",
+            "Cutter CLAWSON",
+            "Boston MABEUS"
+          ],
+          "play_by_play_evidence": [
+            "COLE, P to p for HANSEN, B.",
+            "CLAWSON, C to p for COLE, P.",
+            "MABEUS, B to p for CLAWSON, C."
+          ],
+          "status": "verified",
+          "changed_rows": 3,
+          "starter": "Ben HANSEN"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2023-05-14-san-diego-saint-mary-s-att0222",
+      "date": "2023-05-14",
+      "source_url": "https://usdtoreros.com/sports/baseball/stats/2023/saint-mary-s/boxscore/13938",
+      "teams": [
+        {
+          "team": "Saint Mary's",
+          "old_order": [
+            {
+              "player": "Adam ENYART",
+              "index": 0
+            },
+            {
+              "player": "Garret PLATA",
+              "index": 1
+            },
+            {
+              "player": "Preston HOWEY",
+              "index": 2
+            },
+            {
+              "player": "Riley LAMB",
+              "index": 3
+            },
+            {
+              "player": "Owen CUFFE",
+              "index": 4
+            },
+            {
+              "player": "David THOMAS",
+              "index": 5
+            },
+            {
+              "player": "John DAMOZONIO",
+              "index": 6
+            }
+          ],
+          "official_order": [
+            "Garret PLATA",
+            "Preston HOWEY",
+            "Riley LAMB",
+            "Owen CUFFE",
+            "David THOMAS",
+            "John DAMOZONIO",
+            "Adam ENYART"
+          ],
+          "play_by_play_evidence": [
+            "HOWEY to p for PLATA.",
+            "LAMB to p for HOWEY.",
+            "CUFFE to p for LAMB.",
+            "THOMAS to p for CUFFE.",
+            "DAMOZONIO to p for THOMAS.",
+            "ENYART to p."
+          ],
+          "status": "verified",
+          "changed_rows": 7,
+          "starter": "Garret PLATA"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2024-06-02-indianapolis-tampa-att0293",
+      "date": "2024-06-02",
+      "source_url": "https://athletics.uindy.edu/sports/baseball/stats/2024/tampa/boxscore/12937",
+      "teams": [
+        {
+          "team": "Tampa",
+          "old_order": [
+            {
+              "player": "J.P. Gates",
+              "index": 0
+            },
+            {
+              "player": "Alex Canney",
+              "index": 1
+            },
+            {
+              "player": "Eli Thurmond",
+              "index": 2
+            }
+          ],
+          "official_order": [
+            "Alex Canney",
+            "J.P. Gates",
+            "Eli Thurmond"
+          ],
+          "play_by_play_evidence": [
+            "Gates to p.",
+            "Thurmond to p for Gates."
+          ],
+          "status": "verified",
+          "changed_rows": 2,
+          "starter": "Alex Canney"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2024-06-03-point-loma-nazarene-angelo-state-att0294",
+      "date": "2024-06-03",
+      "source_url": "https://angelosports.com/sports/baseball/stats/2024/-4-point-loma/boxscore/5819",
+      "teams": [
+        {
+          "team": "Point Loma Nazarene",
+          "old_order": [
+            {
+              "player": "Hunter Otjen",
+              "index": 0
+            },
+            {
+              "player": "Austyn Coleman",
+              "index": 1
+            },
+            {
+              "player": "Christian Williams",
+              "index": 2
+            },
+            {
+              "player": "Kaden Lewis",
+              "index": 3
+            },
+            {
+              "player": "Max Montplaisir",
+              "index": 4
+            },
+            {
+              "player": "Michael Sarhatt",
+              "index": 5
+            }
+          ],
+          "official_order": [
+            "Austyn Coleman",
+            "Christian Williams",
+            "Kaden Lewis",
+            "Hunter Otjen",
+            "Max Montplaisir",
+            "Michael Sarhatt"
+          ],
+          "play_by_play_evidence": [
+            "C. Williams to p for A. Coleman.",
+            "K. Lewis to p for C. Williams.",
+            "H. Otjen to p.",
+            "M. Sarhatt to p for M. Montplais."
+          ],
+          "status": "manual_review",
+          "reason": "PBP substitutions incomplete or conflict with official table; observed ['cb-point-loma-nazarene-christian-williams', 'cb-point-loma-nazarene-kaden-lewis', 'cb-point-loma-nazarene-hunter-otjen', 'cb-point-loma-nazarene-michael-sarhatt'] conflicts []"
+        }
+      ],
+      "status": "manual_review"
+    },
+    {
+      "game_id": "cb-2025-02-16-georgia-unc-wilmington-att0302",
+      "date": "2025-02-16",
+      "source_url": "https://georgiadogs.com/sports/baseball/stats/2025/uncw/boxscore/25441",
+      "teams": [
+        {
+          "team": "UNC Wilmington",
+          "old_order": [
+            {
+              "player": "Bromley Thornton",
+              "index": 0
+            },
+            {
+              "player": "Connor Marshburn",
+              "index": 1
+            },
+            {
+              "player": "Cyle Phelan",
+              "index": 2
+            }
+          ],
+          "official_order": [
+            "Connor Marshburn",
+            "Cyle Phelan",
+            "Bromley Thornton"
+          ],
+          "play_by_play_evidence": [
+            "C. Phelan to p for C. Marshburn.",
+            "B. Thornton to p."
+          ],
+          "status": "verified",
+          "changed_rows": 3,
+          "starter": "Connor Marshburn"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2025-04-12-louisville-nc-state-att0332",
+      "date": "2025-04-12",
+      "source_url": "https://gopack.com/sports/baseball/stats/2025/louisville/boxscore/23703",
+      "teams": [
+        {
+          "team": "NC State",
+          "old_order": [
+            {
+              "player": "Jaxon Lucas",
+              "index": 0
+            },
+            {
+              "player": "Heath Andrews",
+              "index": 1
+            },
+            {
+              "player": "Cooper Consiglio",
+              "index": 2
+            },
+            {
+              "player": "Jacob Dienes",
+              "index": 3
+            },
+            {
+              "player": "Tristan Potts",
+              "index": 4
+            }
+          ],
+          "official_order": [
+            "Heath Andrews",
+            "Cooper Consiglio",
+            "Jaxon Lucas",
+            "Jacob Dienes",
+            "Tristan Potts"
+          ],
+          "play_by_play_evidence": [
+            "Consiglio to p for Andrews.",
+            "Lucas to p for Consiglio.",
+            "Dienes to p for Nixon.",
+            "Potts to p for Lucas."
+          ],
+          "status": "manual_review",
+          "reason": "PBP substitutions incomplete or conflict with official table; observed ['cb-nc-state-cooper-consiglio', 'cb-nc-state-jaxon-lucas', 'cb-nc-state-jacob-dienes', 'cb-nc-state-tristan-potts'] conflicts ['Potts to p for Lucas.']"
+        }
+      ],
+      "status": "manual_review"
+    },
+    {
+      "game_id": "cb-2026-02-18-eastern-michigan-vanderbilt-att0379",
+      "date": "2026-02-18",
+      "source_url": "https://emueagles.com/sports/baseball/stats/2026/vanderbilt/boxscore/19392",
+      "teams": [
+        {
+          "team": "Eastern Michigan",
+          "old_order": [
+            {
+              "player": "Landon Mueller",
+              "index": 11
+            },
+            {
+              "player": "Jack Angus",
+              "index": 12
+            },
+            {
+              "player": "Carter White",
+              "index": 13
+            },
+            {
+              "player": "Emmett Gillies",
+              "index": 14
+            },
+            {
+              "player": "Fischer Hendershot",
+              "index": 15
+            },
+            {
+              "player": "Eli Henderson",
+              "index": 16
+            }
+          ],
+          "official_order": [
+            "Landon Mueller",
+            "Jack Angus",
+            "Carter White",
+            "Emmett Gillies",
+            "Fischer Hendershot",
+            "Eli Henderson"
+          ],
+          "play_by_play_evidence": [
+            "ANGUS to p for MUELLER.",
+            "WHITE to p for ANGUS.",
+            "GILLIES, E to p for WHITE.",
+            "HENDERSHOT to p for GILLIES, E.",
+            "HENDERSON, E to p for HENDERSHOT."
+          ],
+          "status": "verified",
+          "changed_rows": 6,
+          "starter": "Landon Mueller"
+        },
+        {
+          "team": "Vanderbilt",
+          "old_order": [
+            {
+              "player": "Connor Hamilton",
+              "index": 15
+            },
+            {
+              "player": "Brennan Seiber",
+              "index": 16
+            },
+            {
+              "player": "Adria Casoliba",
+              "index": 17
+            },
+            {
+              "player": "Nate Schlote",
+              "index": 18
+            },
+            {
+              "player": "Alex Kranzler",
+              "index": 19
+            },
+            {
+              "player": "Nate Teague",
+              "index": 20
+            },
+            {
+              "player": "Tristan Bristow",
+              "index": 21
+            }
+          ],
+          "official_order": [
+            "Connor Hamilton",
+            "Brennan Seiber",
+            "Adria Casoliba",
+            "Nate Schlote",
+            "Alex Kranzler",
+            "Nate Teague",
+            "Tristan Bristow"
+          ],
+          "play_by_play_evidence": [
+            "Seiber to p for Hamilton.",
+            "Casoliba to p for Seiber.",
+            "Schlote to p for Casoliba.",
+            "Kranzler to p for Schlote.",
+            "Teague to p for Kranzler.",
+            "Bristow to p for Teague."
+          ],
+          "status": "verified",
+          "changed_rows": 7,
+          "starter": "Connor Hamilton"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2026-02-22-marist-vanderbilt-att0382",
+      "date": "2026-02-22",
+      "source_url": "https://goredfoxes.com/boxscore.aspx?id=15360",
+      "teams": [
+        {
+          "team": "Marist",
+          "old_order": [
+            {
+              "player": "Chris Diaz",
+              "index": 0
+            },
+            {
+              "player": "Steven Mazza",
+              "index": 1
+            },
+            {
+              "player": "Andrew Speranza",
+              "index": 2
+            },
+            {
+              "player": "Ryan VanDeWater",
+              "index": 3
+            },
+            {
+              "player": "Caleb Kempler",
+              "index": 4
+            }
+          ],
+          "official_order": [
+            "Steven Mazza",
+            "Andrew Speranza",
+            "Ryan VanDeWater",
+            "Caleb Kempler",
+            "Chris Diaz"
+          ],
+          "play_by_play_evidence": [
+            "A. Speranza to p for S. Mazza.",
+            "VanDeWater to p for A. Speranza.",
+            "C. Kempler to p for VanDeWater."
+          ],
+          "status": "manual_review",
+          "reason": "PBP substitutions incomplete or conflict with official table; observed ['cb-marist-andrew-speranza', 'cb-marist-ryan-vandewater', 'cb-marist-caleb-kempler'] conflicts []"
+        }
+      ],
+      "status": "manual_review"
+    },
+    {
+      "game_id": "cb-2026-05-15-mercer-east-tennessee-state-att0423",
+      "date": "2026-05-15",
+      "source_url": "https://etsubucs.com/sports/baseball/stats/2026/mercer/boxscore/12578",
+      "teams": [
+        {
+          "team": "Mercer",
+          "old_order": [
+            {
+              "player": "Braydon Kersey",
+              "index": 0
+            },
+            {
+              "player": "Miguel Hugas",
+              "index": 1
+            },
+            {
+              "player": "Andrew Garnett",
+              "index": 2
+            }
+          ],
+          "official_order": [
+            "Miguel Hugas",
+            "Andrew Garnett",
+            "Braydon Kersey"
+          ],
+          "play_by_play_evidence": [
+            "Garnett to p for Hugas.",
+            "Kersey to p."
+          ],
+          "status": "verified",
+          "changed_rows": 3,
+          "starter": "Miguel Hugas"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "game_id": "cb-2026-05-21-florida-alabama-att0434",
+      "date": "2026-05-21",
+      "source_url": "https://floridagators.com/sports/baseball/stats/2026/alabama/boxscore/28031",
+      "teams": [
+        {
+          "team": "Florida",
+          "old_order": [
+            {
+              "player": "Caden McDonald",
+              "index": 0
+            },
+            {
+              "player": "Liam Peterson",
+              "index": 1
+            },
+            {
+              "player": "Ricky Reeth",
+              "index": 2
+            }
+          ],
+          "official_order": [
+            "Liam Peterson",
+            "Caden McDonald",
+            "Ricky Reeth"
+          ],
+          "play_by_play_evidence": [
+            "McDonald to p.",
+            "Reeth to p."
+          ],
+          "status": "verified",
+          "changed_rows": 2,
+          "starter": "Liam Peterson"
+        }
+      ],
+      "status": "verified"
+    }
+  ],
+  "scope": "23 audit discrepancies; independently corroborate full official pitching order by complete play-by-play incoming pitcher sequence; only index changes"
+}

@@ -1,0 +1,1683 @@
+{
+  "scope": "47 unresolved games; alternate HTML, StatCrew, PDF extraction; audit only, no player data writes",
+  "summary": {
+    "table_order_agrees": 24,
+    "manual_review": 23,
+    "candidate_index_changes": 0
+  },
+  "games": [
+    {
+      "game_id": "cb-2017-04-20-byu-san-diego-att0001",
+      "date": "2017-04-20",
+      "away": "BYU",
+      "home": "San Diego",
+      "original_reason": "HTTPSConnectionPool(host='usandiego_ftp.sidearmsports.com', port=443): Max retries exceeded with url: /custompages/sports/m-basebl/stats/2016-201736.html (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'usandiego_ftp.sidearmsports.com'. (_ssl.c:1018)\")))",
+      "attempts": [
+        {
+          "url": "https://usandiego_ftp.sidearmsports.com/custompages/sports/m-basebl/stats/2016-201736.html",
+          "reason": "HTTPSConnectionPool(host='usandiego_ftp.sidearmsports.com', port=443): Max retries exceeded with url: /custompages/sports/m-basebl/stats/2016-201736.html (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'usandiego_ftp.sidearmsports.com'. (_ssl.c:1018)\")))"
+        },
+        {
+          "url": "https://usdtoreros.com/custompages/sports/m-basebl/stats/2016-201736.html",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://usdtoreros.com/custompages/sports/m-basebl/stats/2016-201736.html",
+      "method": [
+        "StatCrew pitching sections",
+        "StatCrew preformatted pitching lines"
+      ],
+      "evidence": {
+        "BYU": [
+          "BUFFO, Maverik......  3.0  5  5  1  2  1 14 17  75",
+          "MOTES, Kendall......  3.2  4  1  1  1  6 14 15  61",
+          "PARKINSON, Rhett....  1.1  0  0  0  1  0  4  5  21"
+        ],
+        "San Diego": [
+          "Sprengel, Nick......  8.0  5  0  0  1  7 29 30 107",
+          "Barry, Sean.........  0.0  2  3  3  1  0  2  3  10",
+          "Conyers, Troy.......  1.0  1  0  0  1  1  4  5  24"
+        ]
+      },
+      "teams": [
+        {
+          "team": "BYU",
+          "official_order": [
+            "Maverik BUFFO",
+            "Kendall MOTES",
+            "Rhett PARKINSON"
+          ],
+          "starter": "Maverik BUFFO",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "San Diego",
+          "official_order": [
+            "Nick Sprengel",
+            "Sean Barry",
+            "Troy Conyers"
+          ],
+          "starter": "Nick Sprengel",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2018-02-18-cincinnati-san-diego-att0005",
+      "date": "2018-02-18",
+      "away": "Cincinnati",
+      "home": "San Diego",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://storage.googleapis.com/gobearcats-com-prod/2025/06/23/qre66UMRSF5t969mTcx51AEMiCvv3XATSOCaqyhH.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://storage.googleapis.com/gobearcats-com-prod/2025/06/23/qre66UMRSF5t969mTcx51AEMiCvv3XATSOCaqyhH.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "Cincinnati": [
+          "ALLDRED, Cam          5.0   5    2   2   4   4 19 23          73                    CROW, Louie           4.0          4       3   3    1       2 14 18        72",
+          "KULLMAN, AJ           2.2   5    2   1   0   2 11 12          45                    PREWETT, Noah         0.0          1       1   0    0       0 1 1           5",
+          "YOAKAM, Jarod         1.1   2    0   0   0   0 5 5            14                    DONATELLA, Anthony    4.0          2       0   0    1       1 13 16        42",
+          "ROBINSON, Reese       1.0   0    0   0   0   2 3 3            11                    FRIEDMAN, Justin      2.0          1       3   2    2       1 6 11         37"
+        ],
+        "San Diego": [
+          "ALLDRED, Cam          5.0   5    2   2   4   4 19 23          73                    CROW, Louie           4.0          4       3   3    1       2 14 18        72",
+          "KULLMAN, AJ           2.2   5    2   1   0   2 11 12          45                    PREWETT, Noah         0.0          1       1   0    0       0 1 1           5",
+          "YOAKAM, Jarod         1.1   2    0   0   0   0 5 5            14                    DONATELLA, Anthony    4.0          2       0   0    1       1 13 16        42",
+          "ROBINSON, Reese       1.0   0    0   0   0   2 3 3            11                    FRIEDMAN, Justin      2.0          1       3   2    2       1 6 11         37"
+        ]
+      },
+      "teams": [
+        {
+          "team": "Cincinnati",
+          "official_order": [
+            "Cam ALLDRED",
+            "AJ KULLMAN",
+            "Jarod YOAKAM",
+            "Reese ROBINSON"
+          ],
+          "starter": "Cam ALLDRED",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "San Diego",
+          "official_order": [
+            "Louie CROW",
+            "Noah PREWETT",
+            "Anthony DONATELLA",
+            "Justin FRIEDMAN"
+          ],
+          "starter": "Louie CROW",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2018-02-18-cincinnati-san-diego-att0006",
+      "date": "2018-02-18",
+      "away": "Cincinnati",
+      "home": "San Diego",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://storage.googleapis.com/gobearcats-com-prod/2025/06/29/EIKFzFi4XIx7rW5a9UvwMzpwiQSNIr5qQEvTHkBg.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://storage.googleapis.com/gobearcats-com-prod/2025/06/29/EIKFzFi4XIx7rW5a9UvwMzpwiQSNIr5qQEvTHkBg.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "Cincinnati": [
+          "KROGER, Nathan            6.0 4 2 2 0 3 22 22                     64                   WALKER, Nate            4.0       2       1   1    2       3 12 15        54",
+          "WADE, Jalen               2.1 2 2 2 1 3 9 10                      40                   MISLINSKI, Nicola       1.0       2       2   2    1       1 4 6          35",
+          "SCHIMMOELLER, Tanner      0.0 1 0 0 0 0 1 1                       5                    WARD, Nigel             2.0       1       0   0    0       1 6 8          30"
+        ],
+        "San Diego": [
+          "KROGER, Nathan            6.0 4 2 2 0 3 22 22                     64                   WALKER, Nate            4.0       2       1   1    2       3 12 15        54",
+          "WADE, Jalen               2.1 2 2 2 1 3 9 10                      40                   MISLINSKI, Nicola       1.0       2       2   2    1       1 4 6          35",
+          "SCHIMMOELLER, Tanner      0.0 1 0 0 0 0 1 1                       5                    WARD, Nigel             2.0       1       0   0    0       1 6 8          30",
+          "KUHN, Travis            2.0       2       0   0    1       2 8 10         30"
+        ]
+      },
+      "teams": [
+        {
+          "team": "Cincinnati",
+          "official_order": [
+            "Nathan KROGER",
+            "Jalen WADE",
+            "Tanner SCHIMMOELLER"
+          ],
+          "starter": "Nathan KROGER",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "San Diego",
+          "official_order": [
+            "Nate WALKER",
+            "Nicola MISLINSKI",
+            "Nigel WARD",
+            "Travis KUHN"
+          ],
+          "starter": "Nate WALKER",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2018-02-23-cal-poly-arkansas-att0007",
+      "date": "2018-02-23",
+      "away": "Cal Poly",
+      "home": "Arkansas",
+      "original_reason": "expected two independent official pitching tables; found 0",
+      "attempts": [
+        {
+          "url": "https://arkansasrazorbacks.com/stats/baseball/2018/cp-ark.htm",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2018-02-25-arkansas-san-diego-att0011",
+      "date": "2018-02-25",
+      "away": "Arkansas",
+      "home": "San Diego",
+      "original_reason": "expected two independent official pitching tables; found 0",
+      "attempts": [
+        {
+          "url": "https://arkansasrazorbacks.com/stats/baseball/2018/usdbs8.htm",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2018-03-13-san-diego-state-san-diego-att0017",
+      "date": "2018-03-13",
+      "away": "San Diego State",
+      "home": "San Diego",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://usdtoreros.com/documents/2018/5/10/14105__m_basebl_2017_18_misc_non_event__USDvsSDSUboxMar13.pdf",
+          "reason": "source is not a PDF"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2018-04-08-loyola-marymount-san-diego-att0024",
+      "date": "2018-04-08",
+      "away": "Loyola Marymount",
+      "home": "San Diego",
+      "original_reason": "could not uniquely match both full official pitching tables by player and IP/H/R/ER/BB/SO",
+      "attempts": [
+        {
+          "url": "https://lmulions.com/sports/baseball/stats/2018/san-diego/boxscore/1918",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2018-04-14-saint-mary-s-san-diego-att0025",
+      "date": "2018-04-14",
+      "away": "Saint Mary's",
+      "home": "San Diego",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://usdtoreros.com/documents/2018/5/10/14226__m_basebl_2017_18_misc_non_event__USDvsSMCboxApr14.pdf",
+          "reason": "source is not a PDF"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2018-05-09-arizona-state-san-diego-att0031",
+      "date": "2018-05-09",
+      "away": "Arizona State",
+      "home": "San Diego",
+      "original_reason": "expected two independent official pitching tables; found 0",
+      "attempts": [
+        {
+          "url": "https://thesundevils.com/boxscore/466",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2019-02-23-kansas-state-utah-att0038",
+      "date": "2019-02-23",
+      "away": "Kansas State",
+      "home": "Utah",
+      "original_reason": "HTTPSConnectionPool(host='utahutes.com', port=443): Read timed out. (read timeout=25)",
+      "attempts": [
+        {
+          "url": "https://utahutes.com/sports/baseball/stats/2019/kansas-state/boxscore/15468",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://utahutes.com/sports/baseball/stats/2019/kansas-state/boxscore/15468",
+      "method": [
+        "HTML pitching tables / exact stat signature and normalized name"
+      ],
+      "evidence": {},
+      "teams": [
+        {
+          "team": "Kansas State",
+          "official_order": [
+            "Jordan Wicks",
+            "Eric Torres",
+            "Brett Lockwood",
+            "Mitch Zubradt"
+          ],
+          "starter": "Jordan Wicks",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "Utah",
+          "official_order": [
+            "Riley Pierce",
+            "Jack Liffrig",
+            "David Watson"
+          ],
+          "starter": "Riley Pierce",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2019-02-24-cal-state-fullerton-oklahoma-att0040",
+      "date": "2019-02-24",
+      "away": "Cal State Fullerton",
+      "home": "Oklahoma",
+      "original_reason": "expected two independent official pitching tables; found 0",
+      "attempts": [
+        {
+          "url": "https://soonersports.com/sports/2019/8/7/2150228",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2024-02-16-duke-indiana-att0225",
+      "date": "2024-02-16",
+      "away": "Duke",
+      "home": "Indiana",
+      "original_reason": "source date not confirmed",
+      "attempts": [
+        {
+          "url": "https://iuhoosiers.com/sports/baseball/stats/2024/duke/boxscore/26942",
+          "reason": "official game date not confirmed"
+        },
+        {
+          "url": "https://goduke.com/sports/baseball/stats/2024/indiana/boxscore/21657",
+          "reason": "official game date not confirmed"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2024-02-19-marshall-college-of-charleston-att0231",
+      "date": "2024-02-19",
+      "away": "Marshall",
+      "home": "College of Charleston",
+      "original_reason": "could not uniquely match both full official pitching tables by player and IP/H/R/ER/BB/SO",
+      "attempts": [
+        {
+          "url": "https://cofcsports.com/sports/baseball/stats/2024/marshall/boxscore/11657",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://cofcsports.com/sports/baseball/stats/2024/marshall/boxscore/11657",
+      "method": [
+        "HTML pitching tables / exact stat signature and normalized name"
+      ],
+      "evidence": {},
+      "teams": [
+        {
+          "team": "Marshall",
+          "official_order": [
+            "C. Heiner",
+            "E. Leon",
+            "B. Blevins",
+            "N. Jodway"
+          ],
+          "starter": "C. Heiner",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "College of Charleston",
+          "official_order": [
+            "A. Duval",
+            "J. Bradford",
+            "Emmett Bice",
+            "Davis Aiken"
+          ],
+          "starter": "A. Duval",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2024-02-23-iowa-auburn-att0235",
+      "date": "2024-02-23",
+      "away": "Iowa",
+      "home": "Auburn",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://storage.googleapis.com/auburn-prod/2024/05/16/Qwfk9D0ysZymh4NIW2QjKniQFWvF2vNh2c5nSnd5.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://storage.googleapis.com/auburn-prod/2024/05/16/Qwfk9D0ysZymh4NIW2QjKniQFWvF2vNh2c5nSnd5.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "Iowa": [
+          "Brecht                 6.0    2    2   1   4 11 21 25          99                   Allsup, Chase         3.1       5       3   3    3       5 13 18       80",
+          "Whitlock               0.2    4    3   3   1 0 6 7             32                   Armstrong, John       2.2       1       0   0    0       2 9 9         33",
+          "Voelker                0.1    2    2   2   0 0 2 2             7                    Tilly, Cam            2.0       1       0   0    0       3 7 7         29",
+          "Cad.-Lanoue            1.0    0    0   0   1 1 1 4             18                   Cannon, Will          1.0       2       2   2    0       2 5 5         21"
+        ],
+        "Auburn": [
+          "Brecht                 6.0    2    2   1   4 11 21 25          99                   Allsup, Chase         3.1       5       3   3    3       5 13 18       80",
+          "Whitlock               0.2    4    3   3   1 0 6 7             32                   Armstrong, John       2.2       1       0   0    0       2 9 9         33",
+          "Voelker                0.1    2    2   2   0 0 2 2             7                    Tilly, Cam            2.0       1       0   0    0       3 7 7         29",
+          "Cad.-Lanoue            1.0    0    0   0   1 1 1 4             18                   Cannon, Will          1.0       2       2   2    0       2 5 5         21"
+        ]
+      },
+      "teams": [
+        {
+          "team": "Iowa",
+          "official_order": [
+            "Brecht",
+            "Whitlock",
+            "Voelker",
+            "Cad.-Lanoue"
+          ],
+          "starter": "Brecht",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "Auburn",
+          "official_order": [
+            "Chase Allsup",
+            "John Armstrong",
+            "Cam Tilly",
+            "Will Cannon"
+          ],
+          "starter": "Chase Allsup",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2024-02-24-virginia-iowa-att0237",
+      "date": "2024-02-24",
+      "away": "Virginia",
+      "home": "Iowa",
+      "original_reason": "expected two independent official pitching tables; found 0",
+      "attempts": [
+        {
+          "url": "https://static.virginiasports.com/custompages/sports/m-basebl/stats/2023-2024/6iowa.htm",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2024-02-25-virginia-auburn-att0239",
+      "date": "2024-02-25",
+      "away": "Virginia",
+      "home": "Auburn",
+      "original_reason": "expected two independent official pitching tables; found 0",
+      "attempts": [
+        {
+          "url": "https://static.virginiasports.com/custompages/sports/m-basebl/stats/2023-2024/7auburn.htm",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2024-03-06-virginia-george-washington-att0249",
+      "date": "2024-03-06",
+      "away": "Virginia",
+      "home": "George Washington",
+      "original_reason": "expected two independent official pitching tables; found 0",
+      "attempts": [
+        {
+          "url": "https://static.virginiasports.com/custompages/sports/m-basebl/stats/2023-2024/13gw.htm",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2024-03-23-vanderbilt-south-carolina-att0260",
+      "date": "2024-03-23",
+      "away": "Vanderbilt",
+      "home": "South Carolina",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://storage.googleapis.com/vucommodores-prod/2024/03/VU23-Box.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://storage.googleapis.com/vucommodores-prod/2024/03/VU23-Box.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "Vanderbilt": [
+          "Carter Holton          6.0 3 2 2 4 10 20 24 114                                     Eli Jones             6.1       1       2   2    1       4 20 21       77",
+          "Miller Green           0.2 2 4 0 1 1 4 6 24                                         Chris Veach           2.1       4       2   2    2       2 11 13       57",
+          "David Horn Jr.         1.1 2 2 1 2 0 7 9 40                                         Garrett Gainey        0.1       0       0   0    0       0 1 2          6"
+        ],
+        "South Carolina": [
+          "Carter Holton          6.0 3 2 2 4 10 20 24 114                                     Eli Jones             6.1       1       2   2    1       4 20 21       77",
+          "Miller Green           0.2 2 4 0 1 1 4 6 24                                         Chris Veach           2.1       4       2   2    2       2 11 13       57",
+          "David Horn Jr.         1.1 2 2 1 2 0 7 9 40                                         Garrett Gainey        0.1       0       0   0    0       0 1 2          6"
+        ]
+      },
+      "teams": [
+        {
+          "team": "Vanderbilt",
+          "official_order": [
+            "Carter Holton",
+            "Miller Green",
+            "David Horn Jr."
+          ],
+          "starter": "Carter Holton",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "South Carolina",
+          "official_order": [
+            "Eli Jones",
+            "Chris Veach",
+            "Garrett Gainey"
+          ],
+          "starter": "Eli Jones",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2024-03-23-vanderbilt-south-carolina-att0261",
+      "date": "2024-03-23",
+      "away": "Vanderbilt",
+      "home": "South Carolina",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://storage.googleapis.com/vucommodores-prod/2024/03/VU24-Box.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://storage.googleapis.com/vucommodores-prod/2024/03/VU24-Box.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "Vanderbilt": [
+          "Bryce Cunningham       5.0    5    5   5   1   9 20 21 101                         Dylan Eskew          3.0       2       2   1    1       2 12 15       61",
+          "Brennan Seiber         1.0    2    3   3   3   1 4 8 34                            Ty Good              2.2       4       1   1    1       3 11 12       43",
+          "Alex Kranzler          1.0    1    0   0   0   1 4 5 18                            Parker Marlatt       1.0       1       0   0    2       1 4 6         37",
+          "Levi Huesman           1.0    0    0   0   1   3 3 4 21                            Garrett Gainey       2.1       0       0   0    0       4 7 8         34"
+        ],
+        "South Carolina": [
+          "Bryce Cunningham       5.0    5    5   5   1   9 20 21 101                         Dylan Eskew          3.0       2       2   1    1       2 12 15       61",
+          "Brennan Seiber         1.0    2    3   3   3   1 4 8 34                            Ty Good              2.2       4       1   1    1       3 11 12       43",
+          "Alex Kranzler          1.0    1    0   0   0   1 4 5 18                            Parker Marlatt       1.0       1       0   0    2       1 4 6         37",
+          "Levi Huesman           1.0    0    0   0   1   3 3 4 21                            Garrett Gainey       2.1       0       0   0    0       4 7 8         34"
+        ]
+      },
+      "teams": [
+        {
+          "team": "Vanderbilt",
+          "official_order": [
+            "Bryce Cunningham",
+            "Brennan Seiber",
+            "Alex Kranzler",
+            "Levi Huesman"
+          ],
+          "starter": "Bryce Cunningham",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "South Carolina",
+          "official_order": [
+            "Dylan Eskew",
+            "Ty Good",
+            "Parker Marlatt",
+            "Garrett Gainey"
+          ],
+          "starter": "Dylan Eskew",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2024-03-24-vanderbilt-south-carolina-att0262",
+      "date": "2024-03-24",
+      "away": "Vanderbilt",
+      "home": "South Carolina",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://storage.googleapis.com/vucommodores-prod/2024/03/VU25-Box.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://storage.googleapis.com/vucommodores-prod/2024/03/VU25-Box.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "Vanderbilt": [
+          "Devin Futrell          3.0 6 8 4 2 2 14 18                       69                    Tyler Pitzer         6.1       3       2   0    1       9 23 25        95",
+          "Ryan Ginther           2.0 0 0 0 1 2 7 10                        28                    Matthew Becker       2.2       1       0   0    0       3 9 9          34",
+          "Sam Hliboki            3.0 3 2 2 0 2 12 12                       45"
+        ],
+        "South Carolina": [
+          "Devin Futrell          3.0 6 8 4 2 2 14 18                       69                    Tyler Pitzer         6.1       3       2   0    1       9 23 25        95",
+          "Ryan Ginther           2.0 0 0 0 1 2 7 10                        28                    Matthew Becker       2.2       1       0   0    0       3 9 9          34"
+        ]
+      },
+      "teams": [
+        {
+          "team": "Vanderbilt",
+          "official_order": [
+            "Devin Futrell",
+            "Ryan Ginther",
+            "Sam Hliboki"
+          ],
+          "starter": "Devin Futrell",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "South Carolina",
+          "official_order": [
+            "Tyler Pitzer",
+            "Matthew Becker"
+          ],
+          "starter": "Tyler Pitzer",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2024-04-14-virginia-tech-georgia-tech-att0268",
+      "date": "2024-04-14",
+      "away": "Virginia Tech",
+      "home": "Georgia Tech",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://storage.googleapis.com/ramblinwreck-com-prod/2024/04/gt041424.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://storage.googleapis.com/ramblinwreck-com-prod/2024/04/gt041424.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "Virginia Tech": [
+          "Griffin Stieg             4.1   7    2   2   0   5 20 20          93                   Tate McKee              1.1       5       6   5    0       1 10 10        40",
+          "Brady Kirtner             0.1   2    4   4   3   1 3 6            25                   Ben King                1.2       1       0   0    1       0 7 8          24",
+          "Matthew Siverling         0.1   2    2   2   1   0 3 4            16                   Brett Barfield          1.0       1       1   1    2       2 4 6          28",
+          "Jordan Little             2.0   4    3   2   2   2 9 12           43                   Brett Thomas            2.2       3       0   0    1       1 11 12        37",
+          "Jacob Stretch             0.2   1    0   0   2   2 3 5            25                   Dawson Brown            2.1       1       0   0    1       2 8 10         43",
+          "Jeremy Neff               0.1   0    0   0   0   1 1 1            4"
+        ],
+        "Georgia Tech": [
+          "Griffin Stieg             4.1   7    2   2   0   5 20 20          93                   Tate McKee              1.1       5       6   5    0       1 10 10        40",
+          "Brady Kirtner             0.1   2    4   4   3   1 3 6            25                   Ben King                1.2       1       0   0    1       0 7 8          24",
+          "Matthew Siverling         0.1   2    2   2   1   0 3 4            16                   Brett Barfield          1.0       1       1   1    2       2 4 6          28",
+          "Jordan Little             2.0   4    3   2   2   2 9 12           43                   Brett Thomas            2.2       3       0   0    1       1 11 12        37",
+          "Jacob Stretch             0.2   1    0   0   2   2 3 5            25                   Dawson Brown            2.1       1       0   0    1       2 8 10         43"
+        ]
+      },
+      "teams": [
+        {
+          "team": "Virginia Tech",
+          "official_order": [
+            "Griffin Stieg",
+            "Brady Kirtner",
+            "Matthew Siverling",
+            "Jordan Little",
+            "Jacob Stretch",
+            "Jeremy Neff"
+          ],
+          "starter": "Griffin Stieg",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "Georgia Tech",
+          "official_order": [
+            "Tate McKee",
+            "Ben King",
+            "Brett Barfield",
+            "Brett Thomas",
+            "Dawson Brown"
+          ],
+          "starter": "Tate McKee",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2024-05-22-virginia-georgia-tech-att0280",
+      "date": "2024-05-22",
+      "away": "Virginia",
+      "home": "Georgia Tech",
+      "original_reason": "expected two independent official pitching tables; found 0",
+      "attempts": [
+        {
+          "url": "https://static.virginiasports.com/custompages/sports/m-basebl/stats/2023-2024/55gt.htm",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2024-05-23-clemson-miami-att0283",
+      "date": "2024-05-23",
+      "away": "Clemson",
+      "home": "Miami",
+      "original_reason": "expected two independent official pitching tables; found 0",
+      "attempts": [
+        {
+          "url": "https://data.clemsontigers.com/Stats/Baseball/2024/cu245231.htm",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://data.clemsontigers.com/Stats/Baseball/2024/cu245231.htm",
+      "method": [
+        "StatCrew pitching sections",
+        "StatCrew preformatted pitching lines"
+      ],
+      "evidence": {
+        "Clemson": [
+          "Ethan Darden........  1.1  5  6  5  1  1 10 11",
+          "Lucas Mahlstedt.....  4.0  4  1  1  1  3 15 16",
+          "Reed Garris.........  1.2  1  0  0  0  2  6  6",
+          "Matthew Marchal.....  1.0  2  1  1  0  1  5  5"
+        ],
+        "Miami": [
+          "Gage Ziehl..........  6.0  6  3  2  3  4 23 26",
+          "Nick Robert.........  1.0  4  3  3  0  1  7  7",
+          "Myles Caba..........  2.0  1  1  1  1  1  7  9"
+        ]
+      },
+      "teams": [
+        {
+          "team": "Clemson",
+          "official_order": [
+            "Ethan Darden",
+            "Lucas Mahlstedt",
+            "Reed Garris",
+            "Matthew Marchal"
+          ],
+          "starter": "Ethan Darden",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "Miami",
+          "official_order": [
+            "Gage Ziehl",
+            "Nick Robert",
+            "Myles Caba"
+          ],
+          "starter": "Gage Ziehl",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2025-02-15-quinnipiac-unc-wilmington-att0301",
+      "date": "2025-02-15",
+      "away": "Quinnipiac",
+      "home": "UNC Wilmington",
+      "original_reason": "could not uniquely match both full official pitching tables by player and IP/H/R/ER/BB/SO",
+      "attempts": [
+        {
+          "url": "https://gobobcats.com/sports/baseball/stats/2025/uncw/boxscore/22618",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2025-03-16-harvard-northeastern-att0323",
+      "date": "2025-03-16",
+      "away": "Harvard",
+      "home": "Northeastern",
+      "original_reason": "source date not confirmed",
+      "attempts": [
+        {
+          "url": "https://gocrimson.com/sports/baseball/stats/2025/northeastern-university/boxscore/31531",
+          "reason": "official game date not confirmed"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2025-03-22-western-kentucky-kennesaw-state-att0325",
+      "date": "2025-03-22",
+      "away": "Western Kentucky",
+      "home": "Kennesaw State",
+      "original_reason": "could not uniquely match both full official pitching tables by player and IP/H/R/ER/BB/SO",
+      "attempts": [
+        {
+          "url": "https://wkusports.com/sports/baseball/stats/2025/kennesaw-state/boxscore/12878",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://wkusports.com/sports/baseball/stats/2025/kennesaw-state/boxscore/12878",
+      "method": [
+        "HTML pitching tables / exact stat signature and normalized name"
+      ],
+      "evidence": {},
+      "teams": [
+        {
+          "team": "Western Kentucky",
+          "official_order": [
+            "Drew Whalen",
+            "Treyson Peters",
+            "Evan Jones"
+          ],
+          "starter": "Drew Whalen",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "Kennesaw State",
+          "official_order": [
+            "Harry Cain",
+            "Daniel Powell"
+          ],
+          "starter": "Harry Cain",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2025-05-10-george-mason-davidson-att0344",
+      "date": "2025-05-10",
+      "away": "George Mason",
+      "home": "Davidson",
+      "original_reason": "could not uniquely match both full official pitching tables by player and IP/H/R/ER/BB/SO",
+      "attempts": [
+        {
+          "url": "https://davidsonwildcats.com/sports/baseball/stats/2025/george-mason/boxscore/9771",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://davidsonwildcats.com/sports/baseball/stats/2025/george-mason/boxscore/9771",
+      "method": [
+        "HTML pitching tables / exact stat signature and normalized name"
+      ],
+      "evidence": {},
+      "teams": [
+        {
+          "team": "George Mason",
+          "official_order": [
+            "Connor O'hara",
+            "Daniel Elliott"
+          ],
+          "starter": "Connor O'hara",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "Davidson",
+          "official_order": [
+            "Isaac Fix",
+            "Matt Weber"
+          ],
+          "starter": "Isaac Fix",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2025-05-21-texas-a-m-mississippi-state-att0353",
+      "date": "2025-05-21",
+      "away": "Texas A&M",
+      "home": "Mississippi State",
+      "original_reason": "could not uniquely match both full official pitching tables by player and IP/H/R/ER/BB/SO",
+      "attempts": [
+        {
+          "url": "https://hailstate.com/sports/baseball/stats/2025/texas-am/boxscore/27187",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://hailstate.com/sports/baseball/stats/2025/texas-am/boxscore/27187",
+      "method": [
+        "HTML pitching tables / exact stat signature and normalized name"
+      ],
+      "evidence": {},
+      "teams": [
+        {
+          "team": "Texas A&M",
+          "official_order": [
+            "Ryan Prager",
+            "Clayton Freshcorn",
+            "Brad Rudis",
+            "Gavin Lyons"
+          ],
+          "starter": "Ryan Prager",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "Mississippi State",
+          "official_order": [
+            "Ryan Mcpherson",
+            "Davis",
+            "Burns",
+            "Dotson",
+            "Foster"
+          ],
+          "starter": "Ryan Mcpherson",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2025-05-22-texas-a-m-auburn-att0357",
+      "date": "2025-05-22",
+      "away": "Texas A&M",
+      "home": "Auburn",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://storage.googleapis.com/auburn-prod/2025/05/23/SDbWI4p6H0cZg8tyo5LFycKPk6WAtPElf5AeOVSK.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://storage.googleapis.com/auburn-prod/2025/05/23/SDbWI4p6H0cZg8tyo5LFycKPk6WAtPElf5AeOVSK.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "Texas A&M": [
+          "Lamkin                 5.0   3    1   1   3   5 16 19           85                   Tilly, Cam             3.0       2       3   3    1       6 11 14        59",
+          "W. Moss                2.1   2    0   0   1   1 9 10            34                   Myers, Carson          4.0       1       0   0    1       5 12 15        69",
+          "Wilson                 1.1   1    1   1   0   0 4 4             13                   Fisher, Cade           2.0       1       0   0    1       3 7 8          31",
+          "Freshcorn              0.1   0    0   0   0   0 1 1             2"
+        ],
+        "Auburn": [
+          "Lamkin                 5.0   3    1   1   3   5 16 19           85                   Tilly, Cam             3.0       2       3   3    1       6 11 14        59",
+          "W. Moss                2.1   2    0   0   1   1 9 10            34                   Myers, Carson          4.0       1       0   0    1       5 12 15        69",
+          "Wilson                 1.1   1    1   1   0   0 4 4             13                   Fisher, Cade           2.0       1       0   0    1       3 7 8          31"
+        ]
+      },
+      "teams": [
+        {
+          "team": "Texas A&M",
+          "official_order": [
+            "Lamkin",
+            "W. Moss",
+            "Wilson",
+            "Freshcorn"
+          ],
+          "starter": "Lamkin",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "Auburn",
+          "official_order": [
+            "Cam Tilly",
+            "Carson Myers",
+            "Cade Fisher"
+          ],
+          "starter": "Cam Tilly",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2025-05-23-texas-a-m-lsu-att0361",
+      "date": "2025-05-23",
+      "away": "Texas A&M",
+      "home": "LSU",
+      "original_reason": "expected two independent official pitching tables; found 0",
+      "attempts": [
+        {
+          "url": "https://static.lsusports.net/assets/docs/bb/25stats/game12.htm",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2025-05-31-dallas-baptist-lsu-att0367",
+      "date": "2025-05-31",
+      "away": "Dallas Baptist",
+      "home": "LSU",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://static.lsusports.net/assets/docs/bb/25stats/LSU531.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://static.lsusports.net/assets/docs/bb/25stats/LSU531.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "Dallas Baptist": [
+          "BUCKNAM, Micah           2.2    4       6        3   2   2 13 18           65     4.62            Kade Anderson             7.0   4   0   0   2 11 24 26             106     3.28",
+          "ELLWANGER, James         4.1    4       3        3   3   5 16 22           92     3.98            DJ Primeaux               0.1   0   0   0   2 0 1 3                18      3.95",
+          "DUNCAN, Avery            0.2    2       3        2   1   1 4 6             23 11.37               Jacob Mayers              0.2   0   0   0   1 1 2 3                13      2.77",
+          "TODD, Zach               0.1    0       0        0   1   0 1 3             10     5.93            William Schmidt           1.0   0   0   0   0 3 4 5                30      4.26"
+        ],
+        "LSU": [
+          "BUCKNAM, Micah           2.2    4       6        3   2   2 13 18           65     4.62            Kade Anderson             7.0   4   0   0   2 11 24 26             106     3.28",
+          "ELLWANGER, James         4.1    4       3        3   3   5 16 22           92     3.98            DJ Primeaux               0.1   0   0   0   2 0 1 3                18      3.95",
+          "DUNCAN, Avery            0.2    2       3        2   1   1 4 6             23 11.37               Jacob Mayers              0.2   0   0   0   1 1 2 3                13      2.77",
+          "TODD, Zach               0.1    0       0        0   1   0 1 3             10     5.93            William Schmidt           1.0   0   0   0   0 3 4 5                30      4.26"
+        ]
+      },
+      "teams": [
+        {
+          "team": "Dallas Baptist",
+          "official_order": [
+            "Micah Bucknam",
+            "James Ellwanger",
+            "Avery Duncan",
+            "Zach Todd"
+          ],
+          "starter": "Micah Bucknam",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "LSU",
+          "official_order": [
+            "Kade Anderson",
+            "DJ Primeaux",
+            "Jacob Mayers",
+            "William Schmidt"
+          ],
+          "starter": "Kade Anderson",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2025-06-01-lsu-little-rock-att0369",
+      "date": "2025-06-01",
+      "away": "LSU",
+      "home": "Little Rock",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://static.lsusports.net/assets/docs/bb/25stats/LSU601.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://static.lsusports.net/assets/docs/bb/25stats/LSU601.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "LSU": [
+          "Jaden Noot                 1.1     3       2       2   2   2 7 9             50     4.26            Burkey,Noah              1.2   6   3   3   0   1 10 10            40     8.00",
+          "Chase Shores               1.0     1       4       4   3   2 4 7             39     5.37            Katz,Brenden             1.2   2   0   0   2   1 7 9              37     7.32",
+          "Cooper Williams            3.2     3       0       0   1   4 13 15           52     1.59            Royal,Hunter             0.1   0   0   0   1   0 1 2               8     6.70",
+          "Jacob Mayers               1.1     0       4       4   4   2 3 8             36     5.02            Brown,Malcolm            5.1   3   1   1   1   3 19 20            89     4.99",
+          "Mavrick Rizy               0.2     1       0       0   1   0 3 4             21     4.94"
+        ],
+        "Little Rock": [
+          "Jaden Noot                 1.1     3       2       2   2   2 7 9             50     4.26            Burkey,Noah              1.2   6   3   3   0   1 10 10            40     8.00",
+          "Chase Shores               1.0     1       4       4   3   2 4 7             39     5.37            Katz,Brenden             1.2   2   0   0   2   1 7 9              37     7.32",
+          "Cooper Williams            3.2     3       0       0   1   4 13 15           52     1.59            Royal,Hunter             0.1   0   0   0   1   0 1 2               8     6.70",
+          "Jacob Mayers               1.1     0       4       4   4   2 3 8             36     5.02            Brown,Malcolm            5.1   3   1   1   1   3 19 20            89     4.99"
+        ]
+      },
+      "teams": [
+        {
+          "team": "LSU",
+          "official_order": [
+            "Jaden Noot",
+            "Chase Shores",
+            "Cooper Williams",
+            "Jacob Mayers",
+            "Mavrick Rizy"
+          ],
+          "starter": "Jaden Noot",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "Little Rock",
+          "official_order": [
+            "Noah Burkey",
+            "Brenden Katz",
+            "Hunter Royal",
+            "Malcolm Brown"
+          ],
+          "starter": "Noah Burkey",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2026-03-01-notre-dame-tennessee-tech-att0383",
+      "date": "2026-03-01",
+      "away": "Notre Dame",
+      "home": "Tennessee Tech",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://storage.googleapis.com/fightingirish-com/2026/03/3126_ND.pdf",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2026-04-04-missouri-kentucky-att0405",
+      "date": "2026-04-04",
+      "away": "Missouri",
+      "home": "Kentucky",
+      "original_reason": "404 Client Error: Not Found for url: https://mutigers.com/sports/baseball/stats/2026/kentucky/boxscore/33738",
+      "attempts": [
+        {
+          "url": "https://mutigers.com/sports/baseball/stats/2026/kentucky/boxscore/33738",
+          "reason": "404 Client Error: Not Found for url: https://mutigers.com/sports/baseball/stats/2026/kentucky/boxscore/33738"
+        },
+        {
+          "url": "https://ukathletics.com/sports/baseball/schedule/2026/",
+          "reason": "official game date not confirmed"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2026-04-11-east-tennessee-state-belmont-att0411",
+      "date": "2026-04-11",
+      "away": "East Tennessee State",
+      "home": "Belmont",
+      "original_reason": "could not uniquely match both full official pitching tables by player and IP/H/R/ER/BB/SO",
+      "attempts": [
+        {
+          "url": "https://etsubucs.com/sports/baseball/stats/2026/belmont/boxscore/12559",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2026-04-24-central-arkansas-bellarmine-att0414",
+      "date": "2026-04-24",
+      "away": "Central Arkansas",
+      "home": "Bellarmine",
+      "original_reason": "could not uniquely match both full official pitching tables by player and IP/H/R/ER/BB/SO",
+      "attempts": [
+        {
+          "url": "https://athletics.bellarmine.edu/sports/baseball/stats/2026/university-of-central-arkansas/boxscore/8799",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2026-04-26-central-arkansas-bellarmine-att0417",
+      "date": "2026-04-26",
+      "away": "Central Arkansas",
+      "home": "Bellarmine",
+      "original_reason": "could not uniquely match both full official pitching tables by player and IP/H/R/ER/BB/SO",
+      "attempts": [
+        {
+          "url": "https://athletics.bellarmine.edu/sports/baseball/stats/2026/university-of-central-arkansas/boxscore/8801",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2026-05-01-tennessee-kentucky-att0418",
+      "date": "2026-05-01",
+      "away": "Tennessee",
+      "home": "Kentucky",
+      "original_reason": "could not uniquely match both full official pitching tables by player and IP/H/R/ER/BB/SO",
+      "attempts": [
+        {
+          "url": "https://utsports.com/sports/baseball/stats/2026/kentucky/boxscore/29750",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://utsports.com/sports/baseball/stats/2026/kentucky/boxscore/29750",
+      "method": [
+        "HTML pitching tables / exact stat signature and normalized name"
+      ],
+      "evidence": {},
+      "teams": [
+        {
+          "team": "Tennessee",
+          "official_order": [
+            "Tegan Kuhns",
+            "Taylor Tracey",
+            "Nic Abraham",
+            "Mark Hindy"
+          ],
+          "starter": "Tegan Kuhns",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "Kentucky",
+          "official_order": [
+            "Ben Cleaver",
+            "Oliver Boone",
+            "Ryan Mullan"
+          ],
+          "starter": "Ben Cleaver",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2026-05-03-tennessee-kentucky-att0419",
+      "date": "2026-05-03",
+      "away": "Tennessee",
+      "home": "Kentucky",
+      "original_reason": "could not uniquely match both full official pitching tables by player and IP/H/R/ER/BB/SO",
+      "attempts": [
+        {
+          "url": "https://utsports.com/sports/baseball/stats/2026/kentucky/boxscore/29752",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2026-05-16-arkansas-kentucky-att0424",
+      "date": "2026-05-16",
+      "away": "Arkansas",
+      "home": "Kentucky",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://arkansasrazorbacks.com/stats/baseball/2026/ARK55.pdf",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2026-05-19-kentucky-vanderbilt-att0426",
+      "date": "2026-05-19",
+      "away": "Kentucky",
+      "home": "Vanderbilt",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://storage.googleapis.com/vucommodores-prod/2026/05/VU57-vs-Kentucky-SECT-Box.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://storage.googleapis.com/vucommodores-prod/2026/05/VU57-vs-Kentucky-SECT-Box.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "Kentucky": [
+          "Jaxon Jelkin           5.2 7 5 4 3 4 22 26                       99                Connor Fennell       4.2       7       4   4    1       5 19 21        90",
+          "Jack Sams              1.2 3 2 2 1 2 9 10                        46                Alex Kranzler        4.1       1       1   1    1       5 14 15        55",
+          "Nile Adcock            0.2 2 1 1 1 2 4 5                         18"
+        ],
+        "Vanderbilt": [
+          "Jaxon Jelkin           5.2 7 5 4 3 4 22 26                       99                Connor Fennell       4.2       7       4   4    1       5 19 21        90",
+          "Jack Sams              1.2 3 2 2 1 2 9 10                        46                Alex Kranzler        4.1       1       1   1    1       5 14 15        55"
+        ]
+      },
+      "teams": [
+        {
+          "team": "Kentucky",
+          "official_order": [
+            "Jaxon Jelkin",
+            "Jack Sams",
+            "Nile Adcock"
+          ],
+          "starter": "Jaxon Jelkin",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "Vanderbilt",
+          "official_order": [
+            "Connor Fennell",
+            "Alex Kranzler"
+          ],
+          "starter": "Connor Fennell",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2026-05-20-lsu-auburn-att0432",
+      "date": "2026-05-20",
+      "away": "LSU",
+      "home": "Auburn",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://static.lsusports.net/assets/docs/bb/26stats/26boxscores.pdf#page=132",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://static.lsusports.net/assets/docs/bb/26stats/26boxscores.pdf#page=132",
+      "method": [
+        "PDF layout page 132",
+        "PDF text page 132"
+      ],
+      "evidence": {
+        "LSU": [
+          "Casan Evans                4.2   4    2   1    1      8 18 19                   87                   Marciano, Jake         6.0       4       1       1    1        4 19 22                 86",
+          "Ethan Plog                 0.1   0    0   0    0      0 1 1                      4                   Sanders, Jackson       3.0       0       0       0    2        2 9 11                  50",
+          "Zac Cowan                  3.0   3    1   1    0      4 11 12                   42"
+        ],
+        "Auburn": [
+          "Casan Evans                4.2   4    2   1    1      8 18 19                   87                   Marciano, Jake         6.0       4       1       1    1        4 19 22                 86",
+          "Ethan Plog                 0.1   0    0   0    0      0 1 1                      4                   Sanders, Jackson       3.0       0       0       0    2        2 9 11                  50"
+        ]
+      },
+      "teams": [
+        {
+          "team": "LSU",
+          "official_order": [
+            "Casan Evans",
+            "Ethan Plog",
+            "Zac Cowan"
+          ],
+          "starter": "Casan Evans",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "Auburn",
+          "official_order": [
+            "Jake Marciano",
+            "Jackson Sanders"
+          ],
+          "starter": "Jake Marciano",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2026-05-22-auburn-texas-a-m-att0436",
+      "date": "2026-05-22",
+      "away": "Auburn",
+      "home": "Texas A&M",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://storage.googleapis.com/auburn-prod/2026/05/23/B1yXyMnFNLlPuQs4IZQC4WYlQNbHmcsWGsihLulK.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://storage.googleapis.com/auburn-prod/2026/05/23/B1yXyMnFNLlPuQs4IZQC4WYlQNbHmcsWGsihLulK.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "Auburn": [
+          "Alvarez, Andreas       5.0 1 0 0 4 9 15 19                    98                DARDEN          1.0       5       4   4    1       2 8 9         33",
+          "Cormier, LJ            4.0 1 0 0 1 4 13 15                    62                LYONS           4.0       2       1   1    0       5 14 15       54"
+        ],
+        "Texas A&M": [
+          "Alvarez, Andreas       5.0 1 0 0 4 9 15 19                    98                DARDEN          1.0       5       4   4    1       2 8 9         33",
+          "Cormier, LJ            4.0 1 0 0 1 4 13 15                    62                LYONS           4.0       2       1   1    0       5 14 15       54",
+          "SDAO            2.0       4       2   2    1       3 10 11       52",
+          "MOSS            1.0       0       0   0    0       1 2 3         19",
+          "FRESHCORN       1.0       0       0   0    0       0 3 3         14"
+        ]
+      },
+      "teams": [
+        {
+          "team": "Auburn",
+          "official_order": [
+            "Andreas Alvarez",
+            "LJ Cormier"
+          ],
+          "starter": "Andreas Alvarez",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "Texas A&M",
+          "official_order": [
+            "Ethan Darden",
+            "Gavin Lyons",
+            "Shane Sdao",
+            "Weston Moss",
+            "Clayton Freshcorn"
+          ],
+          "starter": "Ethan Darden",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2026-05-23-arkansas-auburn-att0438",
+      "date": "2026-05-23",
+      "away": "Arkansas",
+      "home": "Auburn",
+      "original_reason": "expected two independent official pitching tables; found 0",
+      "attempts": [
+        {
+          "url": "https://arkansasrazorbacks.com/stats/baseball/2026/ark58.htm",
+          "reason": "no complete name+stat pitching order with confirmed date"
+        }
+      ],
+      "status": "manual_review",
+      "reason": "no alternate source could be fully reconciled"
+    },
+    {
+      "game_id": "cb-2026-05-29-nc-state-ucf",
+      "date": "2026-05-29",
+      "away": "NC State",
+      "home": "UCF",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://storage.googleapis.com/auburn-prod/2026/05/30/CtHy45oL3lLEkKyMzLthPcWetLS6K1d8xYLeUswq.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://storage.googleapis.com/auburn-prod/2026/05/30/CtHy45oL3lLEkKyMzLthPcWetLS6K1d8xYLeUswq.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "NC State": [
+          "Anderson Nance        6.0 9 8 8 1 5 27 28 100 4.70                                Wicker, Camden          3.2   7   3   3   5   1 17 22          93   4.16",
+          "Sam Harris            1.0 1 1 1 0 0 4 4 11 4.85                                   Rosado, Kaniel          2.1   2   0   0   1   1 9 10           30   5.04",
+          "Julien Peissel        1.0 1 0 0 0 0 4 4 12 10.45                                  Murray, Max             1.2   2   0   0   0   1 7 7            24   3.44"
+        ],
+        "UCF": [
+          "Anderson Nance        6.0 9 8 8 1 5 27 28 100 4.70                                Wicker, Camden          3.2   7   3   3   5   1 17 22          93   4.16",
+          "Sam Harris            1.0 1 1 1 0 0 4 4 11 4.85                                   Rosado, Kaniel          2.1   2   0   0   1   1 9 10           30   5.04",
+          "Julien Peissel        1.0 1 0 0 0 0 4 4 12 10.45                                  Murray, Max             1.2   2   0   0   0   1 7 7            24   3.44",
+          "Lariz, Anthony          1.1   1   0   0   0   2 5 5            26   4.18"
+        ]
+      },
+      "teams": [
+        {
+          "team": "NC State",
+          "official_order": [
+            "Anderson Nance",
+            "Sam Harris",
+            "Julien Peissel"
+          ],
+          "starter": "Anderson Nance",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "UCF",
+          "official_order": [
+            "Camden Wicker",
+            "Kaniel Rosado",
+            "Max Murray",
+            "Anthony Lariz"
+          ],
+          "starter": "Camden Wicker",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2026-05-30-auburn-nc-state",
+      "date": "2026-05-30",
+      "away": "Auburn",
+      "home": "NC State",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://storage.googleapis.com/auburn-prod/2026/05/30/hgokYvQ1Iyb8xQ9wLH9CSavzftVqyefiXxnrYlR5.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://storage.googleapis.com/auburn-prod/2026/05/30/hgokYvQ1Iyb8xQ9wLH9CSavzftVqyefiXxnrYlR5.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "Auburn": [
+          "Alvarez, Andreas       5.2    8   9     4   2   1 25 28 105             3.52       Cooper Consiglio        0.1   6   8   8   1   0 7 9            27   6.90",
+          "Graves, Griffin        0.2    3   2     2   1   0 4 5 18                7.24       Heath Andrews           4.2   8   6   6   4   3 21 26          97   7.55",
+          "Brewer, Garrett        0.1    1   1     1   0   0 1 2     8             5.40       Ryder Garino            3.0   4   3   3   2   1 12 14          45   6.69",
+          "Sanders, Jackson       2.1    2   1     1   0   3 9 9 42                2.70       Luke Hemric             1.0   0   0   0   0   1 2 2             5   5.89"
+        ],
+        "NC State": [
+          "Alvarez, Andreas       5.2    8   9     4   2   1 25 28 105             3.52       Cooper Consiglio        0.1   6   8   8   1   0 7 9            27   6.90",
+          "Graves, Griffin        0.2    3   2     2   1   0 4 5 18                7.24       Heath Andrews           4.2   8   6   6   4   3 21 26          97   7.55",
+          "Brewer, Garrett        0.1    1   1     1   0   0 1 2     8             5.40       Ryder Garino            3.0   4   3   3   2   1 12 14          45   6.69",
+          "Sanders, Jackson       2.1    2   1     1   0   3 9 9 42                2.70       Luke Hemric             1.0   0   0   0   0   1 2 2             5   5.89"
+        ]
+      },
+      "teams": [
+        {
+          "team": "Auburn",
+          "official_order": [
+            "Andreas Alvarez",
+            "Griffin Graves",
+            "Garrett Brewer",
+            "Jackson Sanders"
+          ],
+          "starter": "Andreas Alvarez",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "NC State",
+          "official_order": [
+            "Cooper Consiglio",
+            "Heath Andrews",
+            "Ryder Garino",
+            "Luke Hemric"
+          ],
+          "starter": "Cooper Consiglio",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    },
+    {
+      "game_id": "cb-2026-05-31-auburn-milwaukee",
+      "date": "2026-05-31",
+      "away": "Auburn",
+      "home": "Milwaukee",
+      "original_reason": "PDF needs separate gamebook review",
+      "attempts": [
+        {
+          "url": "https://storage.googleapis.com/auburn-prod/2026/06/01/gABVgCShBRJVn2SbogYy1rBiMyIGmnmzypXIIRJb.pdf",
+          "status": "reconciled"
+        }
+      ],
+      "source_url": "https://storage.googleapis.com/auburn-prod/2026/06/01/gABVgCShBRJVn2SbogYy1rBiMyIGmnmzypXIIRJb.pdf",
+      "method": [
+        "PDF layout page 1",
+        "PDF text page 1"
+      ],
+      "evidence": {
+        "Auburn": [
+          "Hetzler, Ryan          4.0 3 1 1 0 6 14 14                     67     2.48           Kuhnke, Camden         1.2   3   5   5   4   0 7 12           62   4.54",
+          "Cormier, LJ            5.0 1 0 0 0 8 16 16                     60     2.49           Ishida, Sotaro         4.1   0   3   3   1   3 12 18          65   6.29"
+        ],
+        "Milwaukee": [
+          "Hetzler, Ryan          4.0 3 1 1 0 6 14 14                     67     2.48           Kuhnke, Camden         1.2   3   5   5   4   0 7 12           62   4.54",
+          "Cormier, LJ            5.0 1 0 0 0 8 16 16                     60     2.49           Ishida, Sotaro         4.1   0   3   3   1   3 12 18          65   6.29",
+          "Watson, Lucas          1.0   1   0   0   0   2 4 4            12 10.50",
+          "Arnold, Tristan        2.0   1   0   0   0   1 7 7            25 11.94"
+        ]
+      },
+      "teams": [
+        {
+          "team": "Auburn",
+          "official_order": [
+            "Ryan Hetzler",
+            "LJ Cormier"
+          ],
+          "starter": "Ryan Hetzler",
+          "changes": [],
+          "two_way": []
+        },
+        {
+          "team": "Milwaukee",
+          "official_order": [
+            "Camden Kuhnke",
+            "Sotaro Ishida",
+            "Lucas Watson",
+            "Tristan Arnold"
+          ],
+          "starter": "Camden Kuhnke",
+          "changes": [],
+          "two_way": []
+        }
+      ],
+      "status": "table_order_agrees",
+      "candidate_index_changes": 0
+    }
+  ]
+}

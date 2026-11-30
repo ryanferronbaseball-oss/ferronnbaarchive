@@ -1,0 +1,68 @@
+name: College Baseball Manual Pitching Order Review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/college-baseball-pitching-order-manual.yml', 'college-baseball/data/pitching_order_manual_evidence.json']
+permissions:
+  contents: write
+concurrency:
+  group: college-baseball-pitching-order-corrections
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Apply manual official source checks
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from copy import deepcopy
+          d=Path('college-baseball/data')
+          def load(n): return json.loads((d/n).read_text())
+          def dump(n,v): (d/n).write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+          evidence=load('pitching_order_manual_evidence.json')
+          games={g['game_id']:g for g in load('pitching_order_audit.json')['games']}
+          recovery={g['game_id']:g for g in load('pitching_order_recovery.json')['games']}
+          rows=load('player_stats.json')
+          old=deepcopy(rows)
+          result=[]
+          for gid,e in evidence.items():
+              assert recovery[gid]['status']=='manual_review'
+              g=games[gid]; teams=[g['away'],g['home']]
+              assert len(e['orders'])==2
+              record={'game_id':gid,'source_url':e['url'],'teams':[],'note':e.get('note','Official pitching tables manually inspected; full pitcher order matches archive names.')}
+              for team,order in zip(teams,e['orders']):
+                  ps=[p for p in rows if p['game_id']==gid and p['team']==team and p.get('pitching') is not None]
+                  byname={p['player']:p for p in ps}
+                  assert len(ps)==len(order)==len(byname) and set(byname)==set(order),(gid,team,list(byname),order)
+                  changes=[]
+                  for i,name in enumerate(order):
+                      p=byname[name]
+                      if p.get('pitching_appearance_index')!=i:
+                          changes.append({'player':name,'old_index':p.get('pitching_appearance_index'),'new_index':i})
+                          p['pitching_appearance_index']=i
+                  assert sorted(p['pitching_appearance_index'] for p in ps)==list(range(len(ps)))
+                  record['teams'].append({'team':team,'starter':order[0],'order':order,'changes':changes})
+              result.append(record)
+          for a,b in zip(old,rows):
+              assert {k:v for k,v in a.items() if k!='pitching_appearance_index'}=={k:v for k,v in b.items() if k!='pitching_appearance_index'}
+          count=sum(len(t['changes']) for r in result for t in r['teams'])
+          if count:dump('player_stats.json',rows)
+          dump('pitching_order_manual_results.json',{'games':result,'summary':{'verified_games':len(result),'changed_rows':count,'remaining':sum(x['status']=='manual_review' for x in recovery.values())-len(result)}})
+          print('Verified',len(result),'games; changed',count,'indices')
+          PY
+      - name: Commit verified data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add college-baseball/data/player_stats.json college-baseball/data/pitching_order_manual_results.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Apply manual college baseball pitching order verification"
+          git pull --rebase origin main
+          git push origin HEAD:main

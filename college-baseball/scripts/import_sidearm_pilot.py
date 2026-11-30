@@ -186,7 +186,8 @@ def pitching_rows(table,game_id,team,url):
                 p[key]=number(r[name],name,pname)
         people.append({"game_id":game_id,"player_id":"cb-"+slug(team)+"-"+slug(pname),
             "player":pname,"team":team,"source_url":url,"source_type":"official_sidearm_boxscore",
-            "verification":"official_boxscore_verified","pitching":p})
+            "verification":"official_boxscore_verified","pitching":p,
+            "pitching_appearance_index":len(people)})
     if len({p["player_id"] for p in people})!=len(people):
         raise ValueError(f"{game_id} {team}: duplicate pitcher identity")
     if not people:raise ValueError(f"{game_id} {team}: no pitchers parsed")
@@ -253,6 +254,8 @@ def scrape(game):
                 if field in person:
                     if field in rec:raise ValueError(f"Duplicate {field} player {pid} in {game['id']}")
                     rec[field]=person[field]
+                    if field=="pitching":
+                        rec["pitching_appearance_index"]=person["pitching_appearance_index"]
         side="away" if team==game["away"] else "home"
         if total["R"]!=game[side+"_score"]:
             raise ValueError(f"{game['id']} {team}: R mismatch vs known official scoreboard")

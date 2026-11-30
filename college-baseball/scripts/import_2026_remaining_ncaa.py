@@ -633,8 +633,10 @@ def assign_source_lineups(short_tables, game, rows, totals_by_side):
                 person["batting_appearance_index"] = n
                 n += 1
         pitchers = [r for r in rows if r["team"] == team and "pitching" in r]
-        for i, record in enumerate(pitchers):
-            record["pitching_appearance_index"] = i
+        # The pitching table is independent of the merged batting-first list.
+        indices = [r.get("pitching_appearance_index") for r in pitchers]
+        if any(type(i) is not int for i in indices) or sorted(indices) != list(range(len(pitchers))):
+            raise ValueError(team + ": independent source pitching order missing or invalid")
         audits.append({"team": team, "nine_starting_slots": True,
                        "batter_rows": len(records), "pitcher_rows": len(pitchers),
                        "substitutes": len(records) - 9})

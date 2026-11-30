@@ -1,0 +1,32 @@
+name: College Baseball Pitching Order Corrections
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/college-baseball-pitching-order-corrections.yml', 'college-baseball/scripts/apply_pitching_order.py']
+permissions:
+  contents: write
+concurrency:
+  group: college-baseball-pitching-order-corrections
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4
+      - run: python -m py_compile college-baseball/scripts/apply_pitching_order.py college-baseball/scripts/import_sidearm_pilot.py college-baseball/scripts/import_2026_remaining_ncaa.py
+      - run: python college-baseball/scripts/apply_pitching_order.py
+      - name: Commit verified pitching indices and audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add college-baseball/data/player_stats.json college-baseball/data/pitching_order_corrections.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Apply play-by-play verified college pitching orders"
+          git pull --rebase origin main
+          git push origin HEAD:main

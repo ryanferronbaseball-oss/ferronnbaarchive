@@ -1,0 +1,84 @@
+name: College Baseball Confirmed Pitching Order Closeout
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/college-baseball-pitching-order-closeout.yml']
+permissions:
+  contents: write
+concurrency:
+  group: college-baseball-pitching-order-corrections
+  cancel-in-progress: false
+jobs:
+  closeout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Apply six user-confirmed starters and official table order
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from copy import deepcopy
+          d=Path('college-baseball/data')
+          def load(n): return json.loads((d/n).read_text())
+          def dump(n,v): (d/n).write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+          confirmed={
+            'cb-2018-02-17-california-cincinnati-att0004':'Matt Ladrech',
+            'cb-2019-04-23-san-diego-state-san-diego-att0063':'Aaron EDEN',
+            'cb-2021-02-21-san-diego-state-san-diego-att0086':'Michael PAREDES',
+            'cb-2024-06-03-point-loma-nazarene-angelo-state-att0294':'Austyn Coleman',
+            'cb-2025-04-12-louisville-nc-state-att0332':'Heath Andrews',
+            'cb-2026-02-22-marist-vanderbilt-att0382':'Steven Mazza',
+          }
+          audit=load('pitching_order_audit.json')
+          prior=load('pitching_order_corrections.json')
+          rows=load('player_stats.json')
+          before=deepcopy(rows)
+          out=[]
+          for g in audit['games']:
+              gid=g['game_id']
+              if gid not in confirmed: continue
+              changed_teams={c['team'] for c in g['changes']}
+              assert len(changed_teams)==1
+              team=next(iter(changed_teams))
+              t=next(t for t in g['teams'] if t['team']==team)
+              order=t['official_table_order']
+              assert order[0]==confirmed[gid]
+              ps=[p for p in rows if p['game_id']==gid and p['team']==team and p.get('pitching') is not None]
+              assert len(ps)==len(order) and len(set(order))==len(order)
+              byname={p['player']:p for p in ps}
+              assert set(byname)==set(order)
+              old={p['player']:p['index'] for p in t['archived_order']}
+              changes=[]
+              for i,name in enumerate(order):
+                  p=byname[name]
+                  assert p.get('pitching_appearance_index') in (old[name],i)
+                  if p.get('pitching_appearance_index')!=i:
+                      changes.append({'player':name,'old_index':p.get('pitching_appearance_index'),'new_index':i})
+                      p['pitching_appearance_index']=i
+              assert sorted(p['pitching_appearance_index'] for p in ps)==list(range(len(ps)))
+              note='Starter user-confirmed 2026-11-29; official pitching table order matched exact archived name and stat lines; partial automated PBP corroboration.'
+              if gid=='cb-2025-04-12-louisville-nc-state-att0332':
+                  note+=' Official PBP manually checked: Lucas moved from pitcher to third base when Dienes entered, then returned to pitcher before Potts. Unique pitchers listed by first mound appearance.'
+              out.append({'game_id':gid,'team':team,'source_url':g['source_url'],'starter':order[0],'order':order,'changes':changes,'verification':note})
+          assert {g['game_id'] for g in out}==set(confirmed)
+          for a,b in zip(before,rows):
+              assert {k:v for k,v in a.items() if k!='pitching_appearance_index'}=={k:v for k,v in b.items() if k!='pitching_appearance_index'}
+          count=sum(len(g['changes']) for g in out)
+          if count: dump('player_stats.json',rows)
+          dump('pitching_order_closeout.json',{'games':out,'summary':{'confirmed_games':len(out),'changed_rows':count,'initial_verified_games':prior['summary']['verified'],'initial_changed_rows':prior['summary']['changed_rows'],'remaining_source_review':audit['summary']['manual_review']}})
+          print(f'Confirmed {len(out)} games, changed {count} appearance indices')
+          PY
+      - name: Commit closeout
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add college-baseball/data/player_stats.json college-baseball/data/pitching_order_closeout.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Apply six confirmed college baseball pitching order corrections"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -1,0 +1,32 @@
+name: College Baseball Pitching Order Audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/college-baseball-pitching-order.yml', 'college-baseball/scripts/audit_pitching_order.py']
+permissions:
+  contents: write
+concurrency:
+  group: college-baseball-pitching-order-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4
+      - run: python -m py_compile college-baseball/scripts/audit_pitching_order.py
+      - run: python college-baseball/scripts/audit_pitching_order.py
+      - name: Commit audit report only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add college-baseball/data/pitching_order_audit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Report college baseball pitching order discrepancies"
+          git pull --rebase origin main
+          git push origin HEAD:main

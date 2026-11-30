@@ -5,7 +5,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,' ').trim().toLowerCase();
 const slug=s=>norm(s).replace(/\s+/g,'-');
 const dateLabel=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
-const sports=['NBA','College Basketball','NFL','College Football','MLB','College Baseball','MiLB','Soccer','NHL'];
+const sports=['NBA','College Basketball','NFL','College Football','MLB','College Baseball','MiLB','Soccer','NHL',"Men's College Soccer","Women's College Basketball","Women's College Volleyball"];
 const scopedSport=document.body.dataset.sport||'all';
 const assignmentPath=document.body.dataset.assignmentPath||'./data/verified-assignments.json';
 const feeds=[
@@ -17,7 +17,10 @@ const feeds=[
  {sport:'College Baseball',url:'../college-baseball/data/games.json',id:'id',away:'away',home:'home',urlPrefix:'../college-baseball/game.html?id='},
  {sport:'MiLB',url:'../milb/data/games.json',id:'id',away:'away_team',home:'home_team',urlPrefix:'../milb/game.html?id='},
  {sport:'Soccer',url:'../soccer/data/matches.json',id:'id',away:'away',home:'home',urlPrefix:'../soccer/game.html?id='},
- {sport:'NHL',url:'../nhl/data/games.json',id:'id',away:'away',home:'home',urlPrefix:'../nhl/game.html?id='}
+ {sport:'NHL',url:'../nhl/data/games.json',id:'id',away:'away',home:'home',urlPrefix:'../nhl/game.html?id='},
+ {sport:"Men's College Soccer",url:'../college-soccer/data/matches.json',id:'id',away:'away',home:'home',urlPrefix:'../college-soccer/game.html?id='},
+ {sport:"Women's College Basketball",url:'../college-women/data/games.csv',format:'csv',id:'id',away:'away',home:'home',urlPrefix:'../college-women/game.html?id='},
+ {sport:"Women's College Volleyball",url:'../college-volleyball/data/matches.json',id:'id',away:'away',home:'home',urlPrefix:'../college-volleyball/game.html?id='}
 ];
 // Small CSV reader supporting quoted team names and both LF and CRLF archives.
 function readCSV(str){const rows=[];let row=[],value='',quoted=false;
@@ -25,7 +28,7 @@ function readCSV(str){const rows=[];let row=[],value='',quoted=false;
  else if(ch===','&&!quoted){row.push(value);value=''}else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&str[i+1]==='\n')i++;row.push(value);if(row.some(Boolean))rows.push(row);row=[];value=''}else value+=ch}
  if(value||row.length){row.push(value);rows.push(row)}const [keys,...data]=rows;return data.map(a=>Object.fromEntries(keys.map((k,i)=>[k,a[i]??''])))}
 let coaches=[],allCoaches=[],coverage={},loaded=false;
-let coachYearAwards=[];
+let coachYearAwards=[],extraStops={};
 let nbaStops={},nflStops={},mlbStops={},milbStops={},collegeStops={},collegeFootballStops={},collegeBaseballStops={},soccerStops={},nhlStops={},nhlCoachHonors={},nbaHall={},mlbHall={},collegeHall={},coachPortraits={};
 const nhlCoachingChampionships=c=>(c.sports.includes('NHL')?(nhlCoachHonors[c.name]||[]):[])
  .filter(h=>h.category==='stanley').map(h=>'<a class="coach-award-badge" href="'+esc(h.source)+'" target="_blank" rel="noopener noreferrer" title="Stanley Cup won as head coach, not necessarily during a witnessed game">🏆 '+esc(h.title)+' · '+esc(h.years)+' ↗</a>').join('');
@@ -61,7 +64,7 @@ function headCoachingStops(c){
   ['NBA',nbaStops],['College Basketball',collegeStops],
   ['NFL',nflStops],['College Football',collegeFootballStops],
   ['MLB',mlbStops],['College Baseball',collegeBaseballStops],
-  ['MiLB',milbStops],['Soccer',soccerStops],['NHL',nhlStops]
+  ['MiLB',{...milbStops,...(extraStops.MiLB||{})}],['Soccer',soccerStops],['NHL',nhlStops],...Object.entries(extraStops).filter(([sport])=>sport!=='MiLB')
  ];
  const collections=catalogs.filter(([sport,source])=>
   representedSports.includes(sport)&&Array.isArray(source[c.name])&&source[c.name].length);
@@ -76,7 +79,7 @@ function headCoachingStops(c){
    if(r.sport!==sport)return false;
    const matches=sport==='NBA'?franchiseKey(r.team)===franchiseKey(team):
     sport==='MLB'?mlbFranchise(r.team)===mlbFranchise(team):
-    ['College Basketball','College Football','College Baseball'].includes(sport)?
+    ['College Basketball','College Football','College Baseball',"Men's College Soccer","Women's College Basketball","Women's College Volleyball"].includes(sport)?
       (collegeKey(r.team).startsWith(collegeKey(team))||collegeKey(team).startsWith(collegeKey(r.team))):
       norm(r.team)===norm(team);
    const year=Number(r.date.slice(0,4));
@@ -106,6 +109,7 @@ const ruleResponse=await fetch(assignmentPath,{cache:'no-store'});if(!ruleRespon
  try{const response=await fetch('../coach-history/data/college-baseball-coach-assignments.json',{cache:'no-store'});if(response.ok)rules.push(...(await response.json()).rules)}catch(e){console.warn('College baseball coach assignments unavailable:',e)}
  try{const response=await fetch('../coach-history/data/soccer-manager-assignments.json',{cache:'no-store'});if(response.ok)rules.push(...(await response.json()).rules)}catch(e){console.warn('Soccer manager assignments unavailable:',e)}
  try{const response=await fetch('../coach-history/data/nhl-coach-assignments.json',{cache:'no-store'});if(response.ok)rules.push(...(await response.json()).rules)}catch(e){console.warn('NHL coaching assignments unavailable:',e)}
+ try{const response=await fetch('../coach-history/data/expanded-coach-assignments.json',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const extra=await response.json();rules.push(...extra.rules);extraStops=extra.stops||{};Object.assign(coachPortraits,extra.portraits||{})}catch(e){console.warn('Expanded coaching assignments unavailable:',e)}
  const results=await Promise.allSettled(feeds.map(async f=>{const r=await fetch(f.url,{cache:'no-store'});if(!r.ok)throw Error(f.sport+' games unavailable ('+r.status+')');const raw=f.format==='csv'?readCSV(await r.text()):await r.json();return raw.map(g=>({sport:f.sport,id:String(g[f.id]),date:g.date,away:g[f.away],home:g[f.home],awayScore:g.away_score,homeScore:g.home_score,url:f.urlPrefix+encodeURIComponent(g[f.id])})).filter(g=>g.date&&g.away&&g.home)}));
  const byCoach=new Map(),cov={},errors=[];let gameCount=0,verified=0,total=0;
  for(let i=0;i<feeds.length;i++){const sport=feeds[i].sport,result=results[i];if(result.status==='rejected'){errors.push(result.reason.message);cov[sport]={complete:0,total:0,error:true};continue}const games=result.value;gameCount+=games.length;cov[sport]={complete:0,total:games.length*2};total+=games.length*2;

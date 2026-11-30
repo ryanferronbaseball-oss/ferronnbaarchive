@@ -1,0 +1,78 @@
+name: College Baseball Pitching Order Final Verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/college-baseball-pitching-order-final.yml', 'college-baseball/data/pitching_order_final_evidence.json']
+permissions:
+  contents: write
+concurrency:
+  group: college-baseball-pitching-order-corrections
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reconcile all audit batches and current pitching indices
+        run: |
+          python - <<'PY'
+          import json
+          from collections import defaultdict
+          from pathlib import Path
+          d=Path('college-baseball/data')
+          def load(n): return json.loads((d/n).read_text())
+          def dump(n,v): (d/n).write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+          first=load('pitching_order_audit.json')
+          recovery=load('pitching_order_recovery.json')
+          correction=load('pitching_order_corrections.json')
+          closeout=load('pitching_order_closeout.json')
+          manual=load('pitching_order_manual_results.json')
+          final=load('pitching_order_final_evidence.json')
+          rows=defaultdict(list)
+          for p in load('player_stats.json'):
+              if p.get('pitching') is not None:rows[(p['game_id'],p['team'])].append(p)
+          expected={}
+          def put(gid,team,order):
+              k=(gid,team)
+              assert k not in expected or expected[k]==order,k
+              expected[k]=order
+          for g in first['games']:
+              if g['status'] in ('table_order_agrees','order_discrepancy'):
+                  for t in g['teams']:put(g['game_id'],t['team'],t['official_table_order'])
+          for g in recovery['games']:
+              if g['status']=='table_order_agrees':
+                  for t in g['teams']:put(g['game_id'],t['team'],t['official_order'])
+          for g in manual['games']:
+              for t in g['teams']:put(g['game_id'],t['team'],t['order'])
+          for g in final['games']:
+              for t in g['teams']:put(g['game_id'],t['team'],t['order'])
+          allids={g['game_id'] for g in first['games']}
+          assert len(allids)==437 and {gid for gid,team in expected}==allids and len(expected)==874
+          issues=[]
+          for (gid,team),order in expected.items():
+              ps=rows[(gid,team)]
+              indices=[p.get('pitching_appearance_index') for p in ps]
+              if any(type(i) is not int for i in indices) or sorted(indices)!=list(range(len(ps))):
+                  issues.append({'game_id':gid,'team':team,'reason':'invalid indices','indices':indices})
+                  continue
+              actual=[p['player'] for p in sorted(ps,key=lambda p:p['pitching_appearance_index'])]
+              if actual!=order:issues.append({'game_id':gid,'team':team,'reason':'order differs','expected':order,'actual':actual})
+          assert len(final['games'])==17
+          result={'summary':{'total_games':437,'verified_games':437-len({x['game_id'] for x in issues}),'verified_teams':874-len(issues),'manual_final_games':17,'total_indices_corrected':closeout['summary']['initial_changed_rows']+closeout['summary']['changed_rows']+manual['summary']['changed_rows'],'new_changes':0,'remaining':len({x['game_id'] for x in issues})},'issues':issues,'final_evidence':final['games']}
+          dump('pitching_order_final_results.json',result)
+          print(json.dumps(result['summary']))
+          if issues:print(json.dumps(issues,ensure_ascii=False))
+          PY
+      - name: Commit final verification report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add college-baseball/data/pitching_order_final_results.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Report final 437-game college baseball pitching order verification"
+          git pull --rebase origin main
+          git push origin HEAD:main

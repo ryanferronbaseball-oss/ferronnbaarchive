@@ -309,6 +309,7 @@ jobs:
               report[key]=[x for x in report[key] if x['id'] not in failed]
           report['render_failures']=sorted(failed)
           print('Canonical Josh Kuroda-Grauer rendering:', 'FAIL' if 'cb-rutgers-joshua-kuroda-grauer' in failed else 'PASS',flush=True)
+          assert 'cb-rutgers-joshua-kuroda-grauer' not in failed, 'Josh profile or portrait did not render'
           report['registered_portraits']=sum(t['id'] in registry for t in report['targets'])
           regpath.write_text(json.dumps(registry,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
           (root/'college-baseball/data/rutgers_portrait_audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2,sort_keys=True)+'\n')

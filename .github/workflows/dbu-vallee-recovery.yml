@@ -1,0 +1,97 @@
+name: Recover DBU 2022 Mathieu Vallee portrait
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/dbu-vallee-recovery.yml']
+permissions:
+  contents: write
+concurrency:
+  group: college-baseball-portraits
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pymupdf pillow playwright
+      - run: python -m playwright install chromium
+      - name: Recover official DBU game-notes headshot and verify rendering
+        run: |
+          python - <<'PY'
+          import json, pathlib, requests, fitz, threading, http.server, functools
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          root=pathlib.Path.cwd()
+          pid='cb-dallas-baptist-mathieu-vallee'
+          source='https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/dbupatriots.com/documents/2022/3/25/DBU_Game_Notes_vs_Maryland.pdf'
+          rel='college-baseball/assets/portraits/dbu/mathieu-vallee-2022.png'
+          url='https://raw.githubusercontent.com/ryanferronbaseball-oss/ferronnbaarchive/main/'+rel
+          r=requests.get(source,timeout=40);r.raise_for_status()
+          doc=fitz.open(stream=r.content,filetype='pdf')
+          page=doc[33]
+          assert 'MATHIEU' in page.get_text().upper() and 'VALLEE' in page.get_text().upper(), 'Wrong source page'
+          rect=page.rect
+          # Page 34 of official 2022 game notes: the portrait immediately left of the named player heading.
+          clip=fitz.Rect(rect.width*45/1088,rect.height*91/1408,rect.width*180/1088,rect.height*254/1408)
+          path=root/rel;path.parent.mkdir(parents=True,exist_ok=True)
+          page.get_pixmap(matrix=fitz.Matrix(4,4),clip=clip,alpha=False).save(str(path))
+          with Image.open(path) as im:
+              assert im.width>=200 and im.height>=250 and .7<im.width/im.height<.95, im.size
+          regpath=root/'college-baseball/data/player_portraits.json'
+          reg=json.loads(regpath.read_text())
+          entry={'url':url,'source':source+'#page=34','provider':'college','school':'Dallas Baptist','season':2022,'photo_year':2022}
+          assert pid not in reg or reg[pid]==entry, 'Existing portrait requires review'
+          reg[pid]=entry
+          regpath.write_text(json.dumps(reg,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
+          # Allow only this exact local archive-hosted media-guide crop and its exact official provenance.
+          js=root/'college-baseball/assets/archive.js'
+          code=js.read_text()
+          marker='return u.protocol==="https:"&&(officialSchool||'
+          replacement='return u.protocol==="https:"&&((record?.provider==="college"&&record?.school==="Dallas Baptist"&&u.href==='+json.dumps(url)+'&&s.href==='+json.dumps(source+'#page=34')+')||officialSchool||'
+          if replacement not in code:
+              assert code.count(marker)==1, 'Portrait allowlist changed'
+              js.write_text(code.replace(marker,replacement,1))
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(root)))
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for mode,w,h in [('desktop',1360,900),('mobile',390,844)]:
+                  tab=browser.new_page(viewport={'width':w,'height':h})
+                  tab.route(url,lambda route:route.fulfill(path=str(path),content_type='image/png'))
+                  tab.goto(f'http://127.0.0.1:{server.server_port}/college-baseball/player.html?id={pid}',wait_until='domcontentloaded',timeout=30000)
+                  frame=tab.locator('.cb-player-portrait')
+                  frame.wait_for(state='visible',timeout=15000)
+                  tab.wait_for_function("() => {const i=document.querySelector('.cb-player-portrait img');return i&&i.complete&&i.naturalWidth>0&&i.parentElement.classList.contains('has-portrait')}",timeout=15000)
+                  result=frame.locator('img').evaluate("i=>({url:i.currentSrc,fit:getComputedStyle(i).objectFit,position:getComputedStyle(i).objectPosition})")
+                  assert result=={'url':url,'fit':'cover','position':'50% 0%'},result
+                  print(mode,result,flush=True)
+                  tab.close()
+              browser.close()
+          server.shutdown()
+          reportpath=root/'college-baseball/data/dbu_portrait_audit.json'
+          a=json.loads(reportpath.read_text())
+          assert a['school']=='Dallas Baptist' and any(t['id']==pid for t in a['targets'])
+          a['missing']=[x for x in a['missing'] if x['id']!=pid]
+          a['render_failures']=[x for x in a['render_failures'] if x!=pid]
+          a['added']=[x for x in a['added'] if x['id']!=pid]+[{'id':pid,'name':'Mathieu Vallee',**entry}]
+          a['registered_portraits']=sum(t['id'] in reg for t in a['targets'])
+          a.setdefault('notes',[]).append('Mathieu Vallee recovered from verified 2022 DBU game notes, page 34; passed desktop and mobile rendering with local image served at registered URL.')
+          reportpath.write_text(json.dumps(a,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
+          print('Registered',a['registered_portraits'],'/',a['targeted'])
+          PY
+      - name: Publish verified recovery
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add college-baseball/assets/archive.js college-baseball/assets/portraits/dbu/mathieu-vallee-2022.png college-baseball/data/player_portraits.json college-baseball/data/dbu_portrait_audit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Recover Mathieu Vallee official 2022 DBU portrait"
+          git pull --rebase origin main
+          git push origin HEAD:main

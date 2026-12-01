@@ -151,7 +151,7 @@ jobs:
                                       if im.get('alt')!=expected['alt'] or im.get('src')!=expected['src']:continue
                                       original=expected['src']
                                       base=parse_qs(urlsplit(original).query).get('url',[''])[0]
-                                      if verified_url(base,HOST) and '/osubeavers.com/images/' in urlsplit(base).path:
+                                      if verified_url(base,HOST) and any(x in urlsplit(base).path for x in ('/osubeavers.com/images/','/oregonstate.sidearmsports.com/images/')):
                                           options.extend(['https://images.sidearmdev.com/crop?'+urlencode({'url':base,'width':603,'height':803,'type':'webp'}),original,base])
                               # Require exact official bio identity and unique surname on matched roster.
                               from urllib.parse import parse_qs,urlencode
@@ -176,7 +176,7 @@ jobs:
                                           q=parse_qs(urlsplit(u).query)
                                           if host(u)!='images.sidearmdev.com' or urlsplit(u).path!='/crop':continue
                                           base=q.get('url',[''])[0]
-                                          if not verified_url(base,HOST) or '/osubeavers.com/images/' not in urlsplit(base).path or re.search(r'placeholder|silhouette|logo|default|action|gallery',base,re.I):continue
+                                          if not verified_url(base,HOST) or not any(x in urlsplit(base).path for x in ('/osubeavers.com/images/','/oregonstate.sidearmsports.com/images/')) or re.search(r'placeholder|silhouette|logo|default|action|gallery',base,re.I):continue
                                           stem=unquote(urlsplit(base).path.rsplit('/',1)[-1]).rsplit('.',1)[0]
                                           altmatch=bool(re.fullmatch(re.escape(surname)+r'(?:20\d{2})?',norm(alt)))
                                           filematch=bool(re.fullmatch(re.escape(surname)+r'(?:bsb|baseball)?headshot(?:_[a-z0-9]+)?',stem,re.I))

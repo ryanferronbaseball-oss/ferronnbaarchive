@@ -41,6 +41,7 @@ jobs:
           REPORT='college-baseball/data/rutgers_portrait_audit.json'
           players=json.loads(subprocess.check_output(['node','scripts/export_baseball_portrait_preferences.cjs',SCHOOL],text=True))
           assert players,'No witnessed Rutgers players'
+          assert [p['name'] for p in players if p['id']=='cb-rutgers-joshua-kuroda-grauer']==['Josh Kuroda-Grauer'], 'Canonical Josh display name not verified'
           registry=load(REG,{})
           hosts=load('college-baseball/data/portrait_school_hosts.json')
           hosts[SCHOOL]=HOST
@@ -307,6 +308,7 @@ jobs:
           for key in ('added','upgraded'):
               report[key]=[x for x in report[key] if x['id'] not in failed]
           report['render_failures']=sorted(failed)
+          print('Canonical Josh Kuroda-Grauer rendering:', 'FAIL' if 'cb-rutgers-joshua-kuroda-grauer' in failed else 'PASS',flush=True)
           report['registered_portraits']=sum(t['id'] in registry for t in report['targets'])
           regpath.write_text(json.dumps(registry,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
           (root/'college-baseball/data/rutgers_portrait_audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2,sort_keys=True)+'\n')

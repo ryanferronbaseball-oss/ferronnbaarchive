@@ -14174,10 +14174,20 @@
     "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fscarletknights.com%2Fimages%2F2023%2F12%2F8%2F32_Sweeney__Jordan_Nx0nD.jpg&width=603&height=803&type=webp"
   },
   "cb-rutgers-joshua-kuroda-grauer": {
-    "mlb_player_id": "811965",
-    "provider": "mlb",
-    "source": "https://www.mlb.com/player/811965",
-    "url": "https://img.mlbstatic.com/mlb-photos/image/upload/w_213,q_85/v1/people/811965/headshot/67/current"
+    "fallbacks": [
+      {
+        "mlb_player_id": "811965",
+        "provider": "mlb",
+        "source": "https://www.mlb.com/player/811965",
+        "url": "https://img.mlbstatic.com/mlb-photos/image/upload/w_213,q_85/v1/people/811965/headshot/67/current"
+      }
+    ],
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "Rutgers",
+    "season": 2024,
+    "source": "https://scarletknights.com/sports/baseball/roster/2024",
+    "url": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/scarletknights.com/images/2023/12/8/44_Kuroda-Grauer__Josh_fXLwR.jpg"
   },
   "cb-rutgers-jt-thompson": {
     "photo_year": 2025,

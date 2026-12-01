@@ -181,9 +181,7 @@
     }
   ],
   "registered_portraits": 36,
-  "render_failures": [
-    "cb-rutgers-joshua-kuroda-grauer"
-  ],
+  "render_failures": [],
   "rosters": [
     {
       "host": "scarletknights.com",
@@ -970,5 +968,24 @@
       }
     }
   ],
-  "upgraded": []
+  "upgraded": [
+    {
+      "fallbacks": [
+        {
+          "mlb_player_id": "811965",
+          "provider": "mlb",
+          "source": "https://www.mlb.com/player/811965",
+          "url": "https://img.mlbstatic.com/mlb-photos/image/upload/w_213,q_85/v1/people/811965/headshot/67/current"
+        }
+      ],
+      "id": "cb-rutgers-joshua-kuroda-grauer",
+      "name": "Josh Kuroda-Grauer",
+      "photo_year": 2023,
+      "provider": "college",
+      "school": "Rutgers",
+      "season": 2024,
+      "source": "https://scarletknights.com/sports/baseball/roster/2024",
+      "url": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/scarletknights.com/images/2023/12/8/44_Kuroda-Grauer__Josh_fXLwR.jpg"
+    }
+  ]
 }

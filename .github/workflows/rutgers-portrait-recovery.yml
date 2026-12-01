@@ -209,6 +209,12 @@ jobs:
                           source=r.url
                       except Exception as e:
                           diagnostics[cid]['attempts'].append({'source':source,'error':str(e)});continue
+                  # Prefer the original CDN file for the exact verified Josh Kuroda-Grauer headshot.
+                  if cid=='cb-rutgers-joshua-kuroda-grauer':
+                      from urllib.parse import parse_qs
+                      original='https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/scarletknights.com/images/2023/12/8/44_Kuroda-Grauer__Josh_fXLwR.jpg'
+                      if any(u==original or parse_qs(urlsplit(u).query).get('url')==[original] for u in options):
+                          options=[original,*options]
                   for u in dict.fromkeys(options):
                       if not verified_url(u,h):continue
                       state,digest=probe(u)
@@ -272,7 +278,7 @@ jobs:
                           row['status']='pass'
                       except Exception as e:row['status']='fail';row['error']=str(e)
                       results.append(row)
-                      print(mode,t['name'],row['status'],row.get('natural'),flush=True)
+                      print(mode,t['name'],row['status'],row.get('natural'),row.get('error',''),flush=True)
                   page.close()
                   cols=7;sheet=Image.new('RGB',(cols*180,((len(report['targets'])+cols-1)//cols)*220),'#f5f5f5')
                   draw=ImageDraw.Draw(sheet)

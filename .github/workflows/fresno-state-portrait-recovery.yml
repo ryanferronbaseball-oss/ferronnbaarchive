@@ -43,8 +43,14 @@ jobs:
           correction_path='college-baseball/data/player_name_corrections.json'
           nc=load(correction_path)
           gid='cb-2022-02-26-fresno-state-san-diego-att0121'
+          raw=load('college-baseball/data/player_stats.json')
+          # Use the exact raw scorebook spelling, not the normalized profile display name.
+          assert isinstance(raw,list), 'Unexpected source rows format'
+          source_names={x['player'] for x in raw if x.get('game_id')==gid and x.get('team')==SCHOOL and x.get('player_id')=='cb-fresno-state-lauck-josh'}
+          assert len(source_names)==1 and norm(next(iter(source_names)))=='lauckjosh',source_names
+          raw_name=next(iter(source_names))
           if not any(x.get('game_id')==gid and x.get('team')==SCHOOL for x in nc.get('games',[])):
-              nc.setdefault('games',[]).append({'game_id':gid,'team':SCHOOL,'description':'Correct reversed Josh Lauck name; preserve all box-score statistics.','verified_on':'2026-12-01','evidence_urls':['https://gobulldogs.com/sports/baseball/roster/josh-lauck/11855','https://usdtoreros.com/sports/baseball/stats/2022/fresno-state/boxscore/12443'],'corrections':[{'source_player_id':'cb-fresno-state-lauck-josh','source_player_name':'Lauck. Josh','player':'Josh Lauck','canonical_player_id':'cb-fresno-state-josh-lauck'}]})
+              nc.setdefault('games',[]).append({'game_id':gid,'team':SCHOOL,'description':'Correct reversed Josh Lauck name; preserve all box-score statistics.','verified_on':'2026-12-01','evidence_urls':['https://gobulldogs.com/sports/baseball/roster/josh-lauck/11855','https://usdtoreros.com/sports/baseball/stats/2022/fresno-state/boxscore/12443'],'corrections':[{'source_player_id':'cb-fresno-state-lauck-josh','source_player_name':raw_name,'player':'Josh Lauck','canonical_player_id':'cb-fresno-state-josh-lauck'}]})
               save(correction_path,nc)
           players=json.loads(subprocess.check_output(['node','scripts/export_baseball_portrait_preferences.cjs',SCHOOL],text=True))
           assert players,'No witnessed Fresno State players'

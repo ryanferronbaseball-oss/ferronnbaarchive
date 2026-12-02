@@ -46,8 +46,9 @@ function basketball(rows){
  return [{title:'Single-game records',boards:games},{title:'Cumulative production',boards:averages},{title:'Cumulative shooting',boards:shooting}];
 }
 function pa(b){const official=n(b.plateAppearances);if(official!==null)return official;const parts=['atBats','baseOnBalls','hitByPitch','sacFlies','sacBunts'].map(k=>n(b[k]));return add(...parts,n(b.catcherInterference)??0)}
+function activeBatting(b){return !!b&&Object.keys(b).length>0&&(pa(b)>0||['atBats','baseOnBalls','hitByPitch','sacFlies','sacBunts','catcherInterference','strikeOuts'].some(k=>n(b[k])>0))}
 function baseball(rows){
- const batting=rows.filter(r=>r.batting&&Object.keys(r.batting).length&&(pa(r.batting)>0||n(r.batting.atBats)>0));
+ const batting=rows.filter(r=>activeBatting(r.batting));
  const pitching=rows.filter(r=>r.pitching&&Object.keys(r.pitching).length&&n(r.pitching.outs)!==null);
  const singleBat=batting.map(r=>({...base(r),b:r.batting}));
  const singlePitch=pitching.map(r=>({...base(r),p:r.pitching}));
@@ -66,5 +67,5 @@ function baseball(rows){
  const pBoards=[['Highest ERA','era',-1,'era'],['Lowest pitcher K%','kp',1,'pct'],['Highest pitcher BB%','bbp',-1,'pct']].map(([label,k,dir,f])=>board(label,'Cumulative · 15+ IP'+(k==='era'?'':' · complete BF'),dir,f,pitchers,r=>r[k],pDetail,r=>r.outs!==null&&r.outs>=45));
  return [{title:'Single-game records',boards:single},{title:'Cumulative batting',boards:bBoards},{title:'Cumulative pitching',boards:pBoards}];
 }
-return {basketball,baseball,impact,minutes,pa,fmt,fmtIP};
+return {basketball,baseball,impact,minutes,pa,activeBatting,fmt,fmtIP};
 });

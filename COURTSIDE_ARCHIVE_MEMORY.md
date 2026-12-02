@@ -118,3 +118,7 @@ The GitHub repository preserves code/data and version history; **ChatGPT saved m
 ### Maintenance convention
 
 After a meaningful new rule, approval batch, correction or workflow change: update this document **and** the canonical data/audit file as applicable. Record the date, exact file/commit, and whether the outcome was approved, committed or verified live. Keep the main guide readable; detailed per-player screening decisions belong in structured audit files.
+
+## Worst Performances — 2026-12-02
+
+Overall homepage links to `worst/index.html`. Sport tabs NBA, NCAAB, NCAAW, College Baseball and MLB each have 13 live-data leaderboards. Basketball single-game: missed FG, missed FG without a make, turnovers, lowest Hollinger Impact; cumulative 100+ MIN: lowest PPG/RPG/APG/SPG/BPG and most total turnovers; shooting 20+ attempts independently for FG/3P/FT. Baseball single-game: runs, walks, baserunners (H+BB+HBP) allowed and hitter K; cumulative 75+ PA: lowest BA/OBP/ISO/OPS/BB% and highest K%; cumulative 45 outs: highest ERA, lowest K%, highest BB%. Use verified identities and the canonical college baseball loader (including attendance, name, transfer and stat corrections). No missing stats imputed; exclude incomplete required fields. Pitcher rate denominator BF, and include zero-out appearances in single-game rankings. Ties share ranks; links to player and game pages; 5/10/25/all selector. More sports will be added on request.

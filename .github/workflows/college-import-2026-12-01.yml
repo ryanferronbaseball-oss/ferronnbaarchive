@@ -24,6 +24,20 @@ jobs:
           c=s['header']['competitions'][0]
           assert str(c['id'])=='401906854' and c['status']['type']['completed'] is True
           assert {x['homeAway']:int(x['score']) for x in c['competitors']}=={'away':75,'home':87}
+          found=[]
+          for b in s['boxscore']['players']:
+              for g in b['statistics']:
+                  for p in g['athletes']:
+                      if p['athlete']['displayName']=='Jasen Lopez':
+                          assert str(b['team']['id'])=='52'
+                          assert p.get('didNotPlay') is not True
+                          k=g['names'].index('MIN')
+                          assert p['stats'][k] in ('-','0','0:00') or (':' in p['stats'][k] and p['stats'][k].startswith('0:'))
+                          if p['stats'][k]=='-':
+                              p['stats'][k]='0'
+                          found.append(p['athlete']['id'])
+          assert len(found)==1, 'Lopez participation must be present in ESPN data'
+          json.dump(s,open('/tmp/espn.json','w'))
           PY
           node college/scripts/import_confirmed_game.mjs --summary=/tmp/espn.json --id=101 --date=2026-12-01 --away='Florida State' --home=Tennessee --arena='Food City Center' --venue-source=https://utsports.com/news/2026/12/1/mens-basketball-11-12-vols-handle-florida-state-87-75-in-sec-acc-challenge --attendance-confirmed
       - name: Verify explicitly designated starters and add recap and AP rank
@@ -37,6 +51,22 @@ jobs:
           s=json.load(open('/tmp/espn.json'))
           rows=json.loads((d/'player_boxscores_espn.json').read_text())
           new=[p for p in rows if str(p['game_id'])=='101']
+          assert len(new)==20 and len({p['player_id'] for p in new})==20
+          expected={
+            'Sebastian Rancik':(14,6,0,0,0), 'Marcis Ponder':(3,8,0,0,1), 'Kam Taylor':(11,3,5,3,0),
+            'Brandon Bass Jr.':(10,2,2,1,0), 'Anthony Robinson II':(20,4,4,2,0), 'Alex Steen':(4,3,1,2,0),
+            'Cooper Schwieger':(2,0,0,1,1), 'Elisee Assui':(8,3,0,1,0), 'Martay Barnes':(3,0,0,1,0), 'Jasen Lopez':(0,0,0,0,0),
+            'DeWayne Brown II':(15,11,2,1,1), 'Miles Rubin':(2,1,0,0,4), 'Jalen Haralson':(15,7,4,0,0),
+            'Juke Harris':(16,5,1,0,0), 'Terrence Hill Jr.':(9,1,7,1,0), 'Braedan Lue':(2,4,0,1,0),
+            'Jalen Washington':(11,8,1,2,0), 'Troy Henderson':(0,0,0,0,0), 'Dai Dai Ames':(10,2,1,0,0), 'Tyler Lundblade':(7,2,0,0,0)}
+          import unicodedata
+          def norm(v): return unicodedata.normalize('NFKD',v).encode('ascii','ignore').decode().lower()
+          expected={norm(k):v for k,v in expected.items()}
+          assert {norm(p['player']):tuple(p[k] for k in ('pts','reb','ast','stl','blk')) for p in new}==expected, 'Screenshot counting-stat reconciliation failed'
+          lopez=next(p for p in new if p['player']=='Jasen Lopez')
+          lopez['participation_confirmed']=True
+          lopez['minutes_note']='Played under one minute; ESPN displayed dash; exact seconds unavailable unless source gives them. Attendance confirmed by eyewitness.'
+          (d/'player_boxscores_espn.json').write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':'))+'\n')
           source='https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401906854'
           audit=json.loads((d/'starter_audit.json').read_text())
           assert len(s['boxscore']['players'])==2
@@ -51,6 +81,10 @@ jobs:
               key='101|'+tid
               assert key not in audit['lineups']
               audit['lineups'][key]={'game_id':'101','event_id':'401906854','date':'2026-12-01','team':team[0]['team'],'opponent':team[0]['opponent'],'team_id':tid,'status':'verified','previous_first_five':[p['player'] for p in prior],'source':source,'starter_ids':ids,'starter_names':[next(p['player'] for p in team if p['player_id']==i) for i in ids],'source_starters':selected,'changed':set(ids)!=set(p['player_id'] for p in prior),'removed':[p['player'] for p in prior if p['player_id'] not in ids],'added':[p['player'] for p in team if p['player_id'] in ids and p not in prior],'evidence':'ESPN explicit starter flag or explicitly labeled starting group'}
+          expected_starters={'Florida State':{'Sebastian Rancik','Marcis Ponder','Kam Taylor','Brandon Bass Jr.','Anthony Robinson II'},'Tennessee':{'DeWayne Brown II','Miles Rubin','Jalen Haralson','Juke Harris','Terrence Hill Jr.'}}
+          for k,v in audit['lineups'].items():
+              if v['game_id']=='101':
+                  assert set(v['starter_names'])==expected_starters[v['team']], 'Screenshot starter mismatch'
           lines=list(audit['lineups'].values())
           audit['summary']={'games':len(set(x['game_id'] for x in lines)),'team_lineups':len(lines),'verified':sum(x['status']=='verified' for x in lines),'corrected':sum(bool(x.get('changed')) for x in lines if x['status']=='verified'),'unresolved':sum(x['status']!='verified' for x in lines),'unresolved_games':len(set(x['game_id'] for x in lines if x['status']!='verified'))}
           (d/'starter_audit.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n')
@@ -64,7 +98,7 @@ jobs:
           h=[p for p in new if p['player']=='Juke Harris' and p['team']=='Tennessee']
           assert len(h)==1 and h[0]['pts']==16
           link='[['+h[0]['player_id']+'|Juke Harris]]'
-          recaps['101']=['No. 11 Tennessee defeated Florida State 87–75 at Food City Center in the SEC/ACC Challenge, ending the Seminoles’ five-game winning streak. The Volunteers took a 49–39 lead into halftime and maintained their advantage after the break.',link+' led Tennessee with 16 points. Five Volunteers reached double figures as Tennessee improved to 8–1 and Florida State fell to 7–2. Sources: <a href="https://utsports.com/news/2026/12/1/mens-basketball-11-12-vols-handle-florida-state-87-75-in-sec-acc-challenge">Tennessee Athletics</a>; <a href="'+source+'">ESPN box score</a>.']
+          recaps['101']=['No. 11 Tennessee defeated Florida State 87–75 at Food City Center in the SEC/ACC Challenge, ending the Seminoles’ five-game winning streak. The Volunteers took a 49–39 lead into halftime and maintained their advantage after the break.',link+' led Tennessee with 16 points. Five Volunteers reached double figures as Tennessee improved to 8–1 and Florida State fell to 7–2. DeWayne Brown II recorded 15 points and 11 rebounds, and Anthony Robinson II led Florida State with 20 points.','Two-sport athlete [['+lopez['player_id']+'|Jasen Lopez]] entered for under one minute, as confirmed by the attending archive owner. Exact seconds are unavailable. Sources: '+source+'']
           (d/'game_recaps.json').write_text(json.dumps(recaps,ensure_ascii=False,indent=2)+'\n')
           print('Verified player rows:',len(new))
           print('Lopez participation:',[p for p in new if 'Lopez' in p['player']])

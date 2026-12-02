@@ -41,7 +41,7 @@ function basketball(rows){
  board('Lowest Impact Score','Single game · Hollinger Game Score',1,'dec',one,r=>impact(r.p),r=>line(r)+' · '+(n(r.p.tov)??'—')+' TO')
  ];
  const averages=[['Lowest PPG','pts'],['Lowest RPG','reb'],['Lowest APG','ast'],['Lowest SPG','stl'],['Lowest BPG','blk']].map(([label,k])=>board(label,'Cumulative · 100+ MIN',1,'dec',agg,r=>div(r.tot(k),r.games),r=>r.games+' GP · '+Math.round(r.min)+' MIN · '+r.tot(k)+' total',r=>r.min!==null&&r.min>=100));
- averages.push(board('Most total turnovers','Cumulative · 100+ MIN',-1,'int',agg,r=>r.tot('tov'),r=>r.games+' GP · '+Math.round(r.min)+' MIN · '+(div(r.tot('tov'),r.games)??0).toFixed(1)+' TPG',r=>r.min!==null&&r.min>=100));
+ averages.push(board('Highest TPG','Cumulative · 100+ MIN',-1,'dec',agg,r=>div(r.tot('tov'),r.games),r=>r.games+' GP · '+Math.round(r.min)+' MIN · '+(r.tot('tov')??'—')+' total TO',r=>r.min!==null&&r.min>=100));
  const shooting=[['Lowest FG%','fgm','fga'],['Lowest 3P%','fg3m','fg3a'],['Lowest FT%','ftm','fta']].map(([label,m,a])=>board(label,'Cumulative · 20+ attempts in this category',1,'pct',agg,r=>div(r.tot(m),r.tot(a)),r=>pair(r.tot(m),r.tot(a))+' · '+r.games+' GP',r=>r.tot(a)!==null&&r.tot(a)>=20));
  return [{title:'Single-game records',boards:games},{title:'Cumulative production',boards:averages},{title:'Cumulative shooting',boards:shooting}];
 }

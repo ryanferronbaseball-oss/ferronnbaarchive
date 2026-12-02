@@ -21,11 +21,14 @@ const pair=(a,b)=>a===null||b===null?'—':a+'–'+b;
 const fmt=(v,type)=>type==='pct'?(v*100).toFixed(1)+'%':type==='rate'?v.toFixed(3).replace(/^0(?=\.)/,''):type==='dec'?v.toFixed(1):type==='era'?v.toFixed(2):String(v);
 const group=(rows,key)=>{const map=new Map();for(const r of rows){const k=key(r);if(!map.has(k))map.set(k,[]);map.get(k).push(r)}return [...map.values()]};
 const uniq=a=>[...new Set(a.filter(Boolean))];
-function board(label,qualification,dir,format,rows,value,detail,filter=()=>true){
+// Unknown secondary statistics sort after known values in either direction.
+const compareStat=(a,b,dir)=>a===b?0:a===null?1:b===null?-1:dir*(a-b);
+function board(label,qualification,dir,format,rows,value,detail,filter=()=>true,tiebreakers=[]){
  const data=rows.filter(filter).map(r=>({...r,value:value(r),detail:detail(r)})).filter(r=>r.value!==null&&Number.isFinite(r.value));
- data.sort((a,b)=>dir*(a.value-b.value)||a.name.localeCompare(b.name)||String(a.date??'').localeCompare(String(b.date??''))||String(a.playerId).localeCompare(String(b.playerId)));
+ const compareRank=(a,b)=>dir*(a.value-b.value)||tiebreakers.reduce((cmp,[get,order])=>cmp||compareStat(get(a),get(b),order),0);
+ data.sort((a,b)=>compareRank(a,b)||a.name.localeCompare(b.name)||String(a.date??'').localeCompare(String(b.date??''))||String(a.playerId).localeCompare(String(b.playerId)));
  let prev=null,rank=0;
- data.forEach((r,i)=>{if(i===0||r.value!==prev)rank=i+1;r.rank=rank;prev=r.value});
+ data.forEach((r,i)=>{if(i===0||compareRank(prev,r)!==0)rank=i+1;r.rank=rank;prev=r});
  return {label,qualification,format,entries:data};
 }
 const base=(r)=>({name:r.name,playerId:r.playerId,team:r.team,teamId:r.teamId,date:r.date,gameId:r.gameId,gameLabel:r.gameLabel});
@@ -35,9 +38,9 @@ function basketball(rows){
  const agg=aggregate(rows).map(r=>({...r,min:sum(r.rows,x=>minutes(x.stats.minutes)),tot:k=>sum(r.rows,x=>n(x.stats[k]))}));
  const line=r=>pair(n(r.p.fgm),n(r.p.fga))+' FG · '+(n(r.p.pts)??'—')+' PTS · '+(r.min===null?'—':Math.round(r.min))+' MIN';
  const games=[
- board('Most missed field goals','Single game',-1,'int',one,r=>sub(n(r.p.fga),n(r.p.fgm)),line,r=>n(r.p.fga)>0),
- board('Most misses without a make','Single game · 0 FGM',-1,'int',one,r=>n(r.p.fga),line,r=>n(r.p.fgm)===0&&n(r.p.fga)>0),
- board('Most turnovers','Single game',-1,'int',one,r=>n(r.p.tov),r=>line(r)+' · '+(n(r.p.ast)??'—')+' AST',r=>n(r.p.tov)>0),
+ board('Most missed field goals','Single game · Ties: fewer FGM, more MIN',-1,'int',one,r=>sub(n(r.p.fga),n(r.p.fgm)),line,r=>n(r.p.fga)>0,[[r=>n(r.p.fgm),1],[r=>r.min,-1]]),
+ board('Most misses without a make','Single game · 0 FGM · Ties: more MIN',-1,'int',one,r=>n(r.p.fga),line,r=>n(r.p.fgm)===0&&n(r.p.fga)>0,[[r=>r.min,-1]]),
+ board('Most turnovers','Single game · Ties: fewer MIN, fewer PTS',-1,'int',one,r=>n(r.p.tov),r=>line(r)+' · '+(n(r.p.ast)??'—')+' AST',r=>n(r.p.tov)>0,[[r=>r.min,1],[r=>n(r.p.pts),1]]),
  board('Lowest Impact Score','Single game · Hollinger Game Score',1,'dec',one,r=>impact(r.p),r=>line(r)+' · '+(n(r.p.tov)??'—')+' TO')
  ];
  const averages=[['Lowest PPG','pts'],['Lowest RPG','reb'],['Lowest APG','ast'],['Lowest SPG','stl'],['Lowest BPG','blk']].map(([label,k])=>board(label,'Cumulative · 100+ MIN',1,'dec',agg,r=>div(r.tot(k),r.games),r=>r.games+' GP · '+Math.round(r.min)+' MIN · '+r.tot(k)+' total',r=>r.min!==null&&r.min>=100));

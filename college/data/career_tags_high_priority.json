@@ -1,9 +1,9 @@
 {
   "_meta": {
     "description": "Positively verified high-priority college basketball achievements for witnessed players. Missing tags are unreviewed, not evidence an honor was not earned. NBA Draft status comes from nba_crosswalk.json.",
-    "last_reviewed": "2026-11-20",
+    "last_reviewed": "2026-12-02",
     "season_rule": "Honors follow the player's college career, not necessarily the date of the game attended. National championship honors require verified membership on the title-winning roster.",
-    "last_review_note": "Reviewed Townsend, Earlington and McKinney; added qualifying WCC honors."
+    "last_review_note": "Florida State game 101: added Taylor's Big South All-Freshman, Schwieger's MVC honors, and Steen's four Sunshine State Division II awards with explicit division labels. All-defensive teams are not a current rendered award category."
   },
   "players": {
     "espn:4869764": {
@@ -3655,6 +3655,14 @@
           "team": 1,
           "source": "https://bigsouthsports.com/news/2026/3/3/big-south-announces-2025-26-mens-basketball-annual-award-winners.aspx"
         }
+      ],
+      "all_freshman": [
+        {
+          "season": "2024-25",
+          "conference": "Big South",
+          "school": "UNC Asheville",
+          "source": "https://bigsouthsports.com/news/2025/3/4/big-south-announces-2024-25-mens-basketball-annual-award-winners.aspx"
+        }
       ]
     },
     "espn:4848630": {
@@ -4226,6 +4234,68 @@
           "team": 2,
           "school": "San Diego State",
           "source": "https://goaztecs.com/sports/mens-basketball/roster/player/reese-waters"
+        }
+      ]
+    },
+    "espn:5176402": {
+      "name": "Cooper Schwieger",
+      "all_conference": [
+        {
+          "season": "2024-25",
+          "conference": "MVC",
+          "team": 2,
+          "school": "Valparaiso",
+          "source": "https://valpoathletics.com/news/2025/3/5/mens-basketball-wright-named-mvc-freshman-of-the-year-schwieger-tabbed-to-all-mvc-second-team.aspx"
+        }
+      ],
+      "conference_foy": [
+        {
+          "season": "2023-24",
+          "conference": "MVC",
+          "award": "Freshman of the Year",
+          "school": "Valparaiso",
+          "source": "https://valpoathletics.com/news/2024/3/6/IMPORTED_STORY_22711.aspx"
+        }
+      ],
+      "all_freshman": [
+        {
+          "season": "2023-24",
+          "conference": "MVC",
+          "school": "Valparaiso",
+          "source": "https://valpoathletics.com/news/2024/3/6/IMPORTED_STORY_22711.aspx"
+        }
+      ]
+    },
+    "espn:5316049": {
+      "name": "Alex Steen",
+      "conference_dpoy": [
+        {
+          "season": "2023-24",
+          "conference": "Sunshine State (DII)",
+          "school": "Florida Southern",
+          "source": "https://sunshinestateconference.com/news/2024/3/6/2023-24-ssc-mens-basketball-all-conference-teams.aspx"
+        },
+        {
+          "season": "2024-25",
+          "conference": "Sunshine State (DII)",
+          "school": "Florida Southern",
+          "source": "https://sunshinestateconference.com/news/2025/3/4/2024-25-ssc-mens-basketball-all-conference-teams.aspx"
+        }
+      ],
+      "all_conference": [
+        {
+          "season": "2023-24",
+          "conference": "Sunshine State (DII)",
+          "team": 2,
+          "school": "Florida Southern",
+          "source": "https://sunshinestateconference.com/news/2024/3/6/2023-24-ssc-mens-basketball-all-conference-teams.aspx"
+        },
+        {
+          "season": "2024-25",
+          "conference": "Sunshine State (DII)",
+          "team": 1,
+          "school": "Florida Southern",
+          "source": "https://sunshinestateconference.com/news/2025/3/4/2024-25-ssc-mens-basketball-all-conference-teams.aspx"
         }
       ]
     }

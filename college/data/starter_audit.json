@@ -1,8 +1,8 @@
 {
   "summary": {
-    "games": 100,
-    "team_lineups": 200,
-    "verified": 200,
+    "games": 101,
+    "team_lineups": 202,
+    "verified": 202,
     "corrected": 180,
     "unresolved": 0,
     "unresolved_games": 0
@@ -9290,6 +9290,90 @@
         "espn:5174982": "Berke Buyuktuncel",
         "espn:5313054": "Ace Glass",
         "espn:5187600": "Tyler Tanner"
+      },
+      "changed": false,
+      "removed": [],
+      "added": [],
+      "evidence": "ESPN explicit starter flag or explicitly labeled starting group"
+    },
+    "101|52": {
+      "game_id": "101",
+      "event_id": "401906854",
+      "date": "2026-12-01",
+      "team": "Florida State",
+      "opponent": "Tennessee",
+      "team_id": "52",
+      "status": "verified",
+      "previous_first_five": [
+        "Sebastian Rancik",
+        "Marcis Ponder",
+        "Kam Taylor",
+        "Brandon Bass Jr.",
+        "Anthony Robinson II"
+      ],
+      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401906854",
+      "starter_ids": [
+        "espn:5144392",
+        "espn:5144573",
+        "espn:5241756",
+        "espn:5144492",
+        "espn:5054085"
+      ],
+      "starter_names": [
+        "Sebastian Rancik",
+        "Marcis Ponder",
+        "Kam Taylor",
+        "Brandon Bass Jr.",
+        "Anthony Robinson II"
+      ],
+      "source_starters": {
+        "espn:5144392": "Sebastian Rancik",
+        "espn:5144573": "Marcis Ponder",
+        "espn:5241756": "Kam Taylor",
+        "espn:5144492": "Brandon Bass Jr.",
+        "espn:5054085": "Anthony Robinson II"
+      },
+      "changed": false,
+      "removed": [],
+      "added": [],
+      "evidence": "ESPN explicit starter flag or explicitly labeled starting group"
+    },
+    "101|2633": {
+      "game_id": "101",
+      "event_id": "401906854",
+      "date": "2026-12-01",
+      "team": "Tennessee",
+      "opponent": "Florida State",
+      "team_id": "2633",
+      "status": "verified",
+      "previous_first_five": [
+        "DeWayne Brown II",
+        "Miles Rubin",
+        "Jalen Haralson",
+        "Juke Harris",
+        "Terrence Hill Jr."
+      ],
+      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401906854",
+      "starter_ids": [
+        "espn:5142710",
+        "espn:5174609",
+        "espn:5312258",
+        "espn:5142609",
+        "espn:5060712"
+      ],
+      "starter_names": [
+        "DeWayne Brown II",
+        "Miles Rubin",
+        "Jalen Haralson",
+        "Juke Harris",
+        "Terrence Hill Jr."
+      ],
+      "source_starters": {
+        "espn:5142710": "DeWayne Brown II",
+        "espn:5174609": "Miles Rubin",
+        "espn:5312258": "Jalen Haralson",
+        "espn:5142609": "Juke Harris",
+        "espn:5060712": "Terrence Hill Jr."
       },
       "changed": false,
       "removed": [],

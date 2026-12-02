@@ -50,7 +50,8 @@ function nav(active){
  +'<div id="cb-quick-results" class="cb-quick-results" role="region" aria-label="College baseball search matches" hidden></div>'
  +'</div><button type="submit">Search</button></form>';
 }
-async function json(name,fallback){const r=await fetch("./data/"+name,{cache:"no-store"});if(!r.ok)throw Error("Missing "+name+" ("+r.status+")");return r.json()}
+const archiveDataPath=document.currentScript?.dataset.archiveData||"./data/";
+async function json(name,fallback){const r=await fetch(archiveDataPath+name,{cache:"no-store"});if(!r.ok)throw Error("Missing "+name+" ("+r.status+")");return r.json()}
 function applyAttendanceGameCorrections(sourceGames,sourceRows,manifest){
  if(!manifest||!Array.isArray(manifest.games))throw Error("Missing verified attendance game corrections");
  const games=sourceGames.slice(),removed=new Set(),added=[],gameRedirects=new Map();

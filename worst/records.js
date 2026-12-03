@@ -78,20 +78,39 @@ function baseball(rows){
  const batting=rows.filter(r=>activeBatting(r.batting));
  const pitching=rows.filter(r=>r.pitching&&Object.keys(r.pitching).length&&n(r.pitching.outs)!==null);
  const singleBat=batting.map(r=>({...base(r),b:r.batting}));
- const singlePitch=pitching.map(r=>({...base(r),p:r.pitching}));
+ const singlePitch=pitching.map(r=>({...base(r),p:r.pitching,starter:r.starter===true}));
+ const singleField=rows.filter(r=>r.fielding&&Object.keys(r.fielding).length).map(r=>({...base(r),f:r.fielding,position:r.position}));
+ const stealsAllowed=rows.map(r=>({...base(r),sb:r.position==='C'?n(r.fielding?.stolenBases):n(r.pitching?.stolenBases),role:r.position==='C'?'Catcher':'Pitcher'}));
+ const pitchingGameScore=p=>{const o=n(p.outs),h=n(p.hits),er=n(p.earnedRuns),runs=n(p.runs),bb=n(p.baseOnBalls),k=n(p.strikeOuts);return [o,h,er,runs,bb,k].some(v=>v===null)||runs<er?null:50+o+2*Math.max(0,Math.floor(o/3)-4)+k-2*h-4*er-2*(runs-er)-bb};
  const pl=r=>fmtIP(n(r.p.outs))+' IP · '+(n(r.p.hits)??'—')+' H · '+(n(r.p.baseOnBalls)??'—')+' BB · '+(n(r.p.hitBatsmen)??'—')+' HBP · '+(n(r.p.runs)??'—')+' R';
  const bl=r=>(n(r.b.atBats)??'—')+' AB · '+(n(r.b.hits)??'—')+' H · '+(pa(r.b)??'—')+' PA';
  const single=[
  board('Most runs allowed','Single game · all runs, not just earned',-1,'int',singlePitch,r=>n(r.p.runs),pl),
  board('Most walks allowed','Single game',-1,'int',singlePitch,r=>n(r.p.baseOnBalls),pl),
  board('Most baserunners allowed','Single game · H + BB + HBP',-1,'int',singlePitch,r=>add(n(r.p.hits),n(r.p.baseOnBalls),n(r.p.hitBatsmen)),pl),
- board('Most hitter strikeouts','Single game',-1,'int',singleBat,r=>n(r.b.strikeOuts),bl)];
- const hitters=aggregate(batting).map(r=>{const t=k=>sum(r.rows,x=>n(x.batting[k]));const PA=sum(r.rows,x=>pa(x.batting)),ab=t('atBats'),h=t('hits'),bb=t('baseOnBalls'),hbp=t('hitByPitch'),sf=t('sacFlies'),dbl=t('doubles'),tr=t('triples'),hr=t('homeRuns');const avg=div(h,ab),obp=div(add(h,bb,hbp),add(ab,bb,hbp,sf)),iso=div(add(dbl,mul(tr,2),mul(hr,3)),ab);return {...r,PA,ab,h,bb,k:t('strikeOuts'),avg,obp,iso,ops:add(obp,avg,iso),bbp:div(bb,PA),kp:div(t('strikeOuts'),PA)}});
+ board('Most hitter strikeouts','Single game',-1,'int',singleBat,r=>n(r.b.strikeOuts),bl),
+ board('Most at-bats without a hit','Single game · 0 H',-1,'int',singleBat,r=>n(r.b.atBats),bl,r=>n(r.b.hits)===0&&n(r.b.atBats)>0),
+ board('Most PA without reaching base (OBP)','Single game · no H, BB or HBP · complete PA',-1,'int',singleBat,r=>pa(r.b),r=>bl(r)+' · 0 BB · 0 HBP',r=>pa(r.b)>0&&['hits','baseOnBalls','hitByPitch'].every(k=>n(r.b[k])===0)),
+ board('Most errors committed','Single game · verified fielding only',-1,'int',singleField,r=>n(r.f.errors),r=>r.position||'Fielding',r=>n(r.f.errors)>0),
+ board('Most home runs allowed','Single game · verified pitcher HR',-1,'int',singlePitch,r=>n(r.p.homeRuns),pl,r=>n(r.p.homeRuns)>0),
+ board('Most hits allowed','Single game',-1,'int',singlePitch,r=>n(r.p.hits),pl,r=>n(r.p.hits)>0),
+ board('Most hit batters','Single game',-1,'int',singlePitch,r=>n(r.p.hitBatsmen),pl,r=>n(r.p.hitBatsmen)>0),
+ board('Most runs allowed without recording an out','Single game · 0.0 IP',-1,'int',singlePitch,r=>n(r.p.runs),pl,r=>n(r.p.outs)===0&&n(r.p.runs)>0),
+ board('Lowest pitching Game Score','Single game · verified starters · original Bill James formula',1,'int',singlePitch,r=>pitchingGameScore(r.p),r=>pl(r)+' · '+(n(r.p.earnedRuns)??'—')+' ER · '+(n(r.p.strikeOuts)??'—')+' K',r=>r.starter),
+ board('Most stolen bases allowed','Single game · verified pitcher/catcher attribution',-1,'int',stealsAllowed,r=>r.sb,r=>r.role+' · '+r.sb+' SB allowed',r=>r.sb>0)];
+ const hitters=aggregate(batting).map(r=>{const t=k=>sum(r.rows,x=>n(x.batting[k]));const PA=sum(r.rows,x=>pa(x.batting)),ab=t('atBats'),h=t('hits'),bb=t('baseOnBalls'),hbp=t('hitByPitch'),sf=t('sacFlies'),dbl=t('doubles'),tr=t('triples'),hr=t('homeRuns');const avg=div(h,ab),obp=div(add(h,bb,hbp),add(ab,bb,hbp,sf)),iso=div(add(dbl,mul(tr,2),mul(hr,3)),ab);return {...r,PA,ab,h,bb,k:t('strikeOuts'),hr,xbh:add(dbl,tr,hr),rbi:t('rbi'),sb:t('stolenBases'),cs:t('caughtStealing'),avg,obp,iso,slg:add(avg,iso),ops:add(obp,avg,iso),bbp:div(bb,PA),kp:div(t('strikeOuts'),PA),bbk:div(bb,t('strikeOuts'))}});
  const bDetail=r=>r.PA+' PA · '+r.games+' G · '+(r.h??'—')+'/'+(r.ab??'—')+' H/AB · '+(r.bb??'—')+' BB · '+(r.k??'—')+' K';
  const bBoards=[['Lowest BA','avg',1,'rate'],['Lowest OBP','obp',1,'rate'],['Lowest ISO','iso',1,'rate'],['Lowest OPS','ops',1,'rate'],['Lowest BB%','bbp',1,'pct'],['Highest K%','kp',-1,'pct']].map(([label,k,dir,f])=>board(label,'Cumulative · 50+ PA',dir,f,hitters,r=>r[k],bDetail,r=>r.PA!==null&&r.PA>=50));
- const pitchers=aggregate(pitching).map(r=>{const t=k=>sum(r.rows,x=>n(x.pitching[k]));const outs=t('outs'),bf=t('battersFaced'),er=t('earnedRuns'),k=t('strikeOuts'),bb=t('baseOnBalls');return {...r,outs,bf,er,k,bb,era:div(mul(er,27),outs),kp:div(k,bf),bbp:div(bb,bf)}});
+ bBoards.push(
+ board('Lowest SLG','Cumulative · 50+ PA',1,'rate',hitters,r=>r.slg,bDetail,r=>r.PA!==null&&r.PA>=50),
+ board('Lowest BB/K ratio','Cumulative · 50+ PA · 1+ K',1,'ratio',hitters,r=>r.bbk,bDetail,r=>r.PA!==null&&r.PA>=50&&r.k>0),
+ ...[['Most PA without a home run','hr','HR'],['Most PA without an extra-base hit','xbh','XBH'],['Most PA without a walk','bb','BB'],['Most PA without an RBI','rbi','RBI']].map(([label,k,short])=>board(label,'Cumulative · 0 '+short,-1,'int',hitters,r=>r.PA,r=>r.PA+' PA · '+r.games+' G · 0 '+short,r=>r.PA>0&&r[k]===0)),
+ board('Lowest stolen-base success rate','Cumulative · 5+ SB attempts',1,'pct',hitters,r=>div(r.sb,add(r.sb,r.cs)),r=>r.sb+' SB · '+r.cs+' CS · '+r.games+' G',r=>add(r.sb,r.cs)>=5)
+ );
+ const pitchers=aggregate(pitching).map(r=>{const t=k=>sum(r.rows,x=>n(x.pitching[k]));const outs=t('outs'),bf=t('battersFaced'),er=t('earnedRuns'),k=t('strikeOuts'),bb=t('baseOnBalls');const h=t('hits'),hr=t('homeRuns'),hbp=t('hitBatsmen'),oppAB=sum(r.rows,x=>n(x.pitching.opponentAtBats)??n(x.pitching.atBatsAgainst)??n(x.pitching.atBats));return {...r,outs,bf,er,k,bb,h,hr,hbp,oppAB,era:div(mul(er,27),outs),kp:div(k,bf),bbp:div(bb,bf),whip:div(mul(add(h,bb),3),outs),kbbp:div(sub(k,bb),bf),h9:div(mul(h,27),outs),hr9:div(mul(hr,27),outs),hbpp:div(hbp,bf),kbb:div(k,bb),oppAvg:div(h,oppAB)}});
  const pDetail=r=>fmtIP(r.outs)+' IP · '+r.games+' G · '+(r.bf??'—')+' BF · '+(r.k??'—')+' K · '+(r.bb??'—')+' BB';
  const pBoards=[['Highest ERA','era',-1,'era'],['Lowest pitcher K%','kp',1,'pct'],['Highest pitcher BB%','bbp',-1,'pct']].map(([label,k,dir,f])=>board(label,'Cumulative · 15+ IP'+(k==='era'?'':' · complete BF'),dir,f,pitchers,r=>r[k],pDetail,r=>r.outs!==null&&r.outs>=45));
+ pBoards.push(...[['Highest WHIP','whip',-1,'ratio'],['Lowest K–BB%','kbbp',1,'pct'],['Highest H/9','h9',-1,'ratio'],['Highest HR/9','hr9',-1,'ratio'],['Highest HBP%','hbpp',-1,'pct'],['Lowest K/BB ratio','kbb',1,'ratio'],['Highest opponent batting average','oppAvg',-1,'rate']].map(([label,k,dir,f])=>board(label,'Cumulative · 15+ IP'+(k==='kbb'?' · 1+ BB':k==='oppAvg'?' · complete opponent AB':['kbbp','hbpp'].includes(k)?' · complete BF':''),dir,f,pitchers,r=>r[k],r=>pDetail(r)+' · '+(r.h??'—')+' H'+(k==='hr9'?' · '+(r.hr??'—')+' HR':k==='hbpp'?' · '+(r.hbp??'—')+' HBP':k==='oppAvg'?' · '+(r.oppAB??'—')+' opponent AB':''),r=>r.outs!==null&&r.outs>=45&&(k!=='kbb'||r.bb>0))));
  return [{title:'Single-game records',boards:single},{title:'Cumulative batting',boards:bBoards},{title:'Cumulative pitching',boards:pBoards}];
 }
 return {basketball,baseball,impact,minutes,pa,activeBatting,fmt,fmtIP};

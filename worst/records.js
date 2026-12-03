@@ -255,18 +255,22 @@ function soccer(matches){
     const keeperGA=n(keeper?.goals_allowed),saves=n(keeper?.saves);
     // Own goals are not shots on target. Only subtract when the responsible keeper is unambiguous.
     const shotGA=keeperGA===null?null:oppOwn===0?keeperGA:keepers.length===1&&keeperGA>=oppOwn?keeperGA-oppOwn:null;
-    rows.push({...baseRow,name,playerId:id,goals:n(extra.goals)??(goalsKnown?goals:goals>0?goals:null),shots:n(extra.shots),sot:n(extra.shots_on_target),offTarget:n(extra.shots_off_target),fouls:n(extra.fouls_committed),minutes:n(extra.minutes)??n(keeper?.minutes),forward:['F','FW','ST','CF','FORWARD'].includes(String(extra.position||'').toUpperCase()),keeper:!!keeper,keeperGA,saves,shotGA,missed:n(extra.penalties_missed)??(missed>0?missed:null),yellow,red,og,redMinute:reds.length?Math.min(...reds):null});
+    rows.push({...baseRow,name,playerId:id,goals:n(extra.goals)??(goalsKnown?goals:goals>0?goals:null),shots:n(extra.shots),sot:n(extra.shots_on_target),offTarget:n(extra.shots_off_target),fouls:n(extra.fouls_committed),passes:n(extra.passes_attempted),completed:n(extra.passes_completed),tackleAttempts:n(extra.tackles_attempted),tacklesWon:n(extra.tackles_won),offsides:n(extra.offsides),minutes:n(extra.minutes)??n(keeper?.minutes),forward:['F','FW','FWD','ST','CF','FORWARD'].includes(String(extra.position||'').toUpperCase()),keeper:!!keeper,keeperGA,saves,shotGA,missed:n(extra.penalties_missed)??(missed>0?missed:null),yellow:n(extra.yellow_cards)??yellow,red:n(extra.red_cards)??red,og,redMinute:reds.length?Math.min(...reds):null});
    }
   }
  }
  const keepers=rows.filter(r=>r.keeper),sumRows=(rs,keys)=>aggregate(rs).map(r=>({...r,...Object.fromEntries(keys.map(k=>[k,sum(r.rows,x=>x[k])]))}));
- const players=sumRows(rows,['goals','shots','sot','offTarget','fouls','minutes','yellow','red','og']).map(r=>({...r,forward:r.rows.every(x=>x.forward)}));
+ const players=sumRows(rows,['goals','shots','sot','offTarget','fouls','minutes','yellow','red','og','passes','completed','tackleAttempts','tacklesWon','offsides']).map(r=>({...r,forward:r.rows.every(x=>x.forward)}));
  const ka=sumRows(keepers,['keeperGA','saves','shotGA','minutes']);
  const faced=r=>add(r.saves,r.shotGA),savePct=r=>div(r.saves,faced(r)),d=x=>x??'—',gp=r=>r.games===undefined?'':r.games+' MP · ';
  const pl=r=>gp(r)+d(r.goals)+' G · '+d(r.shots)+' SH · '+d(r.sot)+' SOT';
  const kl=r=>gp(r)+d(r.keeperGA)+' GA · '+d(r.saves)+' SV · '+(r.minutes===null?'—':Math.round(r.minutes*10)/10)+' MIN';
  const tl=r=>d(r.goals)+'–'+d(r.ga)+' vs '+r.opponent;
  const sl=r=>tl(r)+' · '+d(r.shots)+' SH · '+d(r.sot)+' SOT';
+ const passOK=r=>r.passes!==null&&r.completed!==null&&r.passes>=r.completed&&r.completed>=0;
+ const tackleOK=r=>r.tackleAttempts!==null&&r.tacklesWon!==null&&r.tackleAttempts>=r.tacklesWon&&r.tacklesWon>=0;
+ const passDetail=r=>gp(r)+d(r.completed)+' / '+d(r.passes)+' passes completed';
+ const tackleDetail=r=>gp(r)+d(r.tacklesWon)+' / '+d(r.tackleAttempts)+' tackles won';
  const sg='Single match',cu='Cumulative';
  const b=(label,q,dir,f,rs,v,detail,qual=()=>true)=>board(label,q,dir,f,rs,v,detail,qual);
  const sections=[
@@ -276,6 +280,11 @@ function soccer(matches){
  b('Most shots off target',sg+' · explicit off-target count',-1,'int',rows,r=>r.offTarget,pl,r=>r.offTarget>0),
  b('Lowest shot accuracy',sg+' · 3+ SH',1,'pct',rows,r=>div(r.sot,r.shots),pl,r=>r.shots>=3),
  b('Most missed penalties',sg+' · verified misses',-1,'int',rows,r=>r.missed,pl,r=>r.missed>0)]},
+ {title:'Single-match passing & defensive efficiency',boards:[
+ b('Most incomplete passes',sg+' · verified pass counts',-1,'int',rows,r=>sub(r.passes,r.completed),passDetail,r=>passOK(r)&&r.passes>r.completed),
+ b('Lowest passing accuracy',sg+' · 20+ passes',1,'pct',rows,r=>div(r.completed,r.passes),passDetail,r=>passOK(r)&&r.passes>=20),
+ b('Most unsuccessful tackles',sg+' · verified tackle attempts',-1,'int',rows,r=>sub(r.tackleAttempts,r.tacklesWon),tackleDetail,r=>tackleOK(r)&&r.tackleAttempts>r.tacklesWon),
+ b('Most offsides',sg+' · individual count',-1,'int',rows,r=>r.offsides,r=>d(r.offsides)+' offsides',r=>r.offsides>0)]},
  {title:'Single-match goalkeeping',boards:[
  b('Most goals conceded',sg,-1,'int',keepers,r=>r.keeperGA,kl,r=>r.keeperGA>0),
  b('Lowest save percentage',sg+' · 3+ shots on target faced',1,'pct',keepers,savePct,kl,r=>faced(r)>=3),
@@ -290,6 +299,9 @@ function soccer(matches){
  b('Lowest shot accuracy',cu+' · 10+ SH',1,'pct',players,r=>div(r.sot,r.shots),pl,r=>r.shots>=10),
  b('Most shots without a goal',cu+' · 0 G',-1,'int',players,r=>r.shots,pl,r=>r.shots>0&&r.goals===0),
  b('Most minutes without a goal',cu+' · verified forwards · 0 G',-1,'dec',players,r=>r.minutes,r=>gp(r)+d(r.minutes)+' MIN · 0 G',r=>r.forward&&r.minutes>0&&r.goals===0)]},
+ {title:'Cumulative passing & defensive efficiency',boards:[
+ b('Lowest passing accuracy',cu+' · 50+ passes',1,'pct',players,r=>div(r.completed,r.passes),passDetail,r=>passOK(r)&&r.passes>=50),
+ b('Lowest tackle success rate',cu+' · 10+ tackle attempts',1,'pct',players,r=>div(r.tacklesWon,r.tackleAttempts),tackleDetail,r=>tackleOK(r)&&r.tackleAttempts>=10)]},
  {title:'Cumulative goalkeeping',boards:[
  b('Lowest goalkeeper save percentage',cu+' · 10+ shots on target faced',1,'pct',ka,savePct,kl,r=>faced(r)>=10),
  b('Highest goals-against average per 90',cu+' · 180+ MIN',-1,'ratio',ka,r=>div(mul(r.keeperGA,90),r.minutes),kl,r=>r.minutes>=180)]},

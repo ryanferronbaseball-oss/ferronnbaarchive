@@ -46,11 +46,12 @@ try:
      assert "rgb(131, 23, 56)" in actual_bg["image"],f"burgundy gradient: {actual_bg}"
      assert banner.locator("h1").evaluate("(e)=>getComputedStyle(e).color")=="rgb(255, 255, 255)","high contrast player name"
 
-     if sport in ("college","college-women"):
+     if sport in ("nba","college","college-women"):
       cards=page.locator("#headline .stat")
-      assert cards.count()==14,"all fourteen witnessed stats retained"
+      assert cards.count()==16,"all sixteen basketball witnessed stats"
+      assert cards.locator("small").all_text_contents()==["GP","GS","MPG","PPG","RPG","APG","SPG","BPG","TOPG","FG%","3P%","FT%","TS%","eFG%","PTS HI","IS HI"],"same abbreviated stat order"
       rows=cards.evaluate_all("(es)=>{const rows={};for(const e of es){const y=Math.round(e.getBoundingClientRect().top);rows[y]=(rows[y]||0)+1;}return Object.values(rows)}")
-      assert rows==([7,7] if width==1330 else [2]*7),f"balanced college headline rows: {rows}"
+      assert rows==([8,8] if width==1330 else [2]*8),f"balanced basketball headline rows: {rows}"
      assert page.locator(masthead+" h1").inner_text().strip(),"player name"
      nav=page.locator("#profileTabs" if sport=="mlb" else ".ca-player-tabs, .ca-player-section-nav")
      assert nav.count()==1,"one profile navigation"

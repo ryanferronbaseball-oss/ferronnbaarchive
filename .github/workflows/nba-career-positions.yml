@@ -1,0 +1,33 @@
+name: NBA career-primary positions
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/backfill_nba_career_positions.py"
+      - ".github/workflows/nba-career-positions.yml"
+permissions:
+  contents: write
+concurrency:
+  group: nba-career-positions
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/backfill_nba_career_positions.py
+      - name: Commit career-primary positions and audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nba_player_bios.json data/nba_career_position_report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply audited career-primary NBA position labels"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

@@ -26,7 +26,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/player_boxscores_espn.json data/nba_plus_minus_archive_report.json
+          git add data/player_boxscores_espn.json data/nba_plus_minus_archive_final_report.json
           if ! git diff --cached --quiet; then
             git commit -m "Recover verified archived NBA plus-minus values"
             git pull --rebase origin main

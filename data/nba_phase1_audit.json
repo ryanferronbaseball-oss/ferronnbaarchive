@@ -1,0 +1,473 @@
+{
+  "as_of": "2026-12-03",
+  "scope": "Internal consistency audit of existing NBA attendance CSV and ESPN-derived player records; not a new independent ESPN verification.",
+  "games": 31,
+  "appearances": 632,
+  "unique_players": 347,
+  "distinct_events": 31,
+  "duplicate_appearances": 0,
+  "invalid_stat_rows": 0,
+  "field_coverage": {
+    "pts": 632,
+    "reb": 632,
+    "ast": 632,
+    "fgm": 632,
+    "fga": 632,
+    "fg3m": 632,
+    "fg3a": 632,
+    "ftm": 632,
+    "fta": 632,
+    "oreb": 632,
+    "dreb": 632,
+    "stl": 632,
+    "blk": 632,
+    "tov": 632,
+    "pf": 632,
+    "minutes": 632,
+    "starter": 0,
+    "plus_minus": 0
+  },
+  "score_reconciled_games": 31,
+  "unresolved": [
+    "Verified starting lineups",
+    "Player plus/minus",
+    "Quarter and overtime scoring",
+    "Player biography and draft metadata"
+  ],
+  "events": [
+    {
+      "archive_id": "1",
+      "date": "2006-02-26",
+      "away": "Boston",
+      "home": "LA Lakers",
+      "espn_event_ids": [
+        "260226013"
+      ],
+      "appearances": 19,
+      "away_points": 112,
+      "home_points": 111,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/260226013"
+    },
+    {
+      "archive_id": "2",
+      "date": "2006-04-16",
+      "away": "Phoenix",
+      "home": "LA Lakers",
+      "espn_event_ids": [
+        "260416013"
+      ],
+      "appearances": 21,
+      "away_points": 89,
+      "home_points": 109,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/260416013"
+    },
+    {
+      "archive_id": "3",
+      "date": "2006-11-19",
+      "away": "Chicago",
+      "home": "LA Lakers",
+      "espn_event_ids": [
+        "261119013"
+      ],
+      "appearances": 21,
+      "away_points": 72,
+      "home_points": 82,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/261119013"
+    },
+    {
+      "archive_id": "4",
+      "date": "2006-12-29",
+      "away": "Sacramento",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "261229012"
+      ],
+      "appearances": 20,
+      "away_points": 93,
+      "home_points": 102,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/261229012"
+    },
+    {
+      "archive_id": "5",
+      "date": "2006-12-31",
+      "away": "New York",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "261231012"
+      ],
+      "appearances": 20,
+      "away_points": 80,
+      "home_points": 90,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/261231012"
+    },
+    {
+      "archive_id": "6",
+      "date": "2007-02-26",
+      "away": "Charlotte",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "270226012"
+      ],
+      "appearances": 22,
+      "away_points": 93,
+      "home_points": 100,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/270226012"
+    },
+    {
+      "archive_id": "7",
+      "date": "2007-03-18",
+      "away": "Minnesota",
+      "home": "LA Lakers",
+      "espn_event_ids": [
+        "270318013"
+      ],
+      "appearances": 20,
+      "away_points": 102,
+      "home_points": 109,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/270318013"
+    },
+    {
+      "archive_id": "8",
+      "date": "2007-04-08",
+      "away": "Phoenix",
+      "home": "LA Lakers",
+      "espn_event_ids": [
+        "270408013"
+      ],
+      "appearances": 17,
+      "away_points": 115,
+      "home_points": 107,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/270408013"
+    },
+    {
+      "archive_id": "9",
+      "date": "2007-04-15",
+      "away": "Sacramento",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "270415012"
+      ],
+      "appearances": 17,
+      "away_points": 105,
+      "home_points": 100,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/270415012"
+    },
+    {
+      "archive_id": "10",
+      "date": "2007-11-23",
+      "away": "LA Clippers",
+      "home": "Phoenix",
+      "espn_event_ids": [
+        "271123021"
+      ],
+      "appearances": 18,
+      "away_points": 94,
+      "home_points": 113,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/271123021"
+    },
+    {
+      "archive_id": "11",
+      "date": "2008-01-06",
+      "away": "San Antonio",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "280106012"
+      ],
+      "appearances": 19,
+      "away_points": 88,
+      "home_points": 82,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/280106012"
+    },
+    {
+      "archive_id": "12",
+      "date": "2008-01-21",
+      "away": "Utah",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "280121012"
+      ],
+      "appearances": 23,
+      "away_points": 109,
+      "home_points": 93,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/280121012"
+    },
+    {
+      "archive_id": "13",
+      "date": "2008-01-27",
+      "away": "Cleveland",
+      "home": "LA Lakers",
+      "espn_event_ids": [
+        "280127013"
+      ],
+      "appearances": 18,
+      "away_points": 98,
+      "home_points": 95,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/280127013"
+    },
+    {
+      "archive_id": "14",
+      "date": "2008-11-29",
+      "away": "Miami",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "281129012"
+      ],
+      "appearances": 20,
+      "away_points": 96,
+      "home_points": 97,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/281129012"
+    },
+    {
+      "archive_id": "15",
+      "date": "2008-12-06",
+      "away": "Utah",
+      "home": "Phoenix",
+      "espn_event_ids": [
+        "281206021"
+      ],
+      "appearances": 21,
+      "away_points": 104,
+      "home_points": 106,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/281206021"
+    },
+    {
+      "archive_id": "16",
+      "date": "2009-11-23",
+      "away": "Minnesota",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "291123012"
+      ],
+      "appearances": 21,
+      "away_points": 87,
+      "home_points": 91,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/291123012"
+    },
+    {
+      "archive_id": "17",
+      "date": "2010-01-20",
+      "away": "Chicago",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "300120012"
+      ],
+      "appearances": 19,
+      "away_points": 97,
+      "home_points": 104,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/300120012"
+    },
+    {
+      "archive_id": "18",
+      "date": "2010-03-19",
+      "away": "Minnesota",
+      "home": "LA Lakers",
+      "espn_event_ids": [
+        "300319013"
+      ],
+      "appearances": 21,
+      "away_points": 96,
+      "home_points": 104,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/300319013"
+    },
+    {
+      "archive_id": "19",
+      "date": "2010-11-22",
+      "away": "New Orleans",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "301122012"
+      ],
+      "appearances": 22,
+      "away_points": 95,
+      "home_points": 99,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/301122012"
+    },
+    {
+      "archive_id": "20",
+      "date": "2011-04-02",
+      "away": "Oklahoma City",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "310402012"
+      ],
+      "appearances": 19,
+      "away_points": 92,
+      "home_points": 98,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/310402012"
+    },
+    {
+      "archive_id": "21",
+      "date": "2011-04-03",
+      "away": "Denver",
+      "home": "LA Lakers",
+      "espn_event_ids": [
+        "310403013"
+      ],
+      "appearances": 18,
+      "away_points": 95,
+      "home_points": 90,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/310403013"
+    },
+    {
+      "archive_id": "22",
+      "date": "2012-04-14",
+      "away": "Golden State",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "320414012"
+      ],
+      "appearances": 19,
+      "away_points": 104,
+      "home_points": 112,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/320414012"
+    },
+    {
+      "archive_id": "23",
+      "date": "2012-11-11",
+      "away": "Atlanta",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "400277811"
+      ],
+      "appearances": 22,
+      "away_points": 76,
+      "home_points": 89,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/400277811"
+    },
+    {
+      "archive_id": "24",
+      "date": "2012-11-11",
+      "away": "Sacramento",
+      "home": "LA Lakers",
+      "espn_event_ids": [
+        "400277814"
+      ],
+      "appearances": 24,
+      "away_points": 90,
+      "home_points": 103,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/400277814"
+    },
+    {
+      "archive_id": "25",
+      "date": "2013-04-03",
+      "away": "Phoenix",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "400278841"
+      ],
+      "appearances": 22,
+      "away_points": 101,
+      "home_points": 126,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/400278841"
+    },
+    {
+      "archive_id": "26",
+      "date": "2013-12-28",
+      "away": "Utah",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "400489320"
+      ],
+      "appearances": 20,
+      "away_points": 90,
+      "home_points": 98,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/400489320"
+    },
+    {
+      "archive_id": "27",
+      "date": "2014-12-31",
+      "away": "New York",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "400578769"
+      ],
+      "appearances": 23,
+      "away_points": 78,
+      "home_points": 99,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/400578769"
+    },
+    {
+      "archive_id": "28",
+      "date": "2016-01-03",
+      "away": "Phoenix",
+      "home": "LA Lakers",
+      "espn_event_ids": [
+        "400828397"
+      ],
+      "appearances": 21,
+      "away_points": 77,
+      "home_points": 97,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/400828397"
+    },
+    {
+      "archive_id": "29",
+      "date": "2016-12-20",
+      "away": "Denver",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "400899868"
+      ],
+      "appearances": 23,
+      "away_points": 102,
+      "home_points": 119,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/400899868"
+    },
+    {
+      "archive_id": "30",
+      "date": "2018-01-13",
+      "away": "Sacramento",
+      "home": "LA Clippers",
+      "espn_event_ids": [
+        "400975374"
+      ],
+      "appearances": 21,
+      "away_points": 105,
+      "home_points": 126,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/400975374"
+    },
+    {
+      "archive_id": "31",
+      "date": "2006-04-02",
+      "away": "Houston",
+      "home": "LA Lakers",
+      "espn_event_ids": [
+        "260402013"
+      ],
+      "appearances": 21,
+      "away_points": 88,
+      "home_points": 104,
+      "score_reconciles": true,
+      "source_url": "https://www.espn.com/nba/boxscore/_/gameId/260402013"
+    }
+  ]
+}

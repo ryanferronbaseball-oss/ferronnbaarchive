@@ -101,14 +101,16 @@
         "shots_on_target": 4,
         "saves": 5,
         "corners": 7,
-        "fouls": 2
+        "fouls": 2,
+        "offsides": 0
       },
       "home": {
         "shots": 9,
         "shots_on_target": 8,
         "saves": 3,
         "corners": 8,
-        "fouls": 5
+        "fouls": 5,
+        "offsides": 2
       }
     },
     "goalkeepers": [
@@ -129,8 +131,9 @@
       "lineups": "complete",
       "goals": "complete",
       "cards": "complete",
-      "individual_outfield_stats": "verified shooting, goals, assists and listed positions; outfield minutes unavailable",
-      "player_stats_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+      "individual_outfield_stats": "verified shooting, goals, assists, listed positions and minutes reconstructed from official play-by-play and period lineups",
+      "player_stats_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+      "minutes": "complete, exact to scorebook clock seconds"
     },
     "away_rank": null,
     "home_rank": null,
@@ -146,9 +149,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 90,
         "position": "GK",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Patric Krall",
@@ -157,9 +162,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 45,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Henry Lander",
@@ -168,9 +175,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Aaron Frey",
@@ -179,9 +188,11 @@
         "shots_on_target": 2,
         "goals": 1,
         "assists": 0,
-        "minutes": null,
+        "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Patrick McGrath",
@@ -190,9 +201,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 90,
         "position": "F",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Miguel Berry",
@@ -201,9 +214,11 @@
         "shots_on_target": 2,
         "goals": 0,
         "assists": 1,
-        "minutes": null,
+        "minutes": 77.51666666666667,
         "position": "F",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Freddy Polzer",
@@ -212,9 +227,11 @@
         "shots_on_target": 1,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 57.36666666666667,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Cian Kennedy",
@@ -223,9 +240,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 72.15,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Ross Meldrum",
@@ -234,9 +253,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 90,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Aidan Marmion",
@@ -245,9 +266,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Jimmy Ryan",
@@ -256,9 +279,11 @@
         "shots_on_target": 1,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 70.8,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Djordje Babic",
@@ -267,9 +292,11 @@
         "shots_on_target": 1,
         "goals": 1,
         "assists": 0,
-        "minutes": null,
+        "minutes": 31.433333333333334,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Reuben Dass",
@@ -278,9 +305,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 12.483333333333333,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Allen Luhrs",
@@ -289,9 +318,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 19.2,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "George West",
@@ -300,9 +331,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 31.416666666666668,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Leon Mueller-Wiesen",
@@ -311,9 +344,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 32.63333333333333,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Kevin Silva",
@@ -322,9 +357,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 90,
         "position": "GK",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Erik Holt",
@@ -333,9 +370,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 69.91666666666667,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Brandon Terwege",
@@ -344,9 +383,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Andrew Paoli",
@@ -355,9 +396,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 90,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Milan Iloski",
@@ -366,9 +409,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 83.95,
         "position": "F",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Santiago Herrera",
@@ -377,9 +422,11 @@
         "shots_on_target": 1,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 87.28333333333333,
         "position": "F",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Eric Iloski",
@@ -388,9 +435,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 83.23333333333333,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Christian Chavez",
@@ -399,9 +448,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 76.43333333333334,
         "position": "F",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Blayne Martinez",
@@ -410,9 +461,11 @@
         "shots_on_target": 1,
         "goals": 1,
         "assists": 0,
-        "minutes": null,
+        "minutes": 40.86666666666667,
         "position": "F",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Joab Santoyo",
@@ -421,9 +474,11 @@
         "shots_on_target": 1,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 65.16666666666667,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Matthew Powell",
@@ -432,9 +487,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 90,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Eirik Baekkelund",
@@ -443,9 +500,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 48.75,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Alex Knox",
@@ -454,9 +513,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 24.833333333333332,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Roman Martin",
@@ -465,9 +526,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 17.133333333333333,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Robert Knights",
@@ -476,9 +539,11 @@
         "shots_on_target": 1,
         "goals": 0,
         "assists": 1,
-        "minutes": null,
+        "minutes": 12.35,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       },
       {
         "name": "Malcolm Jones",
@@ -487,9 +552,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 20.083333333333332,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
+        "source_url": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://usdtoreros.com/sports/2018/5/10/_m_soccer_stats_2017_2018ms13_html.aspx"
       }
     ]
   },
@@ -610,8 +677,9 @@
       "lineups": "complete",
       "goals": "complete",
       "cards": "complete",
-      "individual_outfield_stats": "verified shooting, goals, assists and listed positions; outfield minutes unavailable",
-      "player_stats_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+      "individual_outfield_stats": "verified shooting, goals, assists, listed positions and minutes reconstructed from official play-by-play and period lineups",
+      "player_stats_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+      "minutes": "complete, exact to scorebook clock seconds"
     },
     "finish": "OT",
     "away_rank": null,
@@ -628,9 +696,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 99.31666666666666,
         "position": "GK",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Gustav Brandt",
@@ -639,9 +709,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 74.05,
         "position": "M",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Aaron Frey",
@@ -650,9 +722,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 99.31666666666666,
         "position": "D",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Ross Meldrum",
@@ -661,9 +735,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 50.88333333333333,
         "position": "M",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Miguel Berry",
@@ -672,9 +748,11 @@
         "shots_on_target": 2,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 82.38333333333334,
         "position": "F",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Freddy Polzer",
@@ -683,9 +761,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 58.36666666666667,
         "position": "M",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Chase Van Wey",
@@ -694,9 +774,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 99.31666666666666,
         "position": "D",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Allen Luhrs",
@@ -705,9 +787,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 66.55,
         "position": "F",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "George West",
@@ -716,9 +800,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 99.31666666666666,
         "position": "M",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Paul Ramlow",
@@ -727,9 +813,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 99.31666666666666,
         "position": "M",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Aidan Marmion",
@@ -738,9 +826,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 29.983333333333334,
         "position": "D",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Patric Krall",
@@ -749,9 +839,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 1,
-        "minutes": null,
+        "minutes": 69.33333333333333,
         "position": null,
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Reuben Dass",
@@ -760,9 +852,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 26,
         "position": null,
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Ulber Perez",
@@ -771,9 +865,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 61.4,
         "position": null,
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Cameron Kaemerle",
@@ -782,9 +878,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 40.95,
         "position": null,
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Alex Churness",
@@ -793,9 +891,11 @@
         "shots_on_target": 2,
         "goals": 1,
         "assists": 0,
-        "minutes": null,
+        "minutes": 36,
         "position": null,
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Enrique Adame",
@@ -804,9 +904,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 99.31666666666666,
         "position": "GK",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Adam Musovski",
@@ -815,9 +917,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 99.31666666666666,
         "position": "D",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Marco Gonzalez",
@@ -826,9 +930,11 @@
         "shots_on_target": 1,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 94.71666666666667,
         "position": "F",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Nico Clasen",
@@ -837,9 +943,11 @@
         "shots_on_target": 1,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 99.31666666666666,
         "position": "M",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Jesus Partida",
@@ -848,9 +956,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 86.45,
         "position": "M",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Timo Mehlich",
@@ -859,9 +969,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 44.016666666666666,
         "position": "M",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Jason Eng",
@@ -870,9 +982,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 42.85,
         "position": "M",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Bay Kurtz",
@@ -881,9 +995,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 73.88333333333334,
         "position": "M",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Daniel Moran",
@@ -892,9 +1008,11 @@
         "shots_on_target": 1,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 59.85,
         "position": "F",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Jordan Chavez",
@@ -903,9 +1021,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 99.31666666666666,
         "position": "D",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Tyler Allen",
@@ -914,9 +1034,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 99.31666666666666,
         "position": "D",
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Connor Ryan",
@@ -925,9 +1047,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 32.233333333333334,
         "position": null,
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Ivan Lopez",
@@ -936,9 +1060,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 4.6,
         "position": null,
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Austin Manthey",
@@ -947,9 +1073,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 35.93333333333333,
         "position": null,
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "John Lynam",
@@ -958,9 +1086,11 @@
         "shots_on_target": 2,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 47.266666666666666,
         "position": null,
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "Angel Deloso-Flocco",
@@ -969,9 +1099,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 17.633333333333333,
         "position": null,
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       },
       {
         "name": "James Drye",
@@ -980,9 +1112,11 @@
         "shots_on_target": 0,
         "goals": 0,
         "assists": 0,
-        "minutes": null,
+        "minutes": 56.46666666666667,
         "position": null,
-        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
+        "source_url": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc",
+        "minutes_basis": "reconstructed from official play-by-play substitution clocks and period starting lineups, exact to the second",
+        "minutes_source": "https://wccsports.com/boxscore.aspx?id=ZFozhBpRGwrsYlUeG3xE1Hn95ESa6qIFhCkFwTqzTR9OinoGaQzCYUDu3digJMm74%2BxEyhTSYpTrrX6118REfnHMDs%2Faii95yZ%2Fs36TekPKb0oyWZbH%2BEEeFa9NfNeN3%2Fgp9Uz2%2FA2HDYn2ImzzcF4UfXiJTclZELbztyn409ns%3D&path=msoc"
       }
     ]
   },

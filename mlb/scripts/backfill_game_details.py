@@ -47,6 +47,29 @@ def recover(g):
         ordered=[snapshots.get(str(p["at_bat_index"])) for p in scoring.get(key,[])]
         if ordered and all(x is not None for x in ordered) and ordered[-1]==[g["away_score"],g["home_score"]] and all(b[0]>=a[0] and b[1]>=a[1] for a,b in zip([[0,0]]+ordered,ordered)):
             out["scoring_scores"]=snapshots
+        # Some historical scoring lists omit non-RBI runs. Recover the full
+        # score-changing play sequence from the official completed feed.
+        # Require exact per-half-inning totals and monotonic scores.
+        if "scoring_scores" not in out:
+            timeline=[]; prev=[0,0]; half_totals=Counter(); valid=True
+            for q in plays:
+                a=q.get("about",{}); r=q.get("result",{})
+                if a.get("isComplete") is False:continue
+                score=[r.get("awayScore"),r.get("homeScore")]
+                if not all(integer(v) for v in score):continue
+                if score==prev:continue
+                delta=[score[i]-prev[i] for i in range(2)]
+                half=a.get("halfInning"); inning=a.get("inning"); idx=a.get("atBatIndex")
+                side=0 if half=="top" else 1 if half=="bottom" else -1
+                if side<0 or not integer(inning) or not integer(idx) or delta[side]<=0 or delta[1-side]!=0 or not r.get("description"):
+                    valid=False;break
+                half_totals[(inning,half)]+=delta[side]
+                timeline.append({"inning":inning,"half":half,"at_bat_index":idx,"description":r["description"],"event":r.get("event","Scoring play"),"score":score})
+                prev=score
+            expected={(i["inning"],half):i[side] or 0 for i in g["innings"] for half,side in (("top","away"),("bottom","home"))}
+            if valid and timeline and prev==[g["away_score"],g["home_score"]] and all(half_totals[k]==v for k,v in expected.items()) and not (set(half_totals)-set(expected)):
+                out["scoring_timeline"]=timeline
+                out["scoring_scores"]={str(p["at_bat_index"]):p["score"] for p in timeline}
         # Pitch type comes from official pitch events, not inferred velocity.
         # Match each pitcher's event count to his official box-score pitch count.
         counts=Counter(); groups=defaultdict(lambda:defaultdict(list))

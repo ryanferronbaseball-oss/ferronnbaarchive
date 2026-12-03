@@ -1,0 +1,22 @@
+name: Personal Hall of Fame profile badge QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "nba/player.html"
+      - "museum/members.js"
+      - "assets/personal-hof-badge.css"
+      - "scripts/test_personal_hof_badge.py"
+      - ".github/workflows/personal-hof-badge-qa.yml"
+jobs:
+  badge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/test_personal_hof_badge.py

@@ -270,13 +270,14 @@
       "goals": "7 reconciled; own goal and 90+3 penalty separated",
       "assists": "4 primary assists explicitly identified; no additional assists inferred",
       "team_stats": "team box score from Oakland Roots official report",
-      "individual_shots": "not recovered; missing values retained",
+      "individual_shots": "28 of 32 player appearances verified in individual FBref match logs; missing rows not assigned zero; provider shooting totals 12/13 differ from club report (12/10)",
       "minutes": "all 32 appearances reconstructed from official rounded substitution times, regulation only; stoppage-only substitutes have 0 regulation minutes",
       "notes": "The clubs differ by roughly a minute on selected event stamps; Roots official scoring times used.",
       "advanced": "official club match reports confirm team totals; player advanced stats not recovered",
       "goalkeepers": "sole full-match keepers verified by club lineups; FBref save totals reconciled to club shots on target excluding own goal",
       "cards": "complete",
-      "cards_source": "https://fbref.com/en/squads/c1638861/2021/matchlogs/c73/misc/San-Diego-Loyal-Match-Logs-USL-Championship"
+      "cards_source": "https://fbref.com/en/squads/c1638861/2021/matchlogs/c73/misc/San-Diego-Loyal-Match-Logs-USL-Championship",
+      "individual_fouls_offsides": "29 of 32 player appearances verified in FBref logs; provider-reported minutes stored separately from regulation minutes"
     },
     "player_stats": [
       {
@@ -285,7 +286,14 @@
         "minutes": 45,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/ecdbe767/matchlogs/2021/Oliver-Larraz-Match-Logs",
+        "provider_reported_minutes": 45,
+        "position": "RB"
       },
       {
         "name": "Collin Martin",
@@ -293,7 +301,14 @@
         "minutes": 58,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 1,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/027c0f1a/matchlogs/2021/Collin-Martin-Match-Logs",
+        "provider_reported_minutes": 57,
+        "position": "CM"
       },
       {
         "name": "Jack Blake",
@@ -301,7 +316,14 @@
         "minutes": 59,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 2,
+        "shots_on_target": 2,
+        "fouls_committed": 1,
+        "offsides": 1,
+        "individual_stats_source": "https://fbref.com/en/players/68cd160e/matchlogs/2021/Jack-Blake-Match-Logs",
+        "provider_reported_minutes": 58,
+        "position": "CM"
       },
       {
         "name": "Miguel Ibarra",
@@ -309,7 +331,14 @@
         "minutes": 90,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/f6756592/matchlogs/2021/Miguel-Ibarra-Match-Logs",
+        "provider_reported_minutes": 89,
+        "position": "FW"
       },
       {
         "name": "Grant Stoneman",
@@ -317,7 +346,14 @@
         "minutes": 90,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 1,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/624ba068/matchlogs/2021/Grant-Stoneman-Match-Logs",
+        "provider_reported_minutes": 89,
+        "position": "CB"
       },
       {
         "name": "Austin Guerrero",
@@ -326,7 +362,13 @@
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
         "goals": 0,
-        "position": "GK"
+        "position": "GK",
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 1,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/ac6330e2/matchlogs/2021/Austin-Guerrero-Match-Logs",
+        "provider_reported_minutes": 90
       },
       {
         "name": "Callum Montgomery",
@@ -334,7 +376,14 @@
         "minutes": 90,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 1,
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/6154d0fc/matchlogs/2021/Callum-Montgomery-Match-Logs",
+        "provider_reported_minutes": 90,
+        "position": "CB"
       },
       {
         "name": "Elijah Martin",
@@ -342,7 +391,14 @@
         "minutes": 90,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 2,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/ed16da92/matchlogs/2021/Elijah-Martin-Match-Logs",
+        "provider_reported_minutes": 90,
+        "position": "LB"
       },
       {
         "name": "Charlie Adams",
@@ -350,7 +406,14 @@
         "minutes": 90,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 2,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/a6d6e9d0/matchlogs/2021/Charlie-Adams-Match-Logs",
+        "provider_reported_minutes": 90,
+        "position": "CM"
       },
       {
         "name": "Corey Hertzog",
@@ -358,7 +421,14 @@
         "minutes": 90,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 1
+        "goals": 1,
+        "shots": 2,
+        "shots_on_target": 2,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/2ae85cef/matchlogs/2021/Corey-Hertzog-Match-Logs",
+        "provider_reported_minutes": 90,
+        "position": "FW"
       },
       {
         "name": "Augustine Williams",
@@ -366,7 +436,14 @@
         "minutes": 90,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 2
+        "goals": 2,
+        "shots": 4,
+        "shots_on_target": 3,
+        "fouls_committed": 3,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/8bb1c744/matchlogs/2021/Augustine-Williams-Match-Logs",
+        "provider_reported_minutes": 90,
+        "position": "FW"
       },
       {
         "name": "Tumi Moshobane",
@@ -390,7 +467,13 @@
         "minutes": 31,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 1,
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/3e7ebb9a/matchlogs/2021/Douglas-Martinez-Match-Logs",
+        "provider_reported_minutes": 32
       },
       {
         "name": "Sal Zizzo",
@@ -398,7 +481,11 @@
         "minutes": 0,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "provider_reported_minutes": 1,
+        "fouls_offsides_source": "https://fbref.com/en/players/1be94685/matchlogs/2021/misc/Sal-Zizzo-Match-Logs"
       },
       {
         "name": "Gianfranco Facchineri",
@@ -406,7 +493,13 @@
         "minutes": 0,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/9489bfa9/matchlogs/2021/Gianfranco-Facchineri-Match-Logs",
+        "provider_reported_minutes": 1
       },
       {
         "name": "Joseph Nane",
@@ -414,7 +507,14 @@
         "minutes": 64,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 1,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/c9f1df08/matchlogs/2021/Joseph-Nane-Match-Logs",
+        "provider_reported_minutes": 63,
+        "position": "CM"
       },
       {
         "name": "Jesus Enriquez",
@@ -422,7 +522,14 @@
         "minutes": 73,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 1
+        "goals": 1,
+        "shots": 3,
+        "shots_on_target": 2,
+        "fouls_committed": 2,
+        "offsides": 2,
+        "individual_stats_source": "https://fbref.com/en/players/e1d41993/matchlogs/2021/Jesus-Enriquez-Match-Logs",
+        "provider_reported_minutes": 73,
+        "position": "FW"
       },
       {
         "name": "Quincy Amarikwa",
@@ -430,7 +537,14 @@
         "minutes": 73,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 2,
+        "shots_on_target": 0,
+        "fouls_committed": 3,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/6a9e4cc0/matchlogs/2021/Quincy-Amarikwa-Match-Logs",
+        "provider_reported_minutes": 72,
+        "position": "FW"
       },
       {
         "name": "Jose Hernandez",
@@ -438,7 +552,14 @@
         "minutes": 83,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 1,
+        "shots_on_target": 1,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/0c3e8aee/matchlogs/2021/Jose-Hernandez-Match-Logs",
+        "provider_reported_minutes": 82,
+        "position": "FW"
       },
       {
         "name": "Memo Diaz",
@@ -454,7 +575,13 @@
         "minutes": 14,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/ce5120dd/matchlogs/2021/Tarek-Morad-Match-Logs",
+        "provider_reported_minutes": 13
       },
       {
         "name": "Paul Blanchette",
@@ -463,7 +590,13 @@
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
         "goals": 0,
-        "position": "GK"
+        "position": "GK",
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/35b61ea0/matchlogs/2021/Paul-Blanchette-Match-Logs",
+        "provider_reported_minutes": 90
       },
       {
         "name": "Emrah Klimenta",
@@ -471,7 +604,14 @@
         "minutes": 90,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/2d1a053d/matchlogs/2021/Emrah-Klimenta-Match-Logs",
+        "provider_reported_minutes": 90,
+        "position": "CB"
       },
       {
         "name": "Kai Greene",
@@ -479,7 +619,14 @@
         "minutes": 90,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/b5edefd3/matchlogs/2021/Kai-Greene-Match-Logs",
+        "provider_reported_minutes": 90,
+        "position": "CB"
       },
       {
         "name": "Akeem O'Connor-Ward",
@@ -487,7 +634,14 @@
         "minutes": 90,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 1
+        "goals": 1,
+        "shots": 1,
+        "shots_on_target": 1,
+        "fouls_committed": 2,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/0e854aae/matchlogs/2021/Akeem-Ward-Match-Logs",
+        "provider_reported_minutes": 90,
+        "position": "LB"
       },
       {
         "name": "Wal Fall",
@@ -495,7 +649,14 @@
         "minutes": 90,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 3,
+        "shots_on_target": 0,
+        "fouls_committed": 4,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/74afdd74/matchlogs/2021/Wal-Fall-Match-Logs",
+        "provider_reported_minutes": 90,
+        "position": "CM"
       },
       {
         "name": "Matias Fissore",
@@ -503,7 +664,14 @@
         "minutes": 90,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 1,
+        "shots_on_target": 0,
+        "fouls_committed": 2,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/fec92d44/matchlogs/2021/Matias-Fissore-Match-Logs",
+        "provider_reported_minutes": 90,
+        "position": "CM"
       },
       {
         "name": "Jeremy Bokila",
@@ -511,7 +679,13 @@
         "minutes": 26,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 1
+        "goals": 1,
+        "shots": 1,
+        "shots_on_target": 1,
+        "fouls_committed": 4,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/9d6e2ee9/matchlogs/2021/Jeremy-Bokila-Match-Logs",
+        "provider_reported_minutes": 27
       },
       {
         "name": "Johnny Rodriguez",
@@ -519,7 +693,13 @@
         "minutes": 17,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 1,
+        "shots_on_target": 1,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/ca885102/matchlogs/2021/Johnny-Rodriguez-Match-Logs",
+        "provider_reported_minutes": 17
       },
       {
         "name": "Max Ornstil",
@@ -527,7 +707,13 @@
         "minutes": 7,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/1b8a9cc7/matchlogs/2021/Max-Ornstil-Match-Logs",
+        "provider_reported_minutes": 8
       },
       {
         "name": "Soya Takahashi",
@@ -535,7 +721,13 @@
         "minutes": 7,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "individual_stats_source": "https://fbref.com/en/players/07388fcc/matchlogs/2021/Soya-Takahashi-Match-Logs",
+        "provider_reported_minutes": 8
       }
     ],
     "goalkeepers": [
@@ -3225,7 +3417,8 @@
       "goalkeepers": "individual sole goalkeepers reconciled to official club save totals and full-match lineups",
       "cards": "complete",
       "individual_passing": "reported pass counts and rounded accuracy only; not ranked as exact completion counts",
-      "individual_defense": "reported tackles, interceptions, duels won; tackle attempts/wins not separately verified"
+      "individual_defense": "reported tackles, interceptions, duels won; tackle attempts/wins not separately verified",
+      "individual_fouls": "all 32 appearances; individual totals reconcile to official Nashville 14 and Kansas City 10"
     },
     "espn_event_id": "761866",
     "goalkeepers": [
@@ -3263,7 +3456,9 @@
         "successful_dribbles": 3,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Andy Najar",
@@ -3283,7 +3478,9 @@
         "successful_dribbles": 1,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Cristian Espinoza",
@@ -3303,7 +3500,9 @@
         "successful_dribbles": 1,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Sam Surridge",
@@ -3323,7 +3522,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 2,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Elias Saad",
@@ -3343,7 +3544,9 @@
         "successful_dribbles": 1,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Brian Schwake",
@@ -3363,7 +3566,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Jeisson Palacios",
@@ -3383,7 +3588,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 2,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Reed Baker-Whiting",
@@ -3403,7 +3610,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Matthew Corcoran",
@@ -3423,7 +3632,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Warren Madrigal",
@@ -3443,7 +3654,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Stefan Cleveland",
@@ -3463,7 +3676,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Maxwell Woledzi",
@@ -3483,7 +3698,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Edvard Tagseth",
@@ -3503,7 +3720,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 2,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Ruben Ramos Jr.",
@@ -3523,7 +3742,9 @@
         "successful_dribbles": 2,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Jacob Bartlett",
@@ -3543,7 +3764,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Calvin Harris",
@@ -3563,7 +3786,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Taylor Calheira",
@@ -3583,7 +3808,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Wyatt Meyer",
@@ -3603,7 +3830,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Daniel Lovitz",
@@ -3623,7 +3852,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Bryan Acosta",
@@ -3643,7 +3874,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Alex Muyl",
@@ -3663,7 +3896,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Shapi Suleymanov",
@@ -3683,7 +3918,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Kwaku Agyabeng",
@@ -3703,7 +3940,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Jake Davis",
@@ -3723,7 +3962,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Seymour Reid",
@@ -3743,7 +3984,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Jansen Miller",
@@ -3763,7 +4006,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 4,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Jayden Reid",
@@ -3783,7 +4028,9 @@
         "successful_dribbles": 2,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Shakur Mohammed",
@@ -3803,7 +4050,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 2,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Zorhan Bassong",
@@ -3823,7 +4072,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Emir Karic",
@@ -3843,7 +4094,9 @@
         "successful_dribbles": 0,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Andre Luiz",
@@ -3863,7 +4116,9 @@
         "successful_dribbles": 1,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       },
       {
         "name": "Ian James",
@@ -3883,7 +4138,9 @@
         "successful_dribbles": 1,
         "yellow_cards": 0,
         "red_cards": 0,
-        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892"
+        "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-sporting-kc/19609892",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/sporting-kansas-city-at-nashville-sc-2026-10-14-1490535"
       }
     ],
     "player_stats_source_team_totals": {

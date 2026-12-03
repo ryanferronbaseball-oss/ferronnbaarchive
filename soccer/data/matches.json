@@ -270,14 +270,14 @@
       "goals": "7 reconciled; own goal and 90+3 penalty separated",
       "assists": "4 primary assists explicitly identified; no additional assists inferred",
       "team_stats": "team box score from Oakland Roots official report",
-      "individual_shots": "28 of 32 player appearances verified in individual FBref match logs; missing rows not assigned zero; provider shooting totals 12/13 differ from club report (12/10)",
+      "individual_shots": "29 of 32 appearances verified in individual FBref match logs; Tumi Moshobane, Alejandro Guido and Sal Zizzo shooting rows not accessible in final source check. Missing values retained. FBref team shooting totals 12/13 differ from official club report 12/10.",
       "minutes": "all 32 appearances reconstructed from official rounded substitution times, regulation only; stoppage-only substitutes have 0 regulation minutes",
       "notes": "The clubs differ by roughly a minute on selected event stamps; Roots official scoring times used.",
       "advanced": "official club match reports confirm team totals; player advanced stats not recovered",
       "goalkeepers": "sole full-match keepers verified by club lineups; FBref save totals reconciled to club shots on target excluding own goal",
       "cards": "complete",
       "cards_source": "https://fbref.com/en/squads/c1638861/2021/matchlogs/c73/misc/San-Diego-Loyal-Match-Logs-USL-Championship",
-      "individual_fouls_offsides": "29 of 32 player appearances verified in FBref logs; provider-reported minutes stored separately from regulation minutes"
+      "individual_fouls_offsides": "30 of 32 appearances verified in FBref logs; Tumi Moshobane and Alejandro Guido missing. Provider-reported minutes stored separately from regulation minutes."
     },
     "player_stats": [
       {
@@ -567,7 +567,14 @@
         "minutes": 83,
         "minutes_basis": "derived regulation minutes from official rounded substitution and dismissal times; stoppage time excluded",
         "source_url": "https://www.oaklandrootssc.com/news/2021/10/24/roots-top-loyal-in-4-3-thriller-to-keep-playoff-hopes-alive/",
-        "goals": 0
+        "goals": 0,
+        "position": "RB",
+        "shots": 0,
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 1,
+        "provider_reported_minutes": 82,
+        "individual_stats_source": "https://fbref.com/en/players/56c3edb3/matchlogs/2021/Guillermo-Diaz-Match-Logs"
       },
       {
         "name": "Tarek Morad",

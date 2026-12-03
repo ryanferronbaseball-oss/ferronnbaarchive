@@ -81,6 +81,11 @@ try:
       assert page.locator("#metrics .metric").count()>=2,"role-relevant headline cards"
       assert page.locator("#metrics .metric small").first.inner_text()=="GP","games first"
       assert page.locator("#fb-panel-overview").is_visible(),"overview default"
+      if sport=="nfl":
+       assert page.locator("#nflBioTiles .fb-bio-tile").count()==8,"NFL biography fields"
+       assert page.locator("#nflWitnessTimeline .fb-bio-tile").count()==4,"witnessed timeline"
+       assert page.locator("#games th",has_text="Age").count()==1,"attendance age column"
+       assert page.locator("#gameLogs [data-nfl-age]").count()>0,"game log age cells"
       for tab,panel in [("Statistics","statistics"),("Games attended","attended"),("Game Log","games"),("Fantasy","fantasy")]:
        nav.get_by_role("tab",name=tab,exact=True).click()
        assert page.locator("#fb-panel-"+panel).is_visible(),f"{tab} opens its panel"

@@ -18,3 +18,10 @@ body.ca-feature-profile #footballCoverage{margin:0 0 14px;color:#566879;font-siz
 body.ca-feature-profile #footballProfileTabs button[hidden],body.ca-feature-profile [data-fb-panel][hidden]{display:none!important}
 body.ca-feature-profile [data-fb-panel="awards"] #careerHonors{border:0;padding:0;margin:0;background:transparent}
 @media(max-width:600px){body.ca-feature-profile #metrics.ca-player-headline{grid-template-columns:repeat(2,minmax(0,1fr))}body.ca-feature-profile [data-fb-panel]{padding:14px}body.ca-feature-profile #metrics .metric{padding:12px 6px}}
+
+body.ca-feature-profile .fb-bio-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+body.ca-feature-profile .fb-bio-tile{min-width:0;padding:12px;border:1px solid #c5e3ef;background:#f7fbfe;border-radius:9px}
+body.ca-feature-profile .fb-bio-tile small{display:block;font-size:11px;color:#52677b;font-weight:750;margin-bottom:5px}
+body.ca-feature-profile .fb-bio-tile strong{display:block;font-size:17px;line-height:1.25;color:#831738;overflow-wrap:anywhere}
+body.ca-feature-profile #nflBioSummary{margin:5px 0;color:#dceffb!important;font-weight:700}
+@media(max-width:650px){body.ca-feature-profile .fb-bio-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}

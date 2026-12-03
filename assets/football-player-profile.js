@@ -49,7 +49,7 @@ function headline(rows,gp,fantasy=[]){
  }
  return {role:c,cards};
 }
-function render(A,rows,seen,fantasy){
+function render(A,rows,seen,fantasy,opts={}){
  const el=id=>document.getElementById(id),esc=A.esc;
  const h=headline(rows,seen.length,fantasy);
  el("metrics").dataset.role=h.role;
@@ -60,13 +60,15 @@ function render(A,rows,seen,fantasy){
  const teamInfo=(g,r)=>{const side=r?.team===g.away_abbr||r?.team===g.away?"away":r?.team===g.home_abbr||r?.team===g.home?"home":null;const other=side==="away"?"home":"away";const score=side&&g[side+"_score"]!=null&&g[other+"_score"]!=null?[Number(g[side+"_score"]),Number(g[other+"_score"])]:null;return [r?.team||"—",side?g[other]:"—",score?(score[0]>score[1]?"W":score[0]<score[1]?"L":"T")+" "+score.join("–"):"—"];};
  const dateLink=g=>'<a href="./game.html?id='+encodeURIComponent(g.id)+'">'+esc(g.date)+'</a>';
  const boxLink=g=>'<a href="./game.html?id='+encodeURIComponent(g.id)+'">Box score ↗</a>';
- const attendance=seen.map(g=>[dateLink(g),...teamInfo(g,rows.find(r=>String(r.game_id)===String(g.id))).map(esc),esc(g.stadium||"—"),boxLink(g)]);
+ const ageHeaders=opts.showAge?["Age"]:[];
+ const ageCells=g=>opts.showAge?['<span data-nfl-age="'+esc(g.date)+'">—</span>']:[];
+ const attendance=seen.map(g=>[dateLink(g),...ageCells(g),...teamInfo(g,rows.find(r=>String(r.game_id)===String(g.id))).map(esc),esc(g.stadium||"—"),boxLink(g)]);
  el("games").classList.remove("game-grid");
- el("games").innerHTML=table(["Date","Team","Opponent","Result","Venue","Game"],attendance);
+ el("games").innerHTML=table(["Date",...ageHeaders,"Team","Opponent","Result","Venue","Game"],attendance);
  const cats=Object.values(A.GROUPS).flat().filter(([cat])=>get(rows,cat).length);
  const log=cat=>{
   const rr=get(rows,cat),labels=[...new Set(rr.flatMap(r=>r.stat_labels||[]))];
-  return table(["Date","Team","Opponent","Result",...labels,"Game"],rr.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).filter(r=>byGame.has(String(r.game_id))).map(r=>{const g=byGame.get(String(r.game_id));return [dateLink(g),...teamInfo(g,r).map(esc),...labels.map(k=>{const v=val(r,k);return esc(v==null||String(v).trim()===""?"—":v)}),boxLink(g)]}));
+  return table(["Date",...ageHeaders,"Team","Opponent","Result",...labels,"Game"],rr.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).filter(r=>byGame.has(String(r.game_id))).map(r=>{const g=byGame.get(String(r.game_id));return [dateLink(g),...ageCells(g),...teamInfo(g,r).map(esc),...labels.map(k=>{const v=val(r,k);return esc(v==null||String(v).trim()===""?"—":v)}),boxLink(g)]}));
  };
  // Category totals preserve missing values and recompute weighted ratios.
  function total(cat,k,labels){

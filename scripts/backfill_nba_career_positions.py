@@ -22,7 +22,7 @@ REPORT=DATA/"nba_career_position_report.json"
 RECENT="https://aidb.si/d/nba-player-seasons-2000-present"
 LABELS={"PG":"Point Guard","SG":"Shooting Guard","SF":"Small Forward","PF":"Power Forward","C":"Center"}
 TEAMS={"1":{"ATL"},"2":{"BOS"},"3":{"NOH","NOK","NOP"},"4":{"CHI"},"5":{"CLE"},"7":{"DEN"},"9":{"GSW"},"10":{"HOU"},"12":{"LAC"},"13":{"LAL"},"14":{"MIA"},"16":{"MIN"},"18":{"NYK"},"21":{"PHO","PHX"},"23":{"SAC"},"24":{"SAS"},"25":{"OKC","SEA"},"26":{"UTA"},"30":{"CHA","CHH","CHO"}}
-ALIASES={"nene":"nene","didierilungambenga":"djmbenga","walterherrmannheinrich":"walterherrmann","josemanuelcalderon":"josecalderon"}
+ALIASES={"reggiebullockjr":"reggiebullock","marcelinhohuertas":"marcelohuertas","nene":"nene","didierilungambenga":"djmbenga","walterherrmannheinrich":"walterherrmann","josemanuelcalderon":"josecalderon"}
 def norm(s):
     s=re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",str(s or "")).encode("ascii","ignore").decode().lower())
     return ALIASES.get(s,s)

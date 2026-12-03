@@ -42,6 +42,35 @@ main>.tabs .tab.active{background:#831738!important;border-color:#831738!importa
 .career-honors .honor-content li{color:#192e43!important}
 .stats{grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}.stats .stat{padding:14px 11px}.stats .stat strong{font-size:clamp(19px,2vw,26px);overflow-wrap:anywhere}@media(max-width:1050px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:650px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* Keep long biography and draft labels within their grid cells.
+   Tables retain local horizontal scrolling, not document overflow. */
+main{box-sizing:border-box;width:100%;min-width:0}
+main>.panel,main>.hero,main>.stats,main>.tabs{min-width:0;max-width:100%;box-sizing:border-box}
+.hero>div:not(.portrait-wrap){min-width:0;max-width:100%;flex:1}
+.hero .name,.hero .muted,.hero .eyebrow,.tile strong,.tile small,.feature,.note{overflow-wrap:anywhere}
+.tiles,.stats{min-width:0;max-width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(7,minmax(0,1fr))}
+.tile,.stat{min-width:0;max-width:100%;box-sizing:border-box}
+.scroll{min-width:0;max-width:100%;width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.hero .accolade-row{min-width:0;max-width:100%}
+.hero .hof-badge,.hero .accolade-badge{white-space:normal;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.career-honors .honor-content,.career-honors .honor-tab{min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){
+ .hero>div:not(.portrait-wrap){width:100%;flex:auto}
+ .hero .name{font-size:clamp(28px,9vw,36px)}
+ .panel{padding:14px}
+ .tiles{gap:8px}
+ .tile{padding:11px}
+ .tile strong{font-size:clamp(16px,4.6vw,21px);line-height:1.3}
+ .tile small{font-size:11px}
+ .nba-multi-filter{flex-wrap:wrap}
+ .nba-multi-path .multi-school{max-width:100%;box-sizing:border-box}
+}
+@media(max-width:340px){.tiles{grid-template-columns:minmax(0,1fr)}}
+
 /* 2+ witnessed NBA team journey — matching MLB's individual profile layout. */
 #multiTeamsPanel{background:linear-gradient(125deg,#fff,#f2f9fd)!important;border:1px solid #c5e3ef!important;color:#192e43!important}
 #multiTeamsPanel h2{color:#831738!important}#multiTeamsPanel .note{color:#536b7c!important;line-height:1.6}#multiTeamsPanel a{color:#831738}

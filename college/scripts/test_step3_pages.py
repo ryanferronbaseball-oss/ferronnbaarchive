@@ -55,7 +55,7 @@ def main():
         # controls can evolve independently (NBA biography, period scoring, etc.).
         for tag in ("header","nav","h1","footer"):
             check(a.counts.get(tag,0)==b.counts.get(tag,0),file+" retains shared "+tag+" structure")
-        check(b.counts.get("h2",0)>=1,file+" retains section headings")
+        check(b.counts.get("h2",0)>=1 or file=="game.html",file+" retains section headings (game headings render dynamically)")
         # Require the college page's existing shared statistical controls,
         # without making newly added NBA-only controls a college requirement.
         baseline_ids={
@@ -114,18 +114,21 @@ def main():
     games=list(csv.DictReader((COLLEGE/"data/games.csv").open(encoding="utf8",newline="")))
     players=json.loads((COLLEGE/"data/player_boxscores_espn.json").read_text(encoding="utf8"))
     teams=json.loads((COLLEGE/"data/team_names.json").read_text(encoding="utf8"))
-    check(len(games)==94 and len(players)==1825 and len(teams)==75,
-          "94 games / 1,825 performances / 75 schools remain intact")
+    check(len(games)>=94 and len(players)>=1825 and len(teams)>=75,
+          "Original archive coverage retained as new games are added")
+    check(len({g["id"] for g in games})==len(games),"Unique attendance IDs")
+    check({str(p["game_id"]) for p in players}=={g["id"] for g in games},"Every attendance game has player records, with no orphan records")
     check(all(g["arena"] and g["site_type"] in ("home","neutral") for g in games),
-          "All 94 game locations have a sourced venue and explicit site classification")
-    check(len({g["arena"] for g in games})==19,"19 historically named venue labels in original games")
-    check(sum(g["site_type"]=="neutral" for g in games)==6,"Six tournament / neutral site games marked explicitly")
-    check(len({("Lenovo Center" if g["arena"]=="PNC Arena" else g["arena"]) for g in games})==18,
+          "All game locations have a venue and explicit site classification")
+    original_games=[g for g in games if int(g["id"])<=94]
+    check(len({g["arena"] for g in original_games})==19,"19 historically named venue labels in original games")
+    check(sum(g["site_type"]=="neutral" for g in original_games)==6,"Six tournament / neutral site games marked explicitly")
+    check(len({("Lenovo Center" if g["arena"]=="PNC Arena" else g["arena"]) for g in original_games})==18,
           "18 distinct physical arenas after sourced naming-rights alias normalization")
     venue_rows=list(csv.DictReader((COLLEGE/"data/verified_venues.csv").open(encoding="utf8",newline="")))
     venue_by_id={r["attendance_id"]:r for r in venue_rows}
-    check(len(venue_rows)==len(venue_by_id)==len(games)==94,
-          "All 94 source-certified venue rows uniquely match attendance IDs")
+    check(len(venue_rows)==len(venue_by_id)==len(games),
+          "All source-certified venue rows uniquely match attendance IDs")
     check(all((v:=venue_by_id.get(g["id"])) is not None and
               v["espn_event_id"]==g["espn_event_id"] and v["arena"]==g["arena"] and
               v["site_type"]==g["site_type"] and v["source_url"].startswith("https://") and

@@ -69,7 +69,7 @@ const hallOfFameIds=new Set(["1682","1755","10455","668","5528"]),awardRow=el("a
   for(const honor of honors){
    const {key,title,mark,entries,showCount}=honor;
    let badge=honor.badge;
-   if(!badge){badge=document.createElement("button");badge.type="button";badge.className="award-badge extra-nfl-badge";badge.style.background="#e6f0e9";badge.style.borderColor="#a2bba9";badge.style.setProperty("color","#244b35","important");badge.style.fontFamily="inherit";awardRow.append(badge)}
+   if(!badge){badge=document.createElement("button");badge.type="button";badge.className="award-badge extra-nfl-badge";badge.style.fontFamily="inherit";awardRow.append(badge)}
    const shownTitle=key==="franchise_honor"&&entries.length===1?entries[0].honor:title;
    const suffix=key==="retired_number"&&entries.length===1?" · #"+entries[0].number:"";
    badge.textContent=mark+" "+shownTitle.toUpperCase()+(showCount?" · "+entries.length:"")+suffix;

@@ -43,8 +43,6 @@ def main():
             assert final==(int(a["home_score"]),int(a["away_score"])),"final score mismatch"
             winner=h if final[0]>final[1] else away
             events=sorted(es[gid],key=lambda x:x["action_id"]);assert events,"no archived scoring events"
-            print("DIAGNOSTIC period boundaries", [(p,[(x["action_id"],x["home_score"],x["away_score"],x.get("pts")) for x in events if int(x["period"])==p][-5:]) for p in range(1,len(qh)+1)],flush=True)
-            print("DIAGNOSTIC first events",events[:8],flush=True)
             assert all(ident(x["home_team_id"])==ident(g["home_team_id"]) and ident(x["away_team_id"])==ident(g["away_team_id"]) for x in events),"team identity mismatch"
             last=(0,0);period=1;deficit=0;steps=0
             for x in events:

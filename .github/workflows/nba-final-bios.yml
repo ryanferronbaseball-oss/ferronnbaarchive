@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install pyreadr
+      - run: python -m pip install pyreadr pandas
       - run: python scripts/backfill_nba_realgm_bios.py
       - name: Commit verified draft and pre-draft background
         run: |

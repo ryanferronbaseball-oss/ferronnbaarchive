@@ -404,23 +404,31 @@ try:
          and "Aroldis Chapman" in page.locator("#sc-players-table tbody tr").first.inner_text(),
          f"{width} pitcher Statcast leaderboard searches official player names")
    fits("Statcast dashboard")
-   visit("mlb/game.html?id=55","document.querySelector('#sc-game-panel .sc-metric')!==null")
-   check(page.locator("#sc-game-panel .sc-metric").count()==5,
-         f"{width} original 2015 Royals–Angels game displays tracked measurements")
-   leaders=page.locator("#sc-game-panel .sc-metric-player")
-   check(leaders.count()==3 and leaders.all_text_contents()==["Mike Trout ↗","Kelvin Herrera ↗","Kendrys Morales ↗"],
+   # Game pages now render three portrait-based event leader cards, not dashboard metric tiles.
+   visit("mlb/game.html?id=55","document.querySelectorAll('#sc-game-panel .sc-game-leader').length===3")
+   cards=page.locator("#sc-game-panel .sc-game-leader")
+   check(cards.locator(".sc-game-leader-label").all_text_contents()==["Hardest-hit ball","Fastest pitch","Longest home run"]
+         and cards.locator("strong").all_text_contents()==["110.2 mph","100.6 mph","430 ft"],
+         f"{width} original 2015 Royals–Angels game displays three correct tracked event measurements")
+   leaders=cards.locator(".sc-game-leader-name")
+   check(leaders.count()==3 and leaders.all_text_contents()==["Mike Trout","Kelvin Herrera","Kendrys Morales"],
          f"{width} each 2015 game event has the correct credited batter or pitcher")
    check([x.split("?id=")[-1] for x in leaders.evaluate_all("(xs)=>xs.map(e=>e.getAttribute('href'))")]==["545361","516969","434778"],
          f"{width} Statcast event credits link to the corresponding official MLB player profiles")
+   check(cards.locator(".sc-game-leader-portrait img").count()==3 or cards.locator(".sc-game-leader-portrait").count()==3,
+         f"{width} all three credited players have portrait links with fallback initials")
    check(page.locator("#pitchingDecisions").count()==1 and page.locator("#box").count()==1,
          f"{width} Statcast panel preserves official game decisions and box score")
-   visit("mlb/game.html?id=101","document.querySelectorAll('#sc-game-panel .sc-metric-player').length===3")
-   check(page.locator("#sc-game-panel .sc-metric-player").all_text_contents()==["Kyle Schwarber ↗","José Alvarado ↗","Kyle Schwarber ↗"],
+   fits("2015 Statcast game leader cards")
+   visit("mlb/game.html?id=101","document.querySelectorAll('#sc-game-panel .sc-game-leader-name').length===3")
+   check(page.locator("#sc-game-panel .sc-game-leader-name").all_text_contents()==["Kyle Schwarber","José Alvarado","Kyle Schwarber"]
+         and page.locator("#sc-game-panel .sc-game-leader strong").all_text_contents()==["119.7 mph","100.9 mph","488 ft"],
          f"{width} 2022 postseason game credits Schwarber's hardest contact and HR, Alvarado's fastest pitch")
    visit("mlb/game.html?id=120","document.querySelector('#sc-game-panel .sc-metric-note')!==null")
-   check(page.locator("#sc-game-panel .sc-metric-player").count()==2 and "No home runs" in page.locator("#sc-game-panel").inner_text(),
+   check(page.locator("#sc-game-panel .sc-game-leader").count()==3 and page.locator("#sc-game-panel .sc-game-leader-name").count()==2
+         and "No home runs" in page.locator("#sc-game-panel").inner_text(),
          f"{width} game without home runs shows no invented HR hitter and still credits contact/pitch leaders")
-   visit("mlb/game.html?id=1","document.querySelector('#sc-game-panel')!==null")
+   visit("mlb/game.html?id=1","document.querySelector('#sc-game-panel')?.textContent.includes('predates Statcast')")
    check("predates Statcast" in page.locator("#sc-game-panel").inner_text(),
          f"{width} pre-2015 game explicitly has no invented Statcast readings")
    visit("mlb/player.html?id=656941","document.querySelector('#sc-profile-panel .sc-metric')!==null")

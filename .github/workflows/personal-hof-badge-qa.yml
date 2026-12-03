@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "nba/player.html"
+      - "*/player.html"
+      - "assets/personal-hof-badge.js"
       - "museum/members.js"
       - "assets/personal-hof-badge.css"
       - "scripts/test_personal_hof_badge.py"

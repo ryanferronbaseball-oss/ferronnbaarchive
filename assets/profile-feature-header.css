@@ -1,0 +1,33 @@
+/* Feature banner: player pages only. Keep original portrait dimensions, award
+   colors and stat grids; provide stronger contrast across the 12 sports. */
+:is(.ca-player-masthead,.mlb-profile-masthead) {
+ --feature-white:#fff;--feature-ice:#dceffb;
+}
+:is(.ca-unified-player .ca-player-masthead .ca-player-hero,body[data-page="player"] .mlb-profile-masthead .mlb-profile-hero.mlb-profile-head) {
+ background:linear-gradient(123deg,#461125 0%,#761735 51%,#831738 77%,#542039 100%)!important;
+ background-image:linear-gradient(125deg,transparent 78%,rgba(255,255,255,.055) 78%,rgba(255,255,255,.055) 83%,transparent 83%),
+ linear-gradient(123deg,#461125 0%,#761735 51%,#831738 77%,#542039 100%)!important;
+ border-bottom:3px solid #b9dce9!important;
+ color:#fff!important;
+}
+:is(.ca-unified-player .ca-player-masthead .ca-player-hero,body[data-page="player"] .mlb-profile-masthead .mlb-profile-hero.mlb-profile-head) h1,
+:is(.ca-unified-player .ca-player-masthead .ca-player-hero,body[data-page="player"] .mlb-profile-masthead .mlb-profile-hero.mlb-profile-head) h1 span {
+ color:#fff!important;font-weight:850;letter-spacing:-.045em;
+ text-shadow:0 2px 8px rgba(28,4,16,.16);
+}
+:is(.ca-unified-player .ca-player-masthead .ca-player-hero,body[data-page="player"] .mlb-profile-masthead .mlb-profile-hero.mlb-profile-head) :is(.eyebrow,.mlb-profile-team-name,.nhl-player-eyebrow,.lead,.muted,.mlb-profile-seen,.mlb-note,.achievement-group-label,.archive-photo-credit,.photo-credit) {
+ color:#dceffb!important;
+}
+:is(.ca-unified-player .ca-player-masthead .ca-player-hero,body[data-page="player"] .mlb-profile-masthead .mlb-profile-hero.mlb-profile-head) :is(.archive-photo-credit,.photo-credit) a{color:#dceffb!important;text-decoration:underline}
+:is(.ca-unified-player .ca-player-masthead .ca-player-hero,body[data-page="player"] .mlb-profile-masthead .mlb-profile-hero.mlb-profile-head) :is(.portrait-wrap,.mlb-profile-photo,.player-portrait,.soccer-portrait,.nhl-player-portrait) {
+ outline:2px solid #dceffb;outline-offset:3px;
+ box-shadow:0 7px 20px rgba(20,3,10,.22)!important;
+}
+:is(.ca-unified-player .ca-player-masthead .ca-player-hero,body[data-page="player"] .mlb-profile-masthead .mlb-profile-hero.mlb-profile-head) :is(.mlb-profile-seen,#seen,#playerSummary) {
+ font-weight:700;
+}
+.ca-unified-player .ca-player-hero .nhl-player-hero-copy>p{color:#dceffb!important}
+.ca-unified-player .ca-player-hero #seen a{color:#fff!important;text-decoration:underline}
+@media(max-width:600px){
+ :is(.ca-unified-player .ca-player-masthead .ca-player-hero,body[data-page="player"] .mlb-profile-masthead .mlb-profile-hero.mlb-profile-head) :is(.portrait-wrap,.mlb-profile-photo,.player-portrait,.soccer-portrait,.nhl-player-portrait){outline-width:1px;outline-offset:2px}
+}

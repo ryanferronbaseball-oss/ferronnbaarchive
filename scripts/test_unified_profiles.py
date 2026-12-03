@@ -24,9 +24,15 @@ try:
     page.on("pageerror",lambda e:errors.append(str(e)))
     try:
      page.goto(base+sport+"/stats.html",wait_until="domcontentloaded")
-     link=page.locator('a[href*="player.html?"]').first
-     link.wait_for(state="attached",timeout=30000)
-     href=urljoin(page.url,link.get_attribute("href"))
+     if sport in ("nba","college","college-women"):
+      row=page.locator("#rows [data-id]").first
+      row.wait_for(state="attached",timeout=30000)
+      from urllib.parse import quote
+      href=urljoin(page.url,"player.html?id="+quote(row.get_attribute("data-id"),safe=""))
+     else:
+      link=page.locator('a[href*="player.html?"]').first
+      link.wait_for(state="attached",timeout=30000)
+      href=urljoin(page.url,link.get_attribute("href"))
      page.goto(href,wait_until="domcontentloaded")
      masthead=".mlb-profile-masthead" if sport=="mlb" else ".ca-player-masthead"
      hero=".mlb-profile-hero" if sport=="mlb" else ".ca-player-hero"
@@ -34,6 +40,10 @@ try:
      page.locator(masthead+" "+hero+" h1").wait_for(timeout=30000)
      page.locator(masthead+" "+headline+" strong").first.wait_for(timeout=30000)
      assert page.locator(masthead).count()==1,"one masthead"
+     banner=page.locator(masthead+" "+hero)
+     assert "linear-gradient" in banner.evaluate("(e)=>getComputedStyle(e).backgroundImage"),"feature gradient"
+     assert banner.locator("h1").evaluate("(e)=>getComputedStyle(e).color")=="rgb(255, 255, 255)","high contrast player name"
+
      if sport in ("college","college-women"):
       cards=page.locator("#headline .stat")
       assert cards.count()==14,"all fourteen witnessed stats retained"

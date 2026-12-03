@@ -78,10 +78,17 @@ try:
        values=table.locator("tbody tr").evaluate_all("(rows)=>rows.filter(r=>r.cells.length>1).map(r=>r.cells[0].innerText.trim())")
        check_dates(values,context)
      if sport in ("nfl","cfb"):
-      values=page.locator("#gameLogs .section-heading h3").all_text_contents()
-      assert values,"individual football game logs"
-      check_dates(values,"football game log")
+      assert page.locator("#metrics .metric").count()>=2,"role-relevant headline cards"
+      assert page.locator("#metrics .metric small").first.inner_text()=="GP","games first"
+      assert page.locator("#fb-panel-overview").is_visible(),"overview default"
+      for tab,panel in [("Statistics","statistics"),("Games attended","attended"),("Game Log","games"),("Fantasy","fantasy")]:
+       nav.get_by_role("tab",name=tab,exact=True).click()
+       assert page.locator("#fb-panel-"+panel).is_visible(),f"{tab} opens its panel"
+       assert page.locator("[data-fb-panel]:visible").count()==1,"only one football panel"
+      check_tables("#games table","football attendance log")
+      check_tables("#gameLogs table","football category logs")
       check_tables("#pprStats table","football fantasy log")
+      tabs.first.click()
      elif sport=="college-volleyball":
       for table in page.locator("main table").all():
        if table.locator("thead th").first.inner_text().strip()=="Date":

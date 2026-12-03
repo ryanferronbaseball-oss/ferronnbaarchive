@@ -1,0 +1,35 @@
+name: NBA Phase 1 historical recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/backfill_nba_phase1.py"
+      - ".github/workflows/nba-phase1-recovery.yml"
+permissions:
+  contents: write
+concurrency:
+  group: nba-phase1-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate script and recover sourced fields
+        run: |
+          python -m py_compile scripts/backfill_nba_phase1.py
+          python scripts/backfill_nba_phase1.py
+      - name: Commit verified recovery and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/player_boxscores_espn.json data/nba_period_scores.json data/nba_phase1_source_recovery.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Recover source-verified NBA starting lineups and period scores"
+            git push origin HEAD:main
+          fi

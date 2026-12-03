@@ -309,8 +309,8 @@ function gamePage(){
   +'<div class="mlb-pregame-eyebrow">SIGNATURE PERFORMANCE</div><h2>Player of the Game</h2>'
   +playerCard+impactPanel
   +'<p class="mlb-note">Custom, unofficial one-player impact rating. Hitting rewards total bases, runs, RBI, walks and steals; pitching rewards innings and strikeouts while penalizing runs, hits and walks. Both are compared on one scale, regardless of winning team.</p></section>';
- el("scoreboard").innerHTML=board+gamePhotoPanel(g)+innings+decisionsPanel+potgPanel;
- el("gameExtras").innerHTML=gameFlow+'<div id="sc-game-panel"></div>'+window.CABaseballHomeRuns.render(gameStats,{hr:r=>r.batting?.homeRuns,name:r=>r.name,href:playerUrl,portraits:r=>[mlbPortrait(r.player_id)],credit:r=>photoCredit(portraitFallbacks[String(r.player_id)])})+recapPanel;
+ el("scoreboard").innerHTML=board+'<div id="phase3Meta"></div>'+gamePhotoPanel(g)+innings+decisionsPanel+potgPanel;
+ el("gameExtras").innerHTML=gameFlow+'<div id="phase3Advanced"></div><div id="sc-game-panel"></div>'+window.CABaseballHomeRuns.render(gameStats,{hr:r=>r.batting?.homeRuns,name:r=>r.name,href:playerUrl,portraits:r=>[mlbPortrait(r.player_id)],credit:r=>photoCredit(portraitFallbacks[String(r.player_id)])})+recapPanel;
  window.MLBStatcast?.renderGame(g,el("sc-game-panel"),{portrait:mlbPortrait,credit:id=>photoCredit(portraitFallbacks[String(id)]),team:id=>gameStats.find(r=>String(r.player_id)===String(id))?.team});
  const order=[["batting","Batting"],["pitching","Pitching"],["fielding","Fielding"]];
  el("gameStats").innerHTML='<div class="mlb-nav-tabs" role="tablist">'+order.map(([c,title],i)=>'<button type="button" role="tab" aria-selected="'+(i===0)+'" data-cat="'+c+'">'+title+'</button>').join("")+'</div><section class="panel"><h2 id="statTitle">Batting box score</h2><div id="box"></div></section><section class="panel"><h2>Scoring plays</h2><div id="scoring"></div></section>'
@@ -359,7 +359,8 @@ function gamePage(){
  }
  panels.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.cat)));show("batting");
  const scoring=scores[String(g.game_pk)]||[];
- el("scoring").innerHTML=scoring.length?'<div class="scoring-list">'+scoring.map(p=>'<div class="play"><div class="play-time">'+esc(p.half==="top"?"Top":"Bot")+' '+esc(p.inning)+'</div><div><div class="play-label">'+esc(p.event||"Scoring play")+'</div><div class="play-description">'+esc(p.description)+'</div></div></div>').join("")+'</div>':'<div class="empty">Full scoring-play chronology is not available for this game yet. See the inning line score and official box score.</div>';
+ el("scoring").innerHTML=scoring.length?'<div class="scoring-list">'+scoring.map(p=>'<div class="play" data-at-bat="'+esc(p.at_bat_index)+'"><div class="play-time">'+esc(p.half==="top"?"Top":"Bot")+' '+esc(p.inning)+'</div><div><div class="play-label">'+esc(p.event||"Scoring play")+'</div><div class="play-description">'+esc(p.description)+'</div></div></div>').join("")+'</div>':'<div class="empty">Full scoring-play chronology is not available for this game yet. See the inning line score and official box score.</div>';
+ window.MLBGameDetails?.render(g,gameStats,{meta:el("phase3Meta"),advanced:el("phase3Advanced"),scoring:el("scoring")});
  document.title=esc(g.away)+" at "+esc(g.home)+" · "+g.date+" | MLB Archive";
  }
  select.addEventListener("change",()=>{const g=games.find(x=>String(x.attendance_id)===select.value);if(g){history.replaceState(null,"",gameUrl(g));render(g)}});

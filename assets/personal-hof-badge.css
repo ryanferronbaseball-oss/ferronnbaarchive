@@ -1,10 +1,10 @@
 /* Museum distinction, separate from professional career award chips. */
-body.ca-feature-profile .hero.ca-personal-hof-member{position:relative;padding-top:64px!important}
-body.ca-feature-profile .hero .ca-personal-hof{position:absolute;top:13px;right:15px;display:inline-flex;align-items:center;gap:9px;padding:7px 11px;background:#eaf6fc!important;color:#831738!important;border:1px solid #b9dce9;border-radius:8px;text-decoration:none!important;box-shadow:0 3px 10px rgba(35,5,14,.22);line-height:1.05;z-index:2}
-body.ca-feature-profile .hero .ca-personal-hof[hidden]{display:none!important}
-body.ca-feature-profile .hero .ca-personal-hof small{display:block;color:#831738!important;font-size:9px;letter-spacing:.09em;font-weight:800;margin-bottom:3px}
-body.ca-feature-profile .hero .ca-personal-hof strong{display:block;color:#831738!important;font-size:12px;letter-spacing:.04em;font-weight:900}
-body.ca-feature-profile .hero .ca-personal-hof-star{font-size:23px;color:#831738!important}
-body.ca-feature-profile .hero .ca-personal-hof:hover{background:#d9f0fa!important}
-body.ca-feature-profile .hero .ca-personal-hof:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(max-width:600px){body.ca-feature-profile .hero.ca-personal-hof-member{padding-top:58px!important}body.ca-feature-profile .hero .ca-personal-hof{top:10px;right:10px;padding:6px 9px}}
+body.ca-feature-profile :is(.ca-player-hero,.hero,.player-hero,.mlb-profile-hero,.cb-profile-hero,.soccer-profile-head,.nhl-player-hero).ca-personal-hof-member{position:relative;padding-top:64px!important}
+body.ca-feature-profile :is(.ca-player-hero,.hero,.player-hero,.mlb-profile-hero,.cb-profile-hero,.soccer-profile-head,.nhl-player-hero) .ca-personal-hof{position:absolute;top:13px;right:15px;display:inline-flex;align-items:center;gap:9px;padding:7px 11px;background:#eaf6fc!important;color:#831738!important;border:1px solid #b9dce9;border-radius:8px;text-decoration:none!important;box-shadow:0 3px 10px rgba(35,5,14,.22);line-height:1.05;z-index:2}
+body.ca-feature-profile :is(.ca-player-hero,.hero,.player-hero,.mlb-profile-hero,.cb-profile-hero,.soccer-profile-head,.nhl-player-hero) .ca-personal-hof[hidden]{display:none!important}
+body.ca-feature-profile :is(.ca-player-hero,.hero,.player-hero,.mlb-profile-hero,.cb-profile-hero,.soccer-profile-head,.nhl-player-hero) .ca-personal-hof small{display:block;color:#831738!important;font-size:9px;letter-spacing:.09em;font-weight:800;margin-bottom:3px}
+body.ca-feature-profile :is(.ca-player-hero,.hero,.player-hero,.mlb-profile-hero,.cb-profile-hero,.soccer-profile-head,.nhl-player-hero) .ca-personal-hof strong{display:block;color:#831738!important;font-size:12px;letter-spacing:.04em;font-weight:900}
+body.ca-feature-profile :is(.ca-player-hero,.hero,.player-hero,.mlb-profile-hero,.cb-profile-hero,.soccer-profile-head,.nhl-player-hero) .ca-personal-hof-star{font-size:23px;color:#831738!important}
+body.ca-feature-profile :is(.ca-player-hero,.hero,.player-hero,.mlb-profile-hero,.cb-profile-hero,.soccer-profile-head,.nhl-player-hero) .ca-personal-hof:hover{background:#d9f0fa!important}
+body.ca-feature-profile :is(.ca-player-hero,.hero,.player-hero,.mlb-profile-hero,.cb-profile-hero,.soccer-profile-head,.nhl-player-hero) .ca-personal-hof:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:600px){body.ca-feature-profile :is(.ca-player-hero,.hero,.player-hero,.mlb-profile-hero,.cb-profile-hero,.soccer-profile-head,.nhl-player-hero).ca-personal-hof-member{padding-top:58px!important}body.ca-feature-profile :is(.ca-player-hero,.hero,.player-hero,.mlb-profile-hero,.cb-profile-hero,.soccer-profile-head,.nhl-player-hero) .ca-personal-hof{top:10px;right:10px;padding:6px 9px}}

@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-03",
-  "scope": "Internal consistency audit of existing NBA attendance CSV and ESPN-derived player records; not a new independent ESPN verification.",
+  "scope": "Internal consistency audit of NBA attendance and ESPN-derived player records, with source-verified starter flags, period scores and reconciled plus/minus recovered in the Phase 1 workflow.",
   "games": 31,
   "appearances": 632,
   "unique_players": 347,
@@ -24,15 +24,14 @@
     "tov": 632,
     "pf": 632,
     "minutes": 632,
-    "starter": 0,
-    "plus_minus": 0
+    "starter": 632,
+    "plus_minus": 324
   },
   "score_reconciled_games": 31,
   "unresolved": [
-    "Verified starting lineups",
-    "Player plus/minus",
-    "Quarter and overtime scoring",
-    "Player biography and draft metadata"
+    "308 player plus/minus values not yet source-verified",
+    "Player biography and draft metadata",
+    "Visual browser validation"
   ],
   "events": [
     {
@@ -469,5 +468,9 @@
       "score_reconciles": true,
       "source_url": "https://www.espn.com/nba/boxscore/_/gameId/260402013"
     }
-  ]
+  ],
+  "source_verified_team_lineups": 62,
+  "source_verified_period_games": 31,
+  "reconciled_plus_minus_team_lines": 31,
+  "source_recovery_report": "data/nba_phase1_source_recovery.json"
 }

@@ -31,3 +31,19 @@
 @media(max-width:600px){
  :is(.ca-unified-player .ca-player-masthead .ca-player-hero,body[data-page="player"] .mlb-profile-masthead .mlb-profile-hero.mlb-profile-head) :is(.portrait-wrap,.mlb-profile-photo,.player-portrait,.soccer-portrait,.nhl-player-portrait){outline-width:1px;outline-offset:2px}
 }
+
+/* Explicit page scope beats the older body:has(#portrait) ice-blue rule.
+   Do not depend on the asynchronously attached masthead class. */
+body.ca-feature-profile .hero:has(#portrait),
+body.ca-feature-profile :is(.player-hero,.mlb-profile-hero.mlb-profile-head,.soccer-profile-head,.nhl-player-hero,.cb-profile-hero){
+ background-color:#831738!important;
+ background-image:linear-gradient(125deg,transparent 78%,rgba(255,255,255,.055) 78%,rgba(255,255,255,.055) 83%,transparent 83%),linear-gradient(123deg,#461125 0%,#761735 51%,#831738 77%,#542039 100%)!important;
+ color:#fff!important;
+}
+body.ca-feature-profile .hero:has(#portrait) :is(h1,.name,#name),
+body.ca-feature-profile :is(.player-hero,.mlb-profile-hero.mlb-profile-head,.soccer-profile-head,.nhl-player-hero,.cb-profile-hero) :is(h1,h1 span){
+ color:#fff!important;
+}
+body.ca-feature-profile .hero:has(#portrait) :is(.eyebrow,.muted,#teams,#seen,.achievement-group-label){
+ color:#dceffb!important;
+}

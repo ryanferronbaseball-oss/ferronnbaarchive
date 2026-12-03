@@ -41,7 +41,9 @@ try:
      page.locator(masthead+" "+headline+" strong").first.wait_for(timeout=30000)
      assert page.locator(masthead).count()==1,"one masthead"
      banner=page.locator(masthead+" "+hero)
-     assert "linear-gradient" in banner.evaluate("(e)=>getComputedStyle(e).backgroundImage"),"feature gradient"
+     actual_bg=banner.evaluate("(e)=>({color:getComputedStyle(e).backgroundColor,image:getComputedStyle(e).backgroundImage})")
+     assert actual_bg["color"]=="rgb(131, 23, 56)",f"burgundy banner background: {actual_bg}"
+     assert "rgb(131, 23, 56)" in actual_bg["image"],f"burgundy gradient: {actual_bg}"
      assert banner.locator("h1").evaluate("(e)=>getComputedStyle(e).color")=="rgb(255, 255, 255)","high contrast player name"
 
      if sport in ("college","college-women"):

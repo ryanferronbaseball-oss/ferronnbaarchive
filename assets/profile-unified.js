@@ -23,7 +23,7 @@ function refresh(){
  const [heroSel,statsSel,tabSel,overviewSel,journeySel]=spec;
  const hero=q(heroSel),stats=q(statsSel);
  if(!hero||!stats||!hero.querySelector("h1"))return;
- const root=hero.parentElement;
+ const root=hero.closest(".ca-player-masthead")?.parentElement||hero.parentElement;
  if(!root)return;
  const tabs=q(tabSel),overview=q(overviewSel),journey=q(journeySel);
  if(!hero.closest(".ca-player-masthead")){

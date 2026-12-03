@@ -669,14 +669,13 @@ function profilePage(){
  ];
  const milestones=thresholds.map(([title,pred])=>[title,p.rows.filter(pred).length]);
  app.innerHTML='<p class="mlb-player-back"><a href="./stats.html">← Player leaderboards</a></p>'
-  +'<section class="mlb-profile-hero mlb-profile-head">'
+  +'<div class="mlb-profile-masthead"><section class="mlb-profile-hero mlb-profile-head">'
   +'<div class="mlb-profile-photo"><img alt="" src="'+esc(mlbPortrait(p.player_id))+'"'
   +' onerror="this.style.display=\'none\';this.parentNode.textContent=\''+esc(nameInitials)+'\'"></div>'
   +'<div class="mlb-profile-identity"><div class="mlb-profile-team-name">'+esc(p.teams.join(" / "))+'</div>'
   +'<div class="mlb-player-name-row"><h1>'+esc(p.name)+'</h1><span class="mlb-player-country-slot" data-mlb-country-for="'+esc(p.player_id)+'">'+profileCountryFlags(String(p.player_id))+'</span></div><p class="mlb-note" id="mlbCareerPosition">'+esc(witnessedPosition(p))+' · witnessed-position fallback</p>'+badges+photoCredit(portraitFallbacks[String(p.player_id)])
   +'<p class="mlb-profile-seen">'+p.game_count+' attended '+(p.game_count===1?"game":"games")+' · '+esc(years)+'</p></div></section>'
-  +'<div class="mlb-profile-headline-stats'+(twoWay?" is-two-way":pitcher?" is-pitcher":"")+'">'+summaryTiles+'</div>'
-  +multiTeam.markup
+  +'<div class="mlb-profile-summary"><div class="mlb-profile-summary-heading"><span>WITNESSED STATISTICS</span><small>Attended games only</small></div><div class="mlb-profile-headline-stats'+(twoWay?" is-two-way":pitcher?" is-pitcher":"")+'">'+summaryTiles+'</div></div></div>'
   +'<div class="mlb-profile-tabs" id="profileTabs" role="tablist" aria-label="Player profile sections">'
   +[["overview","Overview"],["advanced","Advanced"],["splits","Splits"],["games","Game Log"],["highs","Personal Highs"],["statcast","Statcast"],["milestones","Milestones"],...(hasHonors?[["awards","Awards"]]:[])].map(([key,title],i)=>
    '<button type="button" class="mlb-profile-tab" role="tab" data-profile-tab="'+key+'" aria-controls="profile-'+key+'" aria-selected="'+(i===0)+'">'+title+'</button>').join("")+'</div>'
@@ -686,7 +685,7 @@ function profilePage(){
   +(p.batting.length?'<h3>Batting statistics from games you attended</h3>'+overviewCards(battingStats,[5,6,6]):"")
   +(!pitcher&&ps?'<h3>Pitching statistics from games you attended</h3>'+overviewCards(pitcherStats,[4,4,4]):"")
   +(ps?'<p class="mlb-note">Stats and rates use only games you attended; BF and pitching rates show — when official batters-faced data is incomplete.</p>':"")
-  +'<h2>Player biography</h2><div id="mlbBioDetails" aria-live="polite"><p class="mlb-note">Loading official MLB biography…</p></div></section>'
+  +multiTeam.markup+'<div class="mlb-profile-bio"><h2>Player biography</h2><div id="mlbBioDetails" aria-live="polite"><p class="mlb-note">Loading official MLB biography…</p></div></div></section>'
   +'<section class="panel mlb-profile-panel" id="profile-splits" role="tabpanel" hidden><h2>Witnessed splits</h2><p class="mlb-note">Only attended games; no minimum sample requirement.</p><label>Group by <select id="mlbSplitSelect"></select></label><div id="mlbSplitResults"></div></section>'
   +'<section class="panel mlb-profile-panel" id="profile-highs" role="tabpanel" hidden><h2>Personal highs witnessed</h2><div id="mlbProfileHighs"></div></section>'
   +'<section class="panel mlb-profile-panel" id="profile-statcast" role="tabpanel" hidden><div id="sc-profile-panel"></div></section>'

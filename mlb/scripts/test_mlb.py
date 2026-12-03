@@ -286,14 +286,25 @@ try:
     check(geometry["statPadding"]=="15px" and len(set(geometry["cardPositions"]))==1,
           f"{width} seven stat tiles in one row with 15px padding")
    else:
-    check(geometry["heroDirection"]=="column" and geometry["heroPadding"]=="22px",
-          f"{width} NBA-style mobile stacked player hero")
-    check(abs(geometry["photo"]["width"]-125)<1 and abs(geometry["photo"]["height"]-150)<1,
-          f"{width} NBA mobile portrait geometry 125 by 150 pixels")
-    check(geometry["statPadding"]=="15px" and len(set(geometry["cardPositions"]))==4,
-          f"{width} NBA mobile layout has two compact stat cards per row")
+    check(geometry["heroDirection"]=="row" and geometry["heroPadding"]=="16px",
+          f"{width} compact side-by-side mobile player hero")
+    check(abs(geometry["photo"]["width"]-90)<1 and abs(geometry["photo"]["height"]-112)<1,
+          f"{width} mobile portrait geometry 90 by 112 pixels")
+    check(geometry["statPadding"]=="12px" and len(set(geometry["cardPositions"]))==3,
+          f"{width} mobile layout has three compact stat rows")
    check(page.locator("#profileTabs [role=tab]").count() in (7,8),f"{width} seven core profile tabs with optional Awards")
    check(page.locator("#profile-overview").is_visible(),f"{width} Overview default panel visible")
+   check(page.locator(".mlb-profile-masthead .mlb-profile-hero").count()==1 and
+         page.locator(".mlb-profile-masthead .mlb-profile-headline-stats").count()==1,
+         f"{width} player identity and witnessed statistics share one masthead")
+   check("Attended games only" in page.locator(".mlb-profile-summary-heading").inner_text(),
+         f"{width} headline stats clearly identify personal attendance scope")
+   check(page.locator("#profile-overview .mlb-profile-bio #mlbBioDetails").count()==1,
+         f"{width} biography has a distinct overview section")
+   check(page.locator("#multiTeamsProfile").count()==page.locator("#profile-overview #multiTeamsProfile").count(),
+         f"{width} team journey appears inside Overview rather than above navigation")
+   check(page.locator("#profileTabs").bounding_box()["y"]<page.locator("#profile-overview").bounding_box()["y"],
+         f"{width} profile navigation precedes content panels")
    page.locator('#profileTabs [data-profile-tab="advanced"]').click()
    check(page.locator("#profile-advanced").is_visible() and not page.locator("#profile-overview").is_visible(),
          f"{width} Advanced player rates appear on selected tab")

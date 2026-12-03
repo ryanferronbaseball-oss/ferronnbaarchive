@@ -1,0 +1,29 @@
+name: NBA Phase 3 record book QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "nba/records.html"
+      - "nba/phase3-records.js"
+      - "nba/franchises.js"
+      - "data/nba_phase3_context.json"
+      - "data/player_boxscores_espn.json"
+      - "data/nba_player_bios.json"
+      - "data/nba_period_scores.json"
+      - "scripts/test_nba_phase3.py"
+      - ".github/workflows/nba-phase3-qa.yml"
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/test_nba_phase3.py

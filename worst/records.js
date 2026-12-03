@@ -18,7 +18,7 @@ function impact(p){
 }
 const fmtIP=o=>o===null?'—':Math.floor(o/3)+'.'+(o%3);
 const pair=(a,b)=>a===null||b===null?'—':a+'–'+b;
-const fmt=(v,type)=>type==='min'?Math.floor(Math.round(v*60)/60)+':'+String(Math.round(v*60)%60).padStart(2,'0'):type==='ratio'?v.toFixed(2):type==='pct'?(v*100).toFixed(1)+'%':type==='rate'?v.toFixed(3).replace(/^0(?=\.)/,''):type==='dec'?v.toFixed(1):type==='era'?v.toFixed(2):String(v);
+const fmt=(v,type)=>type==='socmin'?Math.floor(v)+(Math.round((v%1)*100)?'+'+Math.round((v%1)*100):'')+'′':type==='min'?Math.floor(Math.round(v*60)/60)+':'+String(Math.round(v*60)%60).padStart(2,'0'):type==='ratio'?v.toFixed(2):type==='pct'?(v*100).toFixed(1)+'%':type==='rate'?v.toFixed(3).replace(/^0(?=\.)/,''):type==='dec'?v.toFixed(1):type==='era'?v.toFixed(2):String(v);
 const group=(rows,key)=>{const map=new Map();for(const r of rows){const k=key(r);if(!map.has(k))map.set(k,[]);map.get(k).push(r)}return [...map.values()]};
 const uniq=a=>[...new Set(a.filter(Boolean))];
 // Unknown secondary statistics sort after known values in either direction.
@@ -229,5 +229,95 @@ function football(raw,games,sport){
  b('Lowest third-down conversion percentage',sg+' · 5+ verified attempts',1,'pct',teams,r=>div(r.thirdMade,r.thirdAtt),r=>teamLine(r)+' · '+d(r.thirdMade)+'/'+d(r.thirdAtt)+' third downs',r=>r.thirdAtt>=5)]});
  return {groups:sections,rows:all};
 }
-return {basketball,baseball,football,impact,minutes,pa,activeBatting,fmt,fmtIP};
+
+/* Soccer: lineup-linked player events and verified team/keeper box scores. */
+function soccer(matches){
+ const slug=x=>String(x).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const redMinute=v=>{const m=String(v??'').match(/^(\d+)(?:\+(\d+))?$/);return m?Number(m[1])+Number(m[2]||0)/100:null};
+ const rows=[],teams=[];
+ for(const m of matches){
+  const events=m.events||[],coverage=m.coverage||m.stats_coverage||{},cardsComplete=coverage.cards==='complete'||coverage.cards==='verified_complete';
+  for(const side of ['home','away']){
+   const opp=side==='home'?'away':'home',abbr=m[side+'_abbr'],names=uniq([...(m[side+'_starters']||[]),...(m[side+'_subs_used']||[])]),ids=new Set(names.map(slug)),ts=m.team_stats?.[side]||{},os=m.team_stats?.[opp]||{};
+   const g=n(m[side+'_score']),ga=n(m[opp+'_score']),own=events.filter(e=>e.type==='own_goal'&&(e.own_goal_for||e.team)===abbr).length,oppOwn=events.filter(e=>e.type==='own_goal'&&(e.own_goal_for||e.team)===m[opp+'_abbr']).length;
+   const ownGoalEvents=events.filter(e=>e.type==='own_goal'&&(e.own_goal_for||e.team)===m[opp+'_abbr']);
+   const keepers=(m.goalkeepers||[]).filter(k=>ids.has(slug(k.name)));
+   const baseRow={gameId:String(m.id),date:m.date,gameLabel:m.away+' @ '+m.home,team:m[side],teamId:abbr};
+   teams.push({...baseRow,isTeam:true,name:m[side],playerId:'team:'+abbr,opponent:m[opp],goals:g,ga,shotGoals:sub(g,own),shots:n(ts.shots),sot:n(ts.shots_on_target),oppShots:n(os.shots),oppSot:n(os.shots_on_target),possession:n(ts.possession),corners:n(ts.corners),oppCorners:n(os.corners),fouls:n(ts.fouls),offsides:n(ts.offsides),yellow:n(ts.yellow_cards)??(cardsComplete?events.filter(e=>e.team===abbr&&e.type==='yellow').length:null),red:n(ts.red_cards)??(cardsComplete?events.filter(e=>e.team===abbr&&['red','second_yellow_red'].includes(e.type)).length:null)});
+   for(const name of names){
+    const id=slug(name),ev=events.filter(e=>e.player&&slug(e.player)===id&&(e.type==='own_goal'?(e.own_goal_for||e.team)===m[opp+'_abbr']:e.team===abbr));
+    const keeper=keepers.find(k=>slug(k.name)===id);
+    const extra=(m.player_stats||[]).find(p=>slug(p.name||p.player||'')===id&&(!p.team||p.team===abbr||p.team===m[side]))||{};
+    const goals=ev.filter(e=>['goal','penalty_goal'].includes(e.type)).length;
+    const goalsKnown=/^(complete|verified|\d+ reconciled)/i.test(String(coverage.goals||''));
+    const yellow=ev.filter(e=>e.type==='yellow').length,red=ev.filter(e=>['red','second_yellow_red'].includes(e.type)).length,og=ev.filter(e=>e.type==='own_goal').length,missed=ev.filter(e=>['penalty_miss','missed_penalty','penalty_saved'].includes(e.type)).length;
+    const reds=ev.filter(e=>['red','second_yellow_red'].includes(e.type)).map(e=>redMinute(e.minute)).filter(x=>x!==null);
+    const keeperGA=n(keeper?.goals_allowed),saves=n(keeper?.saves);
+    // Own goals are not shots on target. Only subtract when the responsible keeper is unambiguous.
+    const shotGA=keeperGA===null?null:oppOwn===0?keeperGA:keepers.length===1&&keeperGA>=oppOwn?keeperGA-oppOwn:null;
+    rows.push({...baseRow,name,playerId:id,goals:n(extra.goals)??(goalsKnown?goals:goals>0?goals:null),shots:n(extra.shots),sot:n(extra.shots_on_target),offTarget:n(extra.shots_off_target),fouls:n(extra.fouls_committed),minutes:n(extra.minutes)??n(keeper?.minutes),forward:['F','FW','ST','CF','FORWARD'].includes(String(extra.position||'').toUpperCase()),keeper:!!keeper,keeperGA,saves,shotGA,missed:n(extra.penalties_missed)??(missed>0?missed:null),yellow,red,og,redMinute:reds.length?Math.min(...reds):null});
+   }
+  }
+ }
+ const keepers=rows.filter(r=>r.keeper),sumRows=(rs,keys)=>aggregate(rs).map(r=>({...r,...Object.fromEntries(keys.map(k=>[k,sum(r.rows,x=>x[k])]))}));
+ const players=sumRows(rows,['goals','shots','sot','offTarget','fouls','minutes','yellow','red','og']).map(r=>({...r,forward:r.rows.every(x=>x.forward)}));
+ const ka=sumRows(keepers,['keeperGA','saves','shotGA','minutes']);
+ const faced=r=>add(r.saves,r.shotGA),savePct=r=>div(r.saves,faced(r)),d=x=>x??'—',gp=r=>r.games===undefined?'':r.games+' MP · ';
+ const pl=r=>gp(r)+d(r.goals)+' G · '+d(r.shots)+' SH · '+d(r.sot)+' SOT';
+ const kl=r=>gp(r)+d(r.keeperGA)+' GA · '+d(r.saves)+' SV · '+(r.minutes===null?'—':Math.round(r.minutes*10)/10)+' MIN';
+ const tl=r=>d(r.goals)+'–'+d(r.ga)+' vs '+r.opponent;
+ const sl=r=>tl(r)+' · '+d(r.shots)+' SH · '+d(r.sot)+' SOT';
+ const sg='Single match',cu='Cumulative';
+ const b=(label,q,dir,f,rs,v,detail,qual=()=>true)=>board(label,q,dir,f,rs,v,detail,qual);
+ const sections=[
+ {title:'Single-match shooting',boards:[
+ b('Most shots without a goal',sg+' · 0 G',-1,'int',rows,r=>r.shots,pl,r=>r.goals===0&&r.shots>0),
+ b('Most shots on target without a goal',sg+' · 0 G',-1,'int',rows,r=>r.sot,pl,r=>r.goals===0&&r.sot>0),
+ b('Most shots off target',sg+' · explicit off-target count',-1,'int',rows,r=>r.offTarget,pl,r=>r.offTarget>0),
+ b('Lowest shot accuracy',sg+' · 3+ SH',1,'pct',rows,r=>div(r.sot,r.shots),pl,r=>r.shots>=3),
+ b('Most missed penalties',sg+' · verified misses',-1,'int',rows,r=>r.missed,pl,r=>r.missed>0)]},
+ {title:'Single-match goalkeeping',boards:[
+ b('Most goals conceded',sg,-1,'int',keepers,r=>r.keeperGA,kl,r=>r.keeperGA>0),
+ b('Lowest save percentage',sg+' · 3+ shots on target faced',1,'pct',keepers,savePct,kl,r=>faced(r)>=3),
+ b('Most goals conceded without a save',sg+' · 0 SV',-1,'int',keepers,r=>r.keeperGA,kl,r=>r.saves===0&&r.keeperGA>0)]},
+ {title:'Single-match discipline',boards:[
+ b('Most fouls committed',sg,-1,'int',rows,r=>r.fouls,r=>d(r.fouls)+' fouls',r=>r.fouls>0),
+ b('Most yellow cards',sg+' · recorded events only',-1,'int',rows,r=>r.yellow,r=>r.yellow+' YC',r=>r.yellow>0),
+ b('Earliest red card',sg+' · recorded dismissal',1,'socmin',rows,r=>r.redMinute,r=>r.red+' RC',r=>r.redMinute!==null),
+ b('Most own goals',sg+' · identified scorer only',-1,'int',rows,r=>r.og,r=>r.og+' OG',r=>r.og>0)]},
+ {title:'Cumulative shooting',boards:[
+ b('Lowest goal conversion percentage',cu+' · 10+ SH',1,'pct',players,r=>div(r.goals,r.shots),pl,r=>r.shots>=10),
+ b('Lowest shot accuracy',cu+' · 10+ SH',1,'pct',players,r=>div(r.sot,r.shots),pl,r=>r.shots>=10),
+ b('Most shots without a goal',cu+' · 0 G',-1,'int',players,r=>r.shots,pl,r=>r.shots>0&&r.goals===0),
+ b('Most minutes without a goal',cu+' · verified forwards · 0 G',-1,'dec',players,r=>r.minutes,r=>gp(r)+d(r.minutes)+' MIN · 0 G',r=>r.forward&&r.minutes>0&&r.goals===0)]},
+ {title:'Cumulative goalkeeping',boards:[
+ b('Lowest goalkeeper save percentage',cu+' · 10+ shots on target faced',1,'pct',ka,savePct,kl,r=>faced(r)>=10),
+ b('Highest goals-against average per 90',cu+' · 180+ MIN',-1,'ratio',ka,r=>div(mul(r.keeperGA,90),r.minutes),kl,r=>r.minutes>=180)]},
+ {title:'Cumulative discipline',boards:[
+ b('Most fouls per 90',cu+' · 180+ MIN',-1,'ratio',players,r=>div(mul(r.fouls,90),r.minutes),r=>gp(r)+d(r.fouls)+' fouls · '+d(r.minutes)+' MIN',r=>r.minutes>=180),
+ ...[['Most yellow cards','yellow','YC'],['Most red cards','red','RC'],['Most own goals','og','OG']].map(([label,k,s])=>b(label,cu+' · recorded events only',-1,'int',players,r=>r[k],r=>gp(r)+r[k]+' '+s,r=>r[k]>0))]},
+ {title:'Team results & attacking performance',boards:[
+ b('Largest defeat',sg,-1,'int',teams,r=>sub(r.ga,r.goals),tl,r=>sub(r.ga,r.goals)>0),
+ b('Most goals conceded',sg,-1,'int',teams,r=>r.ga,tl,r=>r.ga>0),
+ b('Most shots without scoring',sg+' · 0 G',-1,'int',teams,r=>r.shots,sl,r=>r.goals===0&&r.shots>0),
+ b('Most shots on target without scoring',sg+' · 0 G',-1,'int',teams,r=>r.sot,sl,r=>r.goals===0&&r.sot>0),
+ b('Fewest shots',sg,1,'int',teams,r=>r.shots,sl),
+ b('Fewest shots on target',sg,1,'int',teams,r=>r.sot,sl),
+ b('Lowest shot accuracy',sg+' · 5+ SH',1,'pct',teams,r=>div(r.sot,r.shots),sl,r=>r.shots>=5),
+ b('Lowest goal conversion percentage',sg+' · 5+ SH · excludes own goals',1,'pct',teams,r=>div(r.shotGoals,r.shots),sl,r=>r.shots>=5)]},
+ {title:'Team defense & possession',boards:[
+ b('Most shots conceded',sg,-1,'int',teams,r=>r.oppShots,tl,r=>r.oppShots>0),
+ b('Most shots on target conceded',sg,-1,'int',teams,r=>r.oppSot,tl,r=>r.oppSot>0),
+ b('Lowest possession percentage',sg+' · verified possession',1,'pct',teams,r=>r.possession===null?null:r.possession/100,tl),
+ b('Fewest corners',sg,1,'int',teams,r=>r.corners,tl),
+ b('Most corners conceded',sg,-1,'int',teams,r=>r.oppCorners,tl,r=>r.oppCorners>0)]},
+ {title:'Team discipline',boards:[
+ b('Most fouls committed',sg,-1,'int',teams,r=>r.fouls,tl,r=>r.fouls>0),
+ b('Most offsides',sg,-1,'int',teams,r=>r.offsides,tl,r=>r.offsides>0),
+ b('Most yellow cards',sg+' · complete card data',-1,'int',teams,r=>r.yellow,tl,r=>r.yellow>0),
+ b('Most red cards',sg+' · complete card data',-1,'int',teams,r=>r.red,tl,r=>r.red>0)]}
+ ];
+ return {groups:sections,rows};
+}
+return {basketball,baseball,football,soccer,impact,minutes,pa,activeBatting,fmt,fmtIP};
 });

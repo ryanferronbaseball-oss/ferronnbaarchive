@@ -86,8 +86,13 @@ def main():
                 p=subprocess.run(["node","--check",tmp.name],capture_output=True,text=True)
                 check(p.returncode==0,file+" inline JavaScript syntax "+p.stderr.strip()[:160])
         if file in NEW:
-            check(not re.search(r"\bNBA\b|\bnba\b|2006-02-26|31-game archive",rendered.replace('<a href="./nba-alumni.html" data-nav="nba-alumni">To the NBA</a>', "")),
-                  file+" has no inherited NBA-specific content")
+            # NBA alumni are intentionally shown on college game pages.
+            cleaned=rendered.replace('<a href="./nba-alumni.html" data-nav="nba-alumni">To the NBA</a>', "")
+            if file=="game.html":
+                for phrase in ("Future NBA players","Verified NBA debuts","No verified NBA alumni","NBA alumni registry unavailable",'p.category==="nba"'):
+                    cleaned=cleaned.replace(phrase,"")
+            check(not re.search(r"\bNBA\b|\bnba\b|2006-02-26|31-game archive",cleaned),
+                  file+" has no inherited NBA-specific content outside the intentional alumni feature")
     for sport in ("nba","college"):
         old=(ROOT/sport/"milestones.html").read_text(encoding="utf8")
         check('<meta http-equiv="refresh" content="0;url=./records.html">' in old and

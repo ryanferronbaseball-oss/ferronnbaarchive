@@ -1,0 +1,129 @@
+{
+  "phase": 1,
+  "source": "Existing MLB StatsAPI archive snapshots",
+  "games": 131,
+  "raw_player_rows": 3782,
+  "raw_unique_players": 1634,
+  "active_player_rows": 3781,
+  "batting_stat_rows": 2800,
+  "pitching_appearances": 1068,
+  "starting_pitchers": 262,
+  "zero_pa_baserunning_rows_restored": 10,
+  "explicit_nonappearance_excluded": {
+    "name": "Mick Abel",
+    "date": "2025-06-27",
+    "gamesPitched": 0
+  },
+  "zero_bf_actual_outings": [
+    {
+      "name": "Paul Shuey",
+      "date": "2003-07-24"
+    },
+    {
+      "name": "Alex Torres",
+      "date": "2014-08-03"
+    }
+  ],
+  "pa_component_exception": {
+    "name": "Bryan De La Cruz",
+    "date": "2023-08-22",
+    "official_PA": 2,
+    "components": 1,
+    "status": "retain official PA; event-level explanation unverified"
+  },
+  "checks": {
+    "uniqueGameIds": true,
+    "uniquePlayerGameRows": true,
+    "teamStarts": true,
+    "teamRuns": true,
+    "totalBases": true,
+    "innings": true,
+    "zeroPaRunsRetained": true,
+    "zeroOutAppearancesRetained": true,
+    "zeroBFRateUndefined": true,
+    "emptyRateUndefined": true,
+    "zeroStrikeoutRate": true
+  },
+  "qualification": {
+    "batting_PA": 75,
+    "pitching_outs": 45,
+    "SB_attempts": 5
+  },
+  "deferred": [
+    "season/park-adjusted wRC+",
+    "season-specific wOBA weights and FIP constants",
+    "individual starting pitcher Game Score"
+  ],
+  "totals": {
+    "batting": {
+      "plateAppearances": 9998,
+      "atBats": 8914,
+      "runs": 1060,
+      "hits": 2210,
+      "doubles": 427,
+      "triples": 28,
+      "homeRuns": 252,
+      "rbi": 1011,
+      "baseOnBalls": 866,
+      "strikeOuts": 2093,
+      "hitByPitch": 82,
+      "stolenBases": 186,
+      "caughtStealing": 58,
+      "sacFlies": 66,
+      "sacBunts": 69,
+      "totalBases": 3449,
+      "intentionalWalks": 54,
+      "groundIntoDoublePlay": 174,
+      "leftOnBase": 3751,
+      "games": 2800,
+      "totalBasesComputed": 3449,
+      "average": 0.24792461296836438,
+      "onBasePercentage": 0.31809024979854955,
+      "sluggingPercentage": 0.38691945254655596,
+      "ops": 0.7050097023451055,
+      "extraBaseHits": 707,
+      "iso": 0.1389948395781916,
+      "babip": 0.29510173323285604,
+      "bbPct": 0.08661732346469293,
+      "kPct": 0.20934186837367474,
+      "bbK": 0.41376015289058765,
+      "sbPct": 0.7622950819672131
+    },
+    "pitching": {
+      "outs": 7071,
+      "hits": 2210,
+      "runs": 1060,
+      "earnedRuns": 986,
+      "baseOnBalls": 866,
+      "strikeOuts": 2093,
+      "homeRuns": 252,
+      "numberOfPitches": 38780,
+      "battersFaced": 9998,
+      "wins": 131,
+      "losses": 131,
+      "saves": 63,
+      "gamesStarted": 262,
+      "holds": 118,
+      "blownSaves": 30,
+      "saveOpportunities": 93,
+      "strikes": 24634,
+      "hitBatsmen": 82,
+      "wildPitches": 83,
+      "balks": 8,
+      "games": 1068,
+      "inningsPitched": "2357.0",
+      "era": 3.7649554518455663,
+      "whip": 1.3050487908358082,
+      "k9": 7.9919389053882055,
+      "bb9": 3.3067458633856597,
+      "hr9": 0.962240135765804,
+      "kPct": 0.20934186837367474,
+      "bbPct": 0.08661732346469293,
+      "kBbPct": 0.12272454490898181,
+      "kBb": 2.4168591224018474,
+      "strikePct": 0.635224342444559,
+      "fipEstimate": 4.020534577853203,
+      "qualityStarts": 119
+    }
+  }
+}

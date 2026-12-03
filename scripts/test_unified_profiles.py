@@ -67,6 +67,36 @@ try:
       tabs.nth(1).click()
       assert tabs.nth(1).evaluate("(e)=>e.classList.contains('active')||e.getAttribute('aria-selected')==='true'"),"tab selects"
       tabs.first.click()
+     # All full game logs must run in chronological attendance order.
+     def check_dates(values,context):
+      dates=page.evaluate("(values)=>values.map(v=>Date.parse(v.split(' · ')[0].trim()))",values)
+      assert all(d is not None for d in dates),f"{context}: unreadable dates {values}"
+      assert dates==sorted(dates),f"{context}: newest-first or mixed dates {values}"
+     def check_tables(selector,context):
+      tables=page.locator(selector)
+      for table in tables.all():
+       values=table.locator("tbody tr").evaluate_all("(rows)=>rows.filter(r=>r.cells.length>1).map(r=>r.cells[0].innerText.trim())")
+       check_dates(values,context)
+     if sport in ("nfl","cfb"):
+      values=page.locator("#gameLogs .section-heading h3").all_text_contents()
+      assert values,"individual football game logs"
+      check_dates(values,"football game log")
+      check_tables("#pprStats table","football fantasy log")
+     elif sport=="college-volleyball":
+      for table in page.locator("main table").all():
+       if table.locator("thead th").first.inner_text().strip()=="Date":
+        values=table.locator("tbody tr").evaluate_all("(rows)=>rows.filter(r=>r.cells.length>1).map(r=>r.cells[0].innerText.trim())")
+        check_dates(values,"volleyball match log")
+     else:
+      nav.get_by_role("button",name="Game Log",exact=True).click()
+      selectors={"nba":"#gamesPanel table","college":"#gamesPanel table","college-women":"#gamesPanel table","mlb":"#logs table","milb":"#logs table","college-baseball":"#collegePlayerLogs table","soccer":"#soccer-panel-games table","college-soccer":"#soccer-panel-games table","nhl":"#nhl-player-games table"}
+      if sport in ("mlb","milb","college-baseball"):
+       for side in page.locator("#profile-games [data-side]").all():
+        side.click()
+        check_tables(selectors[sport],sport+" "+(side.get_attribute("data-side") or "log"))
+      else:
+       check_tables(selectors[sport],sport+" game log")
+      tabs.first.click()
      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+3"),"viewport overflow"
      assert not errors,errors
      print(f"PASS {sport} {width}: masthead, headline, navigation and viewport",flush=True)

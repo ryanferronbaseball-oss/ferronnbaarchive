@@ -740,7 +740,7 @@ async function renderPlayer(d){
  const cross=d.crosswalk.find(x=>x.verified===true&&String(x.college_player_id)===id);
  const tripleLevel=Boolean(cross&&matchedMiLB&&String(cross.mlb_player_id)===String(matchedMiLB.milb_id));
  const entries=unique(p.rows.map(x=>x.game_id)).map(game_id=>d.gameMap.get(game_id)).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
- const logRows=p.rows.slice().sort((a,b)=>(d.gameMap.get(b.game_id)?.date||"").localeCompare(d.gameMap.get(a.game_id)?.date||"")||b.game_id.localeCompare(a.game_id));
+ const logRows=p.rows.slice().sort((a,b)=>(d.gameMap.get(a.game_id)?.date||"").localeCompare(d.gameMap.get(b.game_id)?.date||"")||String(a.game_id).localeCompare(String(b.game_id),undefined,{numeric:true}));
  const initials=p.name.split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
  const portraitRegistry=await json("player_portraits.json").catch(()=>({}));
  const portraitRecord=portraitRegistry[id];

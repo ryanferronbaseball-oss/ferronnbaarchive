@@ -237,7 +237,7 @@ function profile(){
  const id=new URLSearchParams(location.search).get("id")||"";
  const p=players.find(p=>p.id===id);if(!p){app.innerHTML='<h1>Player not found.</h1><p><a href="./stats.html">Browse player leaderboards ↗</a></p>';return;}
  document.title=p.name+" · Soccer | Courtside Archive";
- const log=p.matchLog.slice().sort((a,b)=>b.date.localeCompare(a.date));
+ const log=p.matchLog.slice().sort((a,b)=>a.date.localeCompare(b.date));
  const potmMatches=wonMatches(p);
  const record=careerHonors.players?.[p.id]||{};
  const individual=individualHonors.players?.[p.id]||{};

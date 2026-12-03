@@ -80,7 +80,7 @@ function impact(row){
 }
 function tabTable(rows,kind,gamesById){
  const keys=kind==="batting"?[["AB","ab"],["R","r"],["H","h"],["2B","doubles"],["3B","triples"],["HR","hr"],["RBI","rbi"],["BB","bb"],["SO","so"],["SB","sb"]]:[["IP","ip"],["H","h"],["ER","er"],["BB","bb"],["SO","so"],["HR","hr"],["W","w"],["L","l"],["SV","sv"],["BF","bf"]];
- const relevant=rows.filter(r=>r[kind]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(a.game_id).localeCompare(String(b.game_id)));
+ const relevant=rows.filter(r=>r[kind]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.game_id).localeCompare(String(b.game_id),undefined,{numeric:true}));
  if(!relevant.length)return '<div class="empty">No verified '+kind+' appearances in attended MiLB games.</div>';
  return '<div class="table-wrap"><table class="mlb-profile-game-table"><thead><tr><th>Date</th><th>Team</th><th>Match</th>'+keys.map(x=>'<th>'+x[0]+'</th>').join("")+'</tr></thead><tbody>'
  +relevant.map(r=>{const g=gamesById.get(String(r.game_id)),v=r[kind];return '<tr><td><a href="'+gameUrl(r.game_id)+'">'+dt(r.date)+'</a></td><td>'+esc(r.team||"—")+'</td><td>'+esc(g?g.away_team+" @ "+g.home_team:"—")+'</td>'+keys.map(([,key])=>'<td>'+esc(value(v[key]))+'</td>').join("")+'</tr>';}).join("")+'</tbody></table></div>';

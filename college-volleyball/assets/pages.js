@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded",async function app(){
  out.innerHTML+='<section class="soccer-panel transfer-panel"><h2>Seen at Multiple Schools</h2><p class="note">Schools where you witnessed this player, in chronological order. Statistics below include <strong>only matches you attended</strong>, not complete NCAA career totals.</p>'+path+statsTable+'</section>';
  }
  out.innerHTML+=panel("Career totals",table(heads,[tr([e(p.player),...cells(p)])]));
- out.innerHTML+=panel("Individual match log",table(["Date","Team","Opponent",...heads.slice(1)],p.logs.map(r=>{const g=byGame.get(r.game_id);return tr([a(gl(g),r.date),e(r.team),e(r.team===g.home?g.away:g.home),...cells(r)]);})));return;
+ out.innerHTML+=panel("Individual match log",table(["Date","Team","Opponent",...heads.slice(1)],p.logs.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(r=>{const g=byGame.get(r.game_id);return tr([a(gl(g),r.date),e(r.team),e(r.team===g.home?g.away:g.home),...cells(r)]);})));return;
  }
  out.innerHTML=hero("The best I’ve witnessed.","Single-match records by category.")+defs.map(([l,k])=>panel(l,table(["Player","Team","Date",l,"Match"],rank(rows,k).filter(p=>p[k]>0).slice(0,10).map(p=>tr([a(pl(p),p.player),e(p.team),e(p.date),p[k],a(gl(byGame.get(p.game_id)),"Box score ↗")]))))).join("");
  }catch(err){out.innerHTML=panel("Unable to load volleyball archive",e(err.message));}

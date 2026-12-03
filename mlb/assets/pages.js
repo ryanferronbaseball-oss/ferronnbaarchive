@@ -716,7 +716,7 @@ function profilePage(){
  function logs(type){
   app.querySelectorAll("[data-side]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.side===type)));
   const teamId=el("mlbTeamFilter")?.value||"all";
-  const entries=p[type].filter(r=>teamId==="all"||String(r.team_id)===teamId).slice().sort((a,b)=>b.date.localeCompare(a.date));
+  const entries=p[type].filter(r=>teamId==="all"||String(r.team_id)===teamId).slice().sort((a,b)=>a.date.localeCompare(b.date)||Number(a.attendance_id||0)-Number(b.attendance_id||0));
   const keys=type==="batting"?["atBats","runs","hits","homeRuns","rbi","baseOnBalls","strikeOuts"]:["inningsPitched","hits","earnedRuns","baseOnBalls","strikeOuts"];
   el("logs").innerHTML=table(["Date","Team","Match",...keys.map(k=>A.abbr[k]||k)],
    entries.map(r=>{const game=games.find(g=>g.game_pk===r.game_pk);

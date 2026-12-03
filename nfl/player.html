@@ -88,7 +88,7 @@ const hallOfFameIds=new Set(["1682","1755","10455","668","5528"]),awardRow=el("a
   const personal=rows.filter(x=>String(x.athlete_id)===id);
   if(!id||!personal.length){el("playerName").textContent="Player not found";el("playerSummary").textContent="No game appearances match this player identifier.";return}
   const name=personal[0].player,teamNames=[...new Set(personal.map(x=>x.team))];
-  const gameIDs=[...new Set(personal.map(x=>x.game_id))],seen=games.filter(g=>gameIDs.includes(g.id));
+  const gameIDs=[...new Set(personal.map(x=>x.game_id))],seen=games.filter(g=>gameIDs.includes(g.id)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   el("playerName").textContent=name;document.title=name+" | NFL Courtside Archive";
   const portrait=el("playerPortrait"),fallback=el("portraitFallback");fallback.textContent=name.split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();portrait.onerror=()=>{portrait.style.display="none";fallback.style.display="grid"};if(/^\d+$/.test(id)){portrait.onload=()=>{portrait.style.display="block";fallback.style.display="none"};portrait.alt="Portrait of "+name;portrait.src="https://a.espncdn.com/i/headshots/nfl/players/full/"+encodeURIComponent(id)+".png"}
   el("playerSummary").textContent=teamNames.join(" / ")+" · "+seen.length+" attended NFL game"+(seen.length===1?"":"s")+" with a recorded box-score category.";
@@ -99,7 +99,7 @@ const hallOfFameIds=new Set(["1682","1755","10455","668","5528"]),awardRow=el("a
   el("games").innerHTML=seen.map(A.gameCard).join("");
   const relevant=ppr.performances.filter(p=>String(p.athlete_id)===id);
   el("pprStats").innerHTML=relevant.length?'<div class="table-wrap"><table><thead><tr><th>Attended game</th><th>Fantasy PPR</th><th>Receptions</th><th>Rush YDS</th><th>REC YDS</th><th>PASS YDS</th></tr></thead><tbody>'+
-  relevant.slice().sort((a,b)=>b.fantasy_ppr-a.fantasy_ppr).map(p=>'<tr><td><a href="./game.html?id='+encodeURIComponent(p.game_id)+'">'+esc(p.date)+'</a></td><td><strong>'+Number(p.fantasy_ppr).toFixed(2)+'</strong></td><td>'+p.stat_line.receptions+'</td><td>'+p.stat_line.rushing_yards+'</td><td>'+p.stat_line.receiving_yards+'</td><td>'+p.stat_line.passing_yards+'</td></tr>').join("")+'</tbody></table></div>'+
+  relevant.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(p=>'<tr><td><a href="./game.html?id='+encodeURIComponent(p.game_id)+'">'+esc(p.date)+'</a></td><td><strong>'+Number(p.fantasy_ppr).toFixed(2)+'</strong></td><td>'+p.stat_line.receptions+'</td><td>'+p.stat_line.rushing_yards+'</td><td>'+p.stat_line.receiving_yards+'</td><td>'+p.stat_line.passing_yards+'</td></tr>').join("")+'</tbody></table></div>'+
   '<p class="note">Personal PPR total: <strong>'+relevant.reduce((s,p)=>s+p.fantasy_ppr,0).toFixed(2)+'</strong> · Best game: <strong>'+Math.max(...relevant.map(p=>p.fantasy_ppr)).toFixed(2)+'</strong> · <a href="./milestones.html">Explore all milestones ↗</a></p>':
   '<div class="empty">Traditional offensive PPR is not defined for this defensive or special-teams-only player. View their actual defensive/special teams statistical categories below.</div>';
   const groups=["offense","defense","special"];

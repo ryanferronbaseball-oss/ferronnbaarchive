@@ -32,5 +32,30 @@
   },
   "issues": [],
   "fix": "Filter orphan championship record from profile award merge; preserve source snapshot.",
-  "bio_status": "Importer and client integration implemented; runtime recovery must be confirmed."
+  "bio_status": "Saved official biographies verified against 1633 active player IDs; zero missing or orphan biographies, invalid career-position rankings, required-field gaps, or appearances outside documented MLB career dates.",
+  "cross_check": {
+    "scope": "Stored award duplicate and playing-year checks, not independent award-history verification",
+    "stats": {
+      "career_awards": {
+        "active_players": 573,
+        "entries_checked": 2231
+      },
+      "extra_career_awards": {
+        "active_players": 176,
+        "entries_checked": 342
+      },
+      "world_series": {
+        "active_players": 406,
+        "entries_checked": 533
+      }
+    },
+    "issues": [],
+    "exclusions": [
+      {
+        "source": "world_series",
+        "id": "592779",
+        "name": "Brock Stewart"
+      }
+    ]
+  }
 }

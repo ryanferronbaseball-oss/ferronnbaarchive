@@ -17,13 +17,14 @@ import pyarrow.parquet as pq
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"
 PLAYERS=DATA/"player_boxscores_espn.json"
-REPORT=DATA/"nba_plus_minus_archive_report.json"
+REPORT=DATA/"nba_plus_minus_archive_final_report.json"
 BASE="https://basketball-data.billmill.org/nba/stats/"
 TEAM={"Atlanta":"ATL","Boston":"BOS","Charlotte":"CHA","Chicago":"CHI","Cleveland":"CLE","Denver":"DEN","Golden State":"GSW","Houston":"HOU","LA Clippers":"LAC","LA Lakers":"LAL","Miami":"MIA","Minnesota":"MIN","New Orleans":"NOH","New York":"NYK","Oklahoma City":"OKC","Phoenix":"PHX","Sacramento":"SAC","San Antonio":"SAS","Utah":"UTA"}
 ESPN={"1":"ATL","2":"BOS","3":"NOH","4":"CHI","5":"CLE","7":"DEN","9":"GSW","10":"HOU","12":"LAC","13":"LAL","14":"MIA","16":"MIN","18":"NYK","21":"PHX","23":"SAC","24":"SAS","25":"OKC","26":"UTA","30":"CHA"}
 FIELDS=["pts","reb","ast","fgm","fga","fg3m","fg3a","ftm","fta","oreb","dreb","stl","blk","tov","pf"]
 def norm(x):
-    return re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",str(x or "")).encode("ascii","ignore").decode().lower())
+    key = re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",str(x or "")).encode("ascii","ignore").decode().lower())
+    return {"walterherrmannheinrich":"walterherrmann"}.get(key,key)
 def canonical(x):
     return {"NOK":"NOH","NOP":"NOH","CHH":"CHA"}.get(x,x)
 def ident(x):

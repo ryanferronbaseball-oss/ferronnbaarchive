@@ -1814,33 +1814,143 @@
       "deficit": 0,
       "scoring_steps": 90,
       "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=400828397"
+    },
+    "400277811": {
+      "winner_team_id": "12",
+      "deficit": 5,
+      "scoring_steps": 83,
+      "nba_game_id": "0021200091",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2013/data.parquet"
+    },
+    "260416013": {
+      "winner_team_id": "13",
+      "deficit": 0,
+      "scoring_steps": 116,
+      "nba_game_id": "0020501196",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2006/data.parquet"
+    },
+    "261119013": {
+      "winner_team_id": "13",
+      "deficit": 5,
+      "scoring_steps": 86,
+      "nba_game_id": "0020600142",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2007/data.parquet"
+    },
+    "261229012": {
+      "winner_team_id": "12",
+      "deficit": 7,
+      "scoring_steps": 120,
+      "nba_game_id": "0020600440",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2007/data.parquet"
+    },
+    "270408013": {
+      "winner_team_id": "21",
+      "deficit": 6,
+      "scoring_steps": 125,
+      "nba_game_id": "0020601144",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2007/data.parquet"
+    },
+    "280106012": {
+      "winner_team_id": "24",
+      "deficit": 10,
+      "scoring_steps": 99,
+      "nba_game_id": "0020700493",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2008/data.parquet"
+    },
+    "281129012": {
+      "winner_team_id": "12",
+      "deficit": 7,
+      "scoring_steps": 105,
+      "nba_game_id": "0020800246",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2009/data.parquet"
+    },
+    "300120012": {
+      "winner_team_id": "12",
+      "deficit": 9,
+      "scoring_steps": 117,
+      "nba_game_id": "0020900620",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2010/data.parquet"
+    },
+    "301122012": {
+      "winner_team_id": "12",
+      "deficit": 12,
+      "scoring_steps": 107,
+      "nba_game_id": "0021000202",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2011/data.parquet"
+    },
+    "310402012": {
+      "winner_team_id": "12",
+      "deficit": 16,
+      "scoring_steps": 114,
+      "nba_game_id": "0021001137",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2011/data.parquet"
+    },
+    "310403013": {
+      "winner_team_id": "7",
+      "deficit": 7,
+      "scoring_steps": 102,
+      "nba_game_id": "0021001139",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2011/data.parquet"
+    },
+    "400277814": {
+      "winner_team_id": "13",
+      "deficit": 3,
+      "scoring_steps": 106,
+      "nba_game_id": "0021200094",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2013/data.parquet"
+    },
+    "400278841": {
+      "winner_team_id": "12",
+      "deficit": 0,
+      "scoring_steps": 124,
+      "nba_game_id": "0021201121",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2013/data.parquet"
+    },
+    "400489320": {
+      "winner_team_id": "12",
+      "deficit": 7,
+      "scoring_steps": 111,
+      "nba_game_id": "0021300447",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2014/data.parquet"
+    },
+    "400578769": {
+      "winner_team_id": "12",
+      "deficit": 2,
+      "scoring_steps": 90,
+      "nba_game_id": "0021400477",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2015/data.parquet"
+    },
+    "400899868": {
+      "winner_team_id": "12",
+      "deficit": 0,
+      "scoring_steps": 108,
+      "nba_game_id": "0021600426",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2017/data.parquet"
+    },
+    "260402013": {
+      "winner_team_id": "13",
+      "deficit": 9,
+      "scoring_steps": 98,
+      "nba_game_id": "0020501089",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2006/data.parquet"
     }
   },
   "issues": {
     "rookies": [],
     "comebacks": {
-      "400277811": "period score mismatch",
-      "260416013": "score discontinuity",
-      "261119013": "score discontinuity",
-      "261229012": "score discontinuity",
-      "270408013": "score discontinuity",
-      "270415012": "score discontinuity",
-      "280106012": "score discontinuity",
-      "281129012": "score discontinuity",
-      "300120012": "score discontinuity",
-      "301122012": "period score mismatch",
-      "310402012": "score discontinuity",
-      "310403013": "score discontinuity",
-      "400277814": "score discontinuity",
-      "400278841": "score discontinuity",
-      "400489320": "score discontinuity",
-      "400578769": "score discontinuity",
-      "400899868": "score discontinuity",
-      "260402013": "score discontinuity"
+      "270415012": "score discontinuity"
     }
   },
   "sources": [
     "https://aidb.si/d/nba-player-seasons-1947-1999.csv",
     "https://aidb.si/d/nba-player-seasons-2000-present.csv"
-  ]
+  ],
+  "archived_comeback_recovery": {
+    "new_games": 17,
+    "verified_games": 30,
+    "remaining": {
+      "270415012": "period mismatch"
+    },
+    "source_documentation": "https://github.com/llimllib/nba_data/blob/main/docs/DATA_DICTIONARY.md"
+  }
 }

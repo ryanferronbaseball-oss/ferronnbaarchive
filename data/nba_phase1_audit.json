@@ -30,8 +30,9 @@
   "score_reconciled_games": 31,
   "unresolved": [
     "308 player plus/minus values not yet source-verified",
-    "Player biography and draft metadata",
-    "Visual browser validation"
+    "51 draft statuses not yet verified",
+    "Missing college or pre-NBA background records",
+    "Latest NBA browser QA and separate legacy college parity test"
   ],
   "events": [
     {
@@ -472,5 +473,21 @@
   "source_verified_team_lineups": 62,
   "source_verified_period_games": 31,
   "reconciled_plus_minus_team_lines": 31,
-  "source_recovery_report": "data/nba_phase1_source_recovery.json"
+  "source_recovery_report": "data/nba_phase1_source_recovery.json",
+  "player_bio_coverage": {
+    "players": 347,
+    "matched_profiles": 347,
+    "positions": 347,
+    "heights": 347,
+    "birth_dates": 347,
+    "appearances_with_valid_age": 632,
+    "college": 279,
+    "college_or_pre_nba_background": 279,
+    "draft_pick_or_explicit_undrafted": 296
+  },
+  "browser_qa": {
+    "status": "Passed initial NBA Phase 1 browser test",
+    "run_id": 47063246899,
+    "scope": "31 game pages, overview, advanced filters, sampled profiles, mobile viewport"
+  }
 }

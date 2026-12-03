@@ -1933,24 +1933,27 @@
       "scoring_steps": 98,
       "nba_game_id": "0020501089",
       "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2006/data.parquet"
+    },
+    "270415012": {
+      "winner_team_id": "23",
+      "deficit": 2,
+      "scoring_steps": 120,
+      "nba_game_id": "0020601197",
+      "source": "https://basketball-data.billmill.org/nba/stats/game_events/season=2007/data.parquet"
     }
   },
   "issues": {
     "rookies": [],
-    "comebacks": {
-      "270415012": "score discontinuity"
-    }
+    "comebacks": {}
   },
   "sources": [
     "https://aidb.si/d/nba-player-seasons-1947-1999.csv",
     "https://aidb.si/d/nba-player-seasons-2000-present.csv"
   ],
   "archived_comeback_recovery": {
-    "new_games": 0,
-    "verified_games": 30,
-    "remaining": {
-      "270415012": "period 3: (65, 81) expected (67, 81); next event {'season': 2007, 'game_id': '0020601197', 'action_id': 327, 'action_number': 344, 'period': 4, 'time': 2160.0, 'team_id': None, 'person_id': None, 'action_type': 'period', 'sub_type': 'start', 'description': 'Start of 4th Period (5:22 PM EST)', 'shot_result': None, 'is_field_goal': False, 'shot_value': None, 'shot_distance': None, 'x': None, 'y': None, 'video_available': False, 'pts': 0, 'home_team_id': '1610612746', 'away_team_id': '1610612758', 'home_score': 65, 'away_score': 81, 'matches_box_score': True}"
-    },
+    "new_games": 1,
+    "verified_games": 31,
+    "remaining": {},
     "source_documentation": "https://github.com/llimllib/nba_data/blob/main/docs/DATA_DICTIONARY.md"
   }
 }

@@ -7,7 +7,7 @@
     "ages": 632,
     "draft": 347,
     "rookieIdentities": 347,
-    "comebacks": 13
+    "comebacks": 31
   },
   "record_categories": [
     {
@@ -173,12 +173,12 @@
     {
       "section": "Team records",
       "title": "Largest comeback win",
-      "qualifying": 13,
+      "qualifying": 31,
       "leader": {
-        "name": "Phoenix Suns",
-        "value": 9,
-        "detail": "Won 113–94 · verified scoring sequence",
-        "date": "2007-11-23"
+        "name": "LA Clippers",
+        "value": 16,
+        "detail": "Won 98–92 · verified scoring sequence",
+        "date": "2011-04-02"
       }
     },
     {
@@ -248,25 +248,13 @@
   },
   "rookie_appearances": 75,
   "rookie_players": 65,
-  "unverified_comeback_events": {
-    "260402013": "score discontinuity",
-    "260416013": "score discontinuity",
-    "261119013": "score discontinuity",
-    "261229012": "score discontinuity",
-    "270408013": "score discontinuity",
-    "270415012": "score discontinuity",
-    "280106012": "score discontinuity",
-    "281129012": "score discontinuity",
-    "300120012": "score discontinuity",
-    "301122012": "period score mismatch",
-    "310402012": "score discontinuity",
-    "310403013": "score discontinuity",
-    "400277811": "period score mismatch",
-    "400277814": "score discontinuity",
-    "400278841": "score discontinuity",
-    "400489320": "score discontinuity",
-    "400578769": "score discontinuity",
-    "400899868": "score discontinuity"
-  },
-  "qa": "Initial full browser test passed (47071643652); post-lottery and archive context checks pending"
+  "unverified_comeback_events": {},
+  "qa": "Previous Phase 3 and Phase 1 browser tests passed; corrected line score QA: [{\"id\":47078020885,\"name\":\"NBA Phase 3 record book QA\",\"status\":\"completed\",\"conclusion\":\"success\"}]",
+  "final_comeback_recovery": {
+    "event": "270415012",
+    "deficit": 2,
+    "scoring_steps": 120,
+    "run_id": 47078059489,
+    "period_score_correction": "data/nba_phase1_source_recovery.json"
+  }
 }

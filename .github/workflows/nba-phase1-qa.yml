@@ -1,0 +1,24 @@
+name: NBA Phase 1 browser QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "nba/*.html"
+      - "nba/phase1-advanced.js"
+      - "scripts/test_nba_phase1.py"
+      - ".github/workflows/nba-phase1-qa.yml"
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/test_nba_phase1.py

@@ -453,9 +453,9 @@ function profileMultipleTeams(p){
   if(when<t.first){t.first=when;t.name=r.team||t.name}
   t.games.add(gameId);
   const b=r.batting||{};
-  if((A.num(b.plateAppearances)>0||A.num(b.atBats)>0)&&!t.batting.has(gameId))t.batting.set(gameId,r);
+  if(p.batting.includes(r)&&!t.batting.has(gameId))t.batting.set(gameId,r);
   const a=r.pitching||{};
-  if((a.outs!=null||a.inningsPitched!=null)&&!t.pitching.has(gameId))t.pitching.set(gameId,r);
+  if(p.pitching.includes(r)&&!t.pitching.has(gameId))t.pitching.set(gameId,r);
  }
  const teams=[...byTeam.values()].sort((a,b)=>a.first.localeCompare(b.first)||a.name.localeCompare(b.name));
  if(teams.length<2)return {teams,markup:""};
@@ -483,6 +483,23 @@ function profileMultipleTeams(p){
  return {teams,markup};
 }
 
+function witnessedPosition(p){
+ const count=new Map();
+ for(const r of p.rows){const pos=String(r.position||"").toUpperCase();if(!pos||["PH","PR","TWP"].includes(pos)||pos==="P"&&!p.pitching.includes(r))continue;count.set(pos,(count.get(pos)||0)+1);}
+ return String(p.player_id)==="660271"?"SP / DH":[...count].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0]?.[0]||"—";
+}
+function profileSplits(p,gamesById,group){
+ const map=new Map();for(const type of ["batting","pitching"])for(const r of p[type]){
+ const game=gamesById.get(String(r.game_pk));if(!game)continue;const key=group(r,game,type);if(key==null)continue;
+ const x=map.get(key)||{label:key,batting:[],pitching:[]};x[type].push(r);map.set(key,x);}
+ return [...map.values()].sort((a,b)=>a.label.localeCompare(b.label));
+}
+function profileHighs(p){
+ const defs=[["Hits","batting","hits"],["Home runs","batting","homeRuns"],["RBI","batting","rbi"],["Total bases","batting","totalBases"],["Walks","batting","baseOnBalls"],["Stolen bases","batting","stolenBases"],["Strikeouts","pitching","strikeOuts"],["Innings pitched","pitching","outs"],["Pitches","pitching","numberOfPitches"],["Starter Game Score","pitching","gameScore"]];
+ return defs.map(([label,type,key])=>{const lines=p[type].map(r=>({r,value:key==="gameScore"?A.gameScore(r):r[type]?.[key]})).filter(x=>x.value!=null&&Number.isFinite(Number(x.value))).sort((a,b)=>b.value-a.value||a.r.date.localeCompare(b.r.date)||a.r.attendance_id-b.r.attendance_id);
+ if(!lines.length)return null;const best=lines[0];return {label,type,key,value:best.value,rows:lines.filter(x=>x.value===best.value).map(x=>x.r)};}).filter(Boolean);
+}
+
 function profilePage(){
  const id=new URLSearchParams(location.search).get("id");
  const p=players.find(x=>String(x.player_id)===String(id));
@@ -493,7 +510,7 @@ function profilePage(){
  const officialPitcherRecord=pitcherDecisions(p.player_id);
  const hasOfficialTwoWayRole=p.rows.some(r=>String(r.position||"").toUpperCase()==="TWP");
  const battingPosition=p.rows.some(r=>["DH","1B","2B","3B","SS","LF","CF","RF","OF","C"].includes(String(r.position||"").toUpperCase()));
- const genuineTwoWay=(p.batting.length>0&&(hasOfficialTwoWayRole||String(p.player_id)==="660271"||(battingPosition&&p.pitching.length>0)));
+ const genuineTwoWay=hasOfficialTwoWayRole||String(p.player_id)==="660271";
  const twoWay=genuineTwoWay;
  const career={...(awardsById[String(p.player_id)]||{}),...(wbcTeams.length?{wbc:wbcTeams.map(t=>({...t,team:t.country}))}:{})},hof=career.hall_of_fame||null;
  const hasAllStarData=!!(careerHonors?._meta?.all_star_definition||Array.isArray(career?.all_star));
@@ -507,7 +524,7 @@ function profilePage(){
  const played=games.filter(g=>p.games.has(g.game_pk)).sort((a,b)=>a.date.localeCompare(b.date));
  const startYear=played[0]?.date.slice(0,4)||"—",endYear=played[played.length-1]?.date.slice(0,4)||"—";
  const years=startYear===endYear?startYear:startYear+"–"+endYear;
- const pitcher=!!ps&&(p.pitching.length>=p.batting.length||!bs.atBats);
+ const pitcher=!!ps&&(genuineTwoWay||(!battingPosition&&p.pitching.length>0)||p.pitching.length>p.batting.length);
  const nameInitials=p.name.split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
  const bananaPlayer=bananaBallById.get(String(p.player_id));
  const collegeId=collegeCrossover.get(String(p.player_id));
@@ -649,12 +666,12 @@ function profilePage(){
   +'<div class="mlb-profile-photo"><img alt="" src="'+esc(mlbPortrait(p.player_id))+'"'
   +' onerror="this.style.display=\'none\';this.parentNode.textContent=\''+esc(nameInitials)+'\'"></div>'
   +'<div class="mlb-profile-identity"><div class="mlb-profile-team-name">'+esc(p.teams.join(" / "))+'</div>'
-  +'<div class="mlb-player-name-row"><h1>'+esc(p.name)+'</h1><span class="mlb-player-country-slot" data-mlb-country-for="'+esc(p.player_id)+'">'+profileCountryFlags(String(p.player_id))+'</span></div>'+badges+photoCredit(portraitFallbacks[String(p.player_id)])
+  +'<div class="mlb-player-name-row"><h1>'+esc(p.name)+'</h1><span class="mlb-player-country-slot" data-mlb-country-for="'+esc(p.player_id)+'">'+profileCountryFlags(String(p.player_id))+'</span></div><p class="mlb-note" id="mlbCareerPosition">'+esc(witnessedPosition(p))+' · witnessed-position fallback</p>'+badges+photoCredit(portraitFallbacks[String(p.player_id)])
   +'<p class="mlb-profile-seen">'+p.game_count+' attended '+(p.game_count===1?"game":"games")+' · '+esc(years)+'</p></div></section>'
   +'<div class="mlb-profile-headline-stats'+(twoWay?" is-two-way":pitcher?" is-pitcher":"")+'">'+summaryTiles+'</div>'
   +multiTeam.markup
   +'<div class="mlb-profile-tabs" id="profileTabs" role="tablist" aria-label="Player profile sections">'
-  +[["overview","Overview"],["advanced","Advanced"],["games","Game Log"],["milestones","Milestones"]].map(([key,title],i)=>
+  +[["overview","Overview"],["advanced","Advanced"],["splits","Splits"],["games","Game Log"],["highs","Personal Highs"],["statcast","Statcast"],["milestones","Milestones"],...(hasHonors?[["awards","Awards"]]:[])].map(([key,title],i)=>
    '<button type="button" class="mlb-profile-tab" role="tab" data-profile-tab="'+key+'" aria-controls="profile-'+key+'" aria-selected="'+(i===0)+'">'+title+'</button>').join("")+'</div>'
   +'<section class="panel mlb-profile-panel" id="profile-overview" role="tabpanel">'
   +'<h2>Player overview</h2>'+overviewLine
@@ -662,12 +679,16 @@ function profilePage(){
   +(p.batting.length?'<h3>Batting statistics from games you attended</h3>'+overviewCards(battingStats,[5,6,6]):"")
   +(!pitcher&&ps?'<h3>Pitching statistics from games you attended</h3>'+overviewCards(pitcherStats,[4,4,4]):"")
   +(ps?'<p class="mlb-note">Stats and rates use only games you attended; BF and pitching rates show — when official batters-faced data is incomplete.</p>':"")
-  +awardPanel+'</section>'
+  +'<h2>Player biography</h2><div id="mlbBioDetails" aria-live="polite"><p class="mlb-note">Loading official MLB biography…</p></div></section>'
+  +'<section class="panel mlb-profile-panel" id="profile-splits" role="tabpanel" hidden><h2>Witnessed splits</h2><p class="mlb-note">Only attended games; no minimum sample requirement.</p><label>Group by <select id="mlbSplitSelect"></select></label><div id="mlbSplitResults"></div></section>'
+  +'<section class="panel mlb-profile-panel" id="profile-highs" role="tabpanel" hidden><h2>Personal highs witnessed</h2><div id="mlbProfileHighs"></div></section>'
+  +'<section class="panel mlb-profile-panel" id="profile-statcast" role="tabpanel" hidden><div id="sc-profile-panel"></div></section>'
+  +(hasHonors?'<section class="panel mlb-profile-panel" id="profile-awards" role="tabpanel" hidden>'+awardPanel+'</section>':"")
   +'<section class="panel mlb-profile-panel" id="profile-advanced" role="tabpanel" hidden>'
   +'<h2>Advanced statistics</h2><p class="mlb-note">Rate statistics combine only your witnessed games. Calculated from official batting and pitching lines—not complete MLB career totals.</p>'
   +(p.batting.length?'<h3>Batting efficiency</h3>'+totals(rateItems):"")
   +(ps?'<h3>Pitching efficiency</h3>'+totals(pitchingRates,"mlb-profile-pitching-advanced-grid")
-   +'<p class="mlb-note">Estimated FIP uses only attended-game pitching totals: (13 × HR + 3 × (BB + HBP) − 2 × K) ÷ IP + 3.20. Actual FIP uses a season-specific league constant and typically excludes intentional walks. A dash means required pitching data is unavailable; small game samples can be volatile.</p>':"")
+   +'<p class="mlb-note">FIP uses attended-game pitching totals and season-specific constants, weighted by recorded outs. The 2026 coefficient is provisional. A dash means required pitching data is unavailable; small game samples can be volatile.</p>':"")
   +(battingMLBExtras.length?'<h3>Additional MLB batting totals</h3>'+totals(battingMLBExtras):"")
   +(pitchingMLBExtras.length?'<h3>Additional MLB pitching totals</h3>'+totals(pitchingMLBExtras)
    +'<p class="mlb-note">Wins, losses and saves come from verified official decisions. Holds and blown saves display — if any witnessed pitching line lacks the required figure.</p>':"")+'</section>'
@@ -678,7 +699,7 @@ function profilePage(){
   +'<button type="button" role="tab" data-side="batting" aria-selected="'+(!pitcher)+'">Batting</button>'
   +'<button type="button" role="tab" data-side="pitching" aria-selected="'+pitcher+'">Pitching</button></div><div id="logs"></div></section>'
   +'<section class="panel mlb-profile-panel" id="profile-milestones" role="tabpanel" hidden>'
-  +'<h2>Milestones you witnessed</h2><div class="mlb-profile-total-grid">'+milestones.map(([title,value])=>
+  +'<h2>Milestones you witnessed</h2><div id="mlbVerifiedMilestones"></div><h3>Single-game achievements</h3><div class="mlb-profile-total-grid">'+milestones.map(([title,value])=>
    '<div class="mlb-profile-total"><small>'+esc(title)+'</small><strong>'+value+'</strong></div>').join("")+'</div>'
   +'<p class="mlb-note">These are single-game statistical milestones from your attendance archive, not full-career accomplishments. <a href="./records.html">Explore all MLB records ↗</a></p></section>';
  function showMain(key){
@@ -706,13 +727,37 @@ function profilePage(){
    app.querySelectorAll(".mlb-honor-detail").forEach(panel=>panel.hidden=panel.id!=="honor-"+key);
   };
   app.querySelectorAll("#honorTabs [data-honor]").forEach(b=>b.addEventListener("click",()=>showHonor(b.dataset.honor)));
-  app.querySelectorAll("[data-honor-link]").forEach(a=>a.addEventListener("click",()=>{showMain("overview");showHonor(a.dataset.honorLink)}));
+  app.querySelectorAll("[data-honor-link]").forEach(a=>a.addEventListener("click",()=>{showMain("awards");showHonor(a.dataset.honorLink)}));
  }
- if(location.hash==="#careerHonors"&&hasHonors)showMain("overview");
- app.insertAdjacentHTML("beforeend", '<div id="sc-profile-panel"></div>');
+ if(location.hash==="#careerHonors"&&hasHonors)showMain("awards");
+ 
  window.MLBStatcast?.renderPlayer(p,el("sc-profile-panel"));
  document.title=p.name+" | MLB Courtside Archive";
- loadBirthCountry(String(p.player_id));
+ const gamesById=new Map(games.map(g=>[String(g.game_pk),g]));
+ const defs=[["Season",(r,g)=>r.date.slice(0,4)],["Team",(r,g)=>r.team],["Home / Away",(r,g)=>r.side==="home"?"Home":"Away"],["Opponent",(r,g)=>r.side==="home"?g.away:g.home],["Ballpark",(r,g)=>g.ballpark],...(p.pitching.length?[["Starting / Relief",(r,g,t)=>t==="pitching"?(r.pitching.gamesStarted===1?"Starter":"Reliever"):null]]:[])];
+ const selector=el("mlbSplitSelect");selector.innerHTML=defs.map(([label],i)=>'<option value="'+i+'">'+esc(label)+'</option>').join("");
+ function drawSplits(){
+ const groups=profileSplits(p,gamesById,defs[Number(selector.value)][1]);
+ el("mlbSplitResults").innerHTML=["batting","pitching"].map(type=>{
+ const active=groups.filter(x=>x[type].length);if(!active.length)return "";
+ const keys=type==="batting"?["games","plateAppearances","hits","homeRuns","rbi","average","onBasePercentage","sluggingPercentage","ops","woba","kPct","bbPct"]:["games","gamesStarted","inningsPitched","battersFaced","strikeOuts","baseOnBalls","era","whip","fip","kPct","bbPct"];
+ const labels=type==="batting"?["G","PA","H","HR","RBI","AVG","OBP","SLG","OPS","wOBA","K%","BB%"]:["G","GS","IP","BF","K","BB","ERA","WHIP","FIP","K%","BB%"];
+ return "<h3>"+(type==="batting"?"Hitting":"Pitching")+"</h3>"+table(["Split",...labels],active.map(x=>{const s=A.addStats(x[type],type);return '<tr><td>'+esc(x.label)+'</td>'+keys.map(k=>'<td>'+esc(A.disp(s[k],k))+'</td>').join("")+'</tr>';}));
+ }).join("");
+ }selector.addEventListener("change",drawSplits);drawSplits();
+ el("mlbProfileHighs").innerHTML=table(["Statistic","Best","Witnessed games"],profileHighs(p).map(h=>'<tr><td>'+esc(h.label)+'</td><td><strong>'+esc(h.key==="outs"?Math.floor(h.value/3)+"."+h.value%3:h.value)+'</strong></td><td>'+(h.rows.length>10?h.rows.length+" tied":h.rows.map(r=>'<a href="'+gameUrl(r)+'">'+esc(date(r.date))+'</a>').join(" · "))+'</td></tr>'),"No witnessed statistical highs available.");
+ fetch("./data/witnessed_milestones.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();}).then(d=>{const entries=(d.milestones||[]).filter(x=>x.verified===true&&String(x.player_id)===String(p.player_id)).sort((a,b)=>a.date.localeCompare(b.date));el("mlbVerifiedMilestones").innerHTML=entries.length?table(["Date","Career milestone","Team"],entries.map(x=>'<tr><td><a href="'+gameUrl(x)+'">'+esc(date(x.date))+'</a></td><td>'+esc(x.title)+'</td><td>'+esc(x.team)+'</td></tr>')):'<p class="mlb-note">No verified career milestone recorded for this player.</p>';}).catch(()=>{el("mlbVerifiedMilestones").textContent="Career milestone source unavailable.";});
+ (async()=>{const id=String(p.player_id),base="https://statsapi.mlb.com/api/v1/people/"+encodeURIComponent(id);for(const url of [base+"?hydrate=stats(group=[fielding],type=[career],sportId=1)",base]){try{
+ const response=await fetch(url,{cache:"force-cache"});if(!response.ok)throw Error("HTTP "+response.status);const person=(await response.json()).people?.find(x=>String(x.id)===id);if(!person)throw Error("Missing person");
+ const career=person.stats?.find(s=>String(s.group?.displayName).toLowerCase()==="fielding")?.splits||[];
+ const ranked=career.filter(x=>x.position?.abbreviation&&Number(x.stat?.games)>0&&!["OF","IF","PH","PR"].includes(x.position.abbreviation)).sort((a,b)=>Number(b.stat.games)-Number(a.stat.games));
+ const official=id==="660271"?"SP / DH":ranked[0]?.position?.abbreviation||person.primaryPosition?.abbreviation;
+ if(official)el("mlbCareerPosition").textContent=official+(id==="660271"?" · two-way role":ranked.length?" · most career games at position":" · MLB listed primary position");
+ const fields=[["Born",person.birthDate],["Birthplace",[person.birthCity,person.birthStateProvince,person.birthCountry].filter(Boolean).join(", ")],["Height",person.height],["Weight",person.weight!=null?person.weight+" lb":null],["Bats",person.batSide?.description],["Throws",person.pitchHand?.description],["MLB debut",person.mlbDebutDate],["Last MLB game",person.lastPlayedDate],["MLB listed position",person.primaryPosition?.name]];
+ el("mlbBioDetails").innerHTML=totals(fields.map(([k,v])=>[k,v||"—"]))+'<p class="mlb-note"><a href="'+base+'" target="_blank" rel="noopener">Official MLB biography ↗</a> · Career information, not just attended games.</p>';
+ birthCountries.set(id,person.birthCountry||"");const flag=document.querySelector("[data-mlb-country-for='"+id+"']");if(flag)flag.innerHTML=profileCountryFlags(id);return;
+ }catch(e){}}el("mlbBioDetails").textContent="Official biography unavailable; witnessed statistics remain available.";})();
+
 }
 
 function hofPage(){

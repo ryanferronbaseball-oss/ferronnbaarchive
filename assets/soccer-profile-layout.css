@@ -1,0 +1,31 @@
+/* Soccer profiles: match the basketball profile's ice-blue/burgundy layout. */
+body[data-page="player"] main{max-width:1160px;margin-inline:auto}
+body[data-page="player"] .soccer-profile-head{background:linear-gradient(125deg,#e0f2fb 0%,#f8fcff 77%)!important;border:1px solid #b9dce9!important;border-radius:19px;padding:26px;box-shadow:0 9px 26px rgba(25,46,67,.06);margin:24px 0 20px;gap:27px}
+body[data-page="player"] .soccer-profile-head h1{font-size:clamp(32px,5vw,60px);letter-spacing:-.045em;color:#831738!important}
+body[data-page="player"] .soccer-profile-head .eyebrow{color:#831738;margin-bottom:8px}
+body[data-page="player"] .soccer-profile-head .lead{color:#566879;margin:12px 0 0}
+body[data-page="player"] .ca-soccer-headline{grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:20px 0}
+body[data-page="player"] .ca-soccer-headline .metric{padding:14px 11px;background:white!important;border:1px solid #c5e3ef!important;display:flex;flex-direction:column;gap:8px}
+body[data-page="player"] .ca-soccer-headline .metric small{margin:0;color:#566879!important}
+body[data-page="player"] .ca-soccer-headline .metric strong{font-size:clamp(19px,2vw,26px);color:#831738!important;overflow-wrap:anywhere}
+.ca-soccer-profile-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.ca-soccer-profile-tabs button{padding:11px 16px;font:inherit;font-weight:700;border:1px solid #c5e3ef;border-radius:9px;background:#eaf6fc;color:#831738;cursor:pointer}
+.ca-soccer-profile-tabs button[aria-selected="true"]{background:#831738;color:white;border-color:#831738}
+.ca-soccer-profile-tabs button:focus-visible{outline:3px solid #8ab0d6;outline-offset:2px}
+[data-profile-panel][hidden]{display:none!important}
+body[data-page="player"] [data-profile-panel] .soccer-panel,body[data-page="player"] .soccer-career-honors{background:white!important;border:1px solid #c5e3ef!important;color:#192e43!important}
+body[data-page="player"] [data-profile-panel] .soccer-panel h2,body[data-page="player"] .soccer-career-honors h2{color:#831738!important}
+body[data-page="player"] [data-profile-panel] .soccer-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+body[data-page="player"] [data-profile-panel] .soccer-tile{background:#edf7fc!important;border:1px solid #c5e3ef!important;color:#192e43!important;padding:15px;min-width:0}
+body[data-page="player"] [data-profile-panel] .soccer-tile small{color:#566879!important}
+body[data-page="player"] [data-profile-panel] .soccer-tile strong{color:#831738!important;font-size:23px;overflow-wrap:anywhere}
+body[data-page="player"] [data-profile-panel] .ca-soccer-signature{background:linear-gradient(115deg,#eaf6fc,#f9fcff)!important}
+.ca-soccer-signature strong{font-size:24px;color:#831738}
+body[data-page="player"] [data-profile-panel] .table-wrap{overflow-x:auto;max-width:100%}
+body[data-page="player"] [data-profile-panel] table{min-width:740px}
+body[data-page="player"] [data-profile-panel] th{background:#eaf6fc!important;color:#34516a!important}
+body[data-page="player"] [data-profile-panel] td{border-color:#d4e1e9!important}
+@media(max-width:1050px){body[data-page="player"] .ca-soccer-headline{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){body[data-page="player"] [data-profile-panel] .soccer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){body[data-page="player"] .ca-soccer-headline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){body[data-page="player"] .soccer-profile-head{flex-direction:column;align-items:flex-start;padding:18px;gap:14px}.ca-soccer-profile-tabs button{padding:10px 12px}.ca-soccer-profile-tabs{gap:6px}body[data-page="player"] [data-profile-panel] .soccer-tile{padding:12px}body[data-page="player"] [data-profile-panel] .soccer-tile strong{font-size:21px}}

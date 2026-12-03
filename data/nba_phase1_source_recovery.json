@@ -69,7 +69,28 @@
       "issues": {
         "team_plus_minus_unavailable_or_nonreconciling": 2
       },
-      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=270415012"
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=270415012",
+      "period_score_correction": {
+        "team_id": "12",
+        "previous": [
+          23,
+          18,
+          26,
+          33
+        ],
+        "corrected": [
+          23,
+          18,
+          24,
+          35
+        ],
+        "sources": [
+          "https://www.basketball-reference.com/boxscores/?day=15&month=04&year=2007",
+          "https://basketball.realgm.com/nba/boxscore/2007-04-15/Sacramento-at-LA-Clippers/54078",
+          "https://basketball-data.billmill.org/nba/stats/game_events/season=2007/data.parquet"
+        ],
+        "reason": "Two independently published line scores match archived NBA period boundaries. Final score remains unchanged."
+      }
     },
     "271123021": {
       "date": "2007-11-23",

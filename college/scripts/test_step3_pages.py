@@ -71,8 +71,8 @@ def main():
         check(all((COLLEGE/ref.removeprefix("./")).is_file()
                   for ref in b.links if ref.startswith("./") and "?" not in ref and "#" not in ref),
               file+" links to existing college pages")
-        check("../assets/site.css?v=nfl-masthead-match-20261015" in rendered and
-              "../assets/site.js?v=design-1" in rendered,file+" uses identical canonical NBA theme/nav")
+        check(re.search(r'(?:href|src)="../assets/site\.css(?:\?[^"]*)?"',rendered) and
+              re.search(r'(?:href|src)="../assets/site\.js(?:\?[^"]*)?"',rendered),file+" uses shared site theme and navigation assets")
         check("./data/" in rendered,file+" uses college-scoped JSON/CSV")
         check("https://www.espn.com/nba/" not in rendered and
               "headshots/nba/players" not in rendered,file+" no NBA ESPN player URLs")

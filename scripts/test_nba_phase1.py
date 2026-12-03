@@ -52,14 +52,32 @@ def main():
             assert all(x.strip() not in ("","—") for x in page.locator("#gamelog tr td:nth-child(2)").all_text_contents()),pid
             page.locator('[data-tab="advanced"]').click()
             expect(page.locator("#advancedTiles")).to_contain_text("Estimated usage")
-        page.set_viewport_size({"width":390,"height":844})
-        page.goto(base+"player.html?id="+quote(sample[0],safe=""),wait_until="domcontentloaded")
-        expect(page.locator("#bioTiles")).to_be_visible()
-        # Tables may scroll internally; the document itself should not.
-        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth+2"),"mobile horizontal overflow"
+        # Test long biography values, heavily decorated players and multi-team
+        # journeys at common mobile and tablet widths, across every tab.
+        long_bios=sorted(bios,key=lambda pid:len(str(bios[pid].get("pre_nba_school_team","")))+len(str(bios[pid].get("college",""))),reverse=True)[:3]
+        mobile_sample=list(dict.fromkeys(sample+long_bios))
+        for width in (320,390,768):
+            page.set_viewport_size({"width":width,"height":844})
+            for pid in mobile_sample:
+                page.goto(base+"player.html?id="+quote(pid,safe=""),wait_until="domcontentloaded")
+                expect(page.locator("#bioTiles")).to_contain_text(bios[pid]["birth_date"])
+                for tab in ("overview","advanced","games","milestones"):
+                    page.locator('[data-tab="'+tab+'"]').click()
+                    expect(page.locator("#"+tab+"Panel")).to_be_visible()
+                    overflow=page.evaluate("""() => ({
+                        width:innerWidth, documentWidth:document.documentElement.scrollWidth,
+                        offenders:[...document.querySelectorAll('main *')].filter(e=>{
+                            const r=e.getBoundingClientRect();
+                            return r.width>0 && r.right>innerWidth+2 && !e.closest('.scroll');
+                        }).slice(0,8).map(e=>[e.tagName,e.id,e.className,Math.round(e.getBoundingClientRect().right)])
+                    })""")
+                    assert overflow["documentWidth"]<=width+2,(pid,width,tab,overflow)
+                page.locator('[data-tab="games"]').click()
+                expect(page.locator("#gamelog tr")).to_have_count(counts[pid])
+                assert page.locator("#gamesPanel .scroll").evaluate("(e)=>e.scrollWidth>=e.clientWidth"),"table scrolling unavailable"
         assert not errors,errors
         browser.close()
-        print(f"PASS: {len(games)} NBA games, overview, stats filters, {len(sample)} sampled player profiles, mobile viewport; no JS errors")
+        print(f"PASS: {len(games)} NBA games, overview, stats filters, {len(sample)} sampled player profiles, responsive 320/390/768px profiles and tabs; no JS errors")
 if __name__=="__main__":
     try:
         main()

@@ -1,0 +1,58 @@
+name: MLB phase 3 game details audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "mlb/scripts/backfill_game_details.py"
+      - ".github/workflows/mlb-phase3-game-details.yml"
+permissions:
+  contents: write
+concurrency:
+  group: mlb-phase3-game-details
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recover verified official game data
+        run: python mlb/scripts/backfill_game_details.py
+      - name: Verify coverage and scripts
+        run: |
+          node --check mlb/assets/game-details.js
+          node --check mlb/assets/pages.js
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=Path("mlb/data")
+          games=json.loads((d/"games.json").read_text())
+          data=json.loads((d/"game_details_phase3.json").read_text())
+          a=json.loads((d/"phase3b_audit.json").read_text())
+          assert data["meta"]==a
+          assert set(data["games"])=={str(g["game_pk"]) for g in games}
+          assert a["games"]==len(games)
+          for g in games:
+              r=data["games"][str(g["game_pk"])]
+              if r.get("scoring_scores"):
+                  assert list(r["scoring_scores"].values())[-1]==[g["away_score"],g["home_score"]]
+              for p in r.get("pitch_mix",{}).values():
+                  assert sum(t["count"] for t in p["types"])==p["classified_pitches"]<=p["official_pitches"]
+              if r.get("win_probability"):
+                  assert all(0<=p[1]<=100 for p in r["win_probability"])
+          print(a["coverage"])
+          PY
+      - name: Commit source-verified game details
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mlb/data/game_details_phase3.json mlb/data/phase3b_audit.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Store audited MLB game details and historical tracking coverage"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

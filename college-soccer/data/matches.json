@@ -1049,6 +1049,14 @@
     ],
     "events": [
       {
+        "minute": 19,
+        "clock": "18:12",
+        "team": "USD",
+        "player": "George West",
+        "type": "yellow",
+        "source": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+      },
+      {
         "minute": 50,
         "clock": "49:56",
         "team": "USD",
@@ -1058,12 +1066,28 @@
         "secondary_assist": "Jacob Planell"
       },
       {
+        "minute": 68,
+        "clock": "67:19",
+        "team": "CP",
+        "player": "Eddie Melgoza",
+        "type": "yellow",
+        "source": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+      },
+      {
         "minute": 72,
         "clock": "71:35",
         "team": "USD",
         "type": "goal",
         "player": "Jacob Planell",
         "assist": "Amit Hefer"
+      },
+      {
+        "minute": 76,
+        "clock": "75:46",
+        "team": "CP",
+        "player": "Daniel Klemm",
+        "type": "yellow",
+        "source": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
       },
       {
         "minute": 77,
@@ -1080,14 +1104,18 @@
         "shots_on_target": 2,
         "saves": 3,
         "corners": 3,
-        "fouls": 15
+        "fouls": 15,
+        "yellow_cards": 2,
+        "red_cards": 0
       },
       "home": {
         "shots": 16,
         "shots_on_target": 6,
         "saves": 2,
         "corners": 8,
-        "fouls": 6
+        "fouls": 6,
+        "yellow_cards": 1,
+        "red_cards": 0
       }
     },
     "goalkeepers": [
@@ -1107,9 +1135,10 @@
     "coverage": {
       "lineups": "complete",
       "goals": "complete",
-      "cards": "partial_pending_play_by_play_audit",
+      "cards": "complete",
       "individual_outfield_stats": "verified shooting, goals, assists, reported minutes and listed positions",
-      "player_stats_source": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+      "player_stats_source": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+      "cards_source": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
     },
     "away_rank": null,
     "home_rank": null,
@@ -1127,7 +1156,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "GK",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Henry Lander",
@@ -1138,7 +1169,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Aaron Frey",
@@ -1149,7 +1182,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Amit Hefer",
@@ -1160,7 +1195,9 @@
         "assists": 1,
         "minutes": 39,
         "position": "M",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Ross Meldrum",
@@ -1171,7 +1208,9 @@
         "assists": 0,
         "minutes": 84,
         "position": "M",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Miguel Berry",
@@ -1182,7 +1221,9 @@
         "assists": 1,
         "minutes": 90,
         "position": "F",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Freddy Polzer",
@@ -1193,7 +1234,9 @@
         "assists": 0,
         "minutes": 69,
         "position": "M",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Chase Van Wey",
@@ -1204,7 +1247,9 @@
         "assists": 0,
         "minutes": 32,
         "position": "D",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jacob Planell",
@@ -1215,7 +1260,9 @@
         "assists": 1,
         "minutes": 78,
         "position": "F",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "George West",
@@ -1226,7 +1273,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "M",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 1,
+        "red_cards": 0
       },
       {
         "name": "Aidan Marmion",
@@ -1237,7 +1286,9 @@
         "assists": 0,
         "minutes": 88,
         "position": "D",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Benji Sorman",
@@ -1248,7 +1299,9 @@
         "assists": 0,
         "minutes": 2,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jimmy Ryan",
@@ -1259,7 +1312,9 @@
         "assists": 1,
         "minutes": 33,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Paul Ramlow",
@@ -1270,7 +1325,9 @@
         "assists": 0,
         "minutes": 51,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Praise Maduekwe",
@@ -1281,7 +1338,9 @@
         "assists": 0,
         "minutes": 6,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Till Stockmann",
@@ -1292,7 +1351,9 @@
         "assists": 0,
         "minutes": 58,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Carlos Arce-Hurtado",
@@ -1303,7 +1364,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "GK",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jackson Brady",
@@ -1314,7 +1377,9 @@
         "assists": 0,
         "minutes": 59,
         "position": "D",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Freeman Dwamena",
@@ -1325,7 +1390,9 @@
         "assists": 0,
         "minutes": 64,
         "position": "D",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Josh Graham",
@@ -1336,7 +1403,9 @@
         "assists": 0,
         "minutes": 66,
         "position": "D",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Eddie Melgoza",
@@ -1347,7 +1416,9 @@
         "assists": 0,
         "minutes": 69,
         "position": "D",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 1,
+        "red_cards": 0
       },
       {
         "name": "Robert Knights",
@@ -1358,7 +1429,9 @@
         "assists": 0,
         "minutes": 64,
         "position": "M",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Colin Hyatt",
@@ -1369,7 +1442,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "M",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Daniel Klemm",
@@ -1380,7 +1455,9 @@
         "assists": 0,
         "minutes": 85,
         "position": "M",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 1,
+        "red_cards": 0
       },
       {
         "name": "Andrew Robertson",
@@ -1391,7 +1468,9 @@
         "assists": 0,
         "minutes": 62,
         "position": "M",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Creed McKinnon",
@@ -1402,7 +1481,9 @@
         "assists": 0,
         "minutes": 55,
         "position": "F",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Spencer Held",
@@ -1413,7 +1494,9 @@
         "assists": 0,
         "minutes": 85,
         "position": "F",
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Reagan Rice",
@@ -1424,7 +1507,9 @@
         "assists": 0,
         "minutes": 34,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Andrew Forth",
@@ -1435,7 +1520,9 @@
         "assists": 0,
         "minutes": 29,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Joemack Leonardo",
@@ -1446,7 +1533,9 @@
         "assists": 0,
         "minutes": 21,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Sebastian Herran",
@@ -1457,7 +1546,9 @@
         "assists": 0,
         "minutes": 23,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Kenneth Higgins",
@@ -1468,7 +1559,9 @@
         "assists": 0,
         "minutes": 8,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Angel de Leon",
@@ -1479,7 +1572,9 @@
         "assists": 0,
         "minutes": 16,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Emmanuel Perez",
@@ -1490,7 +1585,9 @@
         "assists": 0,
         "minutes": 35,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jacob Lindberg",
@@ -1501,7 +1598,9 @@
         "assists": 0,
         "minutes": 5,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Matthew Bautista",
@@ -1512,7 +1611,9 @@
         "assists": 0,
         "minutes": 26,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Noah Boettiger",
@@ -1523,7 +1624,9 @@
         "assists": 0,
         "minutes": 6,
         "position": null,
-        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879"
+        "source_url": "https://gopoly.com/sports/mens-soccer/stats/2019/san-diego/boxscore/4879",
+        "yellow_cards": 0,
+        "red_cards": 0
       }
     ]
   },
@@ -1585,11 +1688,43 @@
     ],
     "events": [
       {
+        "minute": 51,
+        "clock": "50:19",
+        "team": "USD",
+        "player": "Henry Lander",
+        "type": "yellow",
+        "source": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+      },
+      {
+        "minute": 68,
+        "clock": "67:37",
+        "team": "UCD",
+        "player": "Jake Haupt",
+        "type": "yellow",
+        "source": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+      },
+      {
+        "minute": 74,
+        "clock": "73:48",
+        "team": "UCD",
+        "player": "Max Glasser",
+        "type": "yellow",
+        "source": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+      },
+      {
         "minute": 74,
         "clock": "73:51",
         "team": "USD",
         "type": "goal",
         "player": "Miguel Berry"
+      },
+      {
+        "minute": 90,
+        "clock": "90:00",
+        "team": "UCD",
+        "player": "Marte Formico",
+        "type": "red",
+        "source": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
       }
     ],
     "team_stats": {
@@ -1598,14 +1733,18 @@
         "shots_on_target": 3,
         "saves": 4,
         "corners": 8,
-        "fouls": 11
+        "fouls": 11,
+        "yellow_cards": 2,
+        "red_cards": 1
       },
       "home": {
         "shots": 9,
         "shots_on_target": 5,
         "saves": 3,
         "corners": 8,
-        "fouls": 10
+        "fouls": 10,
+        "yellow_cards": 1,
+        "red_cards": 0
       }
     },
     "goalkeepers": [
@@ -1625,9 +1764,10 @@
     "coverage": {
       "lineups": "complete",
       "goals": "complete",
-      "cards": "partial_pending_play_by_play_audit",
+      "cards": "complete",
       "individual_outfield_stats": "verified shooting, goals, assists, reported minutes and listed positions",
-      "player_stats_source": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+      "player_stats_source": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+      "cards_source": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
     },
     "away_rank": null,
     "home_rank": null,
@@ -1645,7 +1785,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "GK",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Henry Lander",
@@ -1656,7 +1798,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 1,
+        "red_cards": 0
       },
       {
         "name": "Aaron Frey",
@@ -1667,7 +1811,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Ross Meldrum",
@@ -1678,7 +1824,9 @@
         "assists": 0,
         "minutes": 76,
         "position": "M",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Miguel Berry",
@@ -1689,7 +1837,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "F",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Freddy Polzer",
@@ -1700,7 +1850,9 @@
         "assists": 0,
         "minutes": 65,
         "position": "M",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Chase Van Wey",
@@ -1711,7 +1863,9 @@
         "assists": 0,
         "minutes": 33,
         "position": "D",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jacob Planell",
@@ -1722,7 +1876,9 @@
         "assists": 0,
         "minutes": 74,
         "position": "F",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "George West",
@@ -1733,7 +1889,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "M",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Paul Ramlow",
@@ -1744,7 +1902,9 @@
         "assists": 0,
         "minutes": 78,
         "position": "M",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Aidan Marmion",
@@ -1755,7 +1915,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Amit Hefer",
@@ -1766,7 +1928,9 @@
         "assists": 0,
         "minutes": 16,
         "position": null,
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jimmy Ryan",
@@ -1777,7 +1941,9 @@
         "assists": 0,
         "minutes": 28,
         "position": null,
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Praise Maduekwe",
@@ -1788,7 +1954,9 @@
         "assists": 0,
         "minutes": 23,
         "position": null,
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Till Stockmann",
@@ -1799,7 +1967,9 @@
         "assists": 0,
         "minutes": 57,
         "position": null,
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Wallis Lapsley",
@@ -1810,7 +1980,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "GK",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Adam Mickelson",
@@ -1821,7 +1993,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "F",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Sean Cooper",
@@ -1832,7 +2006,9 @@
         "assists": 0,
         "minutes": 51,
         "position": "D",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Max Glasser",
@@ -1843,7 +2019,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 1,
+        "red_cards": 0
       },
       {
         "name": "Robert Mejia",
@@ -1854,7 +2032,9 @@
         "assists": 0,
         "minutes": 71,
         "position": "F",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Maximilian Arfsten",
@@ -1865,7 +2045,9 @@
         "assists": 0,
         "minutes": 31,
         "position": "M",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Andy Velasquez",
@@ -1876,7 +2058,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "M",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Marte Formico",
@@ -1887,7 +2071,9 @@
         "assists": 0,
         "minutes": 76,
         "position": "M",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 1
       },
       {
         "name": "Nabi Kibunguchy",
@@ -1898,7 +2084,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jake Haupt",
@@ -1909,7 +2097,9 @@
         "assists": 0,
         "minutes": 83,
         "position": "D",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 1,
+        "red_cards": 0
       },
       {
         "name": "Connor Tipton",
@@ -1920,7 +2110,9 @@
         "assists": 0,
         "minutes": 62,
         "position": "M",
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Grant Fidler",
@@ -1931,7 +2123,9 @@
         "assists": 0,
         "minutes": 14,
         "position": null,
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Wumi Aladetimi",
@@ -1942,7 +2136,9 @@
         "assists": 0,
         "minutes": 31,
         "position": null,
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Luke Hazel",
@@ -1953,7 +2149,9 @@
         "assists": 0,
         "minutes": 14,
         "position": null,
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Sean Bilter",
@@ -1964,7 +2162,9 @@
         "assists": 0,
         "minutes": 39,
         "position": null,
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Dylan Wood",
@@ -1975,7 +2175,9 @@
         "assists": 0,
         "minutes": 28,
         "position": null,
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Kaleb Schirmacher",
@@ -1986,7 +2188,9 @@
         "assists": 0,
         "minutes": 40,
         "position": null,
-        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280"
+        "source_url": "https://ucdavisaggies.com/sports/mens-soccer/stats/2019/san-diego/boxscore/12280",
+        "yellow_cards": 0,
+        "red_cards": 0
       }
     ]
   },
@@ -2063,12 +2267,44 @@
         "player": "Miguel Berry"
       },
       {
+        "minute": 31,
+        "clock": "30:52",
+        "team": "USD",
+        "player": "Aaron Frey",
+        "type": "yellow",
+        "source": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+      },
+      {
+        "minute": 32,
+        "clock": "31:50",
+        "team": "SAC",
+        "player": "Matt Carnefix",
+        "type": "yellow",
+        "source": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+      },
+      {
+        "minute": 73,
+        "clock": "72:27",
+        "team": "USD",
+        "player": "George West",
+        "type": "yellow",
+        "source": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+      },
+      {
         "minute": 77,
         "clock": "76:29",
         "team": "SAC",
         "type": "goal",
         "player": "Titus Washington",
         "assist": "Tyler Moss"
+      },
+      {
+        "minute": 77,
+        "clock": "76:29",
+        "team": "SAC",
+        "player": "Antonio Andres",
+        "type": "yellow",
+        "source": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
       }
     ],
     "team_stats": {
@@ -2077,14 +2313,18 @@
         "shots_on_target": 7,
         "saves": 4,
         "corners": 0,
-        "fouls": 6
+        "fouls": 6,
+        "yellow_cards": 2,
+        "red_cards": 0
       },
       "home": {
         "shots": 16,
         "shots_on_target": 5,
         "saves": 5,
         "corners": 8,
-        "fouls": 9
+        "fouls": 9,
+        "yellow_cards": 2,
+        "red_cards": 0
       }
     },
     "goalkeepers": [
@@ -2104,9 +2344,10 @@
     "coverage": {
       "lineups": "complete",
       "goals": "complete",
-      "cards": "partial_pending_play_by_play_audit",
+      "cards": "complete",
       "individual_outfield_stats": "verified shooting, goals, assists, reported minutes and listed positions",
-      "player_stats_source": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+      "player_stats_source": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+      "cards_source": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
     },
     "away_rank": null,
     "home_rank": null,
@@ -2124,7 +2365,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "GK",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Henry Lander",
@@ -2135,7 +2378,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Aaron Frey",
@@ -2146,7 +2391,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 1,
+        "red_cards": 0
       },
       {
         "name": "Ross Meldrum",
@@ -2157,7 +2404,9 @@
         "assists": 0,
         "minutes": 70,
         "position": "MF",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Miguel Berry",
@@ -2168,7 +2417,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "F",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Freddy Polzer",
@@ -2179,7 +2430,9 @@
         "assists": 0,
         "minutes": 64,
         "position": "MF",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jacob Planell",
@@ -2190,7 +2443,9 @@
         "assists": 0,
         "minutes": 46,
         "position": "F",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "George West",
@@ -2201,7 +2456,9 @@
         "assists": 0,
         "minutes": 75,
         "position": "MF",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 1,
+        "red_cards": 0
       },
       {
         "name": "Paul Ramlow",
@@ -2212,7 +2469,9 @@
         "assists": 0,
         "minutes": 46,
         "position": "MF",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Till Stockmann",
@@ -2223,7 +2482,9 @@
         "assists": 0,
         "minutes": 59,
         "position": "D",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Aidan Marmion",
@@ -2234,7 +2495,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Amit Hefer",
@@ -2245,7 +2508,9 @@
         "assists": 0,
         "minutes": 42,
         "position": null,
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Chase Van Wey",
@@ -2256,7 +2521,9 @@
         "assists": 0,
         "minutes": 31,
         "position": null,
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jimmy Ryan",
@@ -2267,7 +2534,9 @@
         "assists": 0,
         "minutes": 39,
         "position": null,
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Cameron Kaemerle",
@@ -2278,7 +2547,9 @@
         "assists": 0,
         "minutes": 20,
         "position": null,
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Praise Maduekwe",
@@ -2289,7 +2560,9 @@
         "assists": 0,
         "minutes": 35,
         "position": null,
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Alex Churness",
@@ -2300,7 +2573,9 @@
         "assists": 0,
         "minutes": 14,
         "position": null,
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Hector Grajeda",
@@ -2311,7 +2586,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "GK",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Antonio Andres",
@@ -2322,7 +2599,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 1,
+        "red_cards": 0
       },
       {
         "name": "Luis Urias",
@@ -2333,7 +2612,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Benji Kikanovic",
@@ -2344,7 +2625,9 @@
         "assists": 0,
         "minutes": 69,
         "position": "F",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Oscar Govea",
@@ -2355,7 +2638,9 @@
         "assists": 1,
         "minutes": 81,
         "position": "MF",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "RJ Moorhouse",
@@ -2366,7 +2651,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "MF",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Matt Carnefix",
@@ -2377,7 +2664,9 @@
         "assists": 0,
         "minutes": 86,
         "position": "MF",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 1,
+        "red_cards": 0
       },
       {
         "name": "Alejandro Alcantara",
@@ -2388,7 +2677,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Francisco Magana",
@@ -2399,7 +2690,9 @@
         "assists": 0,
         "minutes": 43,
         "position": "F",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Genaro Alfaro",
@@ -2410,7 +2703,9 @@
         "assists": 0,
         "minutes": 75,
         "position": "D",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Tyler Moss",
@@ -2421,7 +2716,9 @@
         "assists": 1,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jaime Robles",
@@ -2432,7 +2729,9 @@
         "assists": 0,
         "minutes": 12,
         "position": null,
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Titus Washington",
@@ -2443,7 +2742,9 @@
         "assists": 0,
         "minutes": 37,
         "position": null,
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Arath Chavez",
@@ -2454,7 +2755,9 @@
         "assists": 0,
         "minutes": 34,
         "position": null,
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jet Trask",
@@ -2465,7 +2768,9 @@
         "assists": 0,
         "minutes": 13,
         "position": null,
-        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913"
+        "source_url": "https://hornetsports.com/sports/mens-soccer/stats/2019/san-diego/boxscore/1913",
+        "yellow_cards": 0,
+        "red_cards": 0
       }
     ]
   },
@@ -2572,14 +2877,18 @@
         "shots_on_target": 1,
         "saves": 7,
         "corners": 2,
-        "fouls": 8
+        "fouls": 8,
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       "home": {
         "shots": 16,
         "shots_on_target": 11,
         "saves": 1,
         "corners": 11,
-        "fouls": 8
+        "fouls": 8,
+        "yellow_cards": 0,
+        "red_cards": 0
       }
     },
     "goalkeepers": [
@@ -2605,9 +2914,10 @@
     "coverage": {
       "lineups": "complete",
       "goals": "complete",
-      "cards": "partial_pending_play_by_play_audit",
+      "cards": "complete",
       "individual_outfield_stats": "verified shooting, goals, assists, reported minutes and listed positions",
-      "player_stats_source": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+      "player_stats_source": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+      "cards_source": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
     },
     "away_rank": null,
     "home_rank": 23,
@@ -2625,7 +2935,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "GK",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Henry Lander",
@@ -2636,7 +2948,9 @@
         "assists": 1,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Ross Meldrum",
@@ -2647,7 +2961,9 @@
         "assists": 1,
         "minutes": 76,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Miguel Berry",
@@ -2658,7 +2974,9 @@
         "assists": 1,
         "minutes": 84,
         "position": "F",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Freddy Polzer",
@@ -2669,7 +2987,9 @@
         "assists": 1,
         "minutes": 71,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Chase Van Wey",
@@ -2680,7 +3000,9 @@
         "assists": 2,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jimmy Ryan",
@@ -2691,7 +3013,9 @@
         "assists": 0,
         "minutes": 54,
         "position": "F",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "George West",
@@ -2702,7 +3026,9 @@
         "assists": 1,
         "minutes": 90,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Paul Ramlow",
@@ -2713,7 +3039,9 @@
         "assists": 0,
         "minutes": 67,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Till Stockmann",
@@ -2724,7 +3052,9 @@
         "assists": 1,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Aidan Marmion",
@@ -2735,7 +3065,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Amit Hefer",
@@ -2746,7 +3078,9 @@
         "assists": 0,
         "minutes": 27,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Pedro Andrade",
@@ -2757,7 +3091,9 @@
         "assists": 0,
         "minutes": 23,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Taylor Perales",
@@ -2768,7 +3104,9 @@
         "assists": 0,
         "minutes": 23,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Alex Churness",
@@ -2779,7 +3117,9 @@
         "assists": 0,
         "minutes": 25,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Ruben Stuiver",
@@ -2790,7 +3130,9 @@
         "assists": 0,
         "minutes": 76,
         "position": "GK",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Nathan Simeon",
@@ -2801,7 +3143,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Zyan Andrade",
@@ -2812,7 +3156,9 @@
         "assists": 0,
         "minutes": 58,
         "position": "F",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Cameron Martin",
@@ -2823,7 +3169,9 @@
         "assists": 0,
         "minutes": 73,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Sandro Bradara",
@@ -2834,7 +3182,9 @@
         "assists": 0,
         "minutes": 45,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Ashish Chattha",
@@ -2845,7 +3195,9 @@
         "assists": 0,
         "minutes": 84,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Shayan Charalaghi",
@@ -2856,7 +3208,9 @@
         "assists": 0,
         "minutes": 77,
         "position": "M",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Eden Ben Hemo",
@@ -2867,7 +3221,9 @@
         "assists": 0,
         "minutes": 72,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jaidon Reynolds",
@@ -2878,7 +3234,9 @@
         "assists": 0,
         "minutes": 73,
         "position": "F",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jake Serpa",
@@ -2889,7 +3247,9 @@
         "assists": 0,
         "minutes": 67,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "David Polson",
@@ -2900,7 +3260,9 @@
         "assists": 0,
         "minutes": 63,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Taiki Kajitani",
@@ -2911,7 +3273,9 @@
         "assists": 0,
         "minutes": 27,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jorge Ruiz",
@@ -2922,7 +3286,9 @@
         "assists": 0,
         "minutes": 5,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Sam Higgins",
@@ -2933,7 +3299,9 @@
         "assists": 0,
         "minutes": 17,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Haakon Aase",
@@ -2944,7 +3312,9 @@
         "assists": 0,
         "minutes": 36,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jamal Bernardez",
@@ -2955,7 +3325,9 @@
         "assists": 0,
         "minutes": 23,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Easton Harryman",
@@ -2966,7 +3338,9 @@
         "assists": 0,
         "minutes": 18,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Connor McAuslan",
@@ -2977,7 +3351,9 @@
         "assists": 0,
         "minutes": 6,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jonah Van Der Werf",
@@ -2988,7 +3364,9 @@
         "assists": 0,
         "minutes": 65,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Alejandro Munoz",
@@ -2999,7 +3377,9 @@
         "assists": 0,
         "minutes": 14,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/san-francisco/boxscore/9463",
+        "yellow_cards": 0,
+        "red_cards": 0
       }
     ]
   },
@@ -3108,6 +3488,14 @@
         "own_goal_for": "USD"
       },
       {
+        "minute": 62,
+        "clock": "61:09",
+        "team": "POR",
+        "player": "Nico Campuzano",
+        "type": "yellow",
+        "source": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+      },
+      {
         "minute": 80,
         "clock": "79:56",
         "team": "USD",
@@ -3129,15 +3517,19 @@
         "shots": 15,
         "shots_on_target": 6,
         "saves": 5,
-        "corners": null,
-        "fouls": null
+        "corners": 5,
+        "fouls": 11,
+        "yellow_cards": 2,
+        "red_cards": 0
       },
       "home": {
         "shots": 13,
         "shots_on_target": 9,
         "saves": 4,
-        "corners": null,
-        "fouls": null
+        "corners": 2,
+        "fouls": 12,
+        "yellow_cards": 1,
+        "red_cards": 0
       }
     },
     "goalkeepers": [
@@ -3157,9 +3549,10 @@
     "coverage": {
       "lineups": "complete",
       "goals": "complete",
-      "cards": "partial_pending_play_by_play_audit",
+      "cards": "complete",
       "individual_outfield_stats": "verified shooting, goals, assists, reported minutes and listed positions",
-      "player_stats_source": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+      "player_stats_source": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+      "cards_source": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
     },
     "away_rank": null,
     "home_rank": null,
@@ -3177,7 +3570,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "GK",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Henry Lander",
@@ -3188,7 +3583,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Ross Meldrum",
@@ -3199,7 +3596,9 @@
         "assists": 1,
         "minutes": 90,
         "position": "MF",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Miguel Berry",
@@ -3210,7 +3609,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "F",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Freddy Polzer",
@@ -3221,7 +3622,9 @@
         "assists": 1,
         "minutes": 65,
         "position": "MF",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 1,
+        "red_cards": 0
       },
       {
         "name": "Chase Van Wey",
@@ -3232,7 +3635,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Pedro Andrade",
@@ -3243,7 +3648,9 @@
         "assists": 0,
         "minutes": 52,
         "position": "MF",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "George West",
@@ -3254,7 +3661,9 @@
         "assists": 1,
         "minutes": 83,
         "position": "MF",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Till Stockmann",
@@ -3265,7 +3674,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "MF",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Alex Churness",
@@ -3276,7 +3687,9 @@
         "assists": 0,
         "minutes": 82,
         "position": "MF",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Aidan Marmion",
@@ -3287,7 +3700,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Amit Hefer",
@@ -3298,7 +3713,9 @@
         "assists": 0,
         "minutes": 11,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Taylor Perales",
@@ -3309,7 +3726,9 @@
         "assists": 0,
         "minutes": 21,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Praise Maduekwe",
@@ -3320,7 +3739,9 @@
         "assists": 0,
         "minutes": 46,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Nico Campuzano",
@@ -3331,7 +3752,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "GK",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 1,
+        "red_cards": 0
       },
       {
         "name": "Jabari Newton",
@@ -3342,7 +3765,9 @@
         "assists": 0,
         "minutes": 45,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Francesco Tiozzo",
@@ -3353,7 +3778,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jake Arteaga",
@@ -3364,7 +3791,9 @@
         "assists": 0,
         "minutes": 76,
         "position": "MF",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Rey Ortiz",
@@ -3375,7 +3804,9 @@
         "assists": 2,
         "minutes": 62,
         "position": "MF",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Brian O'Hara",
@@ -3386,7 +3817,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Gio Magana-Rivera",
@@ -3397,7 +3830,9 @@
         "assists": 0,
         "minutes": 73,
         "position": "MF",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jacobo Reyes",
@@ -3408,7 +3843,9 @@
         "assists": 0,
         "minutes": 75,
         "position": "MF",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Esteban Calvo",
@@ -3419,7 +3856,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Delentz Pierre",
@@ -3430,7 +3869,9 @@
         "assists": 0,
         "minutes": 90,
         "position": "D",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Luke Hendel",
@@ -3441,7 +3882,9 @@
         "assists": 0,
         "minutes": 64,
         "position": "F",
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 1,
+        "red_cards": 0
       },
       {
         "name": "Kevin Ogudugu",
@@ -3452,7 +3895,9 @@
         "assists": 0,
         "minutes": 8,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Noah Beck",
@@ -3463,7 +3908,9 @@
         "assists": 0,
         "minutes": 6,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Alejandro Pereira",
@@ -3474,7 +3921,9 @@
         "assists": 0,
         "minutes": 25,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Caua Soares",
@@ -3485,7 +3934,9 @@
         "assists": 0,
         "minutes": 4,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Jason Manning",
@@ -3496,7 +3947,9 @@
         "assists": 0,
         "minutes": 45,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "R.J. Stretch",
@@ -3507,7 +3960,9 @@
         "assists": 0,
         "minutes": 28,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Greg Tracey",
@@ -3518,7 +3973,9 @@
         "assists": 0,
         "minutes": 17,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       },
       {
         "name": "Ben Ortiz",
@@ -3529,7 +3986,9 @@
         "assists": 0,
         "minutes": 19,
         "position": null,
-        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469"
+        "source_url": "https://usdtoreros.com/sports/mens-soccer/stats/2019/portland/boxscore/9469",
+        "yellow_cards": 0,
+        "red_cards": 0
       }
     ]
   }

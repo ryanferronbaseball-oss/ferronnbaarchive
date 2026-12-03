@@ -16,10 +16,14 @@ honors=json.loads((D/"career_awards.json").read_text())
 honored=honors["players"]
 hall_ids=[pid for pid,p in honored.items() if p.get("hall_of_fame")]
 decisions=json.loads((D/"decisions.json").read_text())
+statcast=json.loads((D/"statcast_summary.json").read_text())
 def check(condition,msg):
  assert condition,msg
  print("PASS",msg,flush=True)
 check(len(attendance)==len(games)==131,"131 attended games preserved")
+check(statcast["meta"]["status"]=="PASS" and statcast["meta"]["unique_pitch_events"] is True,"Statcast source verification and uniqueness flags retained")
+check(statcast["meta"]["imported_pitch_events"]==sum(g["count"] for g in statcast["games"])>=22872,"Verified Statcast pitch total reconciles to per-game counts without losing recovered events")
+check(statcast["meta"]["games_source_verified"]==len(statcast["games"])==77 and len({g["pk"] for g in statcast["games"]})==77,"All 77 distinct source-verified Statcast games retained")
 check({g["attendance_id"] for g in games}==set(range(1,132)),"Original source entry numbers and IDs preserved")
 check(report["matched"]==131 and len([g for g in games if g.get("game_pk")])==131,"All attended games matched to MLB StatsAPI")
 check(report["player_rows"]==len(rows)>=3700,"All official historical player boxscores imported")
@@ -367,8 +371,9 @@ try:
    visit("mlb/statcast.html","document.querySelector('#sc-main') && !document.querySelector('#sc-main').hidden")
    check(page.locator('nav a[href="./statcast.html"][aria-current="page"]').count()==1,
          f"{width} Statcast navigation is selected on its own page")
-   check("22,844" in page.locator("#sc-metrics").inner_text(),
-         f"{width} Statcast data reports all 22,844 verified pitch events")
+   pitch_total=statcast["meta"]["imported_pitch_events"]
+   check(f"{pitch_total:,}" in page.locator("#sc-metrics").inner_text(),
+         f"{width} Statcast data reports all {pitch_total:,} verified pitch events")
    check(page.locator("#sc-highlights .sc-highlight").count()==3,
          f"{width} three Statcast signature moments visible")
    check(page.locator("#sc-record-table tbody tr").count()==100,

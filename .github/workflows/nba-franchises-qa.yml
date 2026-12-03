@@ -1,0 +1,27 @@
+name: NBA franchise directory QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "nba/franchises*"
+      - "nba/team.html"
+      - "nba/data/franchises.json"
+      - "data/games.csv"
+      - "data/player_boxscores_espn.json"
+      - "scripts/test_nba_franchises.py"
+      - ".github/workflows/nba-franchises-qa.yml"
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/test_nba_franchises.py

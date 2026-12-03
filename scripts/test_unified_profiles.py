@@ -34,6 +34,11 @@ try:
      page.locator(masthead+" "+hero+" h1").wait_for(timeout=30000)
      page.locator(masthead+" "+headline+" strong").first.wait_for(timeout=30000)
      assert page.locator(masthead).count()==1,"one masthead"
+     if sport in ("college","college-women"):
+      cards=page.locator("#headline .stat")
+      assert cards.count()==14,"all fourteen witnessed stats retained"
+      rows=cards.evaluate_all("(es)=>{const rows={};for(const e of es){const y=Math.round(e.getBoundingClientRect().top);rows[y]=(rows[y]||0)+1;}return Object.values(rows)}")
+      assert rows==([7,7] if width==1330 else [2]*7),f"balanced college headline rows: {rows}"
      assert page.locator(masthead+" h1").inner_text().strip(),"player name"
      nav=page.locator("#profileTabs" if sport=="mlb" else ".ca-player-tabs, .ca-player-section-nav")
      assert nav.count()==1,"one profile navigation"

@@ -268,21 +268,21 @@ try:
        contentWidth:dimensions('main').width
      };
    }""")
-   check(geometry["heroRadius"]=="19px" and geometry["statRadius"]=="14px",
-         f"{width} frame and stat-card radii exactly match NBA's 19px and 14px")
+   check(geometry["heroRadius"]=="17px" and geometry["statRadius"]=="14px",
+         f"{width} frame and stat-card radii match current shared 17px and 14px theme")
    check(geometry["statsGap"]=="10px",
          f"{width} seven stat cards use 10px spacing")
    check(geometry["tabPadding"]=="16px",
          f"{width} Overview/Advanced/Game Log/Milestones buttons use NBA padding")
    if width>550:
-    check(geometry["heroDirection"]=="row" and geometry["heroPadding"]=="26px" and geometry["heroGap"]=="27px",
-          f"{width} NBA player-hero horizontal layout, 26px padding and 27px gap")
+    check(geometry["heroDirection"]=="row" and geometry["heroPadding"]=="22px" and geometry["heroGap"]=="27px",
+          f"{width} player-hero horizontal layout, shared 22px padding and 27px gap")
     check(abs(geometry["photo"]["width"]-145)<1 and abs(geometry["photo"]["height"]-180)<1,
           f"{width} NBA portrait geometry 145 by 180 pixels")
     check(geometry["statPadding"]=="15px" and len(set(geometry["cardPositions"]))==1,
           f"{width} seven stat tiles in one row with 15px padding")
    else:
-    check(geometry["heroDirection"]=="column" and geometry["heroPadding"]=="18px",
+    check(geometry["heroDirection"]=="column" and geometry["heroPadding"]=="22px",
           f"{width} NBA-style mobile stacked player hero")
     check(abs(geometry["photo"]["width"]-125)<1 and abs(geometry["photo"]["height"]-150)<1,
           f"{width} NBA mobile portrait geometry 125 by 150 pixels")
@@ -425,6 +425,16 @@ try:
    check(page.locator("#sc-records-panel .sc-highlight").count()==3,
          f"{width} Statcast pitch and contact records coexist with traditional records")
    fits("MLB records with Statcast")
+   # Audit every entry-point navigation, including the distinct manager template.
+   nav_paths=["./index.html","./game.html","./stats.html","./multiple-teams.html","./three-level.html","./hall-of-fame.html","./statcast.html","./records.html","./witnessed-milestones.html","./best-pitching-matchups.html","./coaches.html"]
+   for href in nav_paths:
+    visit("mlb/"+href[2:],"document.querySelector('nav a[aria-current=page]')!==null")
+    check(page.locator("nav a[aria-current=page]").get_attribute("href")==href,f"{width} {href} active navigation")
+    actual_links=page.locator("nav a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
+    check(all(link in actual_links for link in nav_paths+["../index.html"]),f"{width} {href} complete MLB navigation")
+    fits(href+" navigation")
+   visit("mlb/player.html?id=656941","document.querySelector('.mlb-profile-head')!==null")
+   check(page.locator("nav a[aria-current=page]").get_attribute("href")=="./stats.html",f"{width} player profile highlights Players")
    visit("index.html", "Number(document.getElementById('allGames').textContent.replace(/,/g,'')) >= "
          "['nbaGames','collegeGames','nflGames','cfbGames','soccerGames','mlbGames','collegeBaseballGames','milbGames','nhlGames']"
          ".reduce((total,id)=>total+Number(document.getElementById(id).textContent.replace(/,/g,'')),0)")

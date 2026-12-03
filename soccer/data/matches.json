@@ -619,7 +619,10 @@
         "red_cards": 0,
         "xg": 2.12,
         "fifa_possession": 60.1,
-        "source_advanced": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf"
+        "source_advanced": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
+        "fouls": 10,
+        "offsides": 5,
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       "away": {
         "shots": 9,
@@ -635,7 +638,10 @@
         "red_cards": 0,
         "xg": 0.67,
         "fifa_possession": 31.5,
-        "source_advanced": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf"
+        "source_advanced": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
+        "fouls": 18,
+        "offsides": 0,
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       }
     },
     "events": [
@@ -797,11 +803,14 @@
       "goals": "verified",
       "assists": "verified primary; MLS secondary separate",
       "team_stats": "available where sourced",
-      "individual_shots": "FIFA Training Centre attempts at goal; on-target counts withheld if event outcome totals conflict with official team total",
+      "individual_shots": "FIFA attempts retained; separate PlayerStats shots-on-target counts sum to 11 and 2 and match archived team totals; no inferred FIFA on-target counts",
       "minutes": "nominal regulation minutes derived from FIFA substitution times",
       "advanced": "FIFA Training Centre post-match report, transcribed public CSV; verified by matching participants and goals",
       "cards": "complete",
-      "advanced_source": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf"
+      "advanced_source": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
+      "individual_fouls_offsides": "complete provider player distributions reconcile to 10/18 fouls and 5/0 offsides",
+      "goalkeepers": "full match keepers; saves 1/8 confirmed; keeper-specific denominator saves plus non-own goals conceded, separate from attacking provider totals",
+      "individual_shooting_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
     },
     "player_stats": [
       {
@@ -831,7 +840,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Achraf Hakimi",
@@ -860,7 +873,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 3,
+        "fouls_committed": 1,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Sofyan Amrabat",
@@ -889,7 +906,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 1,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Brahim Diaz",
@@ -918,7 +939,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Ismael Saibari",
@@ -947,7 +972,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 1,
+        "fouls_committed": 1,
+        "offsides": 1,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Chadi Riad",
@@ -976,7 +1005,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Ayoub El Kaabi",
@@ -1005,7 +1038,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 2,
+        "fouls_committed": 1,
+        "offsides": 3,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Bilal El Khannouss",
@@ -1034,7 +1071,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 2,
+        "fouls_committed": 1,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Neil El Aynaoui",
@@ -1063,7 +1104,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 1,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Redouane Halhal",
@@ -1092,7 +1137,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 1,
+        "offsides": 1,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Anass Salah-Eddine",
@@ -1121,7 +1170,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 1,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Noussair Mazraoui",
@@ -1150,7 +1203,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Azzedine Ounahi",
@@ -1179,7 +1236,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Soufiane Rahimi",
@@ -1208,7 +1269,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 1,
+        "fouls_committed": 2,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Samir El Mourabet",
@@ -1237,7 +1302,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Gessime Yassine",
@@ -1266,7 +1335,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 1,
+        "fouls_committed": 1,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Johny Placide",
@@ -1295,7 +1368,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Ricardo Adé",
@@ -1324,7 +1401,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 2,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Hannes Delcroix",
@@ -1353,7 +1434,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 1,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Martin Experience",
@@ -1382,7 +1467,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 2,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Jean-Ricner Bellegarde",
@@ -1411,7 +1500,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 3,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Ruben Providence",
@@ -1440,7 +1533,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 1,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Lenny Joseph",
@@ -1469,7 +1566,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 4,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Danley Jean-Jacques",
@@ -1498,7 +1599,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 1,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Wilson Isidor",
@@ -1527,7 +1632,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 1,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Josué Casimir",
@@ -1556,7 +1665,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 2,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Jean-Kevin Duverne",
@@ -1585,7 +1698,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 1,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Carlens Arcus",
@@ -1614,7 +1731,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Duckens Nazon",
@@ -1643,7 +1764,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 1,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Louicius Deedson",
@@ -1672,7 +1797,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 1,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Frantzdy Pierrot",
@@ -1701,7 +1830,11 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       },
       {
         "name": "Dominique Simon",
@@ -1730,10 +1863,32 @@
         "red_cards": 0,
         "source_url": "https://www.fifatrainingcentre.com/media/native/tournaments/fifa-world-cup/2026/PMSR-M50-MAR-V-HAI.pdf",
         "source_dataset": "https://github.com/Alamyy/Worldcup26/tree/main/data/csv",
-        "shots_on_target": null
+        "shots_on_target": 0,
+        "fouls_committed": 0,
+        "offsides": 0,
+        "shots_on_target_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24",
+        "fouls_offsides_source": "https://playerstats.football/fixture/morocco/haiti/2026-06-24"
       }
     ],
-    "espn_event_id": "760464"
+    "espn_event_id": "760464",
+    "goalkeepers": [
+      {
+        "name": "Yassine Bounou",
+        "minutes": 90,
+        "goals_allowed": 2,
+        "saves": 1,
+        "source_url": "https://www.skysports.com/football/morocco-vs-haiti/stats/549818",
+        "notes": "One conceded goal was his own goal and must be excluded from save percentage denominator."
+      },
+      {
+        "name": "Johny Placide",
+        "minutes": 90,
+        "goals_allowed": 4,
+        "saves": 8,
+        "source_url": "https://fbref.com/en/matches/2307866a/Morocco-Haiti-June-24-2026-World-Cup",
+        "notes": "FBref keeper-specific 12 shots on target faced; team attacking provider reports 11. Retain verified keeper saves and goals allowed separately."
+      }
+    ]
   },
   {
     "id": "soc-2026-08-29-nsh-cin",

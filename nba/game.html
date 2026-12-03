@@ -26,7 +26,7 @@
 <div class="selector"><select id="gameSelect" aria-label="Choose attended NBA game"><option>Loading games…</option></select></div>
 <div id="game" aria-live="polite"><section class="panel"><p>Loading game information and player box scores…</p></section></div>
 <div class="nextprev" id="pagination"></div>
-<div class="footer">Game results reconstructed from validated player scoring totals in the imported ESPN box scores. Starter/bench separation follows ESPN's original player listing (first five as starters); it is not independently lineup-verified. Team rebounds can include rebounds not credited to individual players; therefore team rebound totals are not represented as official here. Arena labels come from the attendance sheet and may reflect later venue names.</div></main>
+<div class="footer">Game results reconstructed from validated player scoring totals in the imported ESPN box scores. Starting lineups are shown only when all player starter flags are explicitly verified; otherwise players are listed in source order without an assumed starter designation. Team rebounds can include rebounds not credited to individual players; therefore team rebound totals are not represented as official here. Arena labels come from the attendance sheet and may reflect later venue names.</div></main>
 <script>
 const $=x=>document.getElementById(x);
 const TEAMS={"Atlanta":"1","Boston":"2","New Orleans":"3","Chicago":"4","Cleveland":"5","Denver":"7","Golden State":"9","Houston":"10","LA Clippers":"12","LA Lakers":"13","Miami":"14","Minnesota":"16","New York":"18","Phoenix":"21","Sacramento":"23","San Antonio":"24","Oklahoma City":"25","Utah":"26","Charlotte":"30"};
@@ -39,12 +39,13 @@ function gameLogs(g){const home=TEAMS[g.home],away=TEAMS[g.away];return logs.fil
 function score(players,teamId){return players.filter(p=>String(p.team_id)===teamId).reduce((sum,p)=>sum+p.pts,0)}
 function teamTable(players,name,id){
 const rows=players.filter(p=>String(p.team_id)===id);
-const starters=rows.slice(0,5),bench=rows.slice(5);
+const verified=rows.length>=5&&rows.every(p=>typeof p.starter==="boolean")&&rows.filter(p=>p.starter).length===5;
+const starters=rows.filter(p=>p.starter===true),bench=rows.filter(p=>p.starter===false);
 const totals=k=>rows.reduce((s,p)=>s+(p[k]??0),0);
-const statRow=p=>'<tr><td class="name"><a class="player-link" href="./player.html?id='+encodeURIComponent(p.player_id)+'">'+esc(p.player)+'</a></td><td>'+esc(p.minutes)+'</td><td>'+p.pts+'</td><td>'+p.reb+'</td><td>'+p.ast+'</td><td>'+m(p,"stl")+'</td><td>'+m(p,"blk")+'</td><td>'+shots(p,"fgm","fga")+'</td><td>'+shots(p,"fg3m","fg3a")+'</td><td>'+shots(p,"ftm","fta")+'</td><td>'+m(p,"tov")+'</td><td>'+m(p,"pf")+'</td></tr>';
-const divider=title=>'<tr class="lineup-divider"><td colspan="12">'+title+'</td></tr>';
-const body=divider("Starters")+starters.map(statRow).join("")+divider("Bench")+bench.map(statRow).join("");
-return '<section class="panel"><h2>'+esc(name)+'</h2><div class="scroll"><table><thead><tr><th>Player</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG</th><th>3PT</th><th>FT</th><th>TO</th><th>PF</th></tr></thead><tbody>'+body+'<tr class="totals"><td>Player totals</td><td>—</td><td>'+totals("pts")+'</td><td>'+totals("reb")+'</td><td>'+totals("ast")+'</td><td>'+totals("stl")+'</td><td>'+totals("blk")+'</td><td>'+totals("fgm")+'-'+totals("fga")+'</td><td>'+totals("fg3m")+'-'+totals("fg3a")+'</td><td>'+totals("ftm")+'-'+totals("fta")+'</td><td>'+totals("tov")+'</td><td>'+(rows.every(p=>p.pf!=null)?totals("pf"):"—")+'</td></tr></tbody></table></div></section>'
+const statRow=p=>'<tr><td class="name"><a class="player-link" href="./player.html?id='+encodeURIComponent(p.player_id)+'">'+esc(p.player)+'</a></td><td>'+esc(p.minutes)+'</td><td>'+p.pts+'</td><td>'+p.reb+'</td><td>'+m(p,"oreb")+'</td><td>'+m(p,"dreb")+'</td><td>'+p.ast+'</td><td>'+m(p,"stl")+'</td><td>'+m(p,"blk")+'</td><td>'+shots(p,"fgm","fga")+'</td><td>'+shots(p,"fg3m","fg3a")+'</td><td>'+shots(p,"ftm","fta")+'</td><td>'+m(p,"tov")+'</td><td>'+m(p,"pf")+'</td><td>'+m(p,"plus_minus")+'</td></tr>';
+const divider=title=>'<tr class="lineup-divider"><td colspan="15">'+title+'</td></tr>';
+const body=verified?divider("Starters")+starters.map(statRow).join("")+divider("Bench")+bench.map(statRow).join(""):divider("Players · starting lineups not verified")+rows.map(statRow).join("");
+return '<section class="panel"><h2>'+esc(name)+'</h2><div class="scroll"><table><thead><tr><th>Player</th><th>MIN</th><th>PTS</th><th>REB</th><th>OREB</th><th>DREB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG</th><th>3PT</th><th>FT</th><th>TO</th><th>PF</th><th>+/-</th></tr></thead><tbody>'+body+'<tr class="totals"><td>Player totals</td><td>—</td><td>'+totals("pts")+'</td><td>'+totals("reb")+'</td><td>'+totals("oreb")+'</td><td>'+totals("dreb")+'</td><td>'+totals("ast")+'</td><td>'+totals("stl")+'</td><td>'+totals("blk")+'</td><td>'+totals("fgm")+'-'+totals("fga")+'</td><td>'+totals("fg3m")+'-'+totals("fg3a")+'</td><td>'+totals("ftm")+'-'+totals("fta")+'</td><td>'+totals("tov")+'</td><td>'+(rows.every(p=>p.pf!=null)?totals("pf"):"—")+'</td><td>—</td></tr></tbody></table></div></section>'
 }
 function archiveImpact(p){
   // Hollinger Game Score, using 0.5 total rebounds only where the split is unavailable.

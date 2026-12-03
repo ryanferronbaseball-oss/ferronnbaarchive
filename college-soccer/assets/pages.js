@@ -179,11 +179,21 @@ function playerOfMatch(m){
  }).join("");
  return '<section class="soccer-panel soccer-potm" aria-label="Player of the Match"><h2>'+title+'</h2>'+cards+'<p class="soccer-note">Courtside Archive selection from verified match events, not an official award. Official individual saves are included when available; other defensive statistics are not inferred. Both credited assists are worth three points. Card scoring is withheld pending a complete event audit; selections are provisional. Ties use goals, assists, then second assists.'+(!result.reconciled?' Scoring bonuses withheld because the event totals do not reconcile.':'')+'</p></section>';
 }
+let gamePhotos={};
+if(page==="games"){
+ try{const response=await fetch("./data/game_photos.json",{cache:"no-store"});if(response.ok)gamePhotos=await response.json();}
+ catch(error){console.warn("Soccer match photos unavailable",error);}
+}
+function gamePhotoPanel(m){
+ const entry=gamePhotos[m.id],paths=(Array.isArray(entry)?entry:[entry]).filter(path=>typeof path==="string"&&/^\.\/assets\/game-photos\/[a-zA-Z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(path));
+ return paths.map(path=>'<figure class="soccer-game-photo" style="margin:18px 0;border-radius:14px;overflow:hidden"><a href="'+esc(path)+'" target="_blank" rel="noopener"><img src="'+esc(path)+'" alt="'+esc(m.away+' @ '+m.home+' · '+m.date+' match photo')+'" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;object-fit:contain" onerror="this.closest(\'figure\').remove()"></a></figure>').join("");
+}
 function gameView(m){
  const statline=(m.home_score+m.away_score)+' total goals · '+m.competition;
  return '<div class="eyebrow">Soccer · Games / Match Reports</div><h1>Match details.</h1><p class="lead">Match reports with starting lineups, scoring plays, verified player events and team statistics.</p>'
  +'<div class="soccer-filters"><label>Select a match<select id="gameSelect">'+matches.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===m.id?" selected":"")+'>'+dt(x.date)+' · '+esc(caRankName(x,'home',x.home_abbr))+' vs '+esc(caRankName(x,'away',x.away_abbr))+'</option>').join("")+'</select></label></div>'
  +window.CAGameScore.render({date:m.date,venue:m.venue,context:m.competition,away:caRankName(m,'away'),home:caRankName(m,'home'),awayLogo:window.CAGameLogos?.resolve('college',m.away,m.date),homeLogo:window.CAGameLogos?.resolve('college',m.home,m.date),awayScore:m.away_score,homeScore:m.home_score,status:m.finish==="OT"?"FINAL · OT":"FULL TIME",metaHtml:esc(m.city)+(m.attendance?' · '+A.fmt(m.attendance)+' announced attendance':'')+(m.source_url?' · <a href="'+esc(m.source_url)+'" target="_blank" rel="noopener">Original match report ↗</a>':'')})
+ +gamePhotoPanel(m)
  +curatedRecap(m)
  +playerOfMatch(m)
  +metricCards([["Goals",m.home_score+m.away_score],["Scorers",new Set(A.scored(m).filter(e=>e.type!=="own_goal").map(e=>e.player)).size],["Events logged",m.events.length],["Players appeared",new Set([...m.home_starters,...m.away_starters,...(m.home_subs_used||[]),...(m.away_subs_used||[])]).size]])

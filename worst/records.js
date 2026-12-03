@@ -23,6 +23,13 @@ const group=(rows,key)=>{const map=new Map();for(const r of rows){const k=key(r)
 const uniq=a=>[...new Set(a.filter(Boolean))];
 // Unknown secondary statistics sort after known values in either direction.
 const compareStat=(a,b,dir)=>a===b?0:a===null?1:b===null?-1:dir*(a-b);
+// Display grouping is independent of statistical calculations and rank ordering.
+function organizeBoards(boards,sections){
+ const byLabel=new Map(boards.map(b=>[b.label,b]));
+ const grouped=sections.map(([title,labels])=>({title,boards:labels.map(label=>{const b=byLabel.get(label);if(!b)throw Error('Unknown or duplicate leaderboard: '+label);byLabel.delete(label);return b})}));
+ if(byLabel.size)throw Error('Unassigned leaderboards: '+[...byLabel.keys()].join(', '));
+ return grouped;
+}
 function board(label,qualification,dir,format,rows,value,detail,filter=()=>true,tiebreakers=[]){
  const data=rows.filter(filter).map(r=>({...r,value:value(r),detail:detail(r)})).filter(r=>r.value!==null&&Number.isFinite(r.value));
  const compareRank=(a,b)=>dir*(a.value-b.value)||tiebreakers.reduce((cmp,[get,order])=>cmp||compareStat(get(a),get(b),order),0);
@@ -70,7 +77,7 @@ function basketball(rows){
  shooting.push(board('Lowest 2P%','Cumulative · 20+ 2PA',1,'pct',agg,r=>div(twoMakes(r),twoAttempts(r)),r=>pair(twoMakes(r),twoAttempts(r))+' · '+r.games+' GP',r=>twoAttempts(r)!==null&&twoAttempts(r)>=20&&twoMakes(r)!==null&&twoMakes(r)>=0&&twoMakes(r)<=twoAttempts(r)));
  const shots=r=>add(r.tot('fga'),r.tot('fta'));
  shooting.push(board('Lowest TS%','Cumulative · 40+ FGA + FTA combined',1,'pct',agg,r=>div(r.tot('pts'),mul(2,add(r.tot('fga'),mul(.44,r.tot('fta'))))),r=>r.tot('pts')+' PTS · '+r.tot('fga')+' FGA · '+r.tot('fta')+' FTA · '+r.games+' GP',r=>shots(r)!==null&&shots(r)>=40));
- return [{title:'Single-game records',boards:games},{title:'Cumulative production',boards:averages},{title:'Cumulative shooting',boards:shooting}];
+ return organizeBoards([...games,...averages,...shooting],[["Single-game shooting",["Most missed field goals","Most misses without a make","Most missed three-pointers","Most three-point attempts without a make","Most missed free throws","Most free-throw attempts without a make","Lowest single-game TS%","Most minutes without scoring"]],["Single-game ball security & impact",["Most turnovers","Most turnovers without an assist","Lowest Impact Score","Lowest plus/minus"]],["Cumulative shooting",["Lowest FG%","Lowest 2P%","Lowest 3P%","Lowest FT%","Lowest TS%"]],["Cumulative production",["Lowest PPG","Lowest points per 40 minutes","Lowest RPG","Lowest APG","Lowest SPG","Lowest BPG"]],["Cumulative ball security & impact",["Highest TPG","Lowest assist-to-turnover ratio","Lowest average Impact Score"]]]);
 }
 function pa(b){const official=n(b.plateAppearances);if(official!==null)return official;const parts=['atBats','baseOnBalls','hitByPitch','sacFlies','sacBunts'].map(k=>n(b[k]));return add(...parts,n(b.catcherInterference)??0)}
 function activeBatting(b){return !!b&&Object.keys(b).length>0&&(pa(b)>0||['atBats','baseOnBalls','hitByPitch','sacFlies','sacBunts','catcherInterference','strikeOuts'].some(k=>n(b[k])>0))}
@@ -111,7 +118,7 @@ function baseball(rows){
  const pDetail=r=>fmtIP(r.outs)+' IP · '+r.games+' G · '+(r.bf??'—')+' BF · '+(r.k??'—')+' K · '+(r.bb??'—')+' BB';
  const pBoards=[['Highest ERA','era',-1,'era'],['Lowest pitcher K%','kp',1,'pct'],['Highest pitcher BB%','bbp',-1,'pct']].map(([label,k,dir,f])=>board(label,'Cumulative · 15+ IP'+(k==='era'?'':' · complete BF'),dir,f,pitchers,r=>r[k],pDetail,r=>r.outs!==null&&r.outs>=45));
  pBoards.push(...[['Highest WHIP','whip',-1,'ratio'],['Lowest K–BB%','kbbp',1,'pct'],['Highest H/9','h9',-1,'ratio'],['Highest HR/9','hr9',-1,'ratio'],['Highest HBP%','hbpp',-1,'pct'],['Lowest K/BB ratio','kbb',1,'ratio'],['Highest opponent batting average','oppAvg',-1,'rate']].map(([label,k,dir,f])=>board(label,'Cumulative · 15+ IP'+(k==='kbb'?' · 1+ BB':k==='oppAvg'?' · complete opponent AB':['kbbp','hbpp'].includes(k)?' · complete BF':''),dir,f,pitchers,r=>r[k],r=>pDetail(r)+' · '+(r.h??'—')+' H'+(k==='hr9'?' · '+(r.hr??'—')+' HR':k==='hbpp'?' · '+(r.hbp??'—')+' HBP':k==='oppAvg'?' · '+(r.oppAB??'—')+' opponent AB':''),r=>r.outs!==null&&r.outs>=45&&(k!=='kbb'||r.bb>0))));
- return [{title:'Single-game records',boards:single},{title:'Cumulative batting',boards:bBoards},{title:'Cumulative pitching',boards:pBoards}];
+ return organizeBoards([...single,...bBoards,...pBoards],[["Single-game batting",["Most at-bats without a hit","Most PA without reaching base (OBP)","Most hitter strikeouts"]],["Single-game pitching",["Most runs allowed","Most runs allowed without recording an out","Most hits allowed","Most baserunners allowed","Most walks allowed","Most hit batters","Most home runs allowed","Lowest pitching Game Score"]],["Single-game fielding & baserunning defense",["Most errors committed","Most stolen bases allowed"]],["Cumulative batting & baserunning rates",["Lowest BA","Lowest OBP","Lowest SLG","Lowest OPS","Lowest ISO","Lowest BB%","Highest K%","Lowest BB/K ratio","Lowest stolen-base success rate"]],["Cumulative batting droughts",["Most PA without a home run","Most PA without an extra-base hit","Most PA without a walk","Most PA without an RBI"]],["Cumulative pitching",["Highest ERA","Highest WHIP","Highest opponent batting average","Highest H/9","Highest HR/9","Highest HBP%","Lowest pitcher K%","Highest pitcher BB%","Lowest K–BB%","Lowest K/BB ratio"]]]);
 }
 return {basketball,baseball,impact,minutes,pa,activeBatting,fmt,fmtIP};
 });

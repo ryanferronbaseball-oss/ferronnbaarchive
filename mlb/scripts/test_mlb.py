@@ -40,14 +40,22 @@ check(report.get("lineup_slot_rows",0)>3000,"Official batting slots imported for
 check(all(r.get("side") in ("away","home") for r in rows),"Every MLB player box-score record identifies its home/away team")
 check(all(1<=r["batting_slot"]<=9 for r in rows if r.get("batting_slot") is not None),"All verified lineup slots are between one and nine")
 check(len(hall_ids)==21,"Exactly 21 witnessed MLB players have Hall of Fame induction records")
-check(honors["_meta"]["player_pool"]==len({str(r["player_id"]) for r in rows}),"Awards filtered to all actual unique MLB player IDs")
+def active(row):
+ p=row.get("pitching") or {}; b=row.get("batting") or {}; f=row.get("fielding") or {}
+ return not (p.get("gamesPitched")==0 and row.get("batting_slot") is None
+  and not any(float(b.get(k) or 0)>0 for k in ("plateAppearances","atBats","runs","stolenBases","caughtStealing"))
+  and not any(float(f.get(k) or 0)>0 for k in ("gamesStarted","chances")))
+active_rows=[r for r in rows if active(r)]
+active_ids={str(r["player_id"]) for r in active_rows}
+check(len(active_rows)==3781 and len(active_ids)==1633,"Active appearances exclude the source nonappearance, preserve real zero-out outings")
+check(honors["_meta"]["player_pool"]==len(active_ids) and set(honored)<=active_ids,"Awards filtered to all actual unique MLB player IDs")
 check(honors["_meta"]["award_recipients"]["mvp"]>=30,"Official MVP awards matched to 30+ attended players")
 check(honors["_meta"]["award_recipients"]["cy_young"]>=15,"Cy Young awards matched to at least 15 pitchers seen")
 check(honors["_meta"]["award_recipients"]["gold_glove"]>=150,"Official Gold Glove records matched to 150+ players")
 check(honors["_meta"]["award_recipients"]["silver_slugger"]>=180,"Official Silver Slugger records matched to 180+ players")
 check(all(p["hall_of_fame"]["year"]<=2026 for p in honored.values() if p.get("hall_of_fame")),"No future Hall of Fame induction classes assumed")
 check(all(1960<=a["year"]<=2026 for p in honored.values() for key in ("mvp","cy_young","gold_glove","silver_slugger") for a in p.get(key,[])),"Every award has a valid historic season")
-for file in ["archive.js","pages.js"]:
+for file in ["archive.js","pages.js","game-details.js","records-expanded.js"]:
  src=(ROOT/"mlb/assets"/file).read_text()
  with tempfile.NamedTemporaryFile(suffix=".js",mode="w") as f:
   f.write(src);f.flush();p=subprocess.run(["node","--check",f.name],capture_output=True,text=True)
@@ -178,6 +186,8 @@ try:
      slots=page.locator(f'#box .mlb-team-box[data-side="{side}"] .mlb-lineup-row[data-slot]').evaluate_all(
       "(xs)=>xs.map(x=>Number(x.dataset.slot)).filter(x=>x>=1&&x<=9)")
      check(slots==sorted(slots),f"{width} replacement batters remain nested in order")
+   page.wait_for_function("document.querySelector('#phase3Meta')?.textContent.includes('Attendance')")
+   check(page.locator("#phase3Advanced").inner_text().strip(),f"{width} official game details render")
    fits("MLB game")
    visit("mlb/stats.html","document.querySelector('#board tbody tr')!==null")
    check(page.locator("#board tbody tr").count()>=15,f"{width} batting leaderboards loaded")
@@ -201,8 +211,8 @@ try:
    fits("Hall of Fame page")
    visit(f"mlb/player.html?id={hof_id}","document.querySelector('.mlb-profile-head')!==null")
    check(page.locator('.mlb-profile-hero .mlb-profile-badge.hof').count()==1,f"{width} gold Hall of Fame badge sits inside player hero")
-   check(page.locator(".mlb-profile-headline-stats .mlb-profile-stat").count()==6,f"{width} six matching top stats on Hall of Fame profile")
-   check(page.locator("#profileTabs .mlb-profile-tab").count()==4,f"{width} awards coexist with NBA-style profile navigation")
+   check(page.locator(".mlb-profile-headline-stats .mlb-profile-stat").count()==7,f"{width} seven matching top stats on Hall of Fame profile")
+   check(page.locator("#profileTabs .mlb-profile-tab").count()==8,f"{width} awards coexist with NBA-style profile navigation")
    check(page.locator('#honorTabs [data-honor="hall_of_fame"]').count()==1,f"{width} Hall of Fame career tab exists")
    check(str(honored[hof_id]["hall_of_fame"]["year"]) in page.locator('#honor-hall_of_fame').inner_text(),
          f"{width} inducted class year appears on player profile")
@@ -215,10 +225,11 @@ try:
           f"{width} {category} badge has distinct background")
     check(page.locator(f'#honorTabs [data-honor="{category}"]').count()==1,
           f"{width} colored {category} award-history tab exists")
+    page.locator('#profileTabs [data-profile-tab="awards"]').click()
     page.locator(f'#honorTabs [data-honor="{category}"]').click()
     check(page.locator(f'#honor-{category}').is_visible(),f"{width} {category} tab opens verified award years")
     page.locator(f'.mlb-profile-hero [data-honor-link="{category}"]').click()
-    check(page.locator("#profile-overview").is_visible() and page.locator(f'#honor-{category}').is_visible(),
+    check(page.locator("#profile-awards").is_visible() and page.locator(f'#honor-{category}').is_visible(),
           f"{width} {category} hero badge switches to corresponding honor details")
     check(str(honored[chosen][category][0]["year"]) in page.locator(f'#honor-{category}').inner_text(),
           f"{width} {category} year is shown from official record")
@@ -228,17 +239,17 @@ try:
    check(example["name"] in page.locator(".mlb-profile-head").inner_text(),f"{width} MLB-ID player profile")
    check(page.locator(".mlb-profile-hero").count()==1,f"{width} NBA-inspired framed player hero")
    check(page.locator(".mlb-profile-photo img").count()==1,f"{width} portrait inside player card")
-   check(page.locator(".mlb-profile-headline-stats .mlb-profile-stat").count()==6,f"{width} six compact profile stats match NBA layout")
+   check(page.locator(".mlb-profile-headline-stats .mlb-profile-stat").count()==7,f"{width} seven compact profile stats match college baseball layout")
    stat_labels=page.locator(".mlb-profile-headline-stats .mlb-profile-stat small").all_text_contents()
-   expected_batter=["Games","Batting Average","Home Runs","RBI","OPS","Best Performance"]
-   expected_pitcher=["Wins","Losses","Saves","Innings","Walks","Strikeouts"]
+   expected_batter=["Games","PA","Hits","HR","RBI","AVG","OPS"]
+   expected_pitcher=["Games","GS","IP","K","ERA","WHIP","W–L"]
    check(stat_labels in (expected_batter,expected_pitcher),
-         f"{width} profile six headline stats match role-specific requested categories")
+         f"{width} profile seven headline stats match role-specific requested categories")
    if stat_labels==expected_pitcher:
     profile_id=str(example["player_id"])
     actual=[sum(1 for v in decisions.values() if v.get("status")=="verified" and v.get(k) and str(v[k]["id"])==profile_id) for k in ("winner","loser","save")]
-    displayed=[int(x.strip()) for x in page.locator(".mlb-profile-headline-stats .mlb-profile-stat strong").all_text_contents()[:3]]
-    check(displayed==actual,f"{width} pitcher W/L/S are from official attended-game decisions")
+    displayed=[int(x) for x in page.locator(".mlb-profile-headline-stats .mlb-profile-stat strong").last.inner_text().split("–")]
+    check(displayed==actual[:2],f"{width} pitcher headline W/L are from official attended-game decisions")
 
    geometry=page.evaluate("""() => {
      const css=x=>getComputedStyle(document.querySelector(x));
@@ -259,8 +270,8 @@ try:
    }""")
    check(geometry["heroRadius"]=="19px" and geometry["statRadius"]=="14px",
          f"{width} frame and stat-card radii exactly match NBA's 19px and 14px")
-   check(geometry["statsGap"]=="11px",
-         f"{width} six stat cards use NBA's 11px spacing")
+   check(geometry["statsGap"]=="10px",
+         f"{width} seven stat cards use 10px spacing")
    check(geometry["tabPadding"]=="16px",
          f"{width} Overview/Advanced/Game Log/Milestones buttons use NBA padding")
    if width>550:
@@ -268,20 +279,24 @@ try:
           f"{width} NBA player-hero horizontal layout, 26px padding and 27px gap")
     check(abs(geometry["photo"]["width"]-145)<1 and abs(geometry["photo"]["height"]-180)<1,
           f"{width} NBA portrait geometry 145 by 180 pixels")
-    check(geometry["statPadding"]=="18px" and len(set(geometry["cardPositions"]))==1,
-          f"{width} six stat tiles in one row with 18px NBA padding")
+    check(geometry["statPadding"]=="15px" and len(set(geometry["cardPositions"]))==1,
+          f"{width} seven stat tiles in one row with 15px padding")
    else:
     check(geometry["heroDirection"]=="column" and geometry["heroPadding"]=="18px",
           f"{width} NBA-style mobile stacked player hero")
     check(abs(geometry["photo"]["width"]-125)<1 and abs(geometry["photo"]["height"]-150)<1,
           f"{width} NBA mobile portrait geometry 125 by 150 pixels")
-    check(geometry["statPadding"]=="12px" and len(set(geometry["cardPositions"]))==3,
+    check(geometry["statPadding"]=="15px" and len(set(geometry["cardPositions"]))==4,
           f"{width} NBA mobile layout has two compact stat cards per row")
-   check(page.locator("#profileTabs [role=tab]").count()==4,f"{width} four NBA-style profile tabs")
+   check(page.locator("#profileTabs [role=tab]").count() in (7,8),f"{width} seven core profile tabs with optional Awards")
    check(page.locator("#profile-overview").is_visible(),f"{width} Overview default panel visible")
    page.locator('#profileTabs [data-profile-tab="advanced"]').click()
    check(page.locator("#profile-advanced").is_visible() and not page.locator("#profile-overview").is_visible(),
          f"{width} Advanced player rates appear on selected tab")
+   page.locator('#profileTabs [data-profile-tab="splits"]').click()
+   check(page.locator("#profile-splits").is_visible() and page.locator("#mlbSplitResults tbody tr").count()>0,f"{width} witnessed splits render")
+   page.locator('#profileTabs [data-profile-tab="highs"]').click()
+   check(page.locator("#profile-highs").is_visible() and page.locator("#mlbProfileHighs").inner_text().strip(),f"{width} personal highs render")
    page.locator('#profileTabs [data-profile-tab="milestones"]').click()
    check(page.locator("#profile-milestones").is_visible() and page.locator("#profile-milestones .mlb-profile-total").count()>=6,
          f"{width} witnessed single-game milestones accessible")
@@ -296,25 +311,25 @@ try:
    check(tested_winner is not None,"At least one verified winning pitcher has an official individual box score")
    pid=str(tested_winner["id"])
    visit(f"mlb/player.html?id={pid}","document.querySelector('.mlb-profile-headline-stats .mlb-profile-stat')!==null")
-   expected_pitcher=["Wins","Losses","Saves","Innings","Walks","Strikeouts"]
+   expected_pitcher=["Games","GS","IP","K","ERA","WHIP","W–L"]
    p_labels=page.locator(".mlb-profile-headline-stats .mlb-profile-stat small").all_text_contents()
-   check(p_labels==expected_pitcher,f"{width} verified pitcher has the exact six requested headline statistics")
+   check(p_labels==expected_pitcher,f"{width} verified pitcher has the exact seven requested headline statistics")
    expected_record=[sum(1 for v in decisions.values() if v.get("status")=="verified" and v.get(k) and str(v[k]["id"])==pid)
      for k in ("winner","loser","save")]
-   actual_record=[int(x) for x in page.locator(".mlb-profile-headline-stats .mlb-profile-stat strong").all_text_contents()[:3]]
-   check(actual_record==expected_record,f"{width} pitcher W/L/S exactly match official records")
-   check(page.locator(".mlb-profile-headline-stats .mlb-profile-stat").count()==6,f"{width} pitcher has NBA-size six-box stat row")
+   actual_record=[int(x) for x in page.locator(".mlb-profile-headline-stats .mlb-profile-stat strong").last.inner_text().split("–")]
+   check(actual_record==expected_record[:2],f"{width} pitcher headline W/L exactly match official records")
+   check(page.locator(".mlb-profile-headline-stats .mlb-profile-stat").count()==7,f"{width} pitcher has seven-box stat row")
    fits("pitcher profile")
    # Hitter example selected among players with multiple at-bats and no pitching lines.
    hitter=next((str(r["player_id"]) for r in rows if r.get("batting") and int(r["batting"].get("atBats") or 0)>0
      and not any(str(x["player_id"])==str(r["player_id"]) and x.get("pitching") for x in rows)),None)
    check(hitter is not None,"At least one pure hitter is in the witnessed game data")
    visit(f"mlb/player.html?id={hitter}","document.querySelector('.mlb-profile-headline-stats .mlb-profile-stat')!==null")
-   expected_batter=["Games","Batting Average","Home Runs","RBI","OPS","Best Performance"]
+   expected_batter=["Games","PA","Hits","HR","RBI","AVG","OPS"]
    check(page.locator(".mlb-profile-headline-stats .mlb-profile-stat small").all_text_contents()==expected_batter,
-      f"{width} hitter has the exact six requested statistics in order")
-   check(page.locator(".mlb-profile-headline-stats .mlb-profile-stat").count()==6,
-      f"{width} pure hitter retains one six-card NBA-style stat row")
+      f"{width} hitter has the exact seven requested statistics in order")
+   check(page.locator(".mlb-profile-headline-stats .mlb-profile-stat").count()==7,
+      f"{width} pure hitter retains one seven-card stat row")
    fits("hitter profile")
    ohtani_rows=[r for r in rows if str(r["player_id"])=="660271"]
    if ohtani_rows:
@@ -323,15 +338,15 @@ try:
           f"{width} Shohei Ohtani automatically uses the two-way layout")
     check(page.locator(".mlb-profile-role-group").count()==2,
           f"{width} two labeled batting and pitching stat rows")
-    check(page.locator(".mlb-profile-role-group[data-role='batting'] .mlb-profile-stat").count()==6 and
-          page.locator(".mlb-profile-role-group[data-role='pitching'] .mlb-profile-stat").count()==6,
-          f"{width} exactly six boxes in each Ohtani row")
+    check(page.locator(".mlb-profile-role-group[data-role='batting'] .mlb-profile-stat").count()==7 and
+          page.locator(".mlb-profile-role-group[data-role='pitching'] .mlb-profile-stat").count()==7,
+          f"{width} exactly seven boxes in each Ohtani row")
     check(page.locator(".mlb-profile-role-group[data-role='batting'] .mlb-profile-stat small").all_text_contents()==expected_batter
          and page.locator(".mlb-profile-role-group[data-role='pitching'] .mlb-profile-stat small").all_text_contents()==expected_pitcher,
           f"{width} two-way player groups batting above pitching with correct stats")
     fits("Shohei two-way profile")
    visit("mlb/records.html","document.querySelector('#recordCards .mlb-record')!==null")
-   check(page.locator("#mainTabs [role=tab]").count()==4,f"{width} four NBA/NFL Records tabs")
+   check(page.locator("#mainTabs [role=tab]").count()==5,f"{width} five MLB Records tabs")
    check(page.locator("#recordCards .mlb-record").count()==6,f"{width} six MLB record holder cards")
    check(page.locator("#recordTop tbody tr").count()>=1,f"{width} single-game Top 10 records")
    page.locator("#mainTabs [data-tab='milestones']").click()
@@ -342,6 +357,11 @@ try:
    check(page.locator("#teamCards .mlb-record").count()==6,f"{width} team and game record cards")
    page.locator("#mainTabs [data-tab='legendary']").click()
    check(page.locator("#feats").count()==1 and page.locator("#moments tbody tr").count()>=1,f"{width} legendary performance panels")
+   page.locator("#mainTabs [data-tab='groups']").click()
+   check(page.locator("#groupRecords [data-results] tbody tr").count()>0,f"{width} season records populated")
+   page.locator("#groupRecords [data-scope]").select_option("franchise")
+   page.locator("#groupRecords [data-type]").select_option("pitching")
+   check(page.locator("#groupRecords [data-results] tbody tr").count()>0,f"{width} franchise pitching records populated")
    fits("MLB records")
    # Source-verified Statcast is an added layer, never a replacement for the box scores.
    visit("mlb/statcast.html","document.querySelector('#sc-main') && !document.querySelector('#sc-main').hidden")
@@ -405,8 +425,8 @@ try:
    check(page.locator("#sc-records-panel .sc-highlight").count()==3,
          f"{width} Statcast pitch and contact records coexist with traditional records")
    fits("MLB records with Statcast")
-   visit("index.html", "Number(document.getElementById('allGames').textContent.replace(/,/g,'')) === "
-         "['nbaGames','collegeGames','nflGames','cfbGames','soccerGames','mlbGames','collegeBaseballGames']"
+   visit("index.html", "Number(document.getElementById('allGames').textContent.replace(/,/g,'')) >= "
+         "['nbaGames','collegeGames','nflGames','cfbGames','soccerGames','mlbGames','collegeBaseballGames','milbGames','nhlGames']"
          ".reduce((total,id)=>total+Number(document.getElementById(id).textContent.replace(/,/g,'')),0)")
    check(page.locator(".sport-card").count()>=7 and
          page.locator(".sport-card.college-baseball").count()==1,

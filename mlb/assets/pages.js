@@ -359,15 +359,15 @@ function gamePage(){
  select.addEventListener("change",()=>{const g=games.find(x=>String(x.attendance_id)===select.value);if(g){history.replaceState(null,"",gameUrl(g));render(g)}});
  render(selected);
 }
-const bKeys=[["Games","games"],["Plate appearances","plateAppearances"],["At-bats","atBats"],["Hits","hits"],["Home runs","homeRuns"],["RBI","rbi"],["Runs","runs"],["Doubles","doubles"],["Triples","triples"],["Walks","baseOnBalls"],["Strikeouts","strikeOuts"],["Stolen bases","stolenBases"],["Average","average"],["OBP","onBasePercentage"],["SLG","sluggingPercentage"],["OPS","ops"],["Total bases","totalBasesComputed"],["Extra-base hits","extraBaseHits"],["ISO","iso"],["BABIP","babip"],["BB%","bbPct"],["K%","kPct"],["BB/K","bbK"],["SB%","sbPct"],["Caught stealing","caughtStealing"],["Intentional walks","intentionalWalks"],["HBP","hitByPitch"],["Sacrifice flies","sacFlies"],["Sacrifice bunts","sacBunts"],["Grounded into double plays","groundIntoDoublePlay"]];
-const pKeys=[["Games","games"],["Outs recorded","outs"],["Strikeouts","strikeOuts"],["Innings pitched","inningsPitched"],["ERA","era"],["WHIP","whip"],["K/9","k9"],["Earned runs","earnedRuns"],["Walks","baseOnBalls"],["Hits allowed","hits"],["Wins","wins"],["Saves","saves"],["Starts","gamesStarted"],["Batters faced","battersFaced"],["Losses","losses"],["Holds","holds"],["Blown saves","blownSaves"],["Save opportunities","saveOpportunities"],["Home runs allowed","homeRuns"],["Runs allowed","runs"],["HBP","hitBatsmen"],["Pitches","numberOfPitches"],["Strikes","strikes"],["Strike%","strikePct"],["K%","kPct"],["BB%","bbPct"],["K-BB%","kBbPct"],["K/BB","kBb"],["BB/9","bb9"],["HR/9","hr9"],["Estimated FIP (3.20 constant)","fipEstimate"],["Quality starts","qualityStarts"]];
+const bKeys=[["Games","games"],["Plate appearances","plateAppearances"],["At-bats","atBats"],["Hits","hits"],["Home runs","homeRuns"],["RBI","rbi"],["Runs","runs"],["Doubles","doubles"],["Triples","triples"],["Walks","baseOnBalls"],["Strikeouts","strikeOuts"],["Stolen bases","stolenBases"],["Average","average"],["OBP","onBasePercentage"],["SLG","sluggingPercentage"],["OPS","ops"],["Total bases","totalBasesComputed"],["Extra-base hits","extraBaseHits"],["ISO","iso"],["BABIP","babip"],["BB%","bbPct"],["K%","kPct"],["BB/K","bbK"],["SB%","sbPct"],["Caught stealing","caughtStealing"],["Intentional walks","intentionalWalks"],["HBP","hitByPitch"],["Sacrifice flies","sacFlies"],["Sacrifice bunts","sacBunts"],["Grounded into double plays","groundIntoDoublePlay"],["wOBA","woba"],["wRC","wrc"],["wRAA","wraa"],["Run creation index (no park adjustment)","wrcIndex"]];
+const pKeys=[["Games","games"],["Outs recorded","outs"],["Strikeouts","strikeOuts"],["Innings pitched","inningsPitched"],["ERA","era"],["WHIP","whip"],["K/9","k9"],["Earned runs","earnedRuns"],["Walks","baseOnBalls"],["Hits allowed","hits"],["Wins","wins"],["Saves","saves"],["Starts","gamesStarted"],["Batters faced","battersFaced"],["Losses","losses"],["Holds","holds"],["Blown saves","blownSaves"],["Save opportunities","saveOpportunities"],["Home runs allowed","homeRuns"],["Runs allowed","runs"],["HBP","hitBatsmen"],["Pitches","numberOfPitches"],["Strikes","strikes"],["Strike%","strikePct"],["K%","kPct"],["BB%","bbPct"],["K-BB%","kBbPct"],["K/BB","kBb"],["BB/9","bb9"],["HR/9","hr9"],["Season-weighted FIP","fip"],["Quality starts","qualityStarts"],["Average starter Game Score","averageGameScore"],["Best starter Game Score","bestGameScore"]];
 function leaderTable(type,key,scope,search){
  const source=(type==="batting"?bStats:pStats).filter(x=>!search||x.p.name.toLowerCase().includes(search));
- const battingRates=["average","onBasePercentage","sluggingPercentage","ops","iso","babip","bbPct","kPct","bbK","sbPct"];
- const pitchingRates=["era","whip","k9","bb9","hr9","fipEstimate","kPct","bbPct","kBbPct","kBb","strikePct"];
+ const battingRates=["average","onBasePercentage","sluggingPercentage","ops","iso","babip","bbPct","kPct","bbK","sbPct","woba","wrcIndex"];
+ const pitchingRates=["era","whip","k9","bb9","hr9","fipEstimate","kPct","bbPct","kBbPct","kBb","strikePct","fip","averageGameScore"];
  const isRate=(type==="batting"?battingRates:pitchingRates).includes(key);
- const active=source.filter(x=>x.stats[key]!=null&&(!isRate||((type==="batting"?x.stats.plateAppearances>=75:x.stats.outs>=45)&&(key!=="sbPct"||x.stats.stolenBases+x.stats.caughtStealing>=5)))&&(isRate||key==="inningsPitched"||x.stats[key]>0));
- const asc=type==="batting"?key==="kPct":["era","whip","bb9","hr9","fipEstimate","bbPct"].includes(key);
+ const active=source.filter(x=>x.stats[key]!=null&&(!isRate||((type==="batting"?x.stats.plateAppearances>=75:x.stats.outs>=45)&&(key!=="sbPct"||x.stats.stolenBases+x.stats.caughtStealing>=5)))&&(isRate||["inningsPitched","wrc","wraa","bestGameScore"].includes(key)||x.stats[key]>0));
+ const asc=type==="batting"?key==="kPct":["era","whip","bb9","hr9","fipEstimate","fip","bbPct"].includes(key);
  const value=x=>key==="inningsPitched"?x.stats.outs:Number(x.stats[key]);
  const rank=active.slice().sort((a,b)=>(asc?value(a)-value(b):value(b)-value(a))||a.p.name.localeCompare(b.p.name));
  return table(["Rank","Player","Club(s)","Games",type==="batting"?"H":"SO",type==="batting"?"HR":"IP",key],rank.slice(0,scope).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+linkPlayer(x.p)+'</td><td>'+esc(x.p.teams.join(", "))+'</td><td>'+x.stats.games+'</td><td>'+x.stats[type==="batting"?"hits":"strikeOuts"]+'</td><td>'+esc(A.disp(x.stats[type==="batting"?"homeRuns":"inningsPitched"],""))+'</td><td><strong>'+esc(A.disp(x.stats[key],key))+'</strong></td></tr>'),"No verified player statistics currently qualify.");
@@ -376,7 +376,7 @@ function statsPage(){
  app.innerHTML='<div class="eyebrow">MLB · Player statistics</div><h1>Players & leaderboards.</h1><p class="lead">Find the major-league players you have watched, with statistics aggregated only from games you personally attended.</p>'
  +tiles([["Unique MLB players",players.length],["Matched games",verified.length],["Batter records",bStats.length],["Pitcher records",pStats.length]])
  +'<div class="mlb-filters"><label for="category">Statistical group<select id="category"><option value="batting">Batting</option><option value="pitching">Pitching</option></select></label><label for="stat">Leaderboard statistic<select id="stat"></select></label><label for="query">Find a player<input type="search" id="query" placeholder="Search a player name"></label><label for="limit">Show<select id="limit"><option>25</option><option>50</option><option>100</option><option>1000</option></select></label></div>'
- +'<section class="panel"><h2 id="boardHeading"></h2><p class="mlb-note">Counting statistics include only attended games. Rate leaderboards require 75 PA or 15 IP; SB% also requires five attempts. Estimated FIP uses a fixed 3.20 constant. Zero rates qualify when defined; undefined rates are omitted.</p><div id="board"></div></section>';
+ +'<section class="panel"><h2 id="boardHeading"></h2><p class="mlb-note">Counting statistics include only attended games. Rate leaderboards require 75 PA or 15 IP; SB% also requires five attempts. FIP uses season-specific constants; wOBA uses seasonal event weights. Run creation index is MLB-relative, not park-adjusted wRC+. The 2026 inputs are provisional. Zero rates qualify when defined; undefined rates are omitted.</p><div id="board"></div></section>';
  const cat=el("category"),stat=el("stat");
  const change=()=>{const keys=cat.value==="batting"?bKeys:pKeys;stat.innerHTML=keys.map(([label,k])=>'<option value="'+k+'">'+label+'</option>').join("");stat.value=cat.value==="batting"?"hits":"strikeOuts";draw()};
  const draw=()=>{let k=stat.value,label=(cat.value==="batting"?bKeys:pKeys).find(x=>x[1]===k)?.[0];el("boardHeading").textContent=label+" · "+(cat.value==="batting"?"Batting":"Pitching");el("board").innerHTML=leaderTable(cat.value,k,Number(el("limit").value),el("query").value.trim().toLowerCase())};
@@ -591,18 +591,13 @@ function profilePage(){
  ]:[];
  const rateItems=[["Batting Average",A.disp(bs.average,"average")],["On-Base Percentage",A.disp(bs.onBasePercentage,"onBasePercentage")],
   ["Slugging Percentage",A.disp(bs.sluggingPercentage,"sluggingPercentage")],["OPS",A.disp(bs.ops,"ops")],
-  ["Extra-Base Hits",bs.doubles+bs.triples+bs.homeRuns],["Isolated Power",bs.average!=null&&bs.sluggingPercentage!=null?(bs.sluggingPercentage-bs.average).toFixed(3).replace(/^0/,""):"—"],
+  ["wOBA",A.disp(bs.woba,"woba")],["wRC",A.disp(bs.wrc,"wrc")],["wRAA",A.disp(bs.wraa,"wraa")],["Run creation index (unadjusted for park)",A.disp(bs.wrcIndex,"wrcIndex")],["Extra-Base Hits",bs.doubles+bs.triples+bs.homeRuns],["Isolated Power",bs.average!=null&&bs.sluggingPercentage!=null?(bs.sluggingPercentage-bs.average).toFixed(3).replace(/^0/,""):"—"],
   ["Walk Rate",bs.plateAppearances?((100*bs.baseOnBalls)/bs.plateAppearances).toFixed(1)+"%":"—"],
   ["Strikeout Rate",bs.plateAppearances?((100*bs.strikeOuts)/bs.plateAppearances).toFixed(1)+"%":"—"]];
  // Estimate FIP from only the pitching lines in personally attended games.
  // Standard FIP uses a league/season-specific constant; 3.20 is a stated
  // approximation. Missing HBP (or other components) must never imply zero.
- const fipFields=["outs","homeRuns","baseOnBalls","strikeOuts","hitBatsmen"];
- const canCalculateFip=!!ps&&Number(ps.outs)>0&&p.pitching.every(row=>
-  fipFields.every(field=>row.pitching?.[field]!=null&&Number.isFinite(Number(row.pitching[field]))));
- const fipHitBatters=canCalculateFip?p.pitching.reduce((total,row)=>total+Number(row.pitching.hitBatsmen),0):null;
- const estimatedFip=canCalculateFip?
-  (13*ps.homeRuns+3*(ps.baseOnBalls+fipHitBatters)-2*ps.strikeOuts)*3/ps.outs+3.20:null;
+ const estimatedFip=ps?.fip??null;
  // Pitcher strikeout and walk rates use batters faced (BF), not innings.
  // Missing BF/BB/K in any attended-game line means we cannot quote an exact rate.
  const completeBatterFaced=!!ps&&p.pitching.length>0&&p.pitching.every(row=>
@@ -778,10 +773,10 @@ function hofPage(){
 const recDefs=[
  ["Hits","batting","hits"],["Home runs","batting","homeRuns"],["RBI","batting","rbi"],
  ["Stolen bases","batting","stolenBases"],["Pitching strikeouts","pitching","strikeOuts"],["Pitching outs","pitching","outs"],
- ["Doubles","batting","doubles"],["Walks","batting","baseOnBalls"],["Runs","batting","runs"]
+ ["Doubles","batting","doubles"],["Walks","batting","baseOnBalls"],["Runs","batting","runs"],["Starter Game Score","pitching","gameScore"]
 ];
 function ranking(type,key,top=10,filter=0){
- return rows.filter(r=>r[type]&&A.oneStat(r,type,key)>=filter&&(A.oneStat(r,type,key)>0)).map(r=>({...r,value:A.oneStat(r,type,key)})).sort((a,b)=>b.value-a.value||a.date.localeCompare(b.date)||a.name.localeCompare(b.name)).slice(0,top);
+ return rows.filter(r=>r[type]&&A.oneStat(r,type,key)!=null&&A.oneStat(r,type,key)>=filter&&(A.oneStat(r,type,key)>0)).map(r=>({...r,value:A.oneStat(r,type,key)})).sort((a,b)=>b.value-a.value||a.date.localeCompare(b.date)||a.name.localeCompare(b.name)).slice(0,top);
 }
 function rankingTable(list,title){
  return table(["Rank","Player","Club","Date",title,"Game"],list.map((r,i)=>{const g=games.find(x=>x.game_pk===r.game_pk);return '<tr><td>'+(i+1)+'</td><td><a href="'+playerUrl(r)+'">'+esc(r.name)+'</a></td><td>'+esc(r.team)+'</td><td>'+date(r.date)+'</td><td><strong>'+r.value+'</strong></td><td>'+(g?'<a href="'+gameUrl(g)+'">Game ↗</a>':'—')+'</td></tr>'}),"No verified qualifying single-game performances.");

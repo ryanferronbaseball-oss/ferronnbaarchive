@@ -64,14 +64,18 @@
         "shots_on_target": 9,
         "corners": 4,
         "fouls": 11,
-        "offsides": 1
+        "offsides": 1,
+        "yellow_cards": 2,
+        "red_cards": 0
       },
       "away": {
         "shots": 10,
         "shots_on_target": 6,
         "corners": 7,
         "fouls": 18,
-        "offsides": 3
+        "offsides": 3,
+        "yellow_cards": 4,
+        "red_cards": 1
       }
     },
     "events": [
@@ -270,7 +274,9 @@
       "minutes": "all 32 appearances reconstructed from official rounded substitution times, regulation only; stoppage-only substitutes have 0 regulation minutes",
       "notes": "The clubs differ by roughly a minute on selected event stamps; Roots official scoring times used.",
       "advanced": "official club match reports confirm team totals; player advanced stats not recovered",
-      "goalkeepers": "sole full-match keepers verified by club lineups; FBref save totals reconciled to club shots on target excluding own goal"
+      "goalkeepers": "sole full-match keepers verified by club lineups; FBref save totals reconciled to club shots on target excluding own goal",
+      "cards": "complete",
+      "cards_source": "https://fbref.com/en/squads/c1638861/2021/matchlogs/c73/misc/San-Diego-Loyal-Match-Logs-USL-Championship"
     },
     "player_stats": [
       {
@@ -1952,13 +1958,19 @@
         "shots": 19,
         "shots_on_target": 7,
         "corners": 6,
-        "saves": 6
+        "saves": 6,
+        "fouls": 14,
+        "offsides": 4,
+        "fouls_offsides_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       "away": {
         "shots": 14,
         "shots_on_target": 8,
         "corners": 4,
-        "saves": 3
+        "saves": 3,
+        "fouls": 9,
+        "offsides": 0,
+        "fouls_offsides_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       }
     },
     "events": [
@@ -2136,12 +2148,13 @@
       "goals": "verified",
       "assists": "verified primary; MLS secondary separate",
       "team_stats": "available where sourced",
-      "individual_shots": "33 of 34 appearances matched to ScoutingStats; Andy Najar excluded from individual shooting and advanced fields because provider lists Marcos Painter instead; official team totals retained",
+      "individual_shots": "all 34 appearances; ScoutingStats and independently verified Andy Najar row (Live Score US / FBref); 19/15 shots and 7/8 SOT reconcile to provider totals; club team total 14 Cincinnati shots retained separately",
       "minutes": "34 appearances reconstructed from official rounded substitution times, regulation only",
       "goalkeepers": "club report saves; ESPN/FBref alternate counts differ, official club values retained",
       "individual_passing": "reported pass counts and rounded accuracy only; exact completions not inferred",
-      "individual_defense": "reported tackles, interceptions, duels won; tackle attempts/wins not verified",
-      "cards": "complete from official report"
+      "individual_defense": "reported tackles, interceptions, duels won where sourced; tackle attempts/wins not verified",
+      "cards": "complete",
+      "individual_fouls": "all 34 appearances reconcile to 14 Nashville / 9 Cincinnati fouls"
     },
     "espn_event_id": "761764",
     "goalkeepers": [
@@ -2181,7 +2194,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 2,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Andy Najar",
@@ -2193,8 +2208,18 @@
         "assists": 0,
         "yellow_cards": 1,
         "red_cards": 0,
-        "source_url": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "source_url": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428",
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 2,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428",
+        "shots": 2,
+        "shots_on_target": 0,
+        "key_passes": 2,
+        "source_passes_reported": 50,
+        "tackles_reported": 2,
+        "duels_won": 5,
+        "duels_attempted": 10,
+        "shooting_crosscheck": "https://fbref.com/en/players/f8280175/matchlogs/2026/Andy-Najar-Match-Logs"
       },
       {
         "name": "Edvard Tagseth",
@@ -2216,7 +2241,9 @@
         "yellow_cards": 1,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 2,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Cristian Espinoza",
@@ -2238,7 +2265,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 3,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Elias Saad",
@@ -2260,7 +2289,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Hany Mukhtar",
@@ -2282,7 +2313,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Brian Schwake",
@@ -2304,7 +2337,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Reed Baker-Whiting",
@@ -2326,7 +2361,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Maxwell Woledzi",
@@ -2348,7 +2385,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Jeisson Palacios",
@@ -2370,7 +2409,9 @@
         "yellow_cards": 1,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 2,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Sam Surridge",
@@ -2392,7 +2433,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Matthew Corcoran",
@@ -2414,7 +2457,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Daniel Lovitz",
@@ -2436,7 +2481,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Bryan Acosta",
@@ -2458,7 +2505,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Shakur Mohammed",
@@ -2480,7 +2529,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Alex Muyl",
@@ -2502,7 +2553,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Ahmed Qasem",
@@ -2524,7 +2577,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Obinna Nwobodo",
@@ -2546,7 +2601,9 @@
         "yellow_cards": 1,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 3,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Kenji Mboma Dem",
@@ -2568,7 +2625,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Samuel Gidi",
@@ -2590,7 +2649,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Gerardo Valenzuela",
@@ -2612,7 +2673,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Ender Echenique",
@@ -2634,7 +2697,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Evander",
@@ -2656,7 +2721,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Roman Celentano",
@@ -2678,7 +2745,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Miles Robinson",
@@ -2700,7 +2769,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Matt Miazga",
@@ -2722,7 +2793,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Pavel Bucha",
@@ -2744,7 +2817,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Kevin Denkey",
@@ -2766,7 +2841,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 1,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Bryan Ramirez",
@@ -2788,7 +2865,9 @@
         "yellow_cards": 1,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 2,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Ayoub Jabbari",
@@ -2810,7 +2889,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 2,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Kyle Smith",
@@ -2832,7 +2913,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Tom Barlow",
@@ -2854,7 +2937,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Alvas Powell",
@@ -2876,7 +2961,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       },
       {
         "name": "Tah Brian Anunga",
@@ -2898,7 +2985,9 @@
         "yellow_cards": 0,
         "red_cards": 0,
         "source_url": "https://scoutingstats.ai/major-league-soccer/nashville-sc-v-cincinnati/19609756",
-        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0"
+        "minutes_source": "https://www.fccincinnati.com/news/recap-nashville-sc-4-fc-cincinnati-0",
+        "fouls_committed": 0,
+        "fouls_source": "https://live-score.us/mls/games/fc-cincinnati-at-nashville-sc-2026-08-29-1490428"
       }
     ],
     "player_stats_source_team_totals": {

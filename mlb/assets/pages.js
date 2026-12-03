@@ -259,8 +259,9 @@ function gamePage(){
  let innings="";
  if(g.innings?.length){
  const list=g.innings,th=list.map(i=>'<th>'+esc(i.inning)+'</th>').join("");
- const line=(team,label,total)=>'<tr><td>'+esc(label)+'</td>'+list.map(i=>'<td>'+A.disp(i[team]??"—",team)+'</td>').join("")+'<td><strong>'+esc(total)+'</strong></td></tr>';
- innings='<section class="panel"><h2>Line score by inning</h2><div class="table-wrap"><table class="mlb-innings"><thead><tr><th>Club</th>'+th+'<th>R</th></tr></thead><tbody>'+line("away",g.away,g.away_score)+line("home",g.home,g.home_score)+'</tbody></table></div></section>';
+ const teamTotal=(side,category,field)=>{const club=gameStats.filter(r=>r.side===side),members=category==="batting"?club.filter(r=>r.batting_slot!=null||A.num(r.batting?.plateAppearances)>0):club;if(!members.length||members.some(r=>r[category]?.[field]==null))return "—";return members.reduce((sum,r)=>sum+Number(r[category][field]),0);};
+ const line=(team,label,total)=>'<tr><td>'+esc(label)+'</td>'+list.map(i=>'<td>'+esc(i[team]==null?(team==="home"&&i===list.at(-1)&&g.home_score>g.away_score?"X":"—"):i[team])+'</td>').join("")+'<td><strong>'+esc(total)+'</strong></td><td>'+esc(teamTotal(team,"batting","hits"))+'</td><td>'+esc(teamTotal(team,"fielding","errors"))+'</td></tr>';
+ innings='<section class="panel"><h2>Line score by inning</h2><div class="table-wrap"><table class="mlb-innings"><thead><tr><th>Club</th>'+th+'<th>R</th><th>H</th><th>E</th></tr></thead><tbody>'+line("away",g.away,g.away_score)+line("home",g.home,g.home_score)+'</tbody></table></div></section>';
  }
  const officialDecision=decisions?.[String(g.game_pk)]||null;
  const decisionVerified=officialDecision?.status==="verified";
@@ -288,7 +289,10 @@ function gamePage(){
   return '<section class="panel mlb-game-recap" id="gameRecap"><div class="mlb-recap-kicker">Every game has a story</div><h2>Game recap</h2>'
    +writtenRecap.map(paragraph=>'<p>'+linked(paragraph)+'</p>').join("")+'</section>';
  })():"";
- const standout=A.playerOfGame(gameStats);
+ const impacts=gameStats.filter(r=>r.pitching?.gamesPitched!==0||r.batting_slot!=null||A.num(r.batting?.plateAppearances)>0).map(A.playerImpact).filter(Boolean).sort((a,b)=>b.score-a.score||b.pitchingScore-a.pitchingScore||A.num(b.row.batting?.totalBases)-A.num(a.row.batting?.totalBases)||String(a.row.player_id).localeCompare(String(b.row.player_id)));
+ const standout=impacts[0]||null;
+ const impactPanel=impacts.length?'<div class="mlb-impact-ranking"><h3>Top five impact performances</h3>'+table(["Rank","Player","Stat line","Impact"],impacts.slice(0,5).map((x,i)=>'<tr><td>'+(i+1)+'</td><td><a href="'+playerUrl(x.row)+'">'+esc(x.row.name)+'</a><small>'+esc(x.row.team)+'</small></td><td>'+esc(x.line)+'</td><td><strong>'+x.score.toFixed(1)+'</strong></td></tr>'))+'</div>':"";
+ const gameFlow=(()=>{if(!confirmed||!g.innings?.length)return "";let away=0,home=0,lastLeader=0,changes=0,awayDeficit=0,homeDeficit=0;for(let i=0;i<g.innings.length;i++){const inning=g.innings[i];if(inning.inning!==i+1)return "";for(const side of ["away","home"]){const value=inning[side];if(value==null&&side==="home"&&i===g.innings.length-1&&home>away)continue;if(!Number.isInteger(value)||value<0)return "";if(side==="away")away+=value;else home+=value;const lead=Math.sign(away-home);if(lead&&lastLeader&&lead!==lastLeader)changes++;if(lead)lastLeader=lead;awayDeficit=Math.max(awayDeficit,home-away);homeDeficit=Math.max(homeDeficit,away-home);}}if(away!==g.away_score||home!==g.home_score)return "";const winner=away>home?"away":home>away?"home":null;if(!winner)return "";return '<section class="panel"><h2>Game flow</h2>'+tiles([["Lead changes",changes],["Largest winning-team deficit",(winner==="away"?awayDeficit:homeDeficit)+" R"],["Innings",g.innings.length]])+'<p class="mlb-note">Calculated from verified half-inning totals. Lead changes exclude the first lead and ties; a tie does not reset the previous leader.</p></section>';})();
  const playerCard=standout?(()=>{
   const r=standout.row,photoId=encodeURIComponent(r.player_id);
   const fallback=esc(String(r.name||"").split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase());
@@ -303,10 +307,10 @@ function gamePage(){
  })():'<div class="empty">No verified player statistics are available for this game.</div>';
  const potgPanel='<section class="panel mlb-potg-panel" id="playerOfGame">'
   +'<div class="mlb-pregame-eyebrow">SIGNATURE PERFORMANCE</div><h2>Player of the Game</h2>'
-  +playerCard
+  +playerCard+impactPanel
   +'<p class="mlb-note">Custom, unofficial one-player impact rating. Hitting rewards total bases, runs, RBI, walks and steals; pitching rewards innings and strikeouts while penalizing runs, hits and walks. Both are compared on one scale, regardless of winning team.</p></section>';
  el("scoreboard").innerHTML=board+gamePhotoPanel(g)+innings+decisionsPanel+potgPanel;
- el("gameExtras").innerHTML='<div id="sc-game-panel"></div>'+window.CABaseballHomeRuns.render(gameStats,{hr:r=>r.batting?.homeRuns,name:r=>r.name,href:playerUrl,portraits:r=>[mlbPortrait(r.player_id)],credit:r=>photoCredit(portraitFallbacks[String(r.player_id)])})+recapPanel;
+ el("gameExtras").innerHTML=gameFlow+'<div id="sc-game-panel"></div>'+window.CABaseballHomeRuns.render(gameStats,{hr:r=>r.batting?.homeRuns,name:r=>r.name,href:playerUrl,portraits:r=>[mlbPortrait(r.player_id)],credit:r=>photoCredit(portraitFallbacks[String(r.player_id)])})+recapPanel;
  window.MLBStatcast?.renderGame(g,el("sc-game-panel"),{portrait:mlbPortrait,credit:id=>photoCredit(portraitFallbacks[String(id)]),team:id=>gameStats.find(r=>String(r.player_id)===String(id))?.team});
  const order=[["batting","Batting"],["pitching","Pitching"],["fielding","Fielding"]];
  el("gameStats").innerHTML='<div class="mlb-nav-tabs" role="tablist">'+order.map(([c,title],i)=>'<button type="button" role="tab" aria-selected="'+(i===0)+'" data-cat="'+c+'">'+title+'</button>').join("")+'</div><section class="panel"><h2 id="statTitle">Batting box score</h2><div id="box"></div></section><section class="panel"><h2>Scoring plays</h2><div id="scoring"></div></section>'
@@ -315,8 +319,8 @@ function gamePage(){
  function show(category){
  panels.querySelectorAll("[data-cat]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.cat===category)));
  el("statTitle").textContent=category.charAt(0).toUpperCase()+category.slice(1)+" box score";
- const fields=category==="batting"?["atBats","runs","hits","doubles","triples","homeRuns","rbi","baseOnBalls","strikeOuts"]:category==="pitching"?["inningsPitched","hits","earnedRuns","baseOnBalls","strikeOuts","homeRuns","numberOfPitches"]:["putOuts","assists","errors"];
- const data=gameStats.filter(r=>category==="batting"?(r.batting_slot!=null||(r.batting&&A.num(r.batting.plateAppearances)+A.num(r.batting.atBats)>0)):(r[category]&&Object.keys(r[category]).length));
+ const fields=category==="batting"?["atBats","runs","hits","doubles","triples","homeRuns","rbi","baseOnBalls","strikeOuts"]:category==="pitching"?["inningsPitched","hits","runs","earnedRuns","baseOnBalls","strikeOuts","homeRuns","battersFaced","numberOfPitches","strikes","gameScore"]:["putOuts","assists","errors"];
+ const data=gameStats.filter(r=>category==="batting"?(r.batting_slot!=null||(r.batting&&A.num(r.batting.plateAppearances)+A.num(r.batting.atBats)>0)):category==="pitching"?r.pitching?.gamesPitched>0:(r[category]&&Object.keys(r[category]).length));
  const sortTeam=(a,b)=>{
   if(category==="pitching"){
    return (a.pitching_appearance_index??999)-(b.pitching_appearance_index??999)||a.name.localeCompare(b.name);
@@ -335,20 +339,20 @@ function gamePage(){
    // Official lineup slots run 1–9. Pitchers use the MLB gamebook's
    // appearance array: starting pitcher #1, relievers #2, #3, etc.
    const orderNumber=category==="batting"?(spot==="—"?"—":isSub?"↳":String(spot))
-     :category==="pitching"?(r.pitching_appearance_index==null?"—":String(r.pitching_appearance_index+1)):null;
-   const subtitle=esc(r.position||"")+(isSub?" · entered batting slot "+spot:"");
+     :category==="pitching"?(r.pitching_appearance_index==null?"—":String(members.indexOf(r)+1)):null;
+   const subtitle=esc(r.position||"")+(isSub?" · entered batting slot "+spot:"")+(category==="pitching"?(r.pitching.gamesStarted===1?" · Starter":" · Relief"):"");
    return '<tr class="mlb-lineup-row'+(isSub?' mlb-substitute':'')+'" data-player-id="'+esc(r.player_id)+'"'
     +(category==="batting"?' data-slot="'+esc(spot)+'" data-sub="'+(r.batting_sub_index??0)+'"':'')
     +(category==="pitching"?' data-pitcher-index="'+(r.pitching_appearance_index??"")+'"':'')+'>'
     +(numbered?'<td class="mlb-order" data-order="'+esc(orderNumber)+'">'+esc(orderNumber)+'</td>':"")
     +'<td><a href="'+playerUrl(r)+'">'+esc(r.name)+'</a><small>'+subtitle+'</small></td>'
-    +fields.map(k=>'<td>'+esc(A.disp(r[category]?.[k],k))+'</td>').join("")+'</tr>';
+    +fields.map(k=>'<td>'+esc(A.disp(k==="gameScore"?A.gameScore?.(r):r[category]?.[k],k))+'</td>').join("")+'</tr>';
   });
   const note=category==="batting"?"Official batting order · ↳ denotes a replacement in that lineup spot"
     :category==="pitching"?"Official appearance order · #1 starting pitcher, followed by relief pitchers":"Fielders grouped by lineup spot where applicable";
   return '<section class="mlb-team-box" data-side="'+side+'" data-category="'+category+'"><div class="mlb-team-heading"><h3>'+esc(teamName)+'</h3><span>'+esc(side==="away"?"AWAY":"HOME")+'</span></div>'
     +'<p class="mlb-team-caption">'+note+'</p>'
-    +table([...(numbered?["Order"]:[]),"Player",...fields.map(k=>A.abbr[k]||k)],rowsByTeam,
+    +table([...(numbered?["Order"]:[]),"Player",...fields.map(k=>({gameScore:"GSc",strikes:"Strikes",putOuts:"PO",assists:"A",errors:"E"}[k]||A.abbr[k]||k))],rowsByTeam,
        "No verified "+category+" entries for "+teamName+".")+'</section>';
  };
  box.innerHTML=sideTable("away",g.away)+sideTable("home",g.home);

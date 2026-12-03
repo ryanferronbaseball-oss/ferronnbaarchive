@@ -1946,10 +1946,10 @@
     "https://aidb.si/d/nba-player-seasons-2000-present.csv"
   ],
   "archived_comeback_recovery": {
-    "new_games": 17,
+    "new_games": 0,
     "verified_games": 30,
     "remaining": {
-      "270415012": "period mismatch"
+      "270415012": "period 3: (65, 81) expected (67, 81); next event {'season': 2007, 'game_id': '0020601197', 'action_id': 327, 'action_number': 344, 'period': 4, 'time': 2160.0, 'team_id': None, 'person_id': None, 'action_type': 'period', 'sub_type': 'start', 'description': 'Start of 4th Period (5:22 PM EST)', 'shot_result': None, 'is_field_goal': False, 'shot_value': None, 'shot_distance': None, 'x': None, 'y': None, 'video_available': False, 'pts': 0, 'home_team_id': '1610612746', 'away_team_id': '1610612758', 'home_score': 65, 'away_score': 81, 'matches_box_score': True}"
     },
     "source_documentation": "https://github.com/llimllib/nba_data/blob/main/docs/DATA_DICTIONARY.md"
   }

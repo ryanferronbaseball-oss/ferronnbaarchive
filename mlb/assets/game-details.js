@@ -30,6 +30,9 @@ async function render(g,rows,targets){
  if(!record?.verified){meta.innerHTML='<p class="mlb-note">Official attendance and duration not available in the verified game-detail snapshot.</p>';advanced.innerHTML='<p class="mlb-note">Verified win probability and pitch classification data unavailable.</p>';return}
  const minutes=record.duration_minutes;
  meta.innerHTML=A.tiles([["Attendance",record.attendance?.toLocaleString("en-US")??"—"],["Game duration",minutes==null?"—":Math.floor(minutes/60)+"h "+minutes%60+"m"]]);
+ if(Array.isArray(record.scoring_timeline)&&record.scoring_timeline.length){
+ scoring.innerHTML='<div class="scoring-list">'+record.scoring_timeline.map(p=>'<div class="play" data-at-bat="'+esc(p.at_bat_index)+'"><div class="play-time">'+esc(p.half==="top"?"Top":"Bot")+' '+esc(p.inning)+'</div><div><div class="play-label">'+esc(p.event||"Scoring play")+'</div><div class="play-description">'+esc(p.description)+'</div></div></div>').join("")+'</div>';
+ }
  for(const element of scoring.querySelectorAll("[data-at-bat]")){
  const score=record.scoring_scores?.[element.dataset.atBat];
  if(!score)continue;

@@ -1,0 +1,36 @@
+name: NBA player biography recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/backfill_nba_player_bios.py"
+      - ".github/workflows/nba-player-bios.yml"
+permissions:
+  contents: write
+concurrency:
+  group: nba-player-bios
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recover identity-verified player bios
+        run: |
+          python -m py_compile scripts/backfill_nba_player_bios.py
+          python scripts/backfill_nba_player_bios.py
+      - name: Commit biography data and coverage report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nba_player_bios.json data/nba_player_bio_report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Import identity-verified NBA player bios"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

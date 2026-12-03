@@ -54,7 +54,14 @@ try:
      assert page.locator(masthead+" h1").inner_text().strip(),"player name"
      nav=page.locator("#profileTabs" if sport=="mlb" else ".ca-player-tabs, .ca-player-section-nav")
      assert nav.count()==1,"one profile navigation"
+     page.wait_for_function("document.querySelector('.ca-standard-tab')!==null")
      tabs=nav.locator("button")
+     controls=nav.locator(".ca-standard-tab")
+     assert controls.count()>0,"shared profile controls"
+     colors=controls.evaluate_all("(es)=>es.map(e=>({selected:e.classList.contains('active')||e.getAttribute('aria-selected')==='true',bg:getComputedStyle(e).backgroundColor,fg:getComputedStyle(e).color}))")
+     assert all(c["bg"]==("rgb(131, 23, 56)" if c["selected"] else "rgb(234, 246, 252)") and c["fg"]==("rgb(255, 255, 255)" if c["selected"] else "rgb(131, 23, 56)") for c in colors),f"common tab palette: {colors}"
+     badges=page.locator(masthead+" .ca-standard-award:visible")
+     assert all(c==["rgb(234, 246, 252)","rgb(131, 23, 56)"] for c in badges.evaluate_all("(es)=>es.map(e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).color])")),"shared visible award palette"
      if tabs.count()>1:
       tabs.nth(1).click()
       assert tabs.nth(1).evaluate("(e)=>e.classList.contains('active')||e.getAttribute('aria-selected')==='true'"),"tab selects"

@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Verify the common player presentation against real archived player links."""
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urljoin
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+SPORTS=["nba","college","college-women","nfl","cfb","college-baseball","milb","soccer","college-soccer","college-volleyball","nhl","mlb"]
+class Quiet(SimpleHTTPRequestHandler):
+ def log_message(self,*args):pass
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f"http://127.0.0.1:{server.server_address[1]}/"
+failures=[]
+try:
+ with sync_playwright() as pw:
+  browser=pw.chromium.launch(headless=True,args=["--no-sandbox"])
+  for sport in SPORTS:
+   for width in (1330,390):
+    page=browser.new_page(viewport={"width":width,"height":900})
+    errors=[]
+    page.on("pageerror",lambda e:errors.append(str(e)))
+    try:
+     page.goto(base+sport+"/stats.html",wait_until="domcontentloaded")
+     link=page.locator('a[href*="player.html?"]').first
+     link.wait_for(state="attached",timeout=30000)
+     href=urljoin(page.url,link.get_attribute("href"))
+     page.goto(href,wait_until="domcontentloaded")
+     masthead=".mlb-profile-masthead" if sport=="mlb" else ".ca-player-masthead"
+     hero=".mlb-profile-hero" if sport=="mlb" else ".ca-player-hero"
+     headline=".mlb-profile-headline-stats" if sport=="mlb" else ".ca-player-headline"
+     page.locator(masthead+" "+hero+" h1").wait_for(timeout=30000)
+     page.locator(masthead+" "+headline+" strong").first.wait_for(timeout=30000)
+     assert page.locator(masthead).count()==1,"one masthead"
+     assert page.locator(masthead+" h1").inner_text().strip(),"player name"
+     nav=page.locator("#profileTabs" if sport=="mlb" else ".ca-player-tabs, .ca-player-section-nav")
+     assert nav.count()==1,"one profile navigation"
+     tabs=nav.locator("button")
+     if tabs.count()>1:
+      tabs.nth(1).click()
+      assert tabs.nth(1).evaluate("(e)=>e.classList.contains('active')||e.getAttribute('aria-selected')==='true'"),"tab selects"
+      tabs.first.click()
+     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+3"),"viewport overflow"
+     assert not errors,errors
+     print(f"PASS {sport} {width}: masthead, headline, navigation and viewport",flush=True)
+    except Exception as exc:
+     failures.append(f"{sport} {width}: {exc}")
+     print("FAIL",failures[-1],flush=True)
+    finally:page.close()
+  browser.close()
+finally:server.shutdown()
+assert not failures,"\n".join(failures)

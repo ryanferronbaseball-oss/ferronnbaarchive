@@ -115,7 +115,9 @@ if(page==="player"){
   const response=await fetch("./data/world_series_championships.json",{cache:"no-store"});
   if(!response.ok)throw Error("World Series titles HTTP "+response.status);
   const titles=await response.json();
+  const witnessedIds=new Set(players.map(p=>String(p.player_id)));
   for(const [playerId,record] of Object.entries(titles.players||{})){
+   if(!witnessedIds.has(playerId))continue;
    awardsById[playerId]??={name:record.name};
    awardsById[playerId].world_series=record.championships;
   }
@@ -747,12 +749,13 @@ function profilePage(){
  }selector.addEventListener("change",drawSplits);drawSplits();
  el("mlbProfileHighs").innerHTML=table(["Statistic","Best","Witnessed games"],profileHighs(p).map(h=>'<tr><td>'+esc(h.label)+'</td><td><strong>'+esc(h.key==="outs"?Math.floor(h.value/3)+"."+h.value%3:h.value)+'</strong></td><td>'+(h.rows.length>10?h.rows.length+" tied":h.rows.map(r=>'<a href="'+gameUrl(r)+'">'+esc(date(r.date))+'</a>').join(" · "))+'</td></tr>'),"No witnessed statistical highs available.");
  fetch("./data/witnessed_milestones.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();}).then(d=>{const entries=(d.milestones||[]).filter(x=>x.verified===true&&String(x.player_id)===String(p.player_id)).sort((a,b)=>a.date.localeCompare(b.date));el("mlbVerifiedMilestones").innerHTML=entries.length?table(["Date","Career milestone","Team"],entries.map(x=>'<tr><td><a href="'+gameUrl(x)+'">'+esc(date(x.date))+'</a></td><td>'+esc(x.title)+'</td><td>'+esc(x.team)+'</td></tr>')):'<p class="mlb-note">No verified career milestone recorded for this player.</p>';}).catch(()=>{el("mlbVerifiedMilestones").textContent="Career milestone source unavailable.";});
- (async()=>{const id=String(p.player_id),base="https://statsapi.mlb.com/api/v1/people/"+encodeURIComponent(id);for(const url of [base+"?hydrate=stats(group=[fielding],type=[career],sportId=1)",base]){try{
- const response=await fetch(url,{cache:"force-cache"});if(!response.ok)throw Error("HTTP "+response.status);const person=(await response.json()).people?.find(x=>String(x.id)===id);if(!person)throw Error("Missing person");
+ (async()=>{const id=String(p.player_id),base="https://statsapi.mlb.com/api/v1/people/"+encodeURIComponent(id);let cachedPerson=null;try{const local=await fetch("./data/player_bios.json",{cache:"no-store"});if(local.ok)cachedPerson=(await local.json()).players?.[id]||null;}catch(e){}
+ for(const url of [null,base+"?hydrate=stats(group=[fielding],type=[career],sportId=1)",base]){try{
+ let person=cachedPerson;if(url){const response=await fetch(url,{cache:"force-cache"});if(!response.ok)throw Error("HTTP "+response.status);person=(await response.json()).people?.find(x=>String(x.id)===id);}if(!person)continue;
  const career=person.stats?.find(s=>String(s.group?.displayName).toLowerCase()==="fielding")?.splits||[];
  const ranked=career.filter(x=>x.position?.abbreviation&&Number(x.stat?.games)>0&&!["OF","IF","PH","PR"].includes(x.position.abbreviation)).sort((a,b)=>Number(b.stat.games)-Number(a.stat.games));
- const official=id==="660271"?"SP / DH":ranked[0]?.position?.abbreviation||person.primaryPosition?.abbreviation;
- if(official)el("mlbCareerPosition").textContent=official+(id==="660271"?" · two-way role":ranked.length?" · most career games at position":" · MLB listed primary position");
+ const official=id==="660271"?"SP / DH":person.careerPosition||ranked[0]?.position?.abbreviation||person.primaryPosition?.abbreviation;
+ if(official)el("mlbCareerPosition").textContent=official+(id==="660271"?" · two-way role":(person.positionSource==="career_fielding_games"||ranked.length)?" · most career games at position":" · MLB listed primary position");
  const fields=[["Born",person.birthDate],["Birthplace",[person.birthCity,person.birthStateProvince,person.birthCountry].filter(Boolean).join(", ")],["Height",person.height],["Weight",person.weight!=null?person.weight+" lb":null],["Bats",person.batSide?.description],["Throws",person.pitchHand?.description],["MLB debut",person.mlbDebutDate],["Last MLB game",person.lastPlayedDate],["MLB listed position",person.primaryPosition?.name]];
  el("mlbBioDetails").innerHTML=totals(fields.map(([k,v])=>[k,v||"—"]))+'<p class="mlb-note"><a href="'+base+'" target="_blank" rel="noopener">Official MLB biography ↗</a> · Career information, not just attended games.</p>';
  birthCountries.set(id,person.birthCountry||"");const flag=document.querySelector("[data-mlb-country-for='"+id+"']");if(flag)flag.innerHTML=profileCountryFlags(id);return;

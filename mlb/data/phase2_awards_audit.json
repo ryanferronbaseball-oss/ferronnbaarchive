@@ -1,0 +1,36 @@
+{
+  "scope": "Stored award records structural integrity, not an independent historical award re-verification",
+  "active_profiles": 1633,
+  "stats": {
+    "career_awards": {
+      "players": 573,
+      "entries": 2231,
+      "valid": 2231,
+      "orphans": []
+    },
+    "extra_career_awards": {
+      "players": 176,
+      "entries": 342,
+      "valid": 342,
+      "orphans": []
+    },
+    "world_series": {
+      "players": 407,
+      "entries": 534,
+      "valid": 534,
+      "orphans": [
+        {
+          "id": "592779",
+          "name": "Brock Stewart"
+        }
+      ]
+    },
+    "all_mlb_2026": {
+      "source_recipients": 32,
+      "witnessed": 13
+    }
+  },
+  "issues": [],
+  "fix": "Filter orphan championship record from profile award merge; preserve source snapshot.",
+  "bio_status": "Importer and client integration implemented; runtime recovery must be confirmed."
+}

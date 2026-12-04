@@ -48,14 +48,68 @@ body[data-journey-sport="nba"] #directory .journey-portrait{width:80px;height:94
 body[data-journey-sport="nba"] #directory .journey-initials{font-size:24px}
 body[data-journey-sport="nba"] #directory .player-name{gap:12px;flex-basis:200px}
 }
-</style></head><body data-journey-sport="nba"><main>
+</style><style id="nba-journey-refresh">
+/* NBA multiple-teams editorial directory refresh */
+body.nba-journey-refresh main{max-width:1200px;padding-top:0}
+body.nba-journey-refresh header.ca-header{position:sticky;top:0;z-index:20;background:#f8fbfd!important;box-shadow:0 5px 12px #152c4310}
+body.nba-journey-refresh .hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px;border:0;background:linear-gradient(125deg,#461125,#831738 68%,#542039)!important;color:#fff}
+body.nba-journey-refresh .hero h1,body.nba-journey-refresh .hero h1 em{color:#fff!important;line-height:1.04;margin:12px 0 15px}
+body.nba-journey-refresh .hero .eyebrow,body.nba-journey-refresh .hero p{color:#dceffb!important}
+.journey-cover-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+body.nba-journey-refresh .journey-cover-actions a{padding:11px 13px;background:#eaf6fc!important;color:#831738!important;border-radius:8px;font-size:13px;font-weight:800;text-decoration:none}
+.journey-cover-spotlight{border:1px solid #ffffff50;background:#ffffff0b;border-radius:14px;padding:20px;min-width:0;display:grid;gap:10px}
+.journey-cover-spotlight small{color:#dceffb!important;font-size:11px;font-weight:800;letter-spacing:.12em}
+.journey-cover-spotlight strong{color:#fff!important;font-size:27px;line-height:1.15;overflow-wrap:anywhere}
+.journey-cover-spotlight .spotlight-logos{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spotlight-logos img{width:46px;height:46px;object-fit:contain;background:#f4faff;border-radius:9px;padding:5px}
+body.nba-journey-refresh .journey-cover-spotlight a{color:#dceffb!important;font-weight:750;font-size:13px}
+body.nba-journey-refresh .summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 26px}
+body.nba-journey-refresh .metric{background:#f4faff!important;text-align:center;padding:16px 10px;min-width:0;border:1px solid #d4e1e9}
+body.nba-journey-refresh .metric strong{font-size:clamp(26px,3.6vw,42px);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.journey-directory-header{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 12px}
+.journey-directory-header h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.035em;margin:4px 0}
+.journey-directory-header p{color:#52677b;margin:5px 0;font-size:13px}
+body.nba-journey-refresh .toolbar{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) auto;gap:10px;padding:16px;background:#fff;border:1px solid #d4e1e9;border-radius:12px;align-items:end;margin:12px 0}
+body.nba-journey-refresh .toolbar :is(input,select){min-width:0;width:100%}
+.journey-reset{padding:11px 13px;background:#eaf6fc;border:1px solid #b9dce9;color:#831738;font-weight:800;border-radius:8px;cursor:pointer}
+body.nba-journey-refresh .multi-card{padding:0;overflow:hidden;display:flex;flex-direction:column;border-color:#d4e1e9;box-shadow:0 5px 15px #152c430c}
+body.nba-journey-refresh .multi-card-top{padding:18px 20px;background:linear-gradient(125deg,#f8fcff,#eaf6fc);border-top:4px solid #831738;border-bottom:1px solid #d4e1e9;gap:10px}
+body.nba-journey-refresh #directory .player-name{font-size:clamp(20px,2.4vw,26px);flex:1 1 220px}
+body.nba-journey-refresh #directory .journey-portrait{width:104px;height:124px;flex-basis:104px;box-shadow:0 3px 12px #152c4317}
+body.nba-journey-refresh .multi-badge{border-radius:9px;background:#fff!important;padding:7px 10px;font-weight:800}
+.journey-card-body{padding:16px 20px 20px;display:flex;flex-direction:column;flex:1;min-width:0}
+.journey-label{font-size:10px;font-weight:850;letter-spacing:.12em;color:#52677b;text-transform:uppercase;margin:0 0 8px}
+.journey-minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.journey-mini{padding:9px 6px;text-align:center;background:#f4faff;border:1px solid #d4e1e9;border-radius:8px}
+.journey-mini strong,.journey-mini small{display:block}.journey-mini strong{font-size:19px;color:#831738;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.journey-mini small{font-size:10px;color:#52677b;margin-top:3px}
+body.nba-journey-refresh .multi-path{margin:0 0 18px;gap:5px}
+body.nba-journey-refresh .multi-school{background:#f4faff!important;min-height:62px;max-width:100%;padding:8px;flex:1 1 115px}
+body.nba-journey-refresh .multi-school img{width:38px;height:38px;flex:none}
+body.nba-journey-refresh .multi-arrow{font-size:18px}
+body.nba-journey-refresh .multi-table-wrap{border:1px solid #d4e1e9;border-radius:9px}
+body.nba-journey-refresh .multi-table{min-width:390px;margin:0;border-spacing:0;border-collapse:separate}
+body.nba-journey-refresh .multi-table th{background:#edf7fc!important;color:#192e43!important;font-size:10px;letter-spacing:.035em}
+body.nba-journey-refresh .multi-table :is(th,td){padding:10px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+body.nba-journey-refresh .multi-table :is(th,td):first-child{position:sticky;left:0;z-index:1;background:#fff!important;box-shadow:1px 0 #d4e1e9}
+body.nba-journey-refresh .multi-table th:first-child{background:#edf7fc!important;z-index:2}
+body.nba-journey-refresh .multi-table .team-name{display:table-cell}
+body.nba-journey-refresh .multi-table .team-name img{vertical-align:middle;margin-right:6px}
+body.nba-journey-refresh .multi-table tr:last-child td{border-bottom:0}
+body.nba-journey-refresh .multi-card-foot{margin-top:auto;padding-top:16px;flex-wrap:wrap}
+body.nba-journey-refresh .multi-card-foot a{background:#eaf6fc;border:1px solid #b9dce9;border-radius:8px;padding:9px 11px;text-decoration:none}
+body.nba-journey-refresh :is(a,button,input,select):focus-visible{outline:3px solid #831738;outline-offset:3px}
+@media(max-width:850px){body.nba-journey-refresh .hero{grid-template-columns:1fr;padding:24px}body.nba-journey-refresh .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}body.nba-journey-refresh .summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){body.nba-journey-refresh header.ca-header{position:relative}body.nba-journey-refresh .multi-card-top,.journey-card-body{padding:14px}body.nba-journey-refresh #directory .journey-portrait{width:80px;height:96px;flex-basis:80px}}
+@media(max-width:400px){body.nba-journey-refresh .toolbar{grid-template-columns:1fr}.journey-minis{gap:4px}}
+</style></head><body class="nba-journey-refresh" data-journey-sport="nba"><main>
 <header class="ca-header"><a class="ca-logo ca-logo-text" href="./index.html" aria-label="NBA archive home">COURTSIDE ARCHIVE<small>EVERY GAME HAS A STORY · NBA</small></a>
-<nav class="ca-nav" aria-label="Main navigation"><a href="./index.html" data-nav="index">Overview</a><a href="./game.html" data-nav="game">Games</a><a href="./stats.html" data-nav="stats">Players</a><a href="./franchises.html" data-nav="franchises">Franchises</a><a href="./multiple-teams.html" data-nav="multiple-teams" aria-current="page">Multiple Teams</a><a href="./hall-of-fame.html" data-nav="hof">★ Hall of Fame</a><a href="./records.html" data-nav="milestones">Records</a><a href="./insights.html" data-nav="insights">Insights</a><a href="./coaches.html" data-nav="coaches">Coaches</a></nav><a class="ca-hub-link" href="../index.html" aria-label="Return to all sports archives">All archives ↗</a></header>
-<section class="hero"><div class="eyebrow">NBA · Player connections</div><h1>Seen at <em>Multiple Teams.</em></h1><p>NBA players you personally witnessed representing three or more teams. Only teams you actually saw them play for are included, ordered by your first attended appearance.</p></section>
-<div class="summary"><div class="metric"><strong id="playerCount">—</strong><small>Players seen with 3+ teams</small></div><div class="metric"><strong id="teamCount">—</strong><small>Witnessed team appearances</small></div><div class="metric"><strong id="gameCount">—</strong><small>Attended player-games</small></div></div>
-<div class="toolbar"><label>Search player or team<input id="search" type="search" placeholder="Player, Lakers, Clippers…"></label><label>Sort by<select id="sort"><option value="games">Most games witnessed</option><option value="teams">Most teams witnessed</option><option value="name">Player name (A–Z)</option></select></label></div>
+<nav class="ca-nav" aria-label="Main navigation"><a href="./index.html" data-nav="index">Overview</a><a href="./game.html" data-nav="game">Games</a><a href="./stats.html" data-nav="stats">Players</a><a href="./franchises.html" data-nav="franchises">Franchises</a><a href="./multiple-teams.html" data-nav="multiple-teams" aria-current="page">Multiple Teams</a><a href="./hall-of-fame.html" data-nav="hof">★ Hall of Fame</a><a href="./records.html" data-nav="milestones">Records</a><a href="./witnessed-milestones.html" data-nav="witnessed-milestones">Witnessed Milestones</a><a href="./insights.html" data-nav="insights">Insights</a><a href="./coaches.html" data-nav="coaches">Coaches</a></nav><a class="ca-hub-link" href="../index.html" aria-label="Return to all sports archives">All archives ↗</a></header>
+<section class="hero"><div><div class="eyebrow">NBA · Witnessed player journeys</div><h1>Seen at <em>Multiple Teams.</em></h1><p>One player, different uniforms. Explore the NBA players you personally witnessed playing for at least three distinct teams, in the order you first saw them.</p><div class="journey-cover-actions"><a href="#journeyDirectory">Explore player journeys ↘</a><a href="./stats.html">All NBA players ↗</a></div></div><aside class="journey-cover-spotlight" aria-label="Most teams witnessed"><small>MOST TEAMS WITNESSED</small><strong id="spotlightName">Loading player journeys…</strong><div id="spotlightLogos" class="spotlight-logos"></div><a id="spotlightLink" hidden>View player profile ↗</a></aside></section>
+<div class="summary"><div class="metric"><strong id="playerCount">—</strong><small>Players seen with 3+ teams</small></div><div class="metric"><strong id="teamCount">—</strong><small>Player–team combinations</small></div><div class="metric"><strong id="gameCount">—</strong><small>Attended player-games</small></div><div class="metric"><strong id="maxTeams">—</strong><small>Most teams for one player</small></div></div>
+<div class="journey-directory-header" id="journeyDirectory"><div><div class="eyebrow">THE PLAYER DIRECTORY</div><h2>Witnessed journeys</h2><p>Compare a player's attended-game averages in each uniform.</p></div></div>
+<div class="toolbar"><label>Search player or team<input id="search" type="search" placeholder="Player, Lakers, Clippers…"></label><label>Teams witnessed<select id="minTeams"><option value="3">3 or more</option></select></label><label>Team<select id="teamFilter"><option value="">All teams</option></select></label><label>Sort by<select id="sort"><option value="games">Most games witnessed</option><option value="teams">Most teams witnessed</option><option value="name">Player name (A–Z)</option></select></label><button type="button" class="journey-reset" id="resetFilters">Reset</button></div>
 <p id="shown" aria-live="polite">Loading eligible NBA players…</p>
 <section id="directory" class="multi-directory" aria-live="polite"><p class="multi-empty">Loading your NBA team connections…</p></section>
 <p class="footnote">Only attended NBA game box scores count. For each witnessed team: Games, MPG, PPG, RPG and APG. Players are identified by stable ESPN player IDs; team changes outside your attendance history do not count. This directory requires 3+ distinct team IDs, while individual player profiles show the same feature at 2+ teams. Logos reflect the first witnessed season for each team. Historical marks: <a href="https://logocdn.com/nba/">logoCDN</a> and <a href="https://www.sportslogos.net/">SportsLogos.Net</a>.</p>
-<script src="../assets/historical-team-logos.js?v=20261123-era1"></script><script src="./team-journeys.js?v=20261123-era1"></script><script src="./multiple-teams.js?v=20261123-era1"></script>
+<script src="../assets/historical-team-logos.js?v=20261123-era1"></script><script src="./team-journeys.js?v=20261123-era1"></script><script src="./multiple-teams.js?v=20261204-2"></script>
 </main><script src="../assets/journey-portraits.js?v=20261127-1" data-sport="nba"></script></body></html>

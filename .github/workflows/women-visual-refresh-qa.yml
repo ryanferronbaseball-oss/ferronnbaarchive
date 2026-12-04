@@ -1,0 +1,25 @@
+name: Women's college basketball visual refresh QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "college-women/index.html"
+      - "college-women/game.html"
+      - "college-women/assets/women-visual-refresh.css"
+      - "college/assets/college-visual-refresh.css"
+      - "nba/assets/nba-visual-refresh.css"
+      - "scripts/test_women_visual_refresh.py"
+      - ".github/workflows/women-visual-refresh-qa.yml"
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/test_women_visual_refresh.py

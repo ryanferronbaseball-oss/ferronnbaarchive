@@ -5,10 +5,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,' ').trim().toLowerCase();
 const slug=s=>norm(s).replace(/\s+/g,'-');
 const dateLabel=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
-const sports=['NBA','College Basketball','NFL','College Football','MLB','College Baseball','MiLB','Soccer','NHL',"Men's College Soccer","Women's College Basketball","Women's College Volleyball"];
+const sports=['NBA','WNBA','College Basketball','NFL','College Football','MLB','College Baseball','MiLB','Soccer','NHL',"Men's College Soccer","Women's College Basketball","Women's College Volleyball"];
 const scopedSport=document.body.dataset.sport||'all';
 const assignmentPath=document.body.dataset.assignmentPath||'./data/verified-assignments.json';
 const feeds=[
+ {sport:'WNBA',url:'../wnba/data/archive.json',format:'verifiedArchive',id:'id',away:'away',home:'home',urlPrefix:'../wnba/game.html?id='},
  {sport:'NBA',url:'../data/games.csv',format:'csv',id:'id',away:'away',home:'home',urlPrefix:'../nba/game.html?id='},
  {sport:'College Basketball',url:'../college/data/games.csv',format:'csv',id:'id',away:'away',home:'home',urlPrefix:'../college/game.html?id='},
  {sport:'NFL',url:'../nfl/data/games.json',id:'id',away:'away',home:'home',urlPrefix:'../nfl/game.html?id='},
@@ -110,7 +111,7 @@ const ruleResponse=await fetch(assignmentPath,{cache:'no-store'});if(!ruleRespon
  try{const response=await fetch('../coach-history/data/soccer-manager-assignments.json',{cache:'no-store'});if(response.ok)rules.push(...(await response.json()).rules)}catch(e){console.warn('Soccer manager assignments unavailable:',e)}
  try{const response=await fetch('../coach-history/data/nhl-coach-assignments.json',{cache:'no-store'});if(response.ok)rules.push(...(await response.json()).rules)}catch(e){console.warn('NHL coaching assignments unavailable:',e)}
  try{const response=await fetch('../coach-history/data/expanded-coach-assignments.json',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const extra=await response.json();rules.push(...extra.rules);extraStops=extra.stops||{};Object.assign(coachPortraits,extra.portraits||{})}catch(e){console.warn('Expanded coaching assignments unavailable:',e)}
- const results=await Promise.allSettled(feeds.map(async f=>{const r=await fetch(f.url,{cache:'no-store'});if(!r.ok)throw Error(f.sport+' games unavailable ('+r.status+')');const raw=f.format==='csv'?readCSV(await r.text()):await r.json();return raw.map(g=>({sport:f.sport,id:String(g[f.id]),date:g.date,away:g[f.away],home:g[f.home],awayScore:g.away_score,homeScore:g.home_score,url:f.urlPrefix+encodeURIComponent(g[f.id])})).filter(g=>g.date&&g.away&&g.home)}));
+ const results=await Promise.allSettled(feeds.map(async f=>{const r=await fetch(f.url,{cache:'no-store'});if(!r.ok)throw Error(f.sport+' games unavailable ('+r.status+')');let raw=f.format==='csv'?readCSV(await r.text()):await r.json();if(f.format==='verifiedArchive'){if(raw.import_status!=='verified'||!Array.isArray(raw.games))throw Error(f.sport+' attendance archive not verified');raw=raw.games}if(!Array.isArray(raw))throw Error(f.sport+' invalid attendance format');return raw.map(g=>({sport:f.sport,id:String(g[f.id]),date:g.date,away:g[f.away],home:g[f.home],awayScore:g.away_score,homeScore:g.home_score,url:f.urlPrefix+encodeURIComponent(g[f.id])})).filter(g=>g.date&&g.away&&g.home)}));
  const byCoach=new Map(),cov={},errors=[];let gameCount=0,verified=0,total=0;
  for(let i=0;i<feeds.length;i++){const sport=feeds[i].sport,result=results[i];if(result.status==='rejected'){errors.push(result.reason.message);cov[sport]={complete:0,total:0,error:true};continue}const games=result.value;gameCount+=games.length;cov[sport]={complete:0,total:games.length*2};total+=games.length*2;
   for(const g of games)for(const side of ['away','home']){
@@ -129,7 +130,7 @@ const ruleResponse=await fetch(assignmentPath,{cache:'no-store'});if(!ruleRespon
  }
  allCoaches=[...byCoach.values()].map(enriched);coaches=scopedSport==='all'?allCoaches:allCoaches.filter(c=>c.sports.includes(scopedSport)).map(c=>enriched({...c,rows:c.rows.filter(r=>r.sport===scopedSport)}));coverage=cov;loaded=true;
  const displayed=scopedSport==='all'?{complete:verified,total,games:gameCount}:{...(cov[scopedSport]||{complete:0,total:0}),games:(cov[scopedSport]?.total||0)/2};
- $('coachTotal').textContent=coaches.length.toLocaleString();$('appearanceTotal').textContent=displayed.complete.toLocaleString();$('gameTotal').textContent=displayed.games.toLocaleString();$('coverageTotal').textContent=displayed.total?`${Math.round(100*displayed.complete/displayed.total)}%`:'—';
+ $('coachTotal').textContent=coaches.length.toLocaleString();$('appearanceTotal').textContent=displayed.complete.toLocaleString();$('gameTotal').textContent=displayed.games.toLocaleString();const hero=document.getElementById('coachHeroGames');if(hero)hero.textContent=displayed.games.toLocaleString();$('coverageTotal').textContent=displayed.total?`${Math.round(100*displayed.complete/displayed.total)}%`:'—';
  if(errors.length){const note=document.querySelector('.research-note');note.insertAdjacentHTML('beforeend','<p><strong>Loading note:</strong> '+esc(errors.join('; '))+'</p>')}
  render();renderCoverage();const selected=new URLSearchParams(location.search).get('coach');if(selected)showProfile(selected,false);
 }

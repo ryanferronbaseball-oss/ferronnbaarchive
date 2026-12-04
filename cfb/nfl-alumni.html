@@ -4,7 +4,7 @@
 <title>From College to the NFL | Courtside Archive</title>
 <meta name="description" content="Verified future NFL players you witnessed in your personal college football attendance archive, from college game logs to professional draft histories.">
 <link rel="stylesheet" href="./assets/archive.css?v=20261106-crosssport-sweep3">
-<script src="./assets/archive.js?v=nfl-alumni-20261017" defer></script>
+<script src="./assets/archive.js?v=20261204-section-refresh" defer></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:#FAF8F2;color:#252A2B}
 main{max-width:1150px;margin:auto;padding:24px 20px 86px}.ca-hub-link{white-space:nowrap}h1{font-size:clamp(38px,5.5vw,65px);line-height:1.08;letter-spacing:-.055em;margin:11px 0 15px}
@@ -47,12 +47,27 @@ main{max-width:1150px;margin:auto;padding:24px 20px 86px}.ca-hub-link{white-spac
 .card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .school b{color:#284D3C}
 @media(max-width:430px){.line strong{font-size:17px}.metric strong{font-size:25px}.player{gap:2px}}
-</style><link rel="stylesheet" href="../assets/sport-burgundy-ice.css?v=20261106-crosssport-sweep4"></head>
-<body><main>
+</style><link rel="stylesheet" href="../assets/sport-burgundy-ice.css?v=20261106-crosssport-sweep4"><link rel="stylesheet" href="../nfl/assets/section-refresh.css?v=20261204-1"><style>
+body.nfl-refresh .summary{gap:10px;margin:14px 0 24px}
+body.nfl-refresh .tabs{background:#eaf6fc;padding:6px;border:1px solid #d4e1e9;border-radius:11px}
+body.nfl-refresh .tabs button{background:#eaf6fc!important;color:#831738!important;border-color:#c5e3ef}
+body.nfl-refresh .tabs button[aria-selected=true]{background:#831738!important;color:#fff!important}
+body.nfl-refresh .player{background:#fff!important;border:1px solid #d4e1e9;border-top:4px solid #831738;box-shadow:0 4px 14px #152c430c}
+body.nfl-refresh .identity{grid-template-columns:116px minmax(0,1fr);gap:16px}
+body.nfl-refresh .portrait{width:116px;height:140px;background:#eaf6fc;color:#831738;border-color:#c5e3ef}
+body.nfl-refresh .portrait img{object-fit:cover;object-position:center top}
+body.nfl-refresh :is(.player-name,.links a,.game-entry a){color:#831738!important}
+body.nfl-refresh .line{background:#f4faff;border:1px solid #d4e1e9}
+body.nfl-refresh .line strong{color:#831738}
+body.nfl-refresh .notes-banner{background:#eaf6fc;color:#52677b;border-left-color:#831738}
+body.nfl-refresh .links a{background:#eaf6fc;border:1px solid #b9dce9;border-radius:8px;padding:9px 11px;text-decoration:none}
+@media(max-width:650px){body.nfl-refresh .identity{grid-template-columns:92px minmax(0,1fr);gap:12px}body.nfl-refresh .portrait{width:92px!important;height:112px!important}}
+</style></head>
+<body class="nfl-refresh"><main>
 <div id="navigation"></div>
-<div class="eyebrow">College football · Career pathways</div>
+<section class="nfl-cover"><div><div class="eyebrow">College football · Career pathways</div>
 <h1>From college to the NFL.</h1>
-<p class="lead">You saw them before the league did. Revisit future NFL players you watched in college, the exact matchups and performances you witnessed, and how their professional careers began.</p>
+<p class="lead">You saw them before the league did. Revisit future NFL players you watched in college, the exact matchups and performances you witnessed, and how their professional careers began.</p><div class="nfl-cover-actions"><a href="#cards">Explore NFL alumni ↘</a><a href="../nfl/index.html">NFL archive ↗</a></div></div><div class="nfl-spotlights"><div class="nfl-feature"><div><small>Career pathways</small><strong>Played in the NFL</strong></div></div><div class="nfl-feature"><div><small>Separate classifications</small><strong>Drafted · Roster / preseason</strong></div></div></div></section>
 <div class="notes-banner"><strong>Growing verified directory:</strong> These are individually checked NFL connections from your college football attendance log, not a claim that every eventual pro has been identified. The three categories separate confirmed NFL game appearances, draft picks awaiting debuts, and undrafted roster/preseason opportunities. The college stats cover only your personally attended games.</div>
 <section class="summary" aria-label="NFL alumni counts">
  <div class="metric"><strong id="nflCount">—</strong><small>Verified NFL alumni</small></div>

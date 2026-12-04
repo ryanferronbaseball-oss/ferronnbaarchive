@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+import json, threading
+from pathlib import Path
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+d=json.loads((ROOT/"wnba/data/archive.json").read_text())
+assert d["import_status"]=="verified" and len(d["games"])==1 and len(d["players"])==20
+g=d["games"][0]
+for side in ("away","home"):
+ rows=[p for p in d["players"] if p["team_id"]==g[side+"_team_id"]]
+ assert len(rows)==10 and sum(p["pts"] for p in rows)==g[side+"_score"]
+ assert sum(p["starter"] for p in rows)==5
+ assert sum(g["periods"][side])==g[side+"_score"]
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f"http://127.0.0.1:{server.server_port}/wnba/"
+try:
+ with sync_playwright() as p:
+  browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
+  for width in (1330,390):
+   page=browser.new_page(viewport={"width":width,"height":900})
+   errors=[]
+   page.on("pageerror",lambda e:errors.append(str(e)))
+   def visit(path,selector):
+    page.goto(base+path,wait_until="domcontentloaded")
+    page.locator(selector).first.wait_for()
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),path+" viewport"
+   visit("index.html",".wnba-signature-grid")
+   assert "20" in page.locator(".wnba-metrics").first.inner_text()
+   visit("game.html?id=400864552",".nba-team-boxscore")
+   assert page.locator(".nba-team-boxscore").count()==2
+   assert page.locator(".nba-team-boxscore .lineup-divider").count()==4
+   assert page.locator(".nba-team-boxscore .totals").count()==2
+   assert "Jonquel Jones" in page.locator(".pog").inner_text()
+   assert "20.6" in page.locator(".pog").inner_text()
+   assert page.get_by_role("heading",name="Quarter-by-quarter scoring").count()==1
+   visit("stats.html","#rows table")
+   assert page.locator("#rows tbody tr").count()==20
+   page.get_by_role("tab",name="Advanced").click()
+   assert "TS%" in page.locator("#rows thead").inner_text()
+   page.get_by_role("tab",name="Per 36").click()
+   assert "PTS/36" in page.locator("#rows thead").inner_text()
+   visit("player.html?id=espn%3A2999101","#headline")
+   assert page.locator("#headline .stat").count()==16
+   page.get_by_role("tab",name="Advanced").click()
+   assert page.locator("#advancedPanel").is_visible()
+   page.get_by_role("tab",name="Game Log").click()
+   assert page.locator("#gamesPanel tbody tr").count()==1
+   visit("records.html",".panel table")
+   visit("franchises.html",".panel table")
+   visit("team.html?id=11",".panel table")
+   visit("insights.html",".wnba-metrics")
+   visit("college-connections.html",".panel")
+   assert not errors,errors
+   print(f"PASS WNBA desktop/mobile parity at {width}px",flush=True)
+   page.close()
+  browser.close()
+finally:
+ server.shutdown()

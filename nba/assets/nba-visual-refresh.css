@@ -23,3 +23,32 @@ body.nba-home-refresh .nba-home-totals strong{color:#831738!important;font-size:
 .nba-museum-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.nba-museum-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #d4e1e9;border-radius:12px;background:#fff;text-decoration:none!important}
 .nba-museum-card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 38%}.nba-museum-card div{padding:12px;display:grid;gap:5px}.nba-museum-card small{color:#831738;font-size:10px;font-weight:800;letter-spacing:.07em}.nba-museum-card strong{color:#192e43;font-size:17px}.nba-museum-card span,.nba-museum-note{font-size:12px;color:#52677b}
 @media(max-width:800px){body.nba-home-refresh .nba-feature-cover{grid-template-columns:minmax(0,1fr);padding:18px;gap:12px}.nba-cover-photo{aspect-ratio:16/9}.nba-museum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* NBA game navigation, scoreboard, award feature and readable tables. */
+.nba-game-navigation{display:flex;align-items:center;gap:10px;margin:24px 0 12px}
+.nba-game-navigation .selector{margin:0;flex:1;min-width:0;display:flex;align-items:center;gap:8px}.nba-game-navigation select{min-width:0;width:100%;max-width:100%}
+.nba-game-navigation #gamePosition{font-size:12px;color:#52677b;white-space:nowrap}
+.nba-game-refresh .nba-game-step{display:inline-flex;align-items:center;padding:12px 14px;border:1px solid #b9dce9;border-radius:8px;background:#eaf6fc;color:#831738!important;font-size:13px;font-weight:750;text-decoration:none!important;white-space:nowrap}
+.nba-game-refresh .nba-game-step[aria-disabled=true]{opacity:.4;cursor:default}
+body.nba-game-refresh .ca-game-scorecard{background:linear-gradient(125deg,#461125,#831738 68%,#542039)!important;color:#fff!important;border:0!important;padding:26px;border-radius:18px;box-shadow:0 8px 24px #4611251b}
+body.nba-game-refresh .ca-game-scorecard :is(.ca-game-score-kicker,.ca-game-score-meta,.ca-game-score-label){color:#dceffb!important}
+body.nba-game-refresh .ca-game-scorecard .ca-game-score-meta a{color:#fff!important;text-decoration:underline}
+body.nba-game-refresh .ca-game-scorecard .ca-game-score-side{border-top:4px solid var(--away-accent,#dceffb);padding-top:12px;text-align:center}
+body.nba-game-refresh .ca-game-scorecard .ca-game-score-home{border-color:var(--home-accent,#dceffb)}
+body.nba-game-refresh .ca-game-scorecard .ca-game-score-team{color:#fff!important;font-size:clamp(17px,2.7vw,28px)}
+body.nba-game-refresh .ca-game-scorecard .ca-game-score-winner{font-weight:900;text-decoration:underline;text-decoration-color:#dceffb66;text-underline-offset:5px}
+body.nba-game-refresh .ca-game-scorecard .ca-game-score-number{color:#fff!important;font-size:clamp(48px,7vw,88px);line-height:1.1}
+body.nba-game-refresh .ca-game-scorecard .ca-game-score-line{justify-content:center;flex-direction:column-reverse;gap:6px;margin-top:8px}
+body.nba-game-refresh .ca-game-scorecard .ca-game-score-logo{width:104px;height:104px;flex:0 0 auto;filter:drop-shadow(0 2px 4px #fff5)}
+body.nba-game-refresh .ca-game-scorecard .ca-game-score-status{background:#eaf6fc;border-radius:7px;color:#831738!important;padding:7px 11px;font-weight:850;font-size:12px}
+.nba-game-refresh .nba-game-photo{border:1px solid #d4e1e9;background:#fff!important;box-shadow:0 5px 15px #152c430c}
+.nba-game-refresh .nba-game-photo figcaption{padding:11px 14px;color:#52677b;font-size:10px;letter-spacing:.06em;font-weight:800;border-top:1px solid #d4e1e9}
+body.nba-game-refresh .pog{border:1px solid #b9dce9!important;border-top:5px solid #831738!important;background:linear-gradient(150deg,#fff,#edf7fc)!important;padding:22px}
+.nba-game-refresh .pog>h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.03em}.nba-game-refresh .pog-head{margin:12px 0 18px}.nba-game-refresh .pog .ca-potg-portrait{width:115px;height:142px;flex:0 0 115px;box-shadow:0 3px 10px #152c4320}.nba-game-refresh .pog .pog-impact{padding:12px;border:1px solid #c5e3ef;border-radius:10px;background:#fff}.nba-game-refresh .pog .pog-impact strong{font-size:clamp(24px,4vw,43px);font-variant-numeric:tabular-nums}
+.nba-team-box-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}.nba-team-box-header img{width:42px;height:42px;object-fit:contain}.nba-team-box-header h2{margin:0;color:#831738!important}
+.nba-team-boxscore .scroll{border:1px solid #d4e1e9;border-radius:9px;max-width:100%;overflow-x:auto}
+.nba-team-boxscore table th:first-child,.nba-team-boxscore table td:first-child:not([colspan]){position:sticky;left:0;z-index:1;background:#fff!important;min-width:150px;box-shadow:2px 0 0 #d4e1e9}
+.nba-team-boxscore table th:first-child{background:#edf7fc!important;z-index:2}
+.nba-team-boxscore .lineup-divider td{background:#eaf6fc!important;color:#831738!important;font-size:11px;font-weight:850;text-transform:uppercase;text-align:left}
+.nba-team-boxscore .totals td{font-weight:800;color:#831738!important}
+@media(max-width:600px){.nba-game-navigation{display:grid;grid-template-columns:1fr 1fr}.nba-game-navigation .selector{grid-row:1;grid-column:1/-1;flex-wrap:wrap}.nba-game-navigation .nba-game-step:last-child{justify-self:end}body.nba-game-refresh .ca-game-scorecard{padding:16px}.nba-game-refresh .ca-game-scorecard .ca-game-score-logo{width:65px!important;height:65px!important}.nba-game-refresh .pog .ca-potg-portrait{width:70px;height:90px;flex:0 0 70px}.nba-game-refresh .pog .pog-impact{padding:8px;min-width:0}.nba-game-refresh .pog-head{gap:8px}}

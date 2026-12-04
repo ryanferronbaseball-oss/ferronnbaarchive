@@ -1,0 +1,23 @@
+name: NBA homepage and game visual refresh QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "nba/index.html"
+      - "nba/game.html"
+      - "nba/assets/nba-visual-refresh.css"
+      - "scripts/test_nba_visual_refresh.py"
+      - ".github/workflows/nba-visual-refresh-qa.yml"
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/test_nba_visual_refresh.py

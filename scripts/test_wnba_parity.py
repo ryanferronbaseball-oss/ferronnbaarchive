@@ -29,7 +29,11 @@ try:
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),path+" viewport"
    visit("index.html",".wnba-signature-grid")
    assert "20" in page.locator(".wnba-metrics").first.inner_text()
+   page.wait_for_function("document.querySelector('.wnba-cover-photo img')?.naturalWidth>0")
+   assert page.locator(".wnba-recent-grid .nba-recent-photo img").count()==1
    visit("game.html?id=400864552",".nba-team-boxscore")
+   page.wait_for_function("document.querySelector('.wnba-game-photo img')?.naturalWidth>0")
+   assert page.locator(".wnba-game-photo img").get_attribute("src")==g["photo"]
    assert page.locator(".nba-team-boxscore").count()==2
    assert page.locator(".nba-team-boxscore .lineup-divider").count()==4
    assert page.locator(".nba-team-boxscore .totals").count()==2

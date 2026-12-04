@@ -37,3 +37,11 @@
 .wnba-archive .wnba-signature .wnba-portrait-frame{width:105px;height:115px}
 .wnba-archive .ca-standout-portrait .ca-potg-headshot{object-fit:contain!important;object-position:center bottom!important}
 @media(max-width:550px){.wnba-archive .wnba-player-hero .wnba-portrait-frame{width:105px;height:122px}.wnba-archive .wnba-pog-head .wnba-portrait-frame{width:84px;height:98px}.wnba-archive .wnba-portrait-frame{width:85px;height:100px}}
+
+.wnba-cover-photo{position:relative;aspect-ratio:4/3;border:1px solid #ffffff4a;border-radius:12px;overflow:hidden;background:#3a1428}
+.wnba-cover-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.wnba-cover-photo span{position:absolute;bottom:0;left:0;right:0;padding:32px 12px 12px;background:linear-gradient(transparent,#140913e8);color:#fff!important;font-size:13px;font-weight:750}
+.wnba-game-photo{margin:18px 0;border-radius:14px;overflow:hidden;text-align:center}
+.wnba-game-photo a{display:block}.wnba-game-photo img{display:block;max-width:100%;max-height:700px;width:auto;height:auto;margin:auto;object-fit:contain}
+.wnba-game-photo figcaption{text-align:left}
+@media(max-width:800px){.wnba-cover-photo{aspect-ratio:16/9}}

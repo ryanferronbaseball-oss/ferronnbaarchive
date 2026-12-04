@@ -79,5 +79,11 @@ for side in sides:
    if r[k+"m"] is not None:assert 0<=r[k+"m"]<=r[k+"a"]
 result={"games":[game],"players":rows,"teams":teams,"import_status":"verified","source_event":ID}
 path=ROOT/"wnba/data/archive.json"
+if path.exists():
+ previous=json.loads(path.read_text())
+ existing=next((x for x in previous.get("games",[]) if str(x.get("id"))==ID),{})
+ photo=existing.get("photo")
+ if isinstance(photo,str) and re.fullmatch(r"\./assets/game-photos/[a-zA-Z0-9._-]+\.(?:png|jpe?g|webp)",photo,re.I) and (ROOT/"wnba"/photo).is_file():
+  game["photo"]=photo
 path.write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n")
 print(f"PASS {date} {game['away']} {game['away_score']} at {game['home']} {game['home_score']} · {game['arena']} · {len(rows)} players")

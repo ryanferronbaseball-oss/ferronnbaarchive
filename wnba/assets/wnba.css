@@ -25,3 +25,15 @@
 .wnba-archive .nba-team-boxscore table{min-width:850px}
 @media(max-width:800px){.wnba-recent-grid,.wnba-signature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.wnba-recent-grid,.wnba-signature-grid{grid-template-columns:1fr}.wnba-player-hero .wnba-portrait{width:70px;height:88px}.wnba-player-hero .wnba-logo{display:none}.wnba-archive .wnba-player-hero{padding:16px;gap:12px}.wnba-archive .wnba-pog-head{gap:8px}.wnba-pog-head .wnba-portrait{width:65px;height:80px}.wnba-archive .wnba-cover-matchup{min-height:190px}}
+
+/* LSU-style full-source portrait framing; keep the original bust visible.
+   Portraits use their complete source image, not a zoomed face crop. */
+.wnba-archive .wnba-portrait-frame{position:relative;display:grid;place-items:center;flex:none;width:102px;height:122px;border-radius:12px;overflow:hidden;border:1px solid #c5e3ef;background:linear-gradient(150deg,#f4faff,#dceffb);color:#831738;font-size:27px;font-weight:850}
+.wnba-archive .wnba-portrait-frame .wnba-portrait{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;padding:4px 0 0;background:transparent!important;border-radius:0!important;visibility:hidden}
+.wnba-archive .wnba-portrait-frame.has-portrait .wnba-portrait{visibility:visible}
+.wnba-archive .wnba-portrait-frame.has-portrait .wnba-portrait-initials{visibility:hidden}
+.wnba-archive .wnba-player-hero .wnba-portrait-frame{width:190px;height:184px;border-color:#dceffb88;box-shadow:0 6px 18px #24091938}
+.wnba-archive .wnba-pog-head .wnba-portrait-frame{width:145px;height:145px}
+.wnba-archive .wnba-signature .wnba-portrait-frame{width:105px;height:115px}
+.wnba-archive .ca-standout-portrait .ca-potg-headshot{object-fit:contain!important;object-position:center bottom!important}
+@media(max-width:550px){.wnba-archive .wnba-player-hero .wnba-portrait-frame{width:105px;height:122px}.wnba-archive .wnba-pog-head .wnba-portrait-frame{width:84px;height:98px}.wnba-archive .wnba-portrait-frame{width:85px;height:100px}}

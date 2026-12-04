@@ -44,6 +44,10 @@ try:
    assert "PTS/36" in page.locator("#rows thead").inner_text()
    visit("player.html?id=espn%3A2999101","#headline")
    assert page.locator("#headline .stat").count()==16
+   frame=page.locator(".wnba-player-hero .wnba-portrait-frame")
+   assert frame.count()==1 and frame.get_attribute("data-portrait-id")=="espn:2999101"
+   assert frame.bounding_box()["height"]>=120
+   assert frame.locator("img").evaluate("(e)=>getComputedStyle(e).objectFit")=="contain"
    page.get_by_role("tab",name="Advanced").click()
    assert page.locator("#advancedPanel").is_visible()
    page.get_by_role("tab",name="Game Log").click()

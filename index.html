@@ -128,8 +128,60 @@
 .home-feature-grid>.home-feature-card>a:focus-visible{outline:3px solid #192e43;outline-offset:3px}
 @media(max-width:680px){.home-feature-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin:30px 0 42px}.home-feature-grid>.home-feature-card{padding:23px 22px;gap:17px}}
 </style>
+<style id="home-overview-refresh-styles">
+body.home-overview-refresh main{width:calc(100% - 36px);max-width:1160px;margin:auto;padding-bottom:70px}
+.home-overview-refresh .portal-header{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:17px 0 12px;position:sticky;top:0;z-index:60;background:#f8fbfd;box-shadow:0 5px 12px #152c4310}
+.home-overview-refresh .portal-nav{width:100%;justify-content:flex-start;align-items:center;gap:4px;border-top:1px solid #d4e1e9;padding-top:8px}
+.home-overview-refresh .portal-nav a,.home-overview-refresh .portal-sports-dropdown>summary{font-size:12px;padding:8px 10px;line-height:1.4}
+.home-overview-refresh .portal-sports-list{right:auto;left:0}
+.home-overview-refresh .portal-hero{margin:24px 0 0;padding:26px;gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:linear-gradient(125deg,#461125,#831738 68%,#542039);color:#fff;border-radius:20px}
+.home-cover-copy{padding:12px 10px;min-width:0}
+.home-overview-refresh .home-cover-copy h1{color:#fff!important;font-size:clamp(36px,5vw,66px);line-height:1.02;margin:0 0 15px;letter-spacing:-.05em}
+.home-overview-refresh .home-cover-copy .portal-kicker,.home-overview-refresh .home-cover-copy .hero-copy{color:#dceffb!important;margin:0 0 16px;font-size:14px;line-height:1.65}
+.home-overview-refresh .home-cover-copy .portal-kicker{font-size:11px;letter-spacing:.13em}
+.home-cover-actions{display:flex;flex-wrap:wrap;gap:8px}
+.home-cover-actions a,.home-section-link{display:inline-flex;align-items:center;min-height:40px;background:#eaf6fc!important;color:#831738!important;border:1px solid #b9dce9;border-radius:8px;padding:9px 13px;text-decoration:none!important;font-size:13px;font-weight:800}
+.home-cover-gallery{min-width:0}.home-cover-photo{display:block;position:relative;aspect-ratio:4/3;border:1px solid #ffffff4a;border-radius:12px;overflow:hidden;background:#3a1428}
+.home-cover-photo img{width:100%;height:100%;object-fit:cover;display:block}.home-cover-photo img[hidden]{display:none}
+#homePhotoCaption{position:absolute;bottom:0;left:0;right:0;padding:36px 12px 12px;background:linear-gradient(transparent,#140913ed);color:#fff;font-size:13px;font-weight:750}
+.home-cover-controls{display:flex;justify-content:flex-end;align-items:center;gap:12px;color:#dceffb;font-size:12px;margin-top:10px}
+.home-cover-controls button{background:#ffffff13;color:#fff;border:1px solid #ffffff66;border-radius:7px;padding:8px 13px;cursor:pointer}.home-cover-controls button:disabled{opacity:.35;cursor:default}
+.home-totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 8px}
+.home-totals a{display:grid;gap:5px;text-align:center;padding:17px 10px;border:1px solid #d4e1e9;border-radius:12px;background:#f4faff;text-decoration:none!important;min-width:0}
+.home-totals strong{font-size:clamp(26px,3.6vw,42px);line-height:1.1;color:#831738;font-variant-numeric:tabular-nums;letter-spacing:-.045em}.home-totals small{font-size:12px;color:#52677b}
+.home-jump{display:flex;gap:8px 18px;flex-wrap:wrap;padding:12px 4px 8px;border-bottom:1px solid #d4e1e9}
+.home-jump a{font-size:12px;font-weight:750;color:#831738!important;text-decoration:none!important}
+.home-overview-refresh main>section[id]{scroll-margin-top:150px;margin-top:36px}
+.home-overview-refresh .section-top{padding-top:19px;margin-bottom:15px;align-items:center}
+.home-overview-refresh .section-top h2,.home-overview-refresh .venue-heading h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.035em}
+.home-overview-refresh .section-top .portal-kicker{font-size:10px;letter-spacing:.13em}
+.home-recent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.home-recent-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;overflow:hidden;border:1px solid #d4e1e9;background:#fff;border-radius:12px;padding:15px;gap:8px}
+.home-recent-card h3{font-size:18px;line-height:1.35;letter-spacing:-.02em;margin:0}.home-recent-card p,.home-recent-meta{font-size:12px;color:#52677b;margin:0}.home-recent-meta{font-weight:750}
+.home-recent-score{color:#831738;font-size:27px;letter-spacing:-.035em}.home-recent-card .home-section-link{margin-top:auto}
+.home-recent-photo{display:block;margin:-15px -15px 4px;width:calc(100% + 30px);aspect-ratio:2/1;overflow:hidden}.home-recent-photo img{width:100%;height:100%;object-fit:cover}
+.home-data-note{grid-column:1/-1;font-size:12px;color:#52677b}
+.home-sport-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.home-sport-group{border:1px solid #d4e1e9;background:#fff;border-radius:14px;padding:15px;min-width:0}
+.home-sport-group h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px;color:#52677b!important}
+.home-sport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.home-sport-tile{display:flex;flex-direction:column;gap:5px;min-width:0;min-height:114px;padding:13px;border:1px solid #d4e1e9;border-radius:9px;background:linear-gradient(135deg,#fff,#edf7fc);text-decoration:none!important}
+.home-tile-code{font-size:clamp(15px,2vw,22px);font-weight:850;line-height:1.1;color:#831738;letter-spacing:-.035em}
+.home-tile-label{font-size:11px;line-height:1.4;color:#52677b}
+.home-tile-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:auto;color:#831738}.home-tile-bottom strong{font-size:23px;font-variant-numeric:tabular-nums}.home-tile-bottom small{font-size:10px;color:#52677b}
+.home-overview-refresh .home-feature-grid{margin:0 0 32px;gap:12px}
+.home-overview-refresh .home-feature-grid>.home-feature-card{padding:20px;gap:13px;background:#fff}
+.home-overview-refresh .home-feature-grid>.home-feature-card h2{font:800 clamp(20px,2.4vw,26px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.035em}
+.home-overview-refresh .home-feature-grid>.home-feature-card>a{background:#eaf6fc!important;color:#831738!important;border:1px solid #b9dce9}
+.home-overview-refresh :is(.home-sport-tile,.home-totals a,.home-section-link,.home-cover-actions a):hover{border-color:#831738}
+.home-overview-refresh :is(a,button,summary):focus-visible{outline:3px solid #831738;outline-offset:3px}
+.home-overview-refresh .portal-hero :is(a,button):focus-visible{outline-color:#fff}
+@media(max-width:800px){.home-overview-refresh .portal-hero{grid-template-columns:minmax(0,1fr);padding:18px;gap:12px}.home-cover-photo{aspect-ratio:16/9}.home-recent-grid{grid-template-columns:1fr}.home-sport-groups{grid-template-columns:1fr}}
+@media(max-width:650px){.home-overview-refresh .portal-header{position:relative}.home-overview-refresh .portal-nav a,.home-overview-refresh .portal-sports-dropdown>summary{font-size:11px;padding:7px 8px}.home-overview-refresh main>section[id]{scroll-margin-top:20px}.home-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.home-overview-refresh .section-top{align-items:flex-start}}
+@media(max-width:430px){body.home-overview-refresh main{width:calc(100% - 24px)}.home-sport-group{padding:10px}.home-sport-tile{padding:10px}.home-cover-copy{padding:4px}.home-overview-refresh .portal-nav{gap:3px}.home-overview-refresh .portal-sports-list{position:fixed;top:155px;left:12px;right:12px;width:auto}}
+</style>
 </head>
-<body>
+<body class="home-overview-refresh">
 <a class="skip" href="#archives">Skip to archive selection</a>
 <main>
 <header class="portal-header">
@@ -166,17 +218,27 @@
   </nav>
 </header>
 <section class="portal-hero" aria-labelledby="site-title">
-  <div>
-    <div class="portal-kicker">The personal attendance collection</div>
-    <h1 id="site-title">Every game.<br><em>Every era.</em><br>One archive.</h1>
-    <p class="hero-copy">A personal history of the games attended—from NBA and college basketball to professional and college football, NHL hockey, soccer, Major League Baseball, Minor League Baseball and college baseball. Pick a sport to explore the games, players, records and moments you saw in person.</p>
-    <div class="hero-annotation"><span><i></i> Built around games actually attended</span><span><i></i> Independent stats for each sport</span></div>
+  <div class="home-cover-copy">
+    <div class="portal-kicker" id="homeRange">THE PERSONAL ATTENDANCE COLLECTION</div>
+    <h1 id="site-title">Every game.<br>Every era.<br>One archive.</h1>
+    <p class="hero-copy">A lifetime of sports, experienced in person. Explore the games, athletes, venues and unforgettable moments across thirteen archives.</p>
+    <div class="home-cover-actions"><a href="#archives">Explore the archives ↘</a><a href="#latest-games">Latest games ↘</a></div>
   </div>
-  <aside class="hero-number" aria-label="Total games logged across your sports archives">
-    <strong id="allGames">849</strong>
-    <small>Games in the archives</small>
-    <p>One collection, with league-specific data, leaderboards and history.</p>
-  </aside>
+  <div class="home-cover-gallery">
+    <a class="home-cover-photo" id="homePhotoLink" href="#archives"><img id="homePhoto" alt="" hidden><span id="homePhotoCaption">From the personal game archive</span></a>
+    <div class="home-cover-controls"><button id="homePhotoPrev" type="button" aria-label="Previous archive photograph" disabled>←</button><span id="homePhotoPosition" aria-live="polite">—</span><button id="homePhotoNext" type="button" aria-label="Next archive photograph" disabled>→</button></div>
+  </div>
+</section>
+<section class="home-totals" aria-label="Archive totals">
+  <a href="#archives"><strong id="allGames">—</strong><small>Games attended</small></a>
+  <a href="#archives"><strong id="homeSportCount">13</strong><small>Sport archives</small></a>
+  <a href="#venues"><strong id="homeVenueCount">—</strong><small>Recorded venues</small></a>
+  <a href="#yearbook"><strong id="homeYearCount">—</strong><small>Calendar years</small></a>
+</section>
+<nav class="home-jump" aria-label="Homepage sections"><a href="#latest-games">Latest games</a><a href="#on-deck">On Deck</a><a href="#archives">Sports</a><a href="#milestones">Milestones</a><a href="#venues">Venue map</a><a href="#calendar">Calendar</a><a href="#collections">Collections</a></nav>
+<section id="latest-games" aria-labelledby="latest-title">
+  <div class="section-top"><div><div class="portal-kicker">RECENTLY WITNESSED</div><h2 id="latest-title">Latest games attended</h2></div><a class="home-section-link" href="#calendar">Full attendance calendar ↗</a></div>
+  <div id="homeRecent" class="home-recent-grid" aria-live="polite"><p>Loading your latest games…</p></div>
 </section>
 <section class="milestone-section" id="on-deck" aria-labelledby="on-deck-title">
   <div class="section-top"><div><div class="portal-kicker" style="margin:0">The next chapter</div><h2 id="on-deck-title">On Deck</h2></div><p>Upcoming games on the personal attendance schedule.</p></div>
@@ -203,6 +265,7 @@
  render([]);Promise.allSettled([load('College Basketball','./college/data/games.csv',true),load('NFL','./nfl/data/games.json',false)]).then(results=>render(results.flatMap(r=>r.status==='fulfilled'?r.value:[])));
 })();
 </script>
+<section id="archives" aria-labelledby="choose-title"><div class="section-top"><div><div class="portal-kicker">CHOOSE YOUR ARCHIVE</div><h2 id="choose-title">Explore the archives</h2></div><p>Thirteen sports collections. One shared home.</p></div><div class="home-sport-groups"><section class="home-sport-group"><h3>Basketball</h3><div class="home-sport-grid"><a class="home-sport-tile" href="./nba/index.html"><span class="home-tile-code">NBA</span><span class="home-tile-label">Professional basketball</span><span class="home-tile-bottom"><span><strong id="nbaGames">—</strong> <small>attended</small></span><span aria-hidden="true">↗</span></span></a><a class="home-sport-tile" href="./wnba/index.html"><span class="home-tile-code">WNBA</span><span class="home-tile-label">WNBA</span><span class="home-tile-bottom"><span><strong id="wnbaGames">—</strong> <small>attended</small></span><span aria-hidden="true">↗</span></span></a><a class="home-sport-tile" href="./college/index.html"><span class="home-tile-code">NCAAB</span><span class="home-tile-label">College basketball</span><span class="home-tile-bottom"><span><strong id="collegeGames">—</strong> <small>attended</small></span><span aria-hidden="true">↗</span></span></a><a class="home-sport-tile" href="./college-women/index.html"><span class="home-tile-code">NCAAW</span><span class="home-tile-label">Women’s College Basketball</span><span class="home-tile-bottom"><span><strong id="ncaawGames">—</strong> <small>attended</small></span><span aria-hidden="true">↗</span></span></a></div></section><section class="home-sport-group"><h3>Baseball</h3><div class="home-sport-grid"><a class="home-sport-tile" href="./mlb/index.html"><span class="home-tile-code">MLB</span><span class="home-tile-label">Major League Baseball</span><span class="home-tile-bottom"><span><strong id="mlbGames">—</strong> <small>attended</small></span><span aria-hidden="true">↗</span></span></a><a class="home-sport-tile" href="./milb/index.html"><span class="home-tile-code">MiLB</span><span class="home-tile-label">Minor League Baseball</span><span class="home-tile-bottom"><span><strong id="milbGames">—</strong> <small>attended</small></span><span aria-hidden="true">↗</span></span></a><a class="home-sport-tile" href="./college-baseball/index.html"><span class="home-tile-code">NCAA Baseball</span><span class="home-tile-label">College baseball</span><span class="home-tile-bottom"><span><strong id="collegeBaseballGames">—</strong> <small>attended</small></span><span aria-hidden="true">↗</span></span></a></div></section><section class="home-sport-group"><h3>Football</h3><div class="home-sport-grid"><a class="home-sport-tile" href="./nfl/index.html"><span class="home-tile-code">NFL</span><span class="home-tile-label">Professional football</span><span class="home-tile-bottom"><span><strong id="nflGames">—</strong> <small>attended</small></span><span aria-hidden="true">↗</span></span></a><a class="home-sport-tile" href="./cfb/index.html"><span class="home-tile-code">CFB</span><span class="home-tile-label">College football</span><span class="home-tile-bottom"><span><strong id="cfbGames">—</strong> <small>attended</small></span><span aria-hidden="true">↗</span></span></a></div></section><section class="home-sport-group"><h3>Soccer & other sports</h3><div class="home-sport-grid"><a class="home-sport-tile" href="./soccer/index.html"><span class="home-tile-code">Soccer</span><span class="home-tile-label">Professional soccer</span><span class="home-tile-bottom"><span><strong id="soccerGames">—</strong> <small>attended</small></span><span aria-hidden="true">↗</span></span></a><a class="home-sport-tile" href="./college-soccer/index.html"><span class="home-tile-code">NCAA Soccer</span><span class="home-tile-label">Men’s College Soccer</span><span class="home-tile-bottom"><span><strong id="collegeSoccerGames">—</strong> <small>attended</small></span><span aria-hidden="true">↗</span></span></a><a class="home-sport-tile" href="./nhl/index.html"><span class="home-tile-code">NHL</span><span class="home-tile-label">Professional hockey</span><span class="home-tile-bottom"><span><strong id="nhlGames">—</strong> <small>attended</small></span><span aria-hidden="true">↗</span></span></a><a class="home-sport-tile" href="./college-volleyball/index.html"><span class="home-tile-code">NCAA Volleyball</span><span class="home-tile-label">Women’s College Volleyball</span><span class="home-tile-bottom"><span><strong id="volleyballGames">—</strong> <small>attended</small></span><span aria-hidden="true">↗</span></span></a></div></section></div></section>
 <section class="milestone-section" id="milestones" aria-labelledby="milestone-title">
   <div class="section-top"><div><div class="portal-kicker" style="margin:0">The journey, game by game</div><h2 id="milestone-title">Attendance milestones</h2></div><p>Landmark games across all thirteen archives, in chronological order.</p></div>
   <div class="milestone-grid" id="milestoneGrid" aria-live="polite"><p class="milestone-loading">Finding your landmark games…</p></div>
@@ -256,7 +319,7 @@
     <div class="calendar-details" id="calendarDetails" aria-live="polite"><p>Select a marked date to see its games.</p></div>
   </div>
 </section>
-<div class="home-feature-grid" role="group" aria-label="Explore archive collections">
+<section id="collections" aria-labelledby="collections-title"><div class="section-top"><div><div class="portal-kicker">THE PERMANENT COLLECTION</div><h2 id="collections-title">Beyond the box score</h2></div><p>Explore the stories and connections across sports.</p></div><div class="home-feature-grid" role="group" aria-label="Explore archive collections">
 <section class="home-feature-card" id="yearbook" aria-labelledby="yearbook-home-title">
   <div>
     <div>An annual history · All thirteen sports</div>
@@ -291,95 +354,60 @@
   <div><div>Coaching histories · Historical research in progress</div><h2 id="coach-history-home-title">Coach History</h2><p>The head coaches and managers behind your attended games, with verified assignments, personal win–loss records and individual coaching histories.</p></div>
   <a href="./coach-history/index.html">Explore Coach History ↗</a>
 </section>
-</div>
-<section id="archives" aria-labelledby="choose-title">
-  <div class="section-top"><div><div class="portal-kicker" style="margin:0">Choose your archive</div><h2 id="choose-title">Explore the archives</h2></div><p>Thirteen sports collections. One shared home.</p></div>
-  <div class="sport-grid">
-    <article class="sport-card nba">
-      <div class="sport-graphic" aria-hidden="true">
-        <svg viewBox="0 0 580 210" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#9BB39F" stroke-width="2" opacity=".54"><rect x="195" y="-55" width="315" height="315" rx="5"/><path d="M195 105h315 M350 -55v315 M195 20h130v170H195 M510 20H380v170h130"/><circle cx="350" cy="105" r="75"/><circle cx="350" cy="105" r="17"/><path d="M510 65h-67v80h67 M195 65h65v80h-65"/></g></svg>
-        <span class="type">NBA</span><span class="serial">01 / PROFESSIONAL</span>
-      </div>
-      <div class="sport-body">
-        <span class="sport-label">Professional basketball</span><h3>NBA Attendance</h3>
-        <p>The original archive. Go through professional matchups, player performances, game results and the expanding historical record.</p>
-        <div class="sport-metrics"><div><strong id="nbaGames">31</strong><small>Games logged</small></div><div><strong>2006–18</strong><small>Attendance years</small></div></div>
-        <a class="sport-button" href="./nba/index.html">Enter NBA archive <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="sport-card college">
-      <div class="sport-graphic" aria-hidden="true">
-        <svg viewBox="0 0 580 210" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#B8B29B" stroke-width="2" opacity=".48"><rect x="195" y="-55" width="315" height="315" rx="5"/><path d="M195 105h315 M350 -55v315 M195 20h130v170H195 M510 20H380v170h130"/><circle cx="350" cy="105" r="75"/><circle cx="350" cy="105" r="17"/><path d="M510 65h-67v80h67 M195 65h65v80h-65"/></g></svg>
-        <span class="type" style="font-size:clamp(25px,3.4vw,37px)">COLLEGE BASKETBALL</span><span class="serial">02 / NCAA</span>
-      </div>
-      <div class="sport-body">
-        <span class="sport-label">College basketball</span><h3>College Basketball Attendance</h3>
-        <p>Explore witnessed college games through official box scores, athlete profiles, school histories, arenas and statistical milestones.</p>
-        <div class="sport-metrics"><div><strong id="collegeGames">94</strong><small>Games logged</small></div><div><strong>1,825</strong><small>Player appearances</small></div></div>
-        <a class="sport-button" href="./college/index.html">Enter college basketball archive <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="sport-card nfl"><div class="sport-graphic" aria-hidden="true" style="background:#E7EAE3"><svg viewBox="0 0 580 210" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#8F9F86" stroke-width="2" opacity=".55"><path d="M0 45H580M0 105H580M0 165H580M95 0V210M295 0V210M495 0V210"/><rect x="185" y="55" width="210" height="100" rx="50"/><path d="M275 105h40M281 95v20M291 95v20M301 95v20"/></g></svg><span class="type">NFL</span><span class="serial">03 / PRO FOOTBALL</span></div><div class="sport-body"><span class="sport-label">Professional football</span><h3>NFL Attendance</h3><p>Three games spanning Arizona and Tennessee, including two overtime finishes. Explore the complete imported NFL player box-score categories and historical leaderboards.</p><div class="sport-metrics"><div><strong id="nflGames">3</strong><small>Games logged</small></div><div><strong>253</strong><small>Player-stat rows</small></div></div><a class="sport-button" href="./nfl/index.html">Enter NFL archive <span aria-hidden="true">↗</span></a></div></article>
-    <article class="sport-card cfb"><div class="sport-graphic" aria-hidden="true" style="background:linear-gradient(135deg,#E8E6D9,#DAE3D8)"><svg viewBox="0 0 580 210" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#9CAA92" stroke-width="2" opacity=".55"><path d="M0 45H580M0 105H580M0 165H580M95 0V210M295 0V210M495 0V210"/><rect x="185" y="55" width="210" height="100" rx="50"/><path d="M275 105h40M281 95v20M291 95v20M301 95v20"/></g></svg><span class="type" style="font-size:clamp(28px,3.8vw,40px)">COLLEGE FOOTBALL</span><span class="serial">04 / COLLEGE FOOTBALL</span></div><div class="sport-body"><span class="sport-label">College football</span><h3>College Football Attendance</h3><p>Five witnessed games spanning San Diego's FCS era and the ACC. Official school box scores, player leaders, scoring plays, records and special teams.</p><div class="sport-metrics"><div><strong id="cfbGames">5</strong><small>Games logged</small></div><div><strong id="cfbStatCount">326</strong><small>Player-stat rows</small></div></div><a class="sport-button" href="./cfb/index.html">Enter college football archive <span aria-hidden="true">↗</span></a></div></article>
-    <article class="sport-card mlb"><div class="sport-graphic" aria-hidden="true" style="background:linear-gradient(135deg,#E9ECE5,#DCE6D9)"><svg viewBox="0 0 580 210" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#95B198" stroke-width="2.1" opacity=".6"><circle cx="350" cy="105" r="88"/><path d="M310 23q-70 82 0 164M390 23q70 82 0 164"/><path d="m289 40 19 12m-29 5 20 12m-27 5 20 12m-22 5 20 12m0 18-20 12m2 7 20 12m7 4-20 12m29-3-19 12M411 40l-19 12m29 5-20 12m27 5-20 12m22 5-20 12m0 18 20 12m-2 7-20 12m-7 4 20 12m-29-3 19 12"/></g></svg><span class="type">MLB</span><span class="serial">05 / PRO BASEBALL</span></div><div class="sport-body"><span class="sport-label">Major League Baseball</span><h3>MLB Attendance</h3><p>All 131 attended MLB games from 2003–2026, with official game IDs, thousands of verified player box scores, batting, pitching, scoring events and personal records.</p><div class="sport-metrics"><div><strong id="mlbGames">131</strong><small>Games logged</small></div><div><strong id="mlbStats">3,779</strong><small>Player box scores</small></div></div><a class="sport-button" href="./mlb/index.html">Enter MLB archive <span aria-hidden="true">↗</span></a></div></article>
-    <article class="sport-card college"><div class="sport-graphic" style="background:linear-gradient(135deg,#eaf6fc,#d9f0fa)"><span class="type">WNBA</span><span class="serial">WOMEN’S PROFESSIONAL BASKETBALL</span></div><div class="sport-body"><span class="sport-label">WNBA</span><h3>WNBA Attendance</h3><p>Personal game history, player profiles, franchises and signature performances.</p><div class="sport-metrics"><div><strong id="wnbaGames">—</strong><small>Verified games</small></div><div><strong id="wnbaPlayers">—</strong><small>Players witnessed</small></div></div><a class="sport-button" href="./wnba/index.html">Enter WNBA archive ↗</a></div></article><article class="sport-card college"><div class="sport-graphic" style="background:linear-gradient(135deg,#eaf6fc,#d9f0fa)"><span class="type">NCAAW</span><span class="serial">WOMEN’S COLLEGE BASKETBALL</span></div><div class="sport-body"><span class="sport-label">Women’s College Basketball</span><h3>Women’s College Basketball Attendance</h3><p>Explore attended games, player box scores, career averages and signature performances from the women’s college basketball archive.</p><div class="sport-metrics"><div><strong>5</strong><small>Games logged</small></div><div><strong>115</strong><small>Player appearances</small></div></div><a class="sport-button" href="./college-women/index.html">Enter women’s basketball archive ↗</a></div></article><article class="sport-card college"><div class="sport-graphic" style="background:linear-gradient(135deg,#eaf6fc,#d9f0fa)"><span class="type">NCAA</span><span class="serial">MEN’S COLLEGE SOCCER</span></div><div class="sport-body"><span class="sport-label">Men’s College Soccer</span><h3>Men’s College Soccer Attendance</h3><p>Official match reports, lineups, scoring timelines, player profiles and signature performances.</p><div class="sport-metrics"><div><strong>7</strong><small>Matches logged</small></div><div><strong>234</strong><small>Player appearances</small></div></div><a class="sport-button" href="./college-soccer/index.html">Enter college soccer archive ↗</a></div></article><article class="sport-card college"><div class="sport-graphic" style="background:linear-gradient(135deg,#eaf6fc,#d9f0fa)"><span class="type">NCAA</span><span class="serial">WOMEN’S VOLLEYBALL</span></div><div class="sport-body"><span class="sport-label">Women’s College Volleyball</span><h3>Women’s College Volleyball Attendance</h3><p>Set scores, player box scores, per-set leaderboards and individual player history.</p><div class="sport-metrics"><div><strong>4</strong><small>Matches logged</small></div><div><strong>89</strong><small>Player appearances</small></div></div><a class="sport-button" href="./college-volleyball/index.html">Enter volleyball archive ↗</a></div></article><article class="sport-card milb"><div class="sport-graphic" style="background:linear-gradient(135deg,#eaf6fc,#d9f0fa)"><span class="type">MiLB</span><span class="serial">08 / MINOR LEAGUES</span></div><div class="sport-body"><span class="sport-label">Minor League Baseball</span><h3>MiLB Attendance</h3><p>Every verified game below the majors, with player profiles, official box scores, ballparks, records and links across the baseball archives.</p><div class="sport-metrics"><div><strong id="milbGames">0</strong><small>Games logged</small></div></div><a class="sport-button" href="./milb/index.html">Enter MiLB archive ↗</a></div></article><article class="sport-card college-baseball">
-      <div class="sport-graphic" aria-hidden="true">
-        <svg viewBox="0 0 580 210" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#95B198" stroke-width="2.1" opacity=".6"><circle cx="350" cy="105" r="88"/><path d="M310 23q-70 82 0 164M390 23q70 82 0 164"/><path d="m289 40 19 12m-29 5 20 12m-27 5 20 12m-22 5 20 12m0 18-20 12m2 7 20 12m7 4-20 12m29-3-19 12M411 40l-19 12m29 5-20 12m27 5-20 12m22 5-20 12m0 18 20 12m-2 7-20 12m-7 4 20 12m-29-3 19 12"/></g></svg>
-        <span class="type" style="font-size:clamp(28px,3.8vw,40px)">COLLEGE BASEBALL</span><span class="serial">06 / COLLEGE BASEBALL</span>
-      </div>
-      <div class="sport-body">
-        <span class="sport-label">College baseball</span><h3>College Baseball Attendance</h3>
-        <p>Every eligible four-year college game witnessed from 2017–2026, with official box scores, numbered batting orders, player profiles, game logs and statistical leaderboards.</p>
-        <div class="sport-metrics"><div><strong id="collegeBaseballGames">437</strong><small>Verified games</small></div><div><strong id="collegeBaseballStats">13,183</strong><small>Player-stat rows</small></div></div>
-        <a class="sport-button" href="./college-baseball/index.html">Enter college baseball archive <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="sport-card soccer"><div class="sport-graphic" aria-hidden="true" style="background:linear-gradient(135deg,#E3E9DD,#EDEDE0)"><svg viewBox="0 0 580 210" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#8F9F86" stroke-width="2" opacity=".55"><circle cx="325" cy="106" r="90"/><polygon points="325,58 369,91 353,143 297,143 280,91"/><path d="M280 91 235 63 M369 91 419 67 M353 143 378 191 M297 143 273 191 M325 58 325 16"/></g></svg><span class="type">SOCCER</span><span class="serial">07 / PRO SOCCER</span></div><div class="sport-body"><span class="sport-label">Professional soccer</span><h3>Soccer Attendance</h3><p>Four matches across USL Championship, MLS and the FIFA World Cup, with lineups, goals, assists, career honors and records.</p><div class="sport-metrics"><div><strong id="soccerGames">4</strong><small>Matches logged</small></div><div><strong id="soccerGoals">21</strong><small>Goals witnessed</small></div></div><a class="sport-button" href="./soccer/index.html">Enter soccer archive <span aria-hidden="true">↗</span></a></div></article>
-    <article class="sport-card nhl">
-      <div class="sport-graphic" aria-hidden="true" style="background:linear-gradient(135deg,#e3f3fb,#d4e4f4)">
-        <svg viewBox="0 0 580 210" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#8eb3c8" stroke-width="2" opacity=".6"><path d="M90 50h380v112H90z M90 72h380 M90 141h380 M280 72v69"/><circle cx="280" cy="105" r="31"/><path d="M90 84l30 20-30 20 M470 84l-30 20 30 20"/></g></svg>
-        <span class="type">NHL</span><span class="serial">09 / PROFESSIONAL HOCKEY</span>
-      </div>
-      <div class="sport-body"><span class="sport-label">Professional hockey</span><h3>NHL Attendance</h3>
-        <p>One historic night at STAPLES Center: the 2008 Kings shutout of Phoenix, with NHL game recap, verified player performances, record book and coaches.</p>
-        <div class="sport-metrics"><div><strong id="nhlGames">1</strong><small>Games attended</small></div><div><strong id="nhlSaves">38</strong><small>Saves witnessed in shutout</small></div></div>
-        <a class="sport-button" href="./nhl/index.html">Enter NHL archive <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-  </div>
-  <div class="future" aria-label="Future expansion">
-    <div><small>On the horizon</small><strong>More sports & future features</strong><p>The site is organized to add new sport archives without mixing unrelated player statistics.</p></div>
-    <span class="planned">Future section</span>
-  </div>
-</section>
+<section class="home-feature-card" id="fomo-home" aria-labelledby="fomo-home-title"><div><div>The games that got away</div><h2 id="fomo-home-title">FOMO Files</h2><p>Revisit missed opportunities, memorable performances and the personal stories behind the games you almost attended.</p></div><a href="./fomo/index.html">Explore FOMO Files ↗</a></section></div></section>
 <footer class="portal-footer"><span>Courtside Archive · A personal history of the games attended.</span><span>Different leagues. Connected by the experience.</span></footer>
 </main>
 <script>
-(async()=>{
- try{
-  const count=async url=>{
-   const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("archive index unavailable");
-   return r.text().then(t=>Math.max(0,t.trim().split(/\r?\n/).length-1));
-  };
-  const [nba,college,nfl,cfb,cfbRows,soccerMatches,mlbGames,mlbReport,collegeBaseballReport,milbGames,nhlGames,ncaawGames,collegeSoccerGames,volleyballGames,wnbaData]=await Promise.all([count("./data/games.csv"),count("./college/data/games.csv"),fetch("./nfl/data/games.json",{cache:"no-store"}).then(r=>r.json()).then(g=>g.length),fetch("./cfb/data/games.json",{cache:"no-store"}).then(r=>r.json()).then(g=>g.length),fetch("./cfb/data/player_stats.json",{cache:"no-store"}).then(r=>r.json()).then(g=>g.length),fetch("./soccer/data/matches.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Soccer index unavailable");return r.json()}),fetch("./mlb/data/attendance.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("MLB attendance unavailable");return r.json()}),fetch("./mlb/data/import_report.json",{cache:"no-store"}).then(r=>r.ok?r.json():null),fetch("./college-baseball/data/import_report.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("College baseball report unavailable");return r.json()}),fetch("./milb/data/games.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]),fetch("./nhl/data/games.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("NHL games unavailable");return r.json()}),count("./college-women/data/games.csv"),fetch("./college-soccer/data/matches.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("College soccer index unavailable");return r.json()}).then(g=>g.length),fetch("./college-volleyball/data/matches.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Volleyball index unavailable");return r.json()}).then(g=>g.length),fetch("./wnba/data/archive.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)]);
-  document.getElementById("milbGames").textContent=milbGames.length.toLocaleString();
-  document.getElementById("nhlGames").textContent=nhlGames.length.toLocaleString();
-  document.getElementById("nhlSaves").textContent=nhlGames.reduce((n,g)=>n+(g.players||[]).reduce((sum,p)=>sum+(p.goalie?.saves||0),0),0).toLocaleString();
-  document.getElementById("nbaGames").textContent=nba.toLocaleString();
-  document.getElementById("collegeGames").textContent=college.toLocaleString();
-  document.getElementById("nflGames").textContent=nfl.toLocaleString();
-  document.getElementById("cfbGames").textContent=cfb.toLocaleString();
-  document.getElementById("cfbStatCount").textContent=cfbRows.toLocaleString();
-  document.getElementById("soccerGames").textContent=soccerMatches.length.toLocaleString();
-  document.getElementById("soccerGoals").textContent=soccerMatches.reduce((n,g)=>n+g.home_score+g.away_score,0).toLocaleString();
-  document.getElementById("mlbGames").textContent=mlbGames.length.toLocaleString();
-  document.getElementById("mlbStats").textContent=mlbReport?.player_rows?.toLocaleString()||"Pending";
-  const verifiedCollegeBaseball=collegeBaseballReport.official_player_boxscores_imported||437;
-  document.getElementById("collegeBaseballGames").textContent=verifiedCollegeBaseball.toLocaleString();
-  document.getElementById("collegeBaseballStats").textContent=(collegeBaseballReport.player_stat_rows||13183).toLocaleString();
-  const wnbaCount=wnbaData?.games?.length||0;document.getElementById("wnbaGames").textContent=wnbaCount||"Pending";document.getElementById("wnbaPlayers").textContent=wnbaCount?new Set(wnbaData.players.map(p=>p.player_id)).size:"—";
-  document.getElementById("allGames").textContent=(nba+college+nfl+cfb+soccerMatches.length+mlbGames.length+milbGames.length+verifiedCollegeBaseball+nhlGames.length+ncaawGames+collegeSoccerGames+volleyballGames+wnbaCount).toLocaleString();
- }catch(err){ /* Keep documented fallback counts when serving offline. */ }
+(()=>{'use strict';
+ const $=id=>document.getElementById(id);
+ const sources=[
+ ['NBA','nba','./data/games.csv','csv','nbaGames'],
+ ['WNBA','wnba','./wnba/data/archive.json','verified','wnbaGames'],
+ ['Men’s College Basketball','college','./college/data/games.csv','csv','collegeGames'],
+ ['Women’s College Basketball','college-women','./college-women/data/games.csv','csv','ncaawGames'],
+ ['MLB','mlb','./mlb/data/attendance.json','json','mlbGames'],
+ ['MiLB','milb','./milb/data/games.json','json','milbGames'],
+ ['College Baseball','college-baseball','./college-baseball/data/games.json','json','collegeBaseballGames'],
+ ['NFL','nfl','./nfl/data/games.json','json','nflGames'],
+ ['College Football','cfb','./cfb/data/games.json','json','cfbGames'],
+ ['Professional Soccer','soccer','./soccer/data/matches.json','json','soccerGames'],
+ ['Men’s College Soccer','college-soccer','./college-soccer/data/matches.json','json','collegeSoccerGames'],
+ ['NHL','nhl','./nhl/data/games.json','json','nhlGames'],
+ ['Women’s College Volleyball','college-volleyball','./college-volleyball/data/matches.json','json','volleyballGames']
+ ];
+ const photoSports=new Set(['nba','mlb','college','college-baseball','soccer','wnba','milb','nfl','cfb','nhl','college-women','college-soccer','college-volleyball']);
+ const json=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);return r.json()};
+ const csv=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);const rows=(await r.text()).replace(/\r/g,'').trim().split('\n');const parse=line=>{let a=[],v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(q&&line[i+1]==='"'){v+='"';i++}else q=!q}else if(c===','&&!q){a.push(v);v=''}else v+=c}a.push(v);return a};const h=parse(rows.shift());return rows.filter(Boolean).map(line=>Object.fromEntries(parse(line).map((v,i)=>[h[i],v])))};
+ const pretty=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+ const el=(tag,cls,t)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(t!=null)x.textContent=t;return x};
+ const load=async ([sport,dir,path,kind,countId])=>{
+  let raw=kind==='csv'?await csv(path):await json(path);
+  if(kind==='verified'){if(raw.import_status!=='verified')throw Error('Unverified '+sport);raw=raw.games}
+  if(!Array.isArray(raw))throw Error(path);
+  const games=raw.filter(g=>(dir!=='college-baseball'||g.verification!=='attendance_only')&&/^\d{4}-\d{2}-\d{2}$/.test(g.date)).map((g,i)=>{
+   const id=dir==='mlb'?g.attendance_id:g.id;const scored=g.away_score!=null&&g.home_score!=null&&g.away_score!==''&&g.home_score!=='';
+   return {sport,dir,id,date:g.date,away:g.away||g.away_team||'Away',home:g.home||g.home_team||'Home',venue:g.arena||g.venue||g.stadium||g.ballpark||g.venue_official||'',score:scored?g.away_score+' – '+g.home_score:'',href:id!=null?'./'+dir+'/game.html?id='+encodeURIComponent(id):'./'+dir+'/index.html',order:i};
+  });$(countId).textContent=games.length.toLocaleString();return {dir,games};
+ };
+ const loadPhotos=async dir=>{if(!photoSports.has(dir))return {};return json('./'+dir+'/data/game_photos.json').catch(()=>({}))};
+ const venue=$('venueCount');const syncVenue=()=>{if(venue)$('homeVenueCount').textContent=venue.textContent};if(venue){syncVenue();new MutationObserver(syncVenue).observe(venue,{childList:true,characterData:true,subtree:true})}
+ Promise.allSettled(sources.map(load)).then(async results=>{
+  const good=results.filter(x=>x.status==='fulfilled').map(x=>x.value),games=good.flatMap(x=>x.games).sort((a,b)=>b.date.localeCompare(a.date)||b.order-a.order);
+  const complete=good.length===sources.length,years=[...new Set(games.map(g=>g.date.slice(0,4)))].sort();
+  $('allGames').textContent=games.length.toLocaleString()+(complete?'':'+');$('homeYearCount').textContent=years.length+(complete?'':'+');
+  if(years.length)$('homeRange').textContent=years[0]+' — '+years.at(-1)+' · PERSONAL ATTENDANCE COLLECTION';
+  const recent=$('homeRecent');recent.replaceChildren();
+  if(!complete)recent.append(el('p','home-data-note','Some archives could not be loaded; results below may be incomplete.'));
+  const latest=games.slice(0,3);
+  for(const g of latest){const card=el('article','home-recent-card');card.append(el('div','home-recent-meta',g.sport+' · '+pretty(g.date)),el('h3','',g.away+' vs. '+g.home));if(g.score)card.append(el('strong','home-recent-score',g.score));if(g.venue)card.append(el('p','',g.venue));const link=el('a','home-section-link','View game ↗');link.href=g.href;card.append(link);recent.append(card);g.card=card}
+  if(!latest.length)recent.append(el('p','','No attended games available.'));
+  const photoMaps=Object.fromEntries(await Promise.all(good.map(async x=>[x.dir,await loadPhotos(x.dir)])));
+  const photo=g=>{const p=photoMaps[g.dir]?.[String(g.id)];const f=(Array.isArray(p)?p:[p]).find(x=>typeof x==='string'&&/^\.\/assets\/game-photos\/[a-zA-Z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(x));return f?'./'+g.dir+'/'+f.slice(2):null};
+  for(const g of latest){const p=photo(g);if(!p)continue;const a=el('a','home-recent-photo');a.href=g.href;const im=el('img');im.src=p;im.alt=g.away+' vs. '+g.home;im.loading='lazy';im.onerror=()=>a.remove();a.append(im);g.card.prepend(a)}
+  const pools=good.map(x=>x.games.filter(photo).sort((a,b)=>b.date.localeCompare(a.date)));let slides=[];for(let i=0;i<Math.max(0,...pools.map(p=>p.length));i++)for(const pool of pools)if(pool[i])slides.push(pool[i]);
+  let index=0;const img=$('homePhoto'),prev=$('homePhotoPrev'),next=$('homePhotoNext');function show(){if(!slides.length){img.hidden=true;$('homePhotoPosition').textContent='No photos available';prev.disabled=next.disabled=true;return}const g=slides[index];img.hidden=true;img.onload=()=>{img.hidden=false};img.onerror=()=>{slides.splice(index,1);index=slides.length?index%slides.length:0;show()};img.src=photo(g);img.alt=g.away+' vs. '+g.home+' · '+pretty(g.date);$('homePhotoCaption').textContent=g.sport+' · '+pretty(g.date)+' · '+g.away+' vs. '+g.home;$('homePhotoLink').href=g.href;$('homePhotoPosition').textContent=(index+1)+' / '+slides.length;prev.disabled=next.disabled=slides.length<2}
+  for(const [b,d] of [[prev,-1],[next,1]])b.addEventListener('click',()=>{if(slides.length){index=(index+d+slides.length)%slides.length;show()}});show();
+ });
 })();
 </script>
 <script defer src="./assets/milestones.js?v=20261204-13sports"></script>

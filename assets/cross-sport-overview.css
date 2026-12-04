@@ -1,0 +1,37 @@
+/* Cross-sport overview only. Matches the NBA cover and desktop header rhythm. */
+body.ca-overview-refresh main{width:calc(100% - 36px);max-width:1160px;margin:0 auto;padding-bottom:70px;box-sizing:border-box}
+.ca-overview-refresh .archive-header,.ca-overview-refresh .head{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand hub" "nav nav";align-items:center;gap:12px 16px;width:100%;max-width:none;left:auto;right:auto;transform:none;margin:0;padding:17px 0 12px;box-sizing:border-box;border-bottom:1px solid #d4e1e9;background:#f8fbfd}
+.ca-overview-refresh :is(.archive-header,.head)>:is(.archive-logo,.logo){grid-area:brand;justify-self:start;min-width:0;color:#192e43!important}
+.ca-overview-refresh :is(.archive-header,.head)>.back-link{grid-area:hub;justify-self:end}
+.ca-overview-refresh :is(.archive-header,.head)>nav{grid-area:nav;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:4px;width:100%;min-width:0;margin:0;padding-top:8px;border-top:1px solid #d4e1e9;box-sizing:border-box}
+.ca-overview-refresh :is(.archive-header,.head)>nav a{font-size:12px;padding:8px 10px;line-height:1.4}
+.ca-overview-refresh .ca-overview-cover{margin:24px 0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;padding:26px;border-radius:20px;background:linear-gradient(125deg,#461125,#831738 68%,#542039)!important;align-items:center;color:#fff;box-sizing:border-box}
+.ca-overview-copy{padding:12px 10px;min-width:0}
+.ca-overview-refresh .ca-overview-copy h1{color:#fff!important;font-size:clamp(32px,4.7vw,62px);line-height:1.04;letter-spacing:-.05em;margin:0 0 15px}
+.ca-overview-refresh .ca-overview-copy :is(.eyebrow,.nhl-overview-eyebrow){color:#dceffb!important;margin:0 0 12px;font-size:11px;letter-spacing:.12em}
+.ca-overview-refresh .ca-overview-copy :is(.lead,.nhl-overview-lead){color:#dceffb!important;font-size:15px;margin:0 0 18px;line-height:1.6;max-width:none}
+.ca-overview-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ca-overview-refresh .ca-overview-actions a{display:inline-flex;align-items:center;border:1px solid #b9dce9;border-radius:8px;padding:10px 13px;font-size:13px;font-weight:800;text-decoration:none!important;background:#eaf6fc!important;color:#831738!important}
+.ca-overview-gallery{min-width:0}.ca-overview-photo{display:block;position:relative;aspect-ratio:4/3;border:1px solid #ffffff4a;border-radius:12px;overflow:hidden;background:#3a1428;text-decoration:none!important}
+.ca-overview-photo img{width:100%;height:100%;object-fit:cover;display:block}.ca-overview-photo img[hidden]{display:none}
+.ca-overview-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:18px 18px 48px;background:radial-gradient(ellipse at top,#77344b,#351327);color:#fff;box-sizing:border-box}
+.ca-overview-fallback[hidden]{display:none}.ca-overview-fallback small{font-size:11px;letter-spacing:.14em;color:#dceffb}.ca-overview-fallback strong{font-size:clamp(18px,2.7vw,30px);line-height:1.2;color:#fff!important;overflow-wrap:anywhere}.ca-overview-fallback span{font-size:clamp(20px,4vw,45px);font-weight:850;color:#fff!important}
+.ca-overview-caption{position:absolute;bottom:0;left:0;right:0;padding:32px 12px 12px;background:linear-gradient(transparent,#140913e8);color:#fff!important;font-size:12px;font-weight:750}
+.ca-overview-controls{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:10px;color:#dceffb;font-size:12px}
+.ca-overview-refresh .ca-overview-controls button{padding:8px 13px;border:1px solid #ffffff66;border-radius:7px;background:#ffffff13!important;color:#fff!important;cursor:pointer}.ca-overview-controls button:disabled{opacity:.35;cursor:default}
+.ca-overview-refresh .ca-overview-totals{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 8px}
+.ca-overview-refresh .ca-overview-totals>*{padding:17px 10px!important;text-align:center;min-width:0;background:#f4faff!important;border:1px solid #d4e1e9;border-radius:12px;box-sizing:border-box}
+.ca-overview-refresh .ca-overview-totals strong{display:block;color:#831738!important;font-size:clamp(26px,3.6vw,42px);line-height:1.1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.ca-overview-refresh .ca-overview-totals small{display:block;color:#52677b!important;font-size:12px;margin-top:6px}
+.ca-overview-refresh .ca-overview-coverage{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:7px 4px 12px;color:#52677b;font-size:12px}
+.ca-overview-refresh .ca-overview-recent{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 24px}
+.ca-overview-refresh .ca-overview-recent>*{min-width:0;overflow:hidden;border:1px solid #d4e1e9;border-radius:12px;background:#fff!important;box-sizing:border-box}
+.ca-overview-refresh .ca-overview-recent .ca-recent-img{display:block;width:100%;aspect-ratio:2/1;overflow:hidden;margin-bottom:8px;border-radius:8px}
+.ca-recent-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ca-overview-refresh .ca-overview-recent :is(.game-score,.score,.nhl-overview-game-score){color:#831738!important}
+.ca-overview-refresh .ca-overview-recent [hidden]{display:none!important}
+.ca-overview-refresh :is(.section-heading,.nhl-overview-section-heading) h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.035em;line-height:1.15}
+.ca-overview-refresh :is(.section-heading a,.nhl-overview-section a.nhl-overview-action,.ca-overview-recent a.action-link){background:#eaf6fc!important;color:#831738!important;border:1px solid #b9dce9;border-radius:8px}
+.ca-overview-refresh .ca-overview-cover :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:800px){.ca-overview-refresh .ca-overview-cover{grid-template-columns:minmax(0,1fr);padding:18px;gap:12px}.ca-overview-photo{aspect-ratio:16/9}.ca-overview-refresh .ca-overview-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.ca-overview-refresh .ca-overview-recent{grid-template-columns:1fr}}
+@media(max-width:430px){body.ca-overview-refresh main{width:calc(100% - 24px)}.ca-overview-refresh :is(.archive-header,.head)>nav a{font-size:11px;padding:7px 8px}.ca-overview-copy{padding:4px}}

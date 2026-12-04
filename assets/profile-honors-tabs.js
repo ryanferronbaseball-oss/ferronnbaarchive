@@ -27,6 +27,7 @@ function honorRank(s){
 function mainRank(s){
  if(/overview|career totals|statistics from|^statistics$/.test(s))return 10;
  if(/advanced/.test(s))return 20;
+ if(/^fielding$/.test(s))return 25;
  if(/split/.test(s))return 30;
  if(/games attended|games you attended/.test(s))return 39;
  if(/game log|match log/.test(s))return 40;

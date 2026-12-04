@@ -1,0 +1,42 @@
+
+body.ca-college-directory{background:#f3f9fc!important;color:#192e43!important;color-scheme:light}
+body.ca-college-directory header.ca-header{position:sticky;top:0;z-index:20;background:#f8fbfd!important;box-shadow:0 5px 12px #152c4310}
+body.ca-college-directory .hero{padding:28px;margin:24px 0 14px;background:linear-gradient(125deg,#461125,#831738 68%,#542039)!important;border-radius:20px;border:0;color:#fff}
+body.ca-college-directory .hero :is(.eyebrow,p,.lead){color:#dceffb!important;margin:0;line-height:1.65}
+body.ca-college-directory .hero .eyebrow{font-size:11px;letter-spacing:.12em}
+body.ca-college-directory .hero h1{font-size:clamp(32px,4.7vw,60px);letter-spacing:-.045em;line-height:1.04;color:#fff!important;margin:12px 0 15px}
+body.ca-college-directory .hero h1 em{color:#dceffb!important}
+.college-cover-action{display:inline-block;background:#eaf6fc!important;color:#831738!important;border:1px solid #c5e3ef;border-radius:8px;padding:10px 13px;font-size:13px;font-weight:800;text-decoration:none;margin-top:18px}
+body.ca-college-directory :is(.summary,.metrics){display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:14px 0 24px}
+body.ca-college-directory .metric{padding:16px 10px;text-align:center;background:#f4faff!important;border:1px solid #d4e1e9;min-width:0}
+body.ca-college-directory .metric strong{color:#831738;font-size:clamp(25px,3.6vw,40px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+body.ca-college-directory :is(.toolbar,.filters){background:#fff;border:1px solid #d4e1e9;padding:13px;border-radius:12px;gap:10px;align-items:end}
+body.ca-college-directory :is(.toolbar,.filters) :is(input,select){background:#fff;color:#192e43;border:1px solid #c5e3ef;min-width:0;max-width:100%}
+body.ca-college-directory :is(.player,.player-card,.team){border:1px solid #d4e1e9;border-top:4px solid #831738;background:#fff!important;border-radius:14px;min-width:0;box-shadow:0 5px 15px #152c430c}
+body.ca-college-directory .player .identity{grid-template-columns:90px minmax(0,1fr);gap:14px}
+body.ca-college-directory .portrait{width:90px;height:108px;object-fit:contain;object-position:center bottom;background:#eaf6fc}
+body.ca-college-directory .player-card .card-top{flex-wrap:wrap}
+body.ca-college-directory .card-table{font-variant-numeric:tabular-nums}
+body.ca-college-directory .card-table th{background:#edf7fc}
+body.ca-college-directory .card-table td:first-child{overflow-wrap:anywhere}
+body.ca-college-directory .player .line{background:#f4faff;border:1px solid #d4e1e9}
+body.ca-college-directory .player .line strong{color:#831738}
+body.ca-college-directory .player .links a{background:#eaf6fc;border:1px solid #b9dce9;border-radius:8px;padding:9px 11px;text-decoration:none}
+body.ca-college-directory .team-head{padding-bottom:13px;border-bottom:1px solid #d4e1e9}
+body.ca-college-directory .team-logo{background:#f4faff;border:1px solid #d4e1e9;border-radius:10px;padding:6px}
+.college-directory-heading{margin:26px 0 10px;scroll-margin-top:145px}
+.college-directory-heading h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.035em;margin:6px 0}
+.college-directory-heading p{font-size:13px;color:#52677b;margin:6px 0}
+body.ca-college-directory :is(a,button,input,select):focus-visible{outline:3px solid #831738;outline-offset:3px}
+@media(max-width:650px){body.ca-college-directory .hero{padding:20px}.college-directory-heading{scroll-margin-top:12px}.ca-college-directory .player .identity{grid-template-columns:72px minmax(0,1fr)}.ca-college-directory .portrait{width:72px;height:86px}}
+/* Use the actual content column, not a translated viewport-width legacy header.
+   A dedicated navigation row prevents the wordmark, ten links and hub link
+   competing for the same flex line at desktop widths. */
+body.ca-college-directory main{max-width:1160px;width:calc(100% - 36px);padding:0 0 80px;margin:0 auto}
+body.ca-college-directory header.ca-header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand hub" "nav nav";width:100%;max-width:none;left:auto;right:auto;transform:none;align-items:center;justify-content:stretch;gap:12px 16px;padding:17px 0 12px;margin:0;box-sizing:border-box}
+body.ca-college-directory .ca-header .ca-logo{grid-area:brand;justify-self:start}
+body.ca-college-directory .ca-header .ca-hub-link{grid-area:hub;justify-self:end}
+body.ca-college-directory .ca-header .ca-nav{grid-area:nav;display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:4px;width:100%;min-width:0;border-top:1px solid #d4e1e9;padding-top:8px;margin:0}
+body.ca-college-directory .ca-header .ca-nav>a{font-size:12px;padding:8px 10px;line-height:1.4}
+@media(max-width:650px){body.ca-college-directory header.ca-header{position:relative;gap:10px;padding:14px 0 10px}body.ca-college-directory .ca-header .ca-nav>a{padding:7px 8px;font-size:11px}}
+@media(max-width:430px){body.ca-college-directory main{width:calc(100% - 24px)}body.ca-college-directory .ca-header .ca-logo.ca-logo-text{font-size:15px}body.ca-college-directory .ca-header .ca-logo-text small{font-size:8px;letter-spacing:.09em}}

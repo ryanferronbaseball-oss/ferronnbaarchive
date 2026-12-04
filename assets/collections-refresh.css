@@ -1,0 +1,70 @@
+
+/* Shared editorial collection refresh — keep sport-specific renderers and existing data. */
+body.ca-collection-refresh{margin:0;background:#f3f9fc!important;color:#192e43!important;color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+body.ca-collection-refresh :is(.site-wrap,.wrap,.shell){width:min(1160px,calc(100% - 36px));max-width:none;margin:auto}
+body.ca-collection-refresh main{max-width:1160px;width:calc(100% - 36px);margin:0 auto;padding:0 0 65px;min-width:0}
+body.ca-collection-refresh :is(.site-wrap,.wrap,.shell)>main{width:100%;max-width:none}
+body.ca-collection-refresh[data-collection="worst"] main,body.ca-collection-refresh[data-collection="fomo"] main{max-width:1320px}
+body.ca-collection-refresh .collection-header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand home" "nav nav";gap:10px 16px;align-items:center;padding:17px 0 12px;border-bottom:1px solid #d4e1e9;background:#f3f9fc;max-width:1160px;width:calc(100% - 36px);margin:0 auto;position:relative}
+body.ca-collection-refresh[data-collection="worst"] .collection-header,body.ca-collection-refresh[data-collection="fomo"] .collection-header{max-width:1320px}
+body.ca-collection-refresh :is(.site-wrap,.wrap,.shell,main)>.collection-header{width:100%;max-width:none}
+.collection-header .collection-brand{grid-area:brand;color:#831738!important;font-size:17px;letter-spacing:.045em;font-weight:900;line-height:1.2;text-decoration:none}
+.collection-header .collection-brand small{display:block;font-size:9px;letter-spacing:.13em;color:#52677b;margin-top:4px;font-weight:800}
+.collection-header .collection-home{grid-area:home;color:#831738!important;text-decoration:none;font-weight:800;font-size:12px;white-space:nowrap}
+.collection-header .collection-nav{grid-area:nav;display:flex;flex-wrap:wrap;gap:4px;align-items:center;border-top:1px solid #d4e1e9;padding-top:8px;min-width:0}
+.collection-header .collection-nav a{color:#831738!important;font-size:12px;font-weight:750;text-decoration:none;padding:8px 10px;border-radius:7px;white-space:nowrap}
+.collection-header .collection-nav a:hover,.collection-header .collection-nav a[aria-current="page"]{background:#d9f0fa!important}
+.collection-local-nav{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
+.collection-local-nav a{color:#831738!important;background:#eaf6fc;border:1px solid #c5e3ef;border-radius:7px;padding:8px 10px;font-weight:750;font-size:12px;text-decoration:none}
+body.ca-collection-refresh :is(.hero,.yearbook-hero,.museum-hero,.collection-hero){background:linear-gradient(125deg,#461125,#831738 68%,#542039)!important;color:#fff!important;border:0;border-radius:20px;margin:24px 0 18px;padding:30px;min-height:0;gap:24px;overflow:hidden}
+body.ca-collection-refresh :is(.hero,.yearbook-hero,.museum-hero,.collection-hero) h1{font:850 clamp(34px,5.1vw,63px)/1.05 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.045em;color:#fff!important;margin:12px 0 15px}
+body.ca-collection-refresh :is(.hero,.yearbook-hero,.museum-hero,.collection-hero) h1 em{font:inherit;color:#dceffb!important}
+body.ca-collection-refresh :is(.hero,.yearbook-hero,.museum-hero,.collection-hero) :is(p,.eyebrow,.lead,.intro){color:#dceffb!important;line-height:1.6;font-size:14px;max-width:760px}
+body.ca-collection-refresh :is(.hero,.yearbook-hero,.museum-hero,.collection-hero) .eyebrow{font-size:11px;letter-spacing:.13em;font-weight:800}
+body.ca-collection-refresh :is(.hero-cta,.hero-button,.hero-link,.collection-action){display:inline-flex;align-items:center;gap:8px;background:#eaf6fc!important;color:#831738!important;font-weight:800;border:1px solid #c5e3ef;border-radius:8px;padding:10px 13px;text-decoration:none;font-size:13px}
+body.ca-collection-refresh :is(.hero-stamp,.hero-seal,.hero-insignia,.hero-panel,.collection-feature){background:#ffffff0d!important;border:1px solid #ffffff55!important;border-radius:14px;color:#dceffb!important;padding:16px;min-width:0}
+body.ca-collection-refresh :is(.hero-stamp,.hero-seal,.hero-insignia){width:176px;height:auto;min-height:150px;flex:none}
+body.ca-collection-refresh :is(.hero-stamp,.hero-seal,.hero-insignia,.hero-panel,.collection-feature) strong{font:850 clamp(28px,4vw,47px)/1.05 Inter,system-ui,sans-serif;color:#fff!important;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+body.ca-collection-refresh :is(.hero-stamp,.hero-seal,.hero-insignia,.hero-panel,.collection-feature) :is(small,span){color:#dceffb!important}
+body.ca-collection-refresh :is(.section-heading,.directory-head,.collection-heading,.edition-header) h2{font:800 clamp(24px,3vw,34px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.035em;color:#192e43}
+body.ca-collection-refresh :is(.metrics,.metrics-grid,.stats){gap:10px;margin:14px 0 24px}
+body.ca-collection-refresh :is(.metrics,.metrics-grid,.stats)>div{background:#f4faff;border:1px solid #d4e1e9;border-radius:12px;padding:16px 10px;min-width:0;text-align:center}
+body.ca-collection-refresh :is(.metrics,.metrics-grid,.stats)>div strong{color:#831738;font:850 clamp(25px,3.5vw,40px)/1.1 Inter,system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+body.ca-collection-refresh :is(.controls,.toolbar,.filters,.game-controls,.gg-controls,.tools){background:#fff;border:1px solid #d4e1e9;border-radius:12px;padding:13px;gap:10px;min-width:0}
+body.ca-collection-refresh :is(.controls,.toolbar,.filters,.game-controls,.gg-controls,.tools) :is(input,select){max-width:100%;background:#fff;border:1px solid #c5e3ef;border-radius:8px;color:#192e43}
+body.ca-collection-refresh :is(.year-panel,.memories-panel,.sport-panel,.coach-card,.coverage-card,.panel,.member,.card,.entry,.year-tile,.profile,.method,.criteria){border-color:#d4e1e9;border-radius:14px;min-width:0}
+body.ca-collection-refresh :is(.year-panel,.memories-panel,.coach-card,.coverage-card,.panel,.member,.card,.entry,.profile){background:#fff;box-shadow:0 4px 14px #152c430c}
+body.ca-collection-refresh :is(.coach-card,.member,.card,.entry){border-top:4px solid #831738}
+body.ca-collection-refresh :is(.coach-card,.member,.card,.entry) h3{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em}
+body.ca-collection-refresh :is(.table-wrap,.game-table-wrap,.scroll){border:1px solid #d4e1e9;border-radius:9px;overflow:auto;max-width:100%;min-width:0}
+body.ca-collection-refresh table{font-variant-numeric:tabular-nums}
+body.ca-collection-refresh th{background:#edf7fc!important;color:#192e43!important}
+body.ca-collection-refresh tbody tr:hover{background:#f1f8fc}
+body.ca-collection-refresh :is(.bar,.track){background:#e4f2f9}
+body.ca-collection-refresh :is(.fill,.bar>span){background:linear-gradient(90deg,#831738,#b84266)}
+body.ca-collection-refresh :is(a,button,select,input):focus-visible{outline:3px solid #831738;outline-offset:3px}
+body.ca-collection-refresh [hidden]{display:none!important}
+body.ca-collection-refresh[data-collection="fomo"] .collection-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+body.ca-collection-refresh[data-collection="fomo"] .collection-feature{display:grid;gap:7px;text-align:center}
+body.ca-collection-refresh[data-collection="fomo"] .entry{padding:16px;border-top:4px solid #831738}
+body.ca-collection-refresh[data-collection="fomo"] .matchup{background:#f4faff;border:1px solid #d4e1e9;border-radius:9px;padding:8px}
+body.ca-collection-refresh[data-collection="fomo"] .rating{background:#eaf6fc;border-radius:8px;padding:7px}
+body.ca-collection-refresh[data-collection="fomo"] .reason{background:#f4faff;padding:10px;border-radius:8px;border:1px solid #d4e1e9}
+body.ca-collection-refresh[data-collection="champions"] .champion-logo{width:64px;height:64px;object-fit:contain;background:#eaf6fc;border-radius:10px;padding:5px}
+body.ca-collection-refresh[data-collection="champions"] .champion-identity{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+body.ca-collection-refresh[data-collection="champions"] .champion-identity h3{margin:0}
+body.ca-collection-refresh[data-collection="worst"] .tabs{background:#eaf6fc;border:1px solid #d4e1e9;padding:7px;border-radius:12px}
+body.ca-collection-refresh[data-collection="worst"] .tabs button[aria-pressed="true"]{background:#831738;color:#fff}
+body.ca-collection-refresh[data-collection="cardio"] .hero{padding:30px}
+body.ca-collection-refresh[data-collection="cardio"] .table-wrap table{border-collapse:separate;border-spacing:0}
+body.ca-collection-refresh[data-collection="cardio"] .table-wrap :is(th,td):nth-child(2){position:sticky;left:0;z-index:1;background:#fff;box-shadow:2px 0 #d4e1e9}
+body.ca-collection-refresh[data-collection="cardio"] .table-wrap th:nth-child(2){background:#edf7fc;z-index:2}
+body.ca-collection-refresh[data-collection="coach"] .coach-card{background:linear-gradient(160deg,#fff,#f4faff);padding:18px}
+body.ca-collection-refresh[data-collection="coach"] .intro{padding:24px 0}
+body.ca-collection-refresh[data-collection="coach"] .stats{padding:0}
+body.ca-collection-refresh[data-collection="coach"] .section-heading{flex-wrap:wrap}
+body.ca-collection-refresh[data-collection="coach"] .nhl-panel{background:#fff;border:1px solid #d4e1e9;border-top:4px solid #831738;border-radius:14px}
+body.ca-collection-refresh[data-collection="coach"] .nhl-coach-cover{background:linear-gradient(125deg,#461125,#831738 68%,#542039);color:#fff;border-radius:20px;padding:28px;margin:24px 0}
+body.ca-collection-refresh[data-collection="coach"] .nhl-coach-cover :is(h1,p,.nhl-lead,.nhl-kicker){color:#fff!important}
+@media(max-width:850px){body.ca-collection-refresh :is(.hero,.yearbook-hero,.museum-hero,.collection-hero){padding:22px;gap:18px}body.ca-collection-refresh :is(.hero,.yearbook-hero,.museum-hero,.collection-hero){grid-template-columns:1fr;flex-wrap:wrap}body.ca-collection-refresh :is(.hero-stamp,.hero-seal,.hero-insignia){width:auto;min-height:0;min-width:140px;max-width:100%}}
+@media(max-width:600px){body.ca-collection-refresh main,body.ca-collection-refresh :is(.site-wrap,.wrap,.shell),body.ca-collection-refresh .collection-header{width:calc(100% - 24px)}body.ca-collection-refresh :is(.site-wrap,.wrap,.shell)>main,body.ca-collection-refresh :is(main,.site-wrap,.wrap,.shell)>.collection-header{width:100%}.collection-header .collection-nav a{font-size:11px;padding:7px 8px}.collection-header .collection-brand{font-size:14px}.collection-header .collection-brand small{font-size:8px}.collection-header .collection-home{font-size:11px}}

@@ -601,7 +601,7 @@
     const witnessed=team===c.team;
     return '<span class="nhl-coach-stop '+(witnessed?'witnessed':'unseen')+'" title="'+(witnessed?'Witnessed in Courtside Archive':'Not witnessed in Courtside Archive')+'">'+esc(team)+' · '+esc(years)+'</span>';
   }).join('');
-  $('app').innerHTML=breadcrumb('COACH HISTORY')+'<h1>Behind the benches.</h1><p class="nhl-lead">Every recorded head-coaching stop for the coaches you witnessed, with your own attended-game record tracked separately from their full careers.</p>'
+  $('app').innerHTML=breadcrumb('COACH HISTORY')+'<section class="nhl-coach-cover"><div class="nhl-kicker">NHL · COACH HISTORY</div><h1>Behind the benches.</h1><p class="nhl-lead">Every recorded head-coaching stop for the coaches you witnessed, with your own attended-game record tracked separately from their full careers.</p></section>'
   +'<div class="nhl-grid nhl-columns">'+rows.map(c=>'<article class="nhl-panel"><span class="nhl-kicker">'+esc(c.team)+'</span><h2>'+esc(c.name)+'</h2><div class="nhl-grid nhl-coach-stats">'+box(1,'Game coached')+box(c.w,'Wins')+box(c.l,'Losses')+'</div>'
   +'<div class="nhl-coach-achievements">'+(career?.honors?.[c.name]||[]).map(h=>'<a class="nhl-honor" href="'+esc(h.source)+'" target="_blank" rel="noopener noreferrer">'+esc(h.title)+' · '+esc(h.years)+' ↗</a>').join('')+'</div>'
   +'<h3>Head coaching stops</h3><p class="nhl-note">Burgundy: seen coaching · Ice blue: not seen coaching</p><div class="nhl-coach-stops">'+(careerTags(c)||'<span>Career history unavailable</span>')+'</div>'

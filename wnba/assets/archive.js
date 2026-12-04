@@ -8,7 +8,7 @@ const portrait=p=>'<img class="wnba-portrait" src="https://a.espncdn.com/i/heads
 const tiles=a=>'<div class="wnba-metrics">'+a.map(([k,v])=>'<div class="stat"><strong>'+esc(v)+'</strong><small>'+esc(k)+'</small></div>').join("")+'</div>';
 const table=(headers,rows,cls="")=>'<div class="scroll"><table class="'+cls+'"><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
 const section=(title,html)=>'<section class="panel"><h2>'+esc(title)+'</h2>'+html+'</section>',head=(t,s)=>'<div class="eyebrow">WNBA · COURTSIDE ARCHIVE</div><h1>'+esc(t)+'</h1><p>'+esc(s)+'</p>';
-const source=g=>'<a href="'+esc(g.source_url)+'" target="_blank" rel="noopener">ESPN box score ↗</a>';
+const source=g=>[[g.source_url,"ESPN box score"],[g.official_source_url,"Official WNBA game"],[g.historical_source_url,"Historical box score"]].filter(([url])=>url).map(([url,label])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+label+' ↗</a>').join(" · ");
 const known=(v)=>v==null?"—":esc(v),shot=(r,a,b)=>r[a]==null||r[b]==null?"—":r[a]+"-"+r[b];
 const cols=["MIN","PTS","REB","AST","STL","BLK","FG","3PT","FT","TO","PF","+/-","IS"];
 const row=p=>[known(p.minutes),known(p.pts),known(p.reb),known(p.ast),known(p.stl),known(p.blk),shot(p,"fgm","fga"),shot(p,"fg3m","fg3a"),shot(p,"ftm","fta"),known(p.tov),known(p.pf),known(p.plus_minus),fmt(impact(p))];

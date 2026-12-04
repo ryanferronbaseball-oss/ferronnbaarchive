@@ -25,6 +25,8 @@ zone=zones.get(state) or cityzones.get(city)
 assert zone, f"Unknown arena timezone: {address}"
 date=datetime.datetime.fromisoformat(c["date"].replace("Z","+00:00")).astimezone(ZoneInfo(zone)).date().isoformat()
 game={"id":ID,"espn_event_id":ID,"date":date,"arena":venue["fullName"],"city":city,"state":state,"source_url":SOURCE,"api_url":URL}
+assert date=="2016-06-29", "Unexpected game date"
+game.update({"arena_api_name":game["arena"],"arena":"Talking Stick Resort Arena","official_game_id":"1021600094","official_source_url":"https://www.wnba.com/game/con-vs-pho-1021600094","historical_source_url":"https://wnba.acrossthetimeline.com/games/1021600094/","recap":"Phoenix built a 24–10 first-quarter lead, and Connecticut trimmed the margin to four at halftime. The Mercury extended their advantage with a 25–14 third quarter and finished with an 86–75 victory. Sonja Petrovic scored a game-high 22 points, Brittney Griner added 19 points, eight rebounds and five blocks, and Connecticut rookie Jonquel Jones contributed 16 points and nine rebounds off the bench."})
 teams=[]
 for side,t in sides.items():
  team=t["team"]; tid=str(team["id"]); name=team["displayName"]; logo=team.get("logo") or (team.get("logos") or [{}])[0].get("href")

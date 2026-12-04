@@ -1,0 +1,102 @@
+:root{color-scheme:light;--fr-ink:#223a50;--fr-accent:#831738;--fr-border:#c5e3ef;--fr-ice:#eaf6fc}*{box-sizing:border-box}body{margin:0;background:#f6fafc;color:var(--fr-ink);font-family:Inter,system-ui,sans-serif}main{width:100%;max-width:1200px;margin:auto;padding:25px 20px 80px;min-width:0}main a{color:var(--fr-accent)}.fr-hero,.fr-panel,.fr-card,.fr-metric{min-width:0;max-width:100%;background:white;border:1px solid var(--fr-border);border-radius:14px;padding:20px}.fr-hero{background:linear-gradient(120deg,#e1f2fb,#fff);margin:24px 0;display:flex;align-items:center;gap:20px;flex-wrap:wrap}.fr-hero>div{min-width:0}.fr-hero h1{font-size:clamp(30px,5vw,55px);line-height:1.08;margin:8px 0;color:var(--fr-accent);overflow-wrap:anywhere}.fr-eyebrow{color:var(--fr-accent);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.15em}.fr-note,.fr-hero p,.fr-card p,.fr-metric span,.fr-cardtop small,.fr-minis small,.fr-era small{color:#526b80;font-size:13px;line-height:1.55}.fr-metrics,.fr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.fr-metric{padding:16px;overflow-wrap:anywhere}.fr-metric small,.fr-metric span,.fr-metric strong{display:block}.fr-metric small{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#526b80;font-weight:750}.fr-metric strong{font-size:clamp(22px,3vw,32px);color:var(--fr-accent);margin:7px 0}.fr-metric a{font-size:13px;font-weight:650}.fr-panel{margin:18px 0}.fr-panel h2{color:var(--fr-accent);font-size:22px;margin:0 0 14px}.fr-progress{margin:14px 0}.fr-progress>div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}.fr-progress progress{width:100%;height:12px;accent-color:#831738}.fr-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}.fr-controls label{display:grid;gap:5px;font-size:12px;color:#526b80;font-weight:700;flex:1;min-width:130px}.fr-controls input,.fr-controls select{font:inherit;font-size:14px;color:var(--fr-ink);background:white;border:1px solid var(--fr-border);border-radius:8px;padding:10px;width:100%;min-width:0}.fr-card{padding:16px;display:flex;flex-direction:column;gap:9px;overflow-wrap:anywhere}.fr-cardtop,.fr-era{display:flex;gap:12px;align-items:center;min-width:0}.fr-cardtop img,.fr-era img{width:52px;height:52px;object-fit:contain;flex:none}.fr-cardtop h3{font-size:17px;margin:3px 0;line-height:1.2}.fr-cardtop h3 a{text-decoration:none}.fr-card .fr-status{margin:0;font-weight:750}.seen{color:#28724c!important}.fr-minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:10px 0;border-block:1px solid var(--fr-border)}.fr-minis strong,.fr-minis small{display:block}.fr-minis strong{font-size:18px;color:var(--fr-accent)}.fr-card .fr-arena{margin:0;flex:1}.fr-card>a{font-size:13px;font-weight:750}.fr-scroll{width:100%;max-width:100%;overflow-x:auto;min-width:0}.fr-scroll table{width:100%;min-width:520px;border-collapse:collapse;font-size:13px}.fr-scroll th,.fr-scroll td{text-align:left;padding:11px 9px;border-bottom:1px solid #dce7ed;white-space:nowrap}.fr-scroll th{background:var(--fr-ice);color:#34516a;font-size:11px;text-transform:uppercase}.fr-scroll tr:last-child td{border-bottom:0}.fr-eras{display:flex;flex-wrap:wrap;gap:12px}.fr-era{border:1px solid var(--fr-border);background:#f4fafe;padding:12px;border-radius:10px}.fr-era small{display:block}.fr-photo{display:block;border:1px solid var(--fr-border);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--fr-ink)}.fr-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.fr-photo span{display:block;padding:10px;font-size:12px}.fr-logo img{width:110px;height:110px;object-fit:contain}.fr-leaders{grid-template-columns:repeat(3,minmax(0,1fr))}footer{font-size:12px;color:#526b80;padding-top:20px}@media(max-width:1000px){.fr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.fr-grid,.fr-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.fr-leaders{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){main{padding:15px 12px 60px}.fr-panel,.fr-hero{padding:14px}.fr-grid{grid-template-columns:minmax(0,1fr)}.fr-cardtop img{width:45px;height:45px}.fr-metric{padding:12px}.fr-logo img{width:76px;height:76px}}
+
+/* MLB franchise refresh — directory and all 30 team profiles. */
+body.mlb-fr-refresh{background:#f3f9fc!important;color:#192e43!important;color-scheme:light}
+body.mlb-fr-refresh main{width:calc(100% - 36px);max-width:1160px;margin:0 auto;padding:0 0 80px}
+body.mlb-fr-refresh header.archive-header{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand hub" "nav nav";width:100%;max-width:none;left:auto;right:auto;transform:none;align-items:center;gap:12px 16px;padding:17px 0 12px;margin:0;background:#f8fbfd!important;box-shadow:0 5px 12px #152c4310}
+.mlb-fr-refresh .archive-header .archive-logo{grid-area:brand;justify-self:start}.mlb-fr-refresh .archive-header .back-link{grid-area:hub;justify-self:end}
+.mlb-fr-refresh .archive-header .archive-nav{grid-area:nav;display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:4px;width:100%;min-width:0;border-top:1px solid #d4e1e9;padding-top:8px;margin:0}
+.mlb-fr-refresh .archive-header .archive-nav>a{font-size:12px;padding:8px 10px;line-height:1.4}
+body.mlb-fr-refresh .fr-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding:28px;margin:24px 0 14px;border:0;border-radius:20px;background:linear-gradient(125deg,#461125,#831738 68%,#542039)!important;color:#fff}
+.mlb-fr-refresh .fr-hero h1{font-size:clamp(32px,4.7vw,60px);letter-spacing:-.045em;line-height:1.04;color:#fff!important;margin:12px 0 15px}
+.mlb-fr-refresh .fr-hero :is(.fr-eyebrow,p,small){color:#dceffb!important}
+.fr-cover-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.mlb-fr-refresh .fr-cover-actions a{background:#eaf6fc!important;color:#831738!important;padding:11px 13px;border-radius:8px;font-size:13px;font-weight:800;text-decoration:none}
+.fr-spotlight{display:flex;flex-direction:column;gap:10px;border:1px solid #ffffff50;border-radius:14px;padding:18px;background:#ffffff0b;min-width:0}
+.fr-spotlight-top{display:flex;align-items:center;gap:12px}
+.fr-spotlight-top img{width:70px;height:70px;object-fit:contain;background:#f4faff;border-radius:10px;padding:7px;flex:none}
+.mlb-fr-refresh .fr-spotlight strong{display:block;color:#fff!important;font-size:23px;overflow-wrap:anywhere}
+.mlb-fr-refresh .fr-spotlight a{color:#dceffb!important;font-weight:750;font-size:13px}
+.fr-spotlight .fr-spotlight-stat{font-size:33px;letter-spacing:-.04em}
+.mlb-fr-refresh .fr-metrics{gap:10px;margin:14px 0 24px}
+.mlb-fr-refresh .fr-metric{background:#f4faff!important;border:1px solid #d4e1e9;text-align:center;padding:16px 10px;min-width:0}
+.mlb-fr-refresh .fr-metric strong{font-size:clamp(24px,3.1vw,38px);font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:#831738!important}
+.mlb-fr-refresh .fr-panel{border:1px solid #d4e1e9;background:#fff!important;padding:20px;border-radius:14px}
+.mlb-fr-refresh .fr-panel h2{font-size:clamp(22px,2.7vw,29px);color:#192e43!important;letter-spacing:-.025em}
+.fr-progress-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mlb-fr-refresh .fr-progress{padding:14px;border:1px solid #d4e1e9;border-radius:10px;background:#f4faff;margin:0;min-width:0}
+.mlb-fr-refresh .fr-progress>div{display:grid;gap:7px}
+.mlb-fr-refresh .fr-progress>div strong{font-size:13px;color:#192e43}
+.mlb-fr-refresh .fr-progress>div span{font-size:24px;color:#831738;font-weight:850;font-variant-numeric:tabular-nums}
+.mlb-fr-refresh .fr-progress progress{margin-top:12px;display:block;width:100%;height:9px}
+.fr-progress progress::-webkit-progress-bar{background:#dcecf5;border-radius:20px}
+.fr-progress progress::-webkit-progress-value{background:#831738;border-radius:20px}
+.fr-progress progress::-moz-progress-bar{background:#831738;border-radius:20px}
+.mlb-fr-refresh .fr-controls{padding:12px;background:#f4faff;border:1px solid #d4e1e9;border-radius:10px;gap:9px}
+.mlb-fr-refresh .fr-controls label{min-width:120px}
+.fr-reset{padding:10px 12px;background:#eaf6fc!important;border:1px solid #b9dce9!important;border-radius:8px;color:#831738!important;font-weight:800;cursor:pointer}
+.mlb-fr-refresh .fr-card{padding:0;gap:0;border:1px solid #d4e1e9;overflow:hidden;box-shadow:0 4px 14px #152c430d}
+.mlb-fr-refresh .fr-cardtop{padding:16px 12px;background:linear-gradient(135deg,#f4faff,#eaf6fc);border-top:4px solid #831738;min-height:98px}
+.mlb-fr-refresh .fr-cardtop img{width:56px;height:56px}
+.mlb-fr-refresh .fr-cardtop h3{font-size:17px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.fr-card-body{padding:12px;display:flex;flex-direction:column;gap:9px;flex:1}
+.mlb-fr-refresh .fr-card .fr-status{font-size:12px}
+.mlb-fr-refresh .fr-minis{background:#f4faff;border:1px solid #d4e1e9;border-radius:9px;padding:10px 6px;text-align:center}
+.mlb-fr-refresh .fr-minis strong{font-size:19px}
+.mlb-fr-refresh .fr-minis small{font-size:11px}
+.mlb-fr-refresh .fr-card-body>a:last-child{display:block;background:#eaf6fc!important;border:1px solid #b9dce9;border-radius:8px;padding:9px;text-decoration:none;font-weight:750;text-align:center;font-size:12px;margin-top:auto}
+.fr-card[data-witnessed="false"] .fr-cardtop{border-top-color:#a7b8c4;background:#f7fafc}
+.fr-photo-feature{min-width:0;display:grid;gap:8px}
+.fr-feature-image{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;border:1px solid #ffffff45;border-radius:12px;background:#3a1428}
+.fr-feature-image img{width:100%;height:100%;object-fit:cover;display:block}
+.mlb-fr-refresh .fr-feature-image span{position:absolute;inset:auto 0 0;padding:30px 12px 11px;background:linear-gradient(transparent,#140913e8);color:#fff!important;font-size:12px;font-weight:750}
+.fr-feature-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:12px;color:#dceffb}
+.fr-feature-controls button{border:1px solid #ffffff60;background:#ffffff12!important;color:#fff!important;border-radius:7px;padding:7px 10px;cursor:pointer}
+.fr-feature-controls button:disabled{opacity:.45}
+.fr-profile-identity{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-width:0}
+.fr-profile-identity>div:last-child{min-width:0;flex:1 1 220px}
+.mlb-fr-refresh .fr-logo{background:#f4faff;border:1px solid #ffffff55;border-radius:14px;padding:11px;flex:none;display:grid;place-items:center}
+.mlb-fr-refresh .fr-logo img{width:92px;height:92px}
+.fr-jump{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 22px}
+.mlb-fr-refresh .fr-jump a{font-size:12px;font-weight:750;border:1px solid #b9dce9;background:#eaf6fc;border-radius:8px;padding:9px 11px;text-decoration:none}
+.fr-panel[id]{scroll-margin-top:145px}
+.mlb-fr-refresh .fr-era{border-color:#d4e1e9;background:#f4faff}
+.mlb-fr-refresh .fr-scroll{border:1px solid #d4e1e9;border-radius:9px}
+.mlb-fr-refresh .fr-scroll table{border-collapse:separate;border-spacing:0;min-width:520px;font-variant-numeric:tabular-nums}
+.mlb-fr-refresh .fr-scroll th{background:#edf7fc!important;color:#192e43!important}
+.mlb-fr-refresh .fr-scroll :is(th,td):first-child{position:sticky;left:0;background:#fff!important;z-index:1;box-shadow:2px 0 #d4e1e9}
+.mlb-fr-refresh .fr-scroll th:first-child{background:#edf7fc!important;z-index:2}
+.fr-player-link{display:inline-flex;align-items:center;gap:8px;font-weight:750;text-decoration:none;white-space:normal}
+.fr-portrait{position:relative;display:grid;place-items:center;width:38px;height:46px;border:1px solid #c5e3ef;background:#eaf6fc;border-radius:7px;overflow:hidden;font-size:12px;font-weight:850;color:#831738;flex:none}
+.fr-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0}
+.fr-portrait img.is-loaded{opacity:1}.fr-portrait:has(img.is-loaded) .fr-initials{visibility:hidden}
+.mlb-fr-refresh .fr-leaders .fr-metric{display:flex;flex-direction:column;align-items:center;gap:6px}
+.mlb-fr-refresh .fr-leaders .fr-portrait{width:74px;height:88px;margin:0 auto 6px}
+.mlb-fr-refresh .fr-leaders .fr-player-link{flex-direction:column;text-align:center}
+.mlb-fr-refresh .fr-photo{box-shadow:0 4px 12px #152c430d;background:#fff}
+.mlb-fr-refresh .fr-photo span{color:#52677b;font-weight:750}
+.mlb-fr-refresh :is(a,button,select,input):focus-visible{outline:3px solid #831738;outline-offset:3px}
+.mlb-fr-refresh .fr-hero :is(a,button):focus-visible{outline-color:#fff}
+@media(max-width:800px){body.mlb-fr-refresh .fr-hero{grid-template-columns:1fr;padding:20px}.fr-progress-grid{grid-template-columns:1fr}.fr-feature-image{aspect-ratio:16/9}.mlb-fr-refresh .fr-panel{padding:14px}}
+@media(max-width:650px){body.mlb-fr-refresh header.archive-header{position:relative;padding:14px 0 10px;gap:10px}.mlb-fr-refresh .archive-header .archive-nav>a{padding:7px 8px;font-size:11px}.fr-panel[id]{scroll-margin-top:12px}.mlb-fr-refresh .fr-profile-identity{gap:12px}.mlb-fr-refresh .fr-logo img{width:70px;height:70px}}
+@media(max-width:430px){body.mlb-fr-refresh main{width:calc(100% - 24px)}.mlb-fr-refresh .fr-controls label{min-width:0;flex:1 1 100%}.mlb-fr-refresh .fr-metric strong{font-size:23px}.mlb-fr-refresh .fr-leaders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+body.mlb-fr-refresh [hidden]{display:none!important}
+
+body.mlb-fr-refresh .fr-scroll th,body.mlb-fr-refresh .fr-scroll td{text-align:left;min-width:0}
+body.mlb-fr-refresh .fr-scroll td:first-child{min-width:0}
+body.mlb-fr-refresh .fr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.mlb-fr-refresh .fr-portrait img{background:#eaf6fc}
+.fr-team-logo{display:grid;place-items:center;flex:none;width:56px;height:56px;background:#f4faff;border-radius:10px}
+.fr-team-logo img{width:100%;height:100%;object-fit:contain}
+.fr-team-logo span{font-size:12px;font-weight:850;color:#831738}
+.fr-team-logo:has(img) span{display:none}
+.fr-logo .fr-team-logo{width:92px;height:92px}
+.fr-spotlight .fr-team-logo{width:70px;height:70px}
+.fr-photo-feature[hidden],.fr-jump[hidden],#frDetail[hidden]{display:none!important}
+.fr-panel h3{margin-top:20px}
+.fr-card .fr-arena{font-size:12px}
+.fr-photo img{object-position:center}
+.fr-cover-actions a{display:inline-block}
+@media(max-width:760px){body.mlb-fr-refresh .fr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){body.mlb-fr-refresh .fr-grid{grid-template-columns:1fr}.fr-logo .fr-team-logo{width:70px;height:70px}}

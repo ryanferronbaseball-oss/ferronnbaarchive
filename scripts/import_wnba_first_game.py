@@ -30,8 +30,18 @@ for side,t in sides.items():
  team=t["team"]; tid=str(team["id"]); name=team["displayName"]; logo=team.get("logo") or (team.get("logos") or [{}])[0].get("href")
  game.update({side:name,side+"_team_id":tid,side+"_score":int(t["score"]),side+"_logo":logo})
  teams.append({"id":tid,"name":name,"logo":logo})
-periods={side:[int(x["value"]) for x in t.get("linescores",[])] for side,t in sides.items()}
-if all(len(periods[s])>=4 and sum(periods[s])==game[s+"_score"] for s in sides) and len(periods["away"])==len(periods["home"]):game["periods"]=periods
+print(f"Verified event: {date} {game['away']} {game['away_score']} at {game['home']} {game['home_score']} · {game['arena']}",flush=True)
+def period_value(x):
+    for key in ("value","displayValue","score"):
+        try:
+            value=float(x[key])
+            if value.is_integer() and value>=0:return int(value)
+        except (KeyError,ValueError,TypeError,OverflowError):pass
+    return None
+periods={side:[period_value(x) for x in t.get("linescores",[])] for side,t in sides.items()}
+print("Raw period fields:", {side:t.get("linescores",[]) for side,t in sides.items()},flush=True)
+print("Box score stat labels:",[(g["team"]["id"],[x.get("labels") for x in g["statistics"]]) for g in data["boxscore"]["players"]],flush=True)
+if all(len(periods[s])>=4 and all(v is not None for v in periods[s]) and sum(periods[s])==game[s+"_score"] for s in sides) and len(periods["away"])==len(periods["home"]):game["periods"]=periods
 rows=[]
 def integer(value):
  if value is None or str(value).strip() in ("","--","-","—"):return None

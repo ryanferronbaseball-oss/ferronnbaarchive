@@ -90,8 +90,25 @@ try:
    assert page.locator("#careerHonors").is_hidden()
    print(f"PASS NBA-matched WNBA player profile at {width}px",flush=True)
    visit("records.html",".panel table")
-   visit("franchises.html",".panel table")
-   visit("team.html?id=11",".panel table")
+   visit("franchises.html","#frCards .fr-card")
+   assert page.locator("#frCards .fr-card").count()==15
+   assert "2/15" in page.locator("#frMetrics").inner_text()
+   assert page.locator("#frProgress progress").count()==3
+   page.locator("#frStatus").select_option("seen")
+   assert page.locator("#frCards .fr-card").count()==2
+   page.locator("#frStatus").select_option("unseen")
+   assert page.locator("#frCards .fr-card").count()==13
+   visit("team.html?id=11","#frPlayers table")
+   assert page.locator("#frTitle").inner_text()=="Phoenix Mercury"
+   assert page.locator("#frPlayers tbody tr").count()==10
+   assert "1–0" in page.locator("#frMetrics").inner_text()
+   assert "Visited" in page.locator("#frArena").inner_text()
+   assert page.locator("#frPhotos .fr-photo").count()==1
+   visit("team.html?id=18","#frPlayers table")
+   assert "0–1" in page.locator("#frMetrics").inner_text()
+   visit("team.html?id=toronto","#frDetail .fr-panel")
+   page.get_by_role("heading",name="Not yet witnessed").wait_for()
+   print(f"PASS WNBA franchise parity at {width}px",flush=True)
    visit("insights.html",".wnba-metrics")
    visit("college-connections.html",".panel")
    assert not errors,errors

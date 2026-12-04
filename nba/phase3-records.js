@@ -8,7 +8,7 @@ const season=d=>Number(d.slice(0,4))+(Number(d.slice(5,7))>=7?1:0);
 const ageDays=(birth,date)=>Math.round((Date.parse(date+"T00:00:00Z")-Date.parse(birth+"T00:00:00Z"))/86400000);
 const ageLabel=(birth,date)=>{let y=Number(date.slice(0,4))-Number(birth.slice(0,4))-(date.slice(5)<birth.slice(5)?1:0);const anniversary=(Number(birth.slice(0,4))+y)+birth.slice(4);return y+"y "+ageDays(anniversary,date)+"d"};
 const gameLink=g=>g?'<a href="./game.html?id='+encodeURIComponent(g.id)+'">'+esc(g.date)+'</a>':"—";
-const playerLink=p=>'<a href="./player.html?id='+encodeURIComponent(p.player_id)+'">'+esc(p.player)+'</a>';
+const playerLink=p=>typeof window.NBARecordPlayerLink==="function"?window.NBARecordPlayerLink(p):'<a href="./player.html?id='+encodeURIComponent(p.player_id)+'">'+esc(p.player)+'</a>';
 function build(m,bios,periods,honors,context){
  const games=m.games,rows=games.flatMap(g=>g.rows.map(p=>({...p,g}))),teamRows=m.teams.flatMap(t=>t.games.map(g=>({t,g,rs:g.teamRows}))),byPlayer=group(rows,p=>p.player_id);
  const result={categories:[],coverage:{games:games.length,appearances:rows.length,periods:0,ages:0,draft:0,rookieIdentities:0,comebacks:0},draft:[],career:[],rookies:[]};

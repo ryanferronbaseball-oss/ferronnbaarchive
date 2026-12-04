@@ -1,0 +1,13 @@
+/* Only WNBA-specific additions; the main overview uses the exact NBA layout. */
+.wnba-overview [hidden]{display:none!important}
+.wnba-overview .nba-cover-fallback,.wnba-overview .wnba-cover-fallback{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;text-align:center;padding:14px 12px 48px;gap:8px;background:linear-gradient(145deg,#3a1428,#6a1a35)}
+.wnba-cover-fallback>div{min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.wnba-overview .wnba-cover-fallback img{width:64px;height:64px;object-fit:contain}
+.wnba-cover-fallback strong,.wnba-cover-fallback b{color:white!important}.wnba-cover-fallback b{font-size:clamp(28px,4vw,56px);line-height:1}.wnba-cover-fallback>span{font-size:11px;color:#dceffb}
+.wnba-overview .wnba-feature-identity{display:flex;align-items:center;gap:12px;margin-top:8px}
+.wnba-overview .wnba-portrait-frame{display:grid;place-items:center;position:relative;width:65px;height:74px;flex:none;border-radius:9px;overflow:hidden;background:linear-gradient(150deg,#f4faff,#dceffb);color:#831738;font-weight:850;border:1px solid #c5e3ef}
+.wnba-overview .wnba-portrait-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;visibility:hidden}
+.wnba-overview .wnba-portrait-frame.has-portrait img{visibility:visible}.wnba-overview .wnba-portrait-frame.has-portrait .wnba-portrait-initials{visibility:hidden}
+.wnba-overview .recent-games-section .game-card:not(:has(.nba-recent-photo)){padding-top:14px}
+.wnba-overview .barrow{grid-template-columns:minmax(105px,145px) minmax(0,1fr) 30px}
+@media(max-width:430px){.wnba-overview .ca-header .ca-logo-text small{white-space:normal;max-width:210px}.wnba-overview .barrow{grid-template-columns:minmax(85px,125px) minmax(0,1fr) 24px}}

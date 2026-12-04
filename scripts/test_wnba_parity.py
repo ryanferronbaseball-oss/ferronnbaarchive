@@ -27,10 +27,31 @@ try:
     page.goto(base+path,wait_until="domcontentloaded")
     page.locator(selector).first.wait_for()
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),path+" viewport"
-   visit("index.html",".wnba-signature-grid")
-   assert "20" in page.locator(".wnba-metrics").first.inner_text()
-   page.wait_for_function("document.querySelector('.wnba-cover-photo img')?.naturalWidth>0")
-   assert page.locator(".wnba-recent-grid .nba-recent-photo img").count()==1
+   visit("index.html","#features .ca-feature")
+   assert page.locator("#gameCount").inner_text()=="1"
+   assert page.locator("#playerCount").inner_text()=="20"
+   assert page.locator("#teamCount").inner_text()=="2"
+   assert page.locator("#arenaCount").inner_text()=="1"
+   assert page.locator("#boxCoverage").inner_text()=="1/1"
+   assert page.locator("#yearCount").inner_text()=="1"
+   page.wait_for_function("document.querySelector('#coverPhoto')?.naturalWidth>0 && !document.querySelector('#coverPhoto').hidden")
+   assert page.locator("#coverPhoto").get_attribute("src")==g["photo"]
+   assert page.locator("#coverPhotoPosition").inner_text()=="1 / 1"
+   assert page.locator("#coverPrev").is_disabled() and page.locator("#coverNext").is_disabled()
+   assert page.locator("#recentGames .nba-recent-photo img").count()==1
+   assert page.locator("#features .ca-feature").count()==3
+   assert page.locator("#teams .barrow").count()==2
+   assert page.locator("#years .barrow").count()==1
+   assert page.locator("#museumSection").is_hidden()
+   assert page.locator("#games tr").count()==1
+   page.locator("#search").fill("not a team")
+   assert "No matching games" in page.locator("#games").inner_text()
+   page.locator("#search").fill("Phoenix")
+   assert "Showing 1 of 1 games." in page.locator("#showing").inner_text()
+   header=page.locator("header.ca-header").bounding_box()
+   cover=page.locator(".nba-feature-cover").bounding_box()
+   assert abs(header["x"]-cover["x"])<=2 and abs(header["width"]-cover["width"])<=2
+   print(f"PASS NBA-matched WNBA overview at {width}px",flush=True)
    visit("game.html?id=400864552",".nba-team-boxscore")
    page.wait_for_function("document.querySelector('.wnba-game-photo img')?.naturalWidth>0")
    assert page.locator(".wnba-game-photo img").get_attribute("src")==g["photo"]

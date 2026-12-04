@@ -128,14 +128,14 @@ function renderPlayer(p,target){
   +'<p class="mlb-note">Statcast coverage is 2015 onward only. All averages include measured events only; these are not full-career statistics.</p><a href="./statcast.html" class="action-link secondary">See all Statcast leaderboards ↗</a></section>';
  }).catch(err=>target.innerHTML=empty("Statcast is temporarily unavailable. Traditional player stats are unchanged."));
 }
-function renderRecords(target){
+function renderRecords(target,portraitLink=playerName){
  if(!target)return;
  target.innerHTML='<section class="panel sc-panel-inline"><h2>Statcast signature performances</h2><p class="mlb-note">Loading verified individual events…</p></section>';
  getData().then(d=>{
   target.innerHTML='<section class="panel sc-panel-inline"><h2>Statcast signature performances</h2><p class="mlb-note">Fastest pitches, hardest-hit balls and longest measured home runs. Repeated appearances by the same player are preserved.</p>'
   +'<div class="sc-highlights">'+[["Hardest-hit ball","hardest","mph"],["Fastest pitch","fastest","mph"],["Longest home run","longest","ft"]].map(([title,k,u])=>{
     const e=d.leaders[k][0],g=d.games.find(x=>x.pk===e.pk);
-    return '<div class="sc-highlight"><small>'+esc(title)+'</small><strong>'+esc(unit(e.value,u))+'</strong><h3>'+playerName(e)+'</h3><p>'+(g?gameName(g):esc(e.date))+'</p></div>';
+    return '<div class="sc-highlight"><small>'+esc(title)+'</small><strong>'+esc(unit(e.value,u))+'</strong><h3>'+portraitLink(e)+'</h3><p>'+(g?gameName(g):esc(e.date))+'</p></div>';
    }).join("")+'</div><p class="mlb-note"><a href="./statcast.html">See the top 100 events in every Statcast category ↗</a></p></section>';
  }).catch(err=>target.innerHTML=empty("Statcast measurements unavailable right now; traditional records remain intact."));
 }

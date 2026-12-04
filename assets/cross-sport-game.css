@@ -1,0 +1,51 @@
+/* Game detail pages only: NBA-inspired visual parity across the archive. */
+body.ca-game-refresh main{width:calc(100% - 36px);max-width:1160px;margin:0 auto;padding-bottom:70px;box-sizing:border-box}
+body.ca-game-refresh :is(.archive-header,.head){display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand hub" "nav nav";align-items:center;gap:12px 16px;width:100%;max-width:none;left:auto;right:auto;transform:none;margin:0;padding:17px 0 12px;box-sizing:border-box;border-bottom:1px solid #d4e1e9;background:#f8fbfd}
+.ca-game-refresh :is(.archive-header,.head)>:is(.archive-logo,.logo){grid-area:brand;justify-self:start;min-width:0;color:#192e43!important}
+.ca-game-refresh :is(.archive-header,.head)>.back-link{grid-area:hub;justify-self:end}
+.ca-game-refresh :is(.archive-header,.head)>nav{grid-area:nav;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:4px;width:100%;min-width:0;margin:0;padding-top:8px;border-top:1px solid #d4e1e9;box-sizing:border-box}
+.ca-game-refresh :is(.archive-header,.head)>nav a{font-size:12px;padding:8px 10px;line-height:1.4}
+.ca-game-refresh .ca-detail-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:24px 0 12px;min-width:0}
+.ca-game-refresh .ca-detail-nav>.ca-detail-select{min-width:0;display:flex;align-items:center;gap:8px;margin:0;width:100%;box-sizing:border-box}
+.ca-game-refresh .ca-detail-nav .ca-detail-select label{min-width:0;flex:1}
+.ca-game-refresh .ca-detail-nav select{min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+.ca-game-refresh .ca-detail-step{display:inline-flex;align-items:center;justify-content:center;padding:12px 14px;border:1px solid #b9dce9;border-radius:8px;background:#eaf6fc!important;color:#831738!important;font-size:13px;font-weight:750;white-space:nowrap;cursor:pointer}
+.ca-game-refresh .ca-detail-step:disabled{opacity:.4;cursor:default}
+.ca-game-refresh .ca-detail-position{font-size:12px;color:#52677b;white-space:nowrap}
+body.ca-game-refresh .ca-game-scorecard{background:linear-gradient(125deg,#461125,#831738 68%,#542039)!important;color:#fff!important;border:0!important;padding:26px;border-radius:18px;box-shadow:0 8px 24px #4611251b}
+body.ca-game-refresh .ca-game-scorecard :is(.ca-game-score-kicker,.ca-game-score-meta,.ca-game-score-label){color:#dceffb!important}
+body.ca-game-refresh .ca-game-scorecard :is(.ca-game-score-kicker,.ca-game-score-meta) a{color:#fff!important;text-decoration:underline}
+body.ca-game-refresh .ca-game-scorecard .ca-game-score-side{border-top:4px solid var(--away-accent,#dceffb);padding-top:12px;text-align:center}
+body.ca-game-refresh .ca-game-scorecard .ca-game-score-home{border-color:var(--home-accent,#dceffb)}
+body.ca-game-refresh .ca-game-scorecard .ca-game-score-team{color:#fff!important;font-size:clamp(17px,2.7vw,28px)}
+body.ca-game-refresh .ca-game-scorecard .ca-game-score-winner{font-weight:900;text-decoration:underline;text-decoration-color:#dceffb66;text-underline-offset:5px}
+body.ca-game-refresh .ca-game-scorecard .ca-game-score-number{color:#fff!important;font-size:clamp(48px,7vw,88px);line-height:1.1}
+body.ca-game-refresh .ca-game-scorecard .ca-game-score-line{justify-content:center;flex-direction:column-reverse;gap:6px;margin-top:8px}
+body.ca-game-refresh .ca-game-scorecard .ca-game-score-logo{width:104px;height:104px;flex:0 0 auto;filter:drop-shadow(0 2px 4px #fff5)}
+body.ca-game-refresh .ca-game-scorecard .ca-game-score-status{background:#eaf6fc;border-radius:7px;color:#831738!important;padding:7px 11px;font-weight:850;font-size:12px;white-space:normal}
+.ca-game-refresh :is(.mlb-game-photo,.cb-game-photo,.soccer-game-photo,.nhl-game-photo,#gamePhoto figure){border:1px solid #d4e1e9;border-radius:14px;background:#fff!important;overflow:hidden;box-shadow:0 5px 15px #152c430c}
+.ca-game-refresh :is(.mlb-game-photo,.cb-game-photo,.soccer-game-photo,.nhl-game-photo,#gamePhoto) img{max-width:100%;height:auto}
+.ca-game-refresh :is(.mlb-game-photo,.cb-game-photo,.soccer-game-photo,.nhl-game-photo,#gamePhoto) figcaption{padding:11px 14px;color:#52677b!important;font-size:12px;letter-spacing:.035em;font-weight:750;border-top:1px solid #d4e1e9}
+body.ca-game-refresh :is(.pog,.mlb-potg-panel,.cb-player-of-game,.soccer-potm,.nhl-game-pog,.ca-detail-award){border:1px solid #b9dce9!important;border-top:5px solid #831738!important;border-radius:14px;background:linear-gradient(150deg,#fff,#edf7fc)!important;padding:22px;box-sizing:border-box;color:#192e43!important}
+.ca-game-refresh :is(.pog,.mlb-potg-panel,.cb-player-of-game,.soccer-potm,.nhl-game-pog,.ca-detail-award)>h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.03em;color:#192e43!important}
+.ca-game-refresh :is(.pog-impact,.mlb-potg-impact,.nhl-game-pog-highlight){padding:12px;border:1px solid #c5e3ef;border-radius:10px;background:#fff!important;color:#831738!important;min-width:0}
+.ca-game-refresh :is(.pog-impact,.mlb-potg-impact,.nhl-game-pog-highlight) strong{color:#831738!important;font-size:clamp(24px,4vw,43px);font-variant-numeric:tabular-nums}
+.ca-game-refresh :is(.ca-potg-portrait,.mlb-potg-portrait){width:115px;height:142px;flex:0 0 115px;border-radius:12px;overflow:hidden;box-shadow:0 3px 10px #152c4320}
+.ca-game-refresh .mlb-potg-portrait img{max-width:100%;height:100%;object-fit:contain;object-position:center top}
+.ca-game-refresh :is(.game-recap,.mlb-game-recap,.cb-game-recap,.nhl-game-recap){border:1px solid #d4e1e9!important;border-radius:14px;background:#fff!important;color:#192e43!important}
+.ca-game-refresh :is(.game-recap,.mlb-game-recap,.cb-game-recap,.nhl-game-recap) p{line-height:1.75}
+.ca-game-refresh :is(.mlb-team-box,.nhl-game-team-box,.ca-detail-team-box){min-width:0}
+.ca-game-refresh :is(.mlb-team-box,.nhl-game-team-box,.ca-detail-team-box) :is(h2,h3){color:#831738!important}
+.ca-game-refresh :is(.table-wrap,.table-scroll,.nhl-table-wrap,.nhl-overview-table-scroll,.ca-detail-table-wrap){max-width:100%;overflow-x:auto;border:1px solid #d4e1e9;border-radius:9px;box-sizing:border-box}
+.ca-game-refresh table.ca-detail-player-table{border-collapse:separate;border-spacing:0;min-width:max-content;width:100%}
+.ca-game-refresh table.ca-detail-player-table th{background:#edf7fc!important;color:#192e43!important}
+.ca-game-refresh table.ca-detail-player-table :is(th,td):first-child:not([colspan]):not([rowspan]){position:sticky;left:0;z-index:1;background:#fff!important;box-shadow:2px 0 0 #d4e1e9;text-align:left;min-width:140px}
+.ca-game-refresh table.ca-detail-player-table th:first-child:not([colspan]):not([rowspan]){background:#edf7fc!important;z-index:2}
+.ca-game-refresh table.ca-detail-player-table :is(.lineup-divider,.totals,.team-total) td{font-weight:800;color:#831738!important}
+.ca-game-refresh :is(.tabbar,.nhl-game-tabs){display:flex;flex-wrap:wrap;gap:8px}
+.ca-game-refresh :is(.tabbar,.nhl-game-tabs) button[aria-selected=true]{background:#831738!important;color:#fff!important;border-color:#831738!important}
+.ca-game-refresh :is(.tabbar,.nhl-game-tabs) button[aria-selected=false]{background:#eaf6fc!important;color:#831738!important;border-color:#b9dce9!important}
+.ca-game-refresh :is(a,button,select):focus-visible{outline:3px solid #831738;outline-offset:3px}
+.ca-game-refresh .ca-game-scorecard a:focus-visible{outline-color:#fff}
+@media(max-width:650px){.ca-game-refresh .ca-detail-nav{grid-template-columns:1fr 1fr}.ca-game-refresh .ca-detail-nav>.ca-detail-select{grid-row:1;grid-column:1/-1;flex-wrap:wrap}.ca-game-refresh .ca-detail-step:last-child{justify-self:end}body.ca-game-refresh .ca-game-scorecard{padding:16px}.ca-game-refresh .ca-game-scorecard .ca-game-score-logo{width:65px!important;height:65px!important}.ca-game-refresh :is(.ca-potg-portrait,.mlb-potg-portrait){width:80px;height:100px;flex-basis:80px}.ca-game-refresh :is(.pog,.mlb-potg-panel,.cb-player-of-game,.soccer-potm,.nhl-game-pog,.ca-detail-award){padding:16px}}
+@media(max-width:430px){body.ca-game-refresh main{width:calc(100% - 24px)}.ca-game-refresh :is(.archive-header,.head)>nav a{padding:7px 8px;font-size:11px}}

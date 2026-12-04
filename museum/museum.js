@@ -136,6 +136,12 @@ function detail(m){const levels=sourcesFor(m),all=[];for(const s of levels)for(c
   const image=new Image(); image.alt='Miguel Berry playing for the University of San Diego Toreros'; image.onload=()=>{photo.replaceChildren(image);photo.insertAdjacentHTML('afterend','<div class="plaque-photo-credit">UNIVERSITY OF SAN DIEGO</div>')}; image.src='./IMG_0656.webp';
  }
 
+
+ if(m.slug==='eric-williams-jr'){
+  const header=$('exhibitContent').querySelector('.exhibit-head');
+  header.classList.add('plaque-feature');
+  header.innerHTML=`<a class="exhibit-back" href="#directory">← Back to the honored athletes</a><div class="plaque-layout"><div class="plaque-identity"><div class="plaque-photo-placeholder"><span>EW</span><small>GAME PHOTO<br>COMING SOON</small></div><div class="plaque-label">BASKETBALL · UNIVERSITY OF SAN DIEGO</div><h2>Eric Williams Jr.</h2><p>${inductionLine(m)} · ${loading?'Loading attendance history…':all.length+' games witnessed'}</p></div><div class="plaque-story"><span class="plaque-eyebrow">THE INDUCTION STORY</span><p>Eric Williams Jr. left an extraordinary statistical imprint on the Courtside Archive during his 2022–23 season at the University of San Diego. His combination of scoring, rebounding and perimeter shooting produced some of the most memorable individual performances in the Toreros' witnessed basketball history.</p><p>Across seven attended games, Williams recorded 125 points, 64 rebounds and 19 assists, averaging 17.9 points, 9.1 rebounds and 2.7 assists. He recorded four double-doubles and shot 51.8 percent from the field, including 14 of 28 three-point attempts.</p><p>His defining performance came on November 17, 2022, against Utah State: 43 points, 13 rebounds, seven made three-pointers on eight attempts and a 38.0 Impact Score. At the time of his induction, those 43 points stood as the highest single-game scoring total in the Archive's men's college basketball collection. On January 12, 2023, against Pepperdine, he nearly recorded a triple-double with 24 points, 10 rebounds and nine assists.</p><p>For his extraordinary scoring peak, consistent rebounding and remarkable efficiency across a compact collection of witnessed games, Williams earns his place in the Courtside Archive Hall of Fame on December 4, 2026.</p></div></div>`;
+ }
  if(m.slug==='lamont-butler'){
   const header=$('exhibitContent').querySelector('.exhibit-head');
   header.classList.add('plaque-feature');

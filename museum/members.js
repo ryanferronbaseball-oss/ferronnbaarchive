@@ -3,6 +3,9 @@
 (function(root){
 "use strict";
 const profileIds={
+  "Eric Williams Jr.": {
+    "college": "espn:4278490"
+  },
   "Lamont Butler": {
     "college": "espn:4433183"
   },
@@ -63,7 +66,7 @@ const profileIds={
   }
 };
 root.CAMuseumMembers=[
- ['Kobe Bryant','Basketball','2026-10-15'],['Chris Paul','Basketball','2026-10-15'],['Blake Griffin','Basketball','2026-10-15'],['Elton Brand','Basketball','2026-10-15'],['Isaiah Pineiro','Basketball','2026-10-15'],['Collin Welp','Basketball','2026-10-15'],['Lamont Butler','Basketball','2026-12-04'],
+ ['Kobe Bryant','Basketball','2026-10-15'],['Chris Paul','Basketball','2026-10-15'],['Blake Griffin','Basketball','2026-10-15'],['Elton Brand','Basketball','2026-10-15'],['Isaiah Pineiro','Basketball','2026-10-15'],['Collin Welp','Basketball','2026-10-15'],['Lamont Butler','Basketball','2026-12-04'],['Eric Williams Jr.','Basketball','2026-12-04'],
  ['Chase Headley','Baseball','2026-10-15'],['Matt Kemp','Baseball','2026-10-15'],['Jered Weaver','Baseball','2026-10-15'],['Caleb Ricketts','Baseball','2026-10-15'],['Kevin Sim','Baseball','2026-10-15'],['Thomas Luevano','Baseball','2026-10-15'],['Conner Thurman','Baseball','2026-10-15'],
  ['Frank Gore','Football','2026-10-15'],['Anthony Lawrence','Football','2026-10-15'],['Michael Bandy','Football','2026-10-15'],['Miguel Berry','Soccer','2025-11-28'],['Lexi Sun','Volleyball','2025-11-28']
 ].map(([name,sport,inductedOn])=>({name,sport,inductedOn,founding:inductedOn==='2026-10-15',slug:name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')})).sort((a,b)=>a.inductedOn.localeCompare(b.inductedOn)).map(member=>Object.freeze({...member,nbaPlayerId:profileIds[member.name]?.nba||null,profileIds:Object.freeze(profileIds[member.name]||{})}));

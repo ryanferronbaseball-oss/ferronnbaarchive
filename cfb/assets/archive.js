@@ -80,12 +80,14 @@ function sortPlayers(rows,cat,index=null,direction="desc"){
   return (direction==="asc"?va-vb:vb-va)||a.player.localeCompare(b.player)
  });
 }
-function table(rows,category,{combined=false,empty="No players with recorded statistics in this category."}={}){
+function portrait(id,name){const initials=String(name||"").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase(),n=/^(?:espn:)?(\d+)$/.exec(String(id))?.[1];return '<span class="nfl-portrait" aria-hidden="true"><span class="nfl-initials">'+esc(initials)+'</span>'+(n?'<img alt="" loading="lazy" decoding="async" src="https://a.espncdn.com/i/headshots/college-football/players/full/'+n+'.png" onload="if(this.naturalWidth>1&&this.naturalHeight>1)this.classList.add(\'is-loaded\');else this.remove()" onerror="this.remove()">':'')+'</span>';}
+function playerLink(id,name){return id?'<a class="nfl-player-link" href="./player.html?id='+encodeURIComponent(id)+'">'+portrait(id,name)+'<span>'+esc(name)+'</span></a>':esc(name);}
+function table(rows,category,{combined=false,portraits=false,empty="No players with recorded statistics in this category."}={}){
  if(!rows.length)return '<div class="empty">'+esc(empty)+'</div>';
  const labels=(rows[0].labels||rows[0].stat_labels||[]);
  return '<div class="table-wrap"><table><thead><tr><th scope="col">Player</th>'+
    (combined?'<th scope="col">G</th>':'')+labels.map(l=>'<th scope="col">'+esc(l)+'</th>').join("")+
-   '</tr></thead><tbody>'+rows.map(x=>'<tr><td><a href="./player.html?id='+encodeURIComponent(x.athlete_id)+'">'+esc(x.player)+'</a><small>'+esc(x.team)+'</small></td>'+
+   '</tr></thead><tbody>'+rows.map(x=>'<tr><td>'+(portraits?playerLink(x.athlete_id,x.player):'<a href="./player.html?id='+encodeURIComponent(x.athlete_id)+'">'+esc(x.player)+'</a>')+'<small>'+esc(x.team)+'</small></td>'+
    (combined?'<td>'+x.games+'</td>':'')+
    x.stat_values.map(s=>'<td>'+esc(s)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
 }
@@ -129,7 +131,7 @@ async function load(){
  const a=await Promise.all(names.map(async file=>{const r=await fetch(base+file,{cache:"no-store"});if(!r.ok)throw Error("Unable to load "+file+" ("+r.status+")");return r.json()}));
  return {games:a[0],rows:a[1],scoring:a[2],ppr:a[3]};
 }
-window.CFBArchive={GROUPS,TITLES,esc,date,fmt,numeric,group,sortPlayers,defaultColumn,table,nav,gameTitle,gameCard,period,scoring,scoreboard,load};
+window.CFBArchive={GROUPS,TITLES,esc,date,fmt,numeric,group,sortPlayers,defaultColumn,portrait,playerLink,table,nav,gameTitle,gameCard,period,scoring,scoreboard,load};
 })();
 
 ;(()=>{if(document.querySelector('script[data-ca-player-search]'))return;const s=document.createElement('script');s.dataset.caPlayerSearch='1';s.src='../assets/player-search.js?v=quicksearch-20261016v2';document.head.appendChild(s)})();

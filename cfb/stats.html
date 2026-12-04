@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>College Football Player Leaderboards | Courtside Archive</title>
 <meta name="description" content="The top passing, rushing, receiving, defensive, kicking and return performances you witnessed at College Football games.">
-<link rel="stylesheet" href="./assets/archive.css?v=20261106-crosssport-sweep3"><script src="./assets/archive.js?v=records-nav-20261016" defer></script><link rel="stylesheet" href="../assets/sport-burgundy-ice.css?v=20261106-crosssport-sweep4"></head>
-<body><main><div id="navigation"></div>
-<div class="eyebrow">College Football · Personal player statistics</div>
+<link rel="stylesheet" href="./assets/archive.css?v=20261106-crosssport-sweep3"><script src="./assets/archive.js?v=20261204-section-refresh" defer></script><link rel="stylesheet" href="../assets/sport-burgundy-ice.css?v=20261106-crosssport-sweep4"><link rel="stylesheet" href="../nfl/assets/section-refresh.css?v=20261204-1"></head>
+<body class="nfl-refresh"><main><div id="navigation"></div>
+<section class="nfl-cover"><div><div class="eyebrow">College Football · Personal player statistics</div>
 <h1>Player leaderboards.</h1>
-<p class="lead">Every player, every game you witnessed. Rank your College Football attendance history by offensive production, defensive impact, special teams performances, and full-PPR fantasy points from the games you attended.</p>
+<p class="lead">Every player, every game you witnessed. Rank your College Football attendance history by offensive production, defensive impact, special teams performances, and full-PPR fantasy points from the games you attended.</p><div class="nfl-cover-actions"><a href="#groupTabs">Explore leaderboards ↘</a><a href="./records.html">Single-game records ↗</a></div></div><div class="nfl-spotlights" id="statSpotlights"><p>Loading witnessed leaders…</p></div></section><section class="metrics" id="statMetrics"></section>
 <div class="tabbar" id="groupTabs" role="tablist" aria-label="Leaderboard statistical groups">
  <button type="button" role="tab" data-group="offense" aria-selected="true">Offense</button>
  <button type="button" role="tab" data-group="defense" aria-selected="false">Defense</button>
@@ -19,7 +19,7 @@
  <label for="sort" class="filter-label">Rank by</label><select id="sort" aria-label="Statistic to rank by"></select>
  <input type="search" id="search" placeholder="Search player or team…" aria-label="Search leaderboard players"/>
 </div>
-<div class="toolbar" id="advancedControls"><label for="viewMode" class="filter-label">View</label><select id="viewMode"><option value="traditional">Traditional</option><option value="advanced">Advanced / Efficiency</option><option value="pergame">Per-game averages</option></select><label for="teamFilter" class="filter-label">Team</label><select id="teamFilter"><option value="all">All teams</option></select><label for="seasonFilter" class="filter-label">Season</label><select id="seasonFilter"><option value="all">All seasons</option></select><label for="minGames" class="filter-label">Minimum games</label><select id="minGames"><option value="1">1 game</option><option value="2">2 games</option><option value="3">3 games</option><option value="5">5 games</option></select><label for="minOpportunities" class="filter-label">Minimum attempts / touches</label><select id="minOpportunities"><option value="0">Any</option><option value="5">5+</option><option value="10">10+</option><option value="20">20+</option><option value="50">50+</option></select></div><p class="note" id="modeHelp">Traditional totals across your attended games.</p><div class="section-heading"><h2 id="boardTitle">Offense · Passing</h2><span id="entryCount" class="caption"></span></div>
+<div class="toolbar" id="advancedControls"><label for="viewMode" class="filter-label">View</label><select id="viewMode"><option value="traditional">Traditional</option><option value="advanced">Advanced / Efficiency</option><option value="pergame">Per-game averages</option></select><label for="teamFilter" class="filter-label">Team</label><select id="teamFilter"><option value="all">All teams</option></select><label for="seasonFilter" class="filter-label">Season</label><select id="seasonFilter"><option value="all">All seasons</option></select><label for="minGames" class="filter-label">Minimum games</label><select id="minGames"><option value="1">1 game</option><option value="2">2 games</option><option value="3">3 games</option><option value="5">5 games</option></select><label for="minOpportunities" class="filter-label">Minimum attempts / touches</label><select id="minOpportunities"><option value="0">Any</option><option value="5">5+</option><option value="10">10+</option><option value="20">20+</option><option value="50">50+</option></select></div><p class="note" id="modeHelp">Traditional totals across your attended games.</p><div class="section-heading"><button type="button" class="nfl-reset" id="resetFilters">Reset filters</button><h2 id="boardTitle">Offense · Passing</h2><span id="entryCount" class="caption"></span></div>
 <div id="board" aria-live="polite"><div class="empty">Loading personal College Football leaderboards…</div></div>
 <p class="note"><strong>Full PPR:</strong> Fantasy tab totals and averages derive from the separate verified offensive player-game scores. A fantasy point is not a measure of defensive impact, and kicker / D/ST values are intentionally excluded. See the <a href="./records.html#milestones">30+ PPR Milestones page</a> for individual performances and scoring rules.</p>
 <p class="note"><strong>All-games totals</strong> sum counting stats across College Football games you personally attended—not complete College Football career totals. Passing/rushing/receiving averages and field-goal percentages are recalculated from the underlying totals, and a combined passer rating is calculated using the standard College Football formula. ESPN's proprietary QBR is intentionally not summed or averaged. Long plays represent the maximum observed in a qualifying category, not a total. Some 2007–08 fields may be missing or recorded as zero by their source.</p>
@@ -29,6 +29,9 @@ document.addEventListener("DOMContentLoaded",async()=>{
  const A=window.CFBArchive,el=id=>document.getElementById(id);
  el("navigation").innerHTML=A.nav("stats");
  let data={games:[],rows:[],ppr:{performances:[]}},group="offense",category="passing";
+function drawSpotlights(){const leaders=[['Passing yards','passing'],['Rushing yards','rushing'],['Receiving yards','receiving']];el("statSpotlights").innerHTML=leaders.map(([label,cat])=>{const grouped=A.group(data.rows,cat),i=grouped[0]?.labels.indexOf("YDS")??-1;if(i<0)return '';const p=A.sortPlayers(grouped,cat,i)[0];return p?'<a class="nfl-feature" href="./player.html?id='+encodeURIComponent(p.athlete_id)+'"><div><small>'+label+' · attended totals</small><strong>'+A.esc(p.player)+'</strong></div><span class="nfl-feature-value">'+A.esc(p.stat_values[i])+'</span></a>':''}).join('')||'<p>No witnessed leaders available.</p>';el("statMetrics").innerHTML=[['Games attended',data.games.length],['Players with stats',new Set(data.rows.map(x=>x.athlete_id)).size],['Category rows',data.rows.length],['PPR player-games',data.ppr.performances.length]].map(([k,v])=>'<div class="metric"><strong>'+Number(v).toLocaleString('en-US')+'</strong><small>'+k+'</small></div>').join('');}
+
+
  function renderFantasy(){
   const id=el("gameFilter").value,all=id==="all";
   let picks=data.ppr.performances.filter(x=>(all||x.game_id===id)&&(el("teamFilter").value==="all"||x.team===el("teamFilter").value)&&(el("seasonFilter").value==="all"||data.games.some(g=>g.id===x.game_id&&String(g.season)===el("seasonFilter").value)));
@@ -55,7 +58,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
   el("entryCount").textContent=eligible.length+" players · "+picks.length+" player-games";
   el("board").innerHTML=eligible.length?'<div class="table-wrap"><table><thead><tr><th>Player / team</th><th>Games</th>'+
   (all?'<th>Total PPR</th><th>Avg PPR</th><th>Best PPR</th>':'<th>PPR</th>')+
-  '<th>Details</th></tr></thead><tbody>'+eligible.map(x=>'<tr><td><a href="./player.html?id='+encodeURIComponent(x.id)+'">'+esc(x.player)+'</a><small>'+esc(x.team)+'</small></td>'+
+  '<th>Details</th></tr></thead><tbody>'+eligible.map(x=>'<tr><td>'+A.playerLink(x.id,x.player)+'<small>'+esc(x.team)+'</small></td>'+
   '<td>'+x.games+'</td><td><strong>'+points(x.total)+'</strong></td>'+
   (all?'<td>'+points(x.avg)+'</td><td>'+points(x.best)+'</td>':'')+
   '<td><a href="'+(all?'./player.html?id='+encodeURIComponent(x.id):'./game.html?id='+encodeURIComponent(x.game_id))+'">'+(all?'Player games ↗':'Box score ↗')+'</a></td></tr>').join("")+'</tbody></table></div>':
@@ -100,7 +103,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
   const min=Number(el("minGames").value),minOpp=Number(el("minOpportunities").value),q=el("search").value.trim().toLowerCase();const ranked=[...buckets.values()].map(calc).filter(b=>b.n>=min&&b.opps>=minOpp&&(b.player+" "+[...b.teams].join(" ")).toLowerCase().includes(q));
   const sort=el("sort");const old=sort.value;sort.innerHTML=chosen.map(([label,key])=>'<option value="'+key+'">'+A.esc(label)+'</option>').join("");sort.value=chosen.some(x=>x[1]===old)?old:chosen[0]?.[1]||"";const k=sort.value;ranked.sort((a,b)=>(b.values[k]??-Infinity)-(a.values[k]??-Infinity)||a.player.localeCompare(b.player));
   el("entryCount").textContent=ranked.length+" qualifying players";
-  el("board").innerHTML=ranked.length?'<div class="table-wrap"><table><thead><tr><th>Player / team</th><th>G</th>'+chosen.map(x=>'<th>'+A.esc(x[0])+'</th>').join("")+'</tr></thead><tbody>'+ranked.map(b=>'<tr><td><a href="./player.html?id='+encodeURIComponent(b.id)+'">'+A.esc(b.player)+'</a><small>'+A.esc([...b.teams].join(" / "))+'</small></td><td>'+b.n+'</td>'+chosen.map(([,key])=>'<td>'+(b.values[key]==null?"—":b.values[key].toFixed(1))+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':'<div class="empty">No players meet these eligibility filters.</div>';
+  el("board").innerHTML=ranked.length?'<div class="table-wrap"><table><thead><tr><th>Player / team</th><th>G</th>'+chosen.map(x=>'<th>'+A.esc(x[0])+'</th>').join("")+'</tr></thead><tbody>'+ranked.map(b=>'<tr><td>'+A.playerLink(b.id,b.player)+'<small>'+A.esc([...b.teams].join(" / "))+'</small></td><td>'+b.n+'</td>'+chosen.map(([,key])=>'<td>'+(b.values[key]==null?"—":b.values[key].toFixed(1))+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':'<div class="empty">No players meet these eligibility filters.</div>';
  }
  function render(){
   el("groupTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.group===group)));
@@ -122,14 +125,14 @@ document.addEventListener("DOMContentLoaded",async()=>{
   const r=data.rows.find(x=>x.category===category),labels=r?.stat_labels||[];const sort=el("sort"),previous=sort.value;const expected=labels.map((_,i)=>String(i));if(sort.options.length!==expected.length||[...sort.options].some((o,i)=>o.value!==expected[i])){sort.innerHTML=labels.map((label,i)=>'<option value="'+i+'">'+A.esc(label)+'</option>').join("");sort.value=String(A.defaultColumn(category,labels))}else if(previous)sort.value=previous;
   items=A.sortPlayers(items,category,Number(sort.value));
   el("entryCount").textContent=items.length+" players"+(combined?" · all selected games":" · selected game");
-  el("board").innerHTML=A.table(items,category,{combined});
+  el("board").innerHTML=A.table(items,category,{combined,portraits:true});
  }
  el("groupTabs").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{group=b.dataset.group;category=group==="fantasy"?"ppr":A.GROUPS[group][0][0];options();render()}));
  el("category").addEventListener("change",e=>{category=e.target.value;options();render()});
  ["gameFilter","sort","viewMode","teamFilter","seasonFilter","minGames","minOpportunities"].forEach(id=>el(id).addEventListener("change",render));
- el("search").addEventListener("input",render);
+ el("search").addEventListener("input",render);el("resetFilters").addEventListener("click",()=>{for(const [id,value] of Object.entries({gameFilter:"all",teamFilter:"all",seasonFilter:"all",minGames:"1",minOpportunities:"0",viewMode:"traditional",search:""}))el(id).value=value;options();render()});
  try{
-  data=await A.load();
+  data=await A.load();drawSpotlights();
   el("gameFilter").innerHTML='<option value="all">All attended College Football games</option>'+data.games.map(g=>'<option value="'+A.esc(g.id)+'">'+A.esc(g.date)+' · '+A.esc(g.away_abbr)+' at '+A.esc(g.home_abbr)+'</option>').join("");
   el("teamFilter").innerHTML='<option value="all">All teams</option>'+[...new Set(data.rows.map(x=>x.team))].sort().map(t=>'<option value="'+A.esc(t)+'">'+A.esc(t)+'</option>').join("");
   el("seasonFilter").innerHTML='<option value="all">All seasons</option>'+[...new Set(data.games.map(g=>g.season))].sort((a,b)=>b-a).map(y=>'<option value="'+y+'">'+y+'</option>').join("");

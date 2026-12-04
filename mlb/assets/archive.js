@@ -12,7 +12,7 @@ if(active==="player")active="players";
 const paths=[["index.html","Overview","home"],["game.html","Games","games"],["stats.html","Players","players"],["multiple-teams.html","Multiple Teams","multiple-teams"],["three-level.html","★ Three-Level Club","three-level"],["hall-of-fame.html","★ Hall of Fame","hof"],["statcast.html","Statcast","statcast"],["records.html","Records","records"],["witnessed-milestones.html","Milestones","milestones"],["best-pitching-matchups.html","Pitching Matchups","best-pitching"],["coaches.html","Coaches","coaches"]];
 return '<header class="archive-header"><a class="archive-logo" href="./index.html">COURTSIDE ARCHIVE<small>EVERY GAME HAS A STORY · MLB</small></a><nav class="archive-nav" aria-label="MLB archive navigation">'
 +paths.map(([href,name,key])=>'<a href="./'+href+'"'+(active===key?' aria-current="page"':'')+'>'+name+'</a>').join("")
-+'<a href="../index.html" class="back-link">All sports ↗</a></nav></header>';
++'</nav><a href="../index.html" class="back-link">All sports ↗</a></header>';
 }
 async function fetchJSON(path,fallback){
 try{let res=await fetch(path,{cache:"no-store"});if(!res.ok)return fallback;return await res.json()}catch(e){return fallback}}

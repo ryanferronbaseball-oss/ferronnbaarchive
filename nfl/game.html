@@ -31,7 +31,7 @@
 document.addEventListener("DOMContentLoaded",async()=>{
  const A=window.NFLArchive,el=id=>document.getElementById(id),params=new URLSearchParams(location.search);
  el("navigation").innerHTML=A.nav("game");
- let games=[],rows=[],score={},ppr=[],recaps={},group="offense",selected=null;
+ let games=[],rows=[],score={},ppr=[],recaps={},photos={},group="offense",selected=null;
  const urlGame=params.get("id");
  function boxSection(category,title){
   const selectedRows=rows.filter(x=>x.game_id===selected.id&&x.category===category);
@@ -83,8 +83,8 @@ document.addEventListener("DOMContentLoaded",async()=>{
  function setGame(id){
   selected=games.find(g=>g.id===id)||games[0];if(!selected)return;
   el("gameSelect").value=selected.id;el("scoreboard").innerHTML=A.scoreboard(selected);renderRecap(selected.id);
-  const photos={"nfl-2007-11-25-sf-ari":"./assets/game-photos/200749ersCardinals.png","nfl-2008-12-07-stl-ari":"./assets/game-photos/2008RamsCardinals.png","nfl-2023-12-03-ind-ten":"./assets/game-photos/2023ColtsTitans.png"};
-  const photo=photos[selected.id],figure=el("gamePhoto");
+  const entry=photos[selected.id];
+  const photo=(Array.isArray(entry)?entry:[entry]).find(p=>typeof p==="string"&&/^\.\/assets\/game-photos\/[a-zA-Z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(p)),figure=el("gamePhoto");
   figure.style.display=photo?"block":"none";
   figure.innerHTML=photo?'<figure style="margin:0;width:100%;max-width:none;overflow:hidden;border-radius:14px"><img src="'+A.esc(photo)+'" alt="Game photograph from the selected NFL matchup" style="display:block;width:100%;height:auto;border-radius:14px"><figcaption class="caption" style="margin-top:8px">'+A.esc(A.date(selected.date))+' · '+A.esc(selected.away)+' at '+A.esc(selected.home)+'</figcaption></figure>':"";
   const event=score[selected.id];
@@ -101,6 +101,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
  try{
   const data=await A.load();games=data.games;rows=data.rows;score=data.scoring;ppr=data.ppr.performances;
   try{const response=await fetch("./data/game_recaps.json",{cache:"no-store"});if(response.ok){const payload=await response.json();if(payload&&typeof payload==="object"&&!Array.isArray(payload))recaps=payload}}catch(e){console.warn("Curated NFL recaps unavailable",e)}
+  try{const response=await fetch("./data/game_photos.json",{cache:"no-store"});if(response.ok){const payload=await response.json();if(payload&&typeof payload==="object"&&!Array.isArray(payload))photos=payload}}catch(e){console.warn("NFL game photos unavailable",e)}
   el("gameSelect").innerHTML=games.map(g=>'<option value="'+A.esc(g.id)+'">'+A.esc(A.date(g.date))+' · '+A.esc(g.away_abbr)+' at '+A.esc(g.home_abbr)+'</option>').join("");
   el("gameSelect").addEventListener("change",e=>setGame(e.target.value));
   el("statTabs").querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{group=btn.dataset.group;renderTabs()}));

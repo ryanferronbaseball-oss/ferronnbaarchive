@@ -5,6 +5,7 @@
 const sport=location.pathname.split("/").filter(Boolean).slice(-2,-1)[0];
 const specs={
  nba:[".hero","#headline",".tabs","#overviewPanel","#multiTeamsPanel"],
+ wnba:[".hero","#headline",".tabs","#overviewPanel","#multiTeamsPanel"],
  college:[".hero","#headline",".tabs","#overviewPanel","#transferPanel"],
  "college-women":[".hero","#headline",".tabs","#overviewPanel","#transferPanel"],
  nfl:[".player-hero","#metrics","#footballProfileTabs","#fb-panel-overview"],

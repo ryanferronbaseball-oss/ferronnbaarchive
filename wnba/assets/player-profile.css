@@ -1,0 +1,12 @@
+/* Retain the fuller WNBA image frame while adopting NBA profile components. */
+body.wnba-profile .portrait-wrap{width:190px;height:184px;overflow:hidden}
+body.wnba-profile .portrait-wrap img.ca-portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;object-position:center bottom!important;visibility:hidden}
+body.wnba-profile .portrait-wrap .ca-fallback{display:grid;place-items:center;position:absolute;inset:0}
+body.wnba-profile .portrait-wrap.has-portrait img.ca-portrait{visibility:visible}
+body.wnba-profile .portrait-wrap.has-portrait .ca-fallback{visibility:hidden}
+body.wnba-profile #portraitFallback{font-size:34px;font-weight:850}
+body.wnba-profile #headline .stat{border-radius:14px}
+body.wnba-profile #headline.stats{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:850px){body.wnba-profile #headline.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){body.wnba-profile .ca-player-hero .portrait-wrap{width:105px;height:122px;flex:0 0 105px}}
+@media(max-width:550px){body.wnba-profile #headline.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}

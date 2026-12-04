@@ -67,16 +67,28 @@ try:
    assert "TS%" in page.locator("#rows thead").inner_text()
    page.get_by_role("tab",name="Per 36").click()
    assert "PTS/36" in page.locator("#rows thead").inner_text()
-   visit("player.html?id=espn%3A2999101","#headline")
-   assert page.locator("#headline .stat").count()==16
-   frame=page.locator(".wnba-player-hero .wnba-portrait-frame")
-   assert frame.count()==1 and frame.get_attribute("data-portrait-id")=="espn:2999101"
-   assert frame.bounding_box()["height"]>=120
-   assert frame.locator("img").evaluate("(e)=>getComputedStyle(e).objectFit")=="contain"
-   page.get_by_role("tab",name="Advanced").click()
+   visit("player.html?id=espn%3A2999101","#headline .stat")
+   assert page.locator(".ca-player-masthead #headline .stat").count()==16
+   assert page.locator(".ca-player-masthead .hero").count()==1
+   assert page.locator("#name").inner_text()=="Jonquel Jones"
+   assert page.locator("#headline .stat").nth(15).inner_text().endswith("20.6")
+   frame=page.locator(".hero .portrait-wrap")
+   assert frame.count()==1 and frame.bounding_box()["height"]>=120
+   assert page.locator("#portrait").evaluate("(e)=>getComputedStyle(e).objectFit")=="contain"
+   assert page.locator("#overviewTiles .tile").count()==8
+   assert page.locator("#highRows tr").count()==8
+   assert page.locator("#seasonRows tr").count()==1
+   assert page.locator("#roleRows tr").count()==1
+   page.get_by_role("tab",name="Advanced",exact=True).click()
    assert page.locator("#advancedPanel").is_visible()
-   page.get_by_role("tab",name="Game Log").click()
-   assert page.locator("#gamesPanel tbody tr").count()==1
+   assert page.locator("#advancedTiles .tile").count()==22
+   page.get_by_role("tab",name="Game Log",exact=True).click()
+   assert page.locator("#gamelog tr").count()==1
+   assert "Bench" in page.locator("#gamelog tr").inner_text()
+   page.get_by_role("tab",name="Milestones",exact=True).click()
+   assert page.locator("#milestoneTiles .tile").count()==8
+   assert page.locator("#careerHonors").is_hidden()
+   print(f"PASS NBA-matched WNBA player profile at {width}px",flush=True)
    visit("records.html",".panel table")
    visit("franchises.html",".panel table")
    visit("team.html?id=11",".panel table")

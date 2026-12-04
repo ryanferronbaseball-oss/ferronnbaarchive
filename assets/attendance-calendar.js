@@ -1,8 +1,9 @@
-/* Historical attendance calendar — automatically indexes all twelve archive datasets. */
+/* Historical attendance calendar — automatically indexes all thirteen archive datasets. */
 (()=>{'use strict';
  const root=document.getElementById('calendarGrid');if(!root)return;
  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
  const sports=[
+  {name:'WNBA',color:'#e06436',path:'./wnba/data/archive.json',kind:'verified-archive',url:'./wnba/game.html?id='},
   {name:'NBA',color:'#b66b37',path:'./data/games.csv',kind:'csv',url:'./nba/game.html?id='},
   {name:'College Basketball',color:'#8357a6',path:'./college/data/games.csv',kind:'csv',url:'./college/game.html?id='},
   {name:'NFL',color:'#b44e59',path:'./nfl/data/games.json',url:'./nfl/game.html?id='},
@@ -19,7 +20,7 @@
  const today=new Date();let year=today.getFullYear(),month=today.getMonth(),selected=null,filter='All',games=[],loaded=false;
  const byId=id=>document.getElementById(id),escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const parseCSV=txt=>{const rows=txt.replace(/\r/g,'').trim().split('\n');const parse=line=>{const out=[];let token='',quote=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(quote&&line[i+1]==='"'){token+='"';i++}else quote=!quote}else if(ch===','&&!quote){out.push(token);token=''}else token+=ch}out.push(token);return out};const headers=parse(rows.shift());return rows.filter(Boolean).map(row=>Object.fromEntries(parse(row).map((v,i)=>[headers[i],v])))};
- const getRecords=async sport=>{const r=await fetch(sport.path,{cache:'no-store'});if(!r.ok)throw Error(sport.path);return sport.kind==='csv'?parseCSV(await r.text()):r.json()};
+ const getRecords=async sport=>{const r=await fetch(sport.path,{cache:'no-store'});if(!r.ok)throw Error(sport.path);if(sport.kind==='csv')return parseCSV(await r.text());const data=await r.json();return sport.kind==='verified-archive'?(data.import_status==='verified'&&Array.isArray(data.games)?data.games:[]):data};
  const dateKey=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
  const filtered=()=>games.filter(g=>filter==='All'||g.sport===filter);
  const setMonth=(y,m)=>{const d=new Date(y,m,1);year=d.getFullYear();month=d.getMonth();selected=null;render()};

@@ -1,0 +1,30 @@
+name: WNBA global archive integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "wnba/data/archive.json"
+      - "venues/data/venues.json"
+      - "assets/attendance-calendar.js"
+      - "assets/milestones.js"
+      - "assets/venue-map.js"
+      - "venues/venues.js"
+      - "yearbook/yearbook.js"
+      - "scripts/test_wnba_global.mjs"
+      - ".github/workflows/wnba-global.yml"
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          node --check assets/attendance-calendar.js
+          node --check assets/milestones.js
+          node --check assets/venue-map.js
+          node --check venues/venues.js
+          node --check yearbook/yearbook.js
+          node scripts/test_wnba_global.mjs

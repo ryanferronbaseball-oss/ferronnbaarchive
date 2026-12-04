@@ -3,8 +3,8 @@
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmtDate=iso=>new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
   const fmtShort=iso=>new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
-  const sportRoutes={'NBA':'../nba/','College Basketball':'../college/','NFL':'../nfl/','College Football':'../cfb/','Soccer':'../soccer/','MiLB':'../milb/','MLB':'../mlb/','College Baseball':'../college-baseball/','NHL':'../nhl/',"Women's College Basketball":'../college-women/',"Men's College Soccer":'../college-soccer/',"Women's College Volleyball":'../college-volleyball/'};
-  const sportOrder=['College Baseball','MLB','MiLB','College Basketball','NBA','College Football','NFL','Soccer','NHL',"Women's College Basketball","Men's College Soccer","Women's College Volleyball"];
+  const sportRoutes={'NBA':'../nba/','WNBA':'../wnba/','College Basketball':'../college/','NFL':'../nfl/','College Football':'../cfb/','Soccer':'../soccer/','MiLB':'../milb/','MLB':'../mlb/','College Baseball':'../college-baseball/','NHL':'../nhl/',"Women's College Basketball":'../college-women/',"Men's College Soccer":'../college-soccer/',"Women's College Volleyball":'../college-volleyball/'};
+  const sportOrder=['College Baseball','MLB','MiLB','College Basketball','NBA','WNBA','College Football','NFL','Soccer','NHL',"Women's College Basketball","Men's College Soccer","Women's College Volleyball"];
   const venueSports=v=>Array.isArray(v.sports)&&v.sports.length?v.sports:[v.sport];
   const hasSport=(v,s)=>venueSports(v).includes(s);
   const profileHref=v=>`./venue.html?id=${encodeURIComponent(v.id)}`;
@@ -45,7 +45,7 @@
     document.title=`${v.name} | Courtside Archive`;
     $('venueCrumb').textContent=v.name;
     const first=v.games[0],activeSports=venueSports(v),years=new Set(v.games.map(g=>g.date.slice(0,4))).size;
-    const photoLabel=v.sport.includes('Basketball')||v.sport==='NBA'?'Arena profile':v.sport.includes('Football')||v.sport==='NFL'?'Stadium profile':'Ballpark profile';
+    const photoLabel=v.sport.includes('Basketball')||['NBA','WNBA'].includes(v.sport)?'Arena profile':v.sport.includes('Football')||v.sport==='NFL'?'Stadium profile':'Ballpark profile';
     const photo=photos[v.id];
     const photoFile=photo?`./photos/${encodeURIComponent(photo.file)}?v=2`:'';
     const photoMarkup=photo?`<figure class="vp-photo-figure"><a href="${esc(photoFile)}" target="_blank" rel="noopener noreferrer" aria-label="View full-size photograph of ${esc(v.name)}"><img src="${esc(photoFile)}" alt="${esc(photo.alt)}" loading="eager" decoding="async"></a><figcaption>Photo: ${esc(photo.credit)} <a href="${esc(photoFile)}" target="_blank" rel="noopener noreferrer">View full image ↗</a></figcaption></figure>`:`<div class="vp-photo-placeholder" aria-label="Stadium photography will be added later"><span>Courtside Archive</span><strong>${esc(photoLabel)}</strong></div>`;
@@ -94,7 +94,7 @@
     const rows=$('venueGamesRows'),more=$('venueGamesMore');
     const games=v.games.slice().reverse();let visible=Math.min(15,games.length);
     function showGames(){
-      rows.innerHTML=games.slice(0,visible).map(g=>`<tr><td><a href="${esc(g.url)}">${fmtShort(g.date)}</a></td><td>${esc(g.away)} at ${esc(g.home)}</td><td>${score(g)}</td><td><a href="${esc(g.url)}">Game ↗</a></td></tr>`).join('');
+      rows.innerHTML=games.slice(0,visible).map(g=>`<tr><td><a href="${esc(g.url)}">${fmtShort(g.date)}</a></td><td>${esc(g.away)} at ${esc(g.home)}${activeSports.length>1?` <small>· ${esc(g.sport||v.sport)}</small>`:''}</td><td>${score(g)}</td><td><a href="${esc(g.url)}">Game ↗</a></td></tr>`).join('');
       more.hidden=visible>=games.length;
       more.textContent=`Show more games (${Math.min(25,games.length-visible)} of ${games.length-visible} remaining)`;
     }

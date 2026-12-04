@@ -1,4 +1,4 @@
-/* Chronological milestones across all twelve collections. */
+/* Chronological milestones across all thirteen collections. */
 (()=>{'use strict';
  const target=document.getElementById('milestoneGrid');if(!target)return;
  const markers=[1,10,25,50,100,150,200,300,400,500,750];
@@ -9,8 +9,10 @@
   const lines=text.replace(/\r/g,'').trim().split('\n'),parse=line=>{let fields=[],field='',quoted=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(quoted&&line[i+1]==='"'){field+='"';i++}else quoted=!quoted}else if(ch===','&&!quoted){fields.push(field);field=''}else field+=ch}fields.push(field);return fields};
   const names=parse(lines.shift());return lines.filter(Boolean).map(line=>Object.fromEntries(parse(line).map((v,i)=>[names[i],v])));
  };
+ const verifiedArchive=async path=>{const d=await json(path);return d.import_status==='verified'&&Array.isArray(d.games)?d.games:[]};
  const sources=[
   ['NBA','./data/games.csv',csv,'./nba/game.html?id='],
+  ['WNBA','./wnba/data/archive.json',verifiedArchive,'./wnba/game.html?id='],
   ['College Basketball','./college/data/games.csv',csv,'./college/game.html?id='],
   ['NFL','./nfl/data/games.json',json,'./nfl/game.html?id='],
   ['College Football','./cfb/data/games.json',json,'./cfb/game.html?id='],

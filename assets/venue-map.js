@@ -2,8 +2,8 @@
   const $=id=>document.getElementById(id);
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const formatDate=iso=>new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
-  const sportColors={'College Baseball':'#356447','MLB':'#1f6a82','College Basketball':'#9b6232','NBA':'#bf722e','NFL':'#7e5c88','College Football':'#8c5539','Soccer':'#617e47','MiLB':'#831738','NHL':'#6a689a',"Women's College Basketball":'#a34868',"Men's College Soccer":'#408575',"Women's College Volleyball":'#657fb0'};
-  const sportsOrder=['College Baseball','MLB','MiLB','College Basketball','NBA','College Football','NFL','Soccer','NHL',"Women's College Basketball","Men's College Soccer","Women's College Volleyball"];
+  const sportColors={'College Baseball':'#356447','MLB':'#1f6a82','College Basketball':'#9b6232','NBA':'#bf722e','WNBA':'#e06436','NFL':'#7e5c88','College Football':'#8c5539','Soccer':'#617e47','MiLB':'#831738','NHL':'#6a689a',"Women's College Basketball":'#a34868',"Men's College Soccer":'#408575',"Women's College Volleyball":'#657fb0'};
+  const sportsOrder=['College Baseball','MLB','MiLB','College Basketball','NBA','WNBA','College Football','NFL','Soccer','NHL',"Women's College Basketball","Men's College Soccer","Women's College Volleyball"];
   const venueSports=v=>Array.isArray(v.sports)&&v.sports.length?v.sports:[v.sport];
   const hasSport=(v,s)=>venueSports(v).includes(s);
   const mapElement=$('venueMap');if(!mapElement)return;
@@ -64,7 +64,7 @@
     }
     function refresh(zoom){
       const matching=venues.filter(v=>(selectedSport==='All'||hasSport(v,selectedSport))&&(!search||`${v.name} ${v.city} ${venueSports(v).join(' ')}`.toLowerCase().includes(search)));
-      layer.clearLayers();matching.forEach(v=>layer.addLayer(markers.get(v.id)));
+      layer.clearLayers();matching.forEach(v=>{const marker=markers.get(v.id);const color=sportColors[selectedSport==='All'?v.sport:selectedSport]||'#356447';marker.setIcon(L.divIcon({className:'',html:`<span class="venue-sport-pin" style="--pin-color:${color}"></span>`,iconSize:[24,24],iconAnchor:[12,12]}));layer.addLayer(marker)});
       $('venueMapResult').textContent=`Showing ${matching.length} of ${venues.length} venues`;
       $('venueMapEmpty').hidden=matching.length>0;
       if(zoom&&matching.length)map.fitBounds(L.latLngBounds(matching.map(v=>[v.lat,v.lon])).pad(.13),{maxZoom:13,animate:true});

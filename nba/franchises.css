@@ -80,3 +80,5 @@ body.nba-fr-refresh .fr-hero{display:grid;grid-template-columns:minmax(0,1.2fr) 
 @media(max-width:800px){body.nba-fr-refresh .fr-hero{grid-template-columns:1fr;padding:20px}.fr-progress-grid{grid-template-columns:1fr}.fr-feature-image{aspect-ratio:16/9}.nba-fr-refresh .fr-panel{padding:14px}}
 @media(max-width:650px){body.nba-fr-refresh header.ca-header{position:relative;padding:14px 0 10px;gap:10px}.nba-fr-refresh .ca-header .ca-nav>a{padding:7px 8px;font-size:11px}.fr-panel[id]{scroll-margin-top:12px}.nba-fr-refresh .fr-profile-identity{gap:12px}.nba-fr-refresh .fr-logo img{width:70px;height:70px}}
 @media(max-width:430px){body.nba-fr-refresh main{width:calc(100% - 24px)}.nba-fr-refresh .fr-controls label{min-width:0;flex:1 1 100%}.nba-fr-refresh .fr-metric strong{font-size:23px}.nba-fr-refresh .fr-leaders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+body.nba-fr-refresh [hidden]{display:none!important}

@@ -52,3 +52,15 @@ body.nba-game-refresh .pog{border:1px solid #b9dce9!important;border-top:5px sol
 .nba-team-boxscore .lineup-divider td{background:#eaf6fc!important;color:#831738!important;font-size:11px;font-weight:850;text-transform:uppercase;text-align:left}
 .nba-team-boxscore .totals td{font-weight:800;color:#831738!important}
 @media(max-width:600px){.nba-game-navigation{display:grid;grid-template-columns:1fr 1fr}.nba-game-navigation .selector{grid-row:1;grid-column:1/-1;flex-wrap:wrap}.nba-game-navigation .nba-game-step:last-child{justify-self:end}body.nba-game-refresh .ca-game-scorecard{padding:16px}.nba-game-refresh .ca-game-scorecard .ca-game-score-logo{width:65px!important;height:65px!important}.nba-game-refresh .pog .ca-potg-portrait{width:70px;height:90px;flex:0 0 70px}.nba-game-refresh .pog .pog-impact{padding:8px;min-width:0}.nba-game-refresh .pog-head{gap:8px}}
+
+/* Use the actual content column, not a translated viewport-width legacy header.
+   A dedicated navigation row prevents the wordmark, ten links and hub link
+   competing for the same flex line at desktop widths. */
+:is(body.nba-home-refresh,body.nba-game-refresh) main{max-width:1160px;width:calc(100% - 36px);padding:0 0 80px;margin:0 auto}
+:is(body.nba-home-refresh,body.nba-game-refresh) header.ca-header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand hub" "nav nav";width:100%;max-width:none;left:auto;right:auto;transform:none;align-items:center;justify-content:stretch;gap:12px 16px;padding:17px 0 12px;margin:0;box-sizing:border-box}
+:is(body.nba-home-refresh,body.nba-game-refresh) .ca-header .ca-logo{grid-area:brand;justify-self:start}
+:is(body.nba-home-refresh,body.nba-game-refresh) .ca-header .ca-hub-link{grid-area:hub;justify-self:end}
+:is(body.nba-home-refresh,body.nba-game-refresh) .ca-header .ca-nav{grid-area:nav;display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:4px;width:100%;min-width:0;border-top:1px solid #d4e1e9;padding-top:8px;margin:0}
+:is(body.nba-home-refresh,body.nba-game-refresh) .ca-header .ca-nav>a{font-size:12px;padding:8px 10px;line-height:1.4}
+@media(max-width:650px){:is(body.nba-home-refresh,body.nba-game-refresh) header.ca-header{position:relative;gap:10px;padding:14px 0 10px}:is(body.nba-home-refresh,body.nba-game-refresh) .ca-header .ca-nav>a{padding:7px 8px;font-size:11px}}
+@media(max-width:430px){:is(body.nba-home-refresh,body.nba-game-refresh) main{width:calc(100% - 24px)}:is(body.nba-home-refresh,body.nba-game-refresh) .ca-header .ca-logo.ca-logo-text{font-size:15px}:is(body.nba-home-refresh,body.nba-game-refresh) .ca-header .ca-logo-text small{font-size:8px;letter-spacing:.09em}}

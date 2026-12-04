@@ -1,0 +1,11 @@
+/* College adaptations of the shared NBA visual layer. */
+.college-home-refresh .nba-feature-cover .home-lead{max-width:40ch}
+.college-home-refresh .recent-games-section .game-card:not(:has(.nba-recent-photo)){padding-top:14px}
+.college-home-refresh .nba-recent-logos img{object-fit:contain}
+.college-home-refresh .college-milestones{margin:24px 0}
+.college-game-refresh .game-photo.nba-game-photo{margin:18px 0;border-radius:12px;overflow:hidden}
+.college-game-refresh .game-photo.nba-game-photo a{display:block;border-radius:0}
+.college-game-refresh .game-photo.nba-game-photo img{border-radius:0;max-height:520px}
+.college-game-refresh .game-photo.nba-game-photo figcaption{text-align:left}
+.college-game-refresh .ca-game-scorecard .ca-game-score-kicker a{color:#fff!important;text-decoration:underline}
+@media(max-width:430px){.college-home-refresh .ca-header .ca-logo-text small,.college-game-refresh .ca-header .ca-logo-text small{white-space:normal;max-width:210px}}

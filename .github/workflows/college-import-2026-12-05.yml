@@ -1,0 +1,165 @@
+name: Import confirmed Brescia at Chattanooga
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/college-import-2026-12-05.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import official PDF statistics and integrate archive
+        run: |
+          python - <<'PY'
+          import csv,json,re,unicodedata,urllib.request
+          from pathlib import Path
+          D=Path('college/data')
+          G='102'; DATE='2026-12-05'; PDF='https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/utc.sidearmsports.com/stats/mbb/2026/pdf/20261205025557-261205_Brescia.pdf'
+          def read(p): return json.loads(Path(p).read_text())
+          def write(p,o): Path(p).write_text(json.dumps(o,ensure_ascii=False,indent=2)+'\n')
+          def append(p,row):
+              with Path(p).open('a',newline='') as f: csv.writer(f,lineterminator='\n').writerow(row)
+          def norm(s): return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower())
+          def fetch(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+              with urllib.request.urlopen(req,timeout=30) as r: return json.load(r)
+          # jersey|name|minutes|FGM FGA 3PM 3PA FTM FTA ORB DRB PF AST TO BLK STL PTS
+          raw={
+          'Brescia':'''22|Ty Price|38|6 24 3 11 1 2 0 1 1 3 7 0 2 16
+          00|Ajani Blyden|23|3 9 0 4 2 2 0 6 1 1 1 1 0 8
+          12|Nkel Stevens|14|1 3 0 0 0 0 0 0 4 0 1 1 0 2
+          21|Aaron Morgan|14|0 3 0 2 1 2 1 4 2 1 0 0 0 1
+          03|Kabryen Tinson|19|0 1 0 1 0 0 0 0 0 1 0 0 1 0
+          11|Eugene Bryant|23|4 9 1 2 0 0 1 2 2 0 1 2 0 9
+          01|Dominque Morris|13|1 2 0 1 0 0 1 1 3 0 1 0 0 2
+          44|Xavi Tirado|15|0 2 0 0 1 2 2 1 0 0 1 0 1 1
+          02|Eli Finley|12|0 2 0 2 0 0 0 0 2 0 0 0 0 0
+          32|Braden Waller|10|0 2 0 0 0 0 0 2 2 1 2 0 1 0
+          34|Desmond Oltaunji|7|0 0 0 0 0 0 0 2 2 0 0 0 2 0
+          04|Nico Ballard|4|0 0 0 0 0 0 0 1 1 0 0 0 0 0
+          13|Jagger Mardis|4|0 2 0 2 0 0 0 0 0 0 0 0 0 0
+          23|Erdemalp Erdem|4|0 1 0 0 0 0 1 0 1 0 0 1 0 0''',
+          'Chattanooga':'''05|Kobe McDowell-White|19|5 7 3 5 0 0 1 5 0 2 0 0 0 13
+          01|Matthew Hampton|22|5 8 1 2 0 2 0 1 0 3 0 1 0 11
+          04|Zach Bleshoy|21|5 10 1 4 0 1 3 4 0 2 3 0 3 11
+          07|Sean Cusano|16|5 7 1 1 0 2 2 3 0 0 0 0 0 11
+          18|Yonatan Levy|20|3 8 2 5 0 0 0 3 0 8 0 0 1 8
+          13|Houston Holland|23|5 8 3 4 2 2 5 2 1 1 2 0 1 15
+          30|Josh Bowman|14|2 2 1 1 4 4 0 5 2 2 1 1 0 9
+          11|Christian Matos|20|2 8 1 5 1 2 1 3 1 6 0 0 0 6
+          34|John Fleeman|15|1 3 0 1 4 6 0 4 0 1 0 1 1 6
+          33|Yssam Moungalla|9|1 2 1 1 2 4 2 1 1 0 0 0 1 5
+          02|Anthony Swift|14|0 3 0 2 2 4 2 8 1 0 4 0 0 2
+          06|Caleb Hardaway|7|0 0 0 0 1 2 0 1 1 0 0 0 1 1'''}
+          old=read(D/'player_boxscores_espn.json'); names=read(D/'team_names.json')
+          games=list(csv.DictReader((D/'games.csv').open()))
+          assert not any(g['id']==G or (g['date']==DATE and g['home']=='Chattanooga') for g in games)
+          assert max(int(g['id']) for g in games)==101
+          # ESPN event/athlete identifiers are used only when independently matched to the PDF.
+          event='sidearm:utc:18561'; tids={'Brescia':'official:brescia','Chattanooga':'official:chattanooga'}; buckets={}
+          try:
+              base='https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/'
+              board=fetch(base+'scoreboard?dates=20261205&limit=500&groups=50')
+              matches=[]
+              for e in board.get('events',[]):
+                  c=e['competitions'][0]; cs={x['homeAway']:x for x in c['competitors']}
+                  if 'brescia' in norm(cs['away']['team']['displayName']) and 'chattanooga' in norm(cs['home']['team']['displayName']):
+                      matches.append((e,cs,c))
+              if len(matches)==1:
+                  e,cs,c=matches[0]
+                  assert c['status']['type']['completed'] and int(cs['away']['score'])==39 and int(cs['home']['score'])==98
+                  event=str(e['id']); tids={'Brescia':str(cs['away']['team']['id']),'Chattanooga':str(cs['home']['team']['id'])}
+                  s=fetch(base+'summary?event='+event)
+                  for b in s.get('boxscore',{}).get('players',[]):
+                      tid=str(b['team']['id'])
+                      buckets[tid]=[p['athlete'] for group in b.get('statistics',[]) for p in group.get('athletes',[]) if not p.get('didNotPlay') and p.get('athlete',{}).get('id')]
+          except Exception as exc:
+              print('ESPN identity lookup incomplete:',exc)
+          for school,tid in tids.items():
+              assert tid not in names or names[tid]==school
+              names[tid]=school
+          fields='fgm fga fg3m fg3a ftm fta oreb dreb pf ast tov blk stl pts'.split()
+          rows=[]; lineups={}; unresolved=[]
+          audit=read(D/'starter_audit.json')
+          for school,body in raw.items():
+              tid=tids[school]; opp=next(x for x in raw if x!=school)
+              team=[]
+              for i,line in enumerate(body.splitlines()):
+                  jersey,name,minutes,values=line.split('|')
+                  stats=dict(zip(fields,map(int,values.split())))
+                  assert len(stats)==14 and stats['pts']==2*stats['fgm']+stats['fg3m']+stats['ftm']
+                  matches=[a for a in buckets.get(tid,[]) if norm(a.get('displayName',''))==norm(name)]
+                  # Known source spelling variants are not guessed; retain official name and an explicit local key if not matched.
+                  pid='official:'+norm(school)+':'+re.sub(r'[^a-z0-9]+','-',name.lower()).strip('-')
+                  if len(matches)==1:
+                      pid='espn:'+str(matches[0]['id'])
+                      previous={p['player'] for p in old if p['player_id']==pid}
+                      assert len(previous)<=1
+                      if previous: name=next(iter(previous))
+                      else: name=matches[0]['displayName']
+                  else:
+                      unresolved.append({'school':school,'name':name,'same_name_existing':[p['player_id'] for p in old if norm(p['player'])==norm(name)][:10]})
+                  p=dict(game_id=G,espn_event_id=event,date=DATE,player_id=pid,player=name,team_id=tid,minutes=minutes,reb=stats['oreb']+stats['dreb'],team=school,opponent=opp,source='Official Chattanooga Athletics PDF',source_url=PDF,supplemental_official_source=True,official_override_source=False,**stats)
+                  rows.append(p);team.append(p)
+              expected={'Brescia':[15,60,4,25,5,8,6,20,21,7,14,5,7,39],'Chattanooga':[34,66,14,31,16,29,16,40,7,25,10,3,8,98]}[school]
+              assert [sum(p[k] for p in team) for k in fields]==expected
+              assert sum(int(p['minutes']) for p in team)==200
+              ids=[p['player_id'] for p in team[:5]]
+              audit['lineups'][G+'|'+tid]=dict(game_id=G,event_id=event,date=DATE,team=school,opponent=opp,team_id=tid,status='verified',previous_first_five=[p['player'] for p in team[:5]],source=PDF,starter_ids=ids,starter_names=[p['player'] for p in team[:5]],source_starters=ids,changed=False,removed=[],added=[],evidence='Official PDF GS asterisks on all five starters')
+          assert len(rows)==26 and len({p['player_id'] for p in rows})==26
+          all_lineups=list(audit['lineups'].values())
+          audit['summary']={'games':len(set(p['game_id'] for p in all_lineups)),'team_lineups':len(all_lineups),'verified':sum(p['status']=='verified' for p in all_lineups),'corrected':sum(bool(p.get('changed')) for p in all_lineups if p['status']=='verified'),'unresolved':sum(p['status']!='verified' for p in all_lineups),'unresolved_games':len(set(p['game_id'] for p in all_lineups if p['status']!='verified'))}
+          append(D/'attendance.csv',[G,DATE,'Brescia','Chattanooga'])
+          append(D/'games.csv',[G,DATE,'Brescia','Chattanooga','McKenzie Arena',event,39,98,tids['Brescia'],tids['Chattanooga'],'complete','home','','','','unverified'])
+          append(D/'verified_venues.csv',[G,event,'McKenzie Arena','home',PDF,'Official host-school PDF and attendee-confirmed venue'])
+          (D/'player_boxscores_espn.json').write_text(json.dumps(old+rows,ensure_ascii=False,separators=(',',':'))+'\n')
+          write(D/'team_names.json',names);write(D/'starter_audit.json',audit)
+          def impact(p): return round(p['pts']+.4*p['fgm']-.7*p['fga']-.4*(p['fta']-p['ftm'])+.7*p['oreb']+.3*p['dreb']+p['stl']+.7*p['ast']+.7*p['blk']-.4*p['pf']-p['tov'],1)
+          def link(name):
+              p=next(p for p in rows if norm(p['player'])==norm(name))
+              return '[['+p['player_id']+'|'+p['player']+']]'
+          recaps=read(D/'game_recaps.json')
+          recaps[G]=['Chattanooga overwhelmed NAIA opponent Brescia 98–39 at McKenzie Arena, taking a 48–18 halftime lead and never trailing. The Mocs hit 14 three-pointers and finished with 25 assists and a 57–28 rebounding advantage. Attendance was 2,871.','Houston Holland led Chattanooga with 15 points and seven rebounds; Yonatan Levy supplied eight assists, Kobe McDowell-White scored 13 points and Anthony Swift grabbed 10 rebounds. Ty Price led Brescia with 16 points. All 26 participants are recorded in the official box score.','This was the archive owner’s first game involving either school in any sport and first visit to McKenzie Arena. Sources: '+PDF]
+          write(D/'game_recaps.json',recaps)
+          # Preserve team rebounds, official attendance, half-by-half score, officials, and source.
+          write(D/'game_102_official.json',{'game_id':G,'source':PDF,'attendance':2871,'tipoff_local':'14:00','timezone':'America/New_York','period_scores':{'Brescia':[18,21],'Chattanooga':[48,50]},'team_stats':{'Brescia':{'reb':28,'oreb':6,'dreb':22,'team_reb':2,'paint_pts':20,'bench_pts':12,'second_chance_pts':4,'fast_break_pts':1,'points_off_turnovers':3},'Chattanooga':{'reb':57,'oreb':17,'dreb':40,'team_reb':1,'paint_pts':40,'bench_pts':44,'second_chance_pts':17,'fast_break_pts':11,'points_off_turnovers':15}},'officials':['Matthew LaGanke','Donald Daniels','Evan Berg'],'identity_review':unresolved,'player_of_game':max(rows,key=impact)['player'],'impact_score':max(map(impact,rows))})
+          # Venue index and map.
+          p=Path('venues/data/venues.json'); v=read(p); assert not any(norm(x['name'])=='mckenziearena' for x in v['venues'])
+          vid='venue-%04d'%(max(int(x['id'].split('-')[-1]) for x in v['venues'] if re.fullmatch(r'venue-\d+',x['id']))+1)
+          v['venues'].append(dict(id=vid,name='McKenzie Arena',sport='College Basketball',city='Chattanooga, TN',address='720 E 4th Street, Chattanooga, TN 37403',visits=1,firstVisit=DATE,lastVisit=DATE,lat=35.050382,lon=-85.30091,coordinateConfidence='High',opened='1982',capacity='10,995 (Chattanooga Athletics)',occupants="Chattanooga Mocs men's and women's basketball",history='Originally UTC Arena; dedicated December 1982, renamed McKenzie Arena in 2000. Also known as The Roundhouse.',sources=['https://gomocs.com/facilities/mckenzie-arena/11','https://gomocs.com/sports/2025/6/16/mckenzie-arena-building-policies','https://en.wikipedia.org/wiki/McKenzie_Arena',PDF],factNote='',games=[dict(id=G,date=DATE,away='Brescia',home='Chattanooga',awayScore=39,homeScore=98,url='../college/game.html?id='+G)]))
+          v['venues'].sort(key=lambda x:x['name'].lower());v['venueCount']=len(v['venues']);v['mappedGames']=sum(len(x['games']) for x in v['venues']);v['updated']=DATE;write(p,v)
+          # Coaches, confirmed in season-specific sources.
+          p=Path('coach-history/data/college-basketball-coach-assignments.json'); c=read(p)
+          for team,coach,source in [('Brescia','Matt Karn','https://ballstatesports.com/news/2026/11/8/mens-basketball-cardinals-hosting-brescia-monday-night-at-worthen-arena'),('Chattanooga','Dan Earl','https://gomocs.com/news/2026/9/9/mens-basketball-mens-basketball-announces-non-conference-slate-completes-2026-27-schedule')]:
+              c['rules'].append({'sport':'College Basketball','team':team,'from':DATE,'to':DATE,'coach':coach,'source':source})
+          write(p,c)
+          # Remove only attended On Deck item and refresh the fallback map counts.
+          p=Path('index.html'); html=p.read_text(); lines=html.splitlines(keepends=True)
+          assert sum("date:'2026-12-05'" in x and "away:'Brescia'" in x for x in lines)==1
+          html=''.join(x for x in lines if not ("date:'2026-12-05'" in x and "away:'Brescia'" in x))
+          html=re.sub(r'(id="venueCount">)\d+',lambda m:m[1]+str(v['venueCount']),html)
+          html=re.sub(r'(id="venueGameCount">)\d+',lambda m:m[1]+str(v['mappedGames']),html)
+          html=re.sub(r'(id="venueMapResult">)\d+',lambda m:m[1]+str(v['venueCount']),html)
+          p.write_text(html)
+          # For this PDF-sourced game show official source, attendance and half scores in the scorecard.
+          p=Path('college/game.html'); html=p.read_text()
+          oldmeta='metaHtml:entries.length+\' player appearances · <a target="_blank" rel="noopener" href="https://www.espn.com/mens-college-basketball/boxscore/_/gameId/\'+encodeURIComponent(sourceId)+\'">View ESPN source ↗</a>\''
+          assert oldmeta in html
+          newmeta='metaHtml:g.id==="102"?entries.length+\' player appearances · Attendance 2,871 · Halves: 18–48, 21–50 · <a target="_blank" rel="noopener" href="'+PDF+'">Official box score ↗</a>\':'+oldmeta[len('metaHtml:'):]
+          p.write_text(html.replace(oldmeta,newmeta,1))
+          print('Verified 26 appearances, 10 starters, 400 player minutes, score 39–98, venue',vid,'POTG',max(rows,key=impact)['player'],max(map(impact,rows)))
+          print('ESPN identity review:',json.dumps(unresolved))
+          
+          PY
+      - name: Commit verified data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add college/data college/game.html venues/data/venues.json coach-history/data/college-basketball-coach-assignments.json index.html
+          git diff --cached --check
+          git commit -m 'Add attended Brescia at Chattanooga official box score, venue and milestones'
+          git push origin HEAD:main

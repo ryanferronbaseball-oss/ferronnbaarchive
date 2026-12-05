@@ -375,8 +375,8 @@ body.home-overview-refresh main{width:calc(100% - 36px);max-width:1160px;margin:
  ['Women’s College Volleyball','college-volleyball','./college-volleyball/data/matches.json','json','volleyballGames']
  ];
  const photoSports=new Set(['nba','mlb','college','college-baseball','soccer','wnba','milb','nfl','cfb','nhl','college-women','college-soccer','college-volleyball']);
- const json=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);return r.json()};
- const csv=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);const rows=(await r.text()).replace(/\r/g,'').trim().split('\n');const parse=line=>{let a=[],v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(q&&line[i+1]==='"'){v+='"';i++}else q=!q}else if(c===','&&!q){a.push(v);v=''}else v+=c}a.push(v);return a};const h=parse(rows.shift());return rows.filter(Boolean).map(line=>Object.fromEntries(parse(line).map((v,i)=>[h[i],v])))};
+ const json=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path);return r.json()};
+ const csv=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path);const rows=(await r.text()).replace(/\r/g,'').trim().split('\n');const parse=line=>{let a=[],v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(q&&line[i+1]==='"'){v+='"';i++}else q=!q}else if(c===','&&!q){a.push(v);v=''}else v+=c}a.push(v);return a};const h=parse(rows.shift());return rows.filter(Boolean).map(line=>Object.fromEntries(parse(line).map((v,i)=>[h[i],v])))};
  const pretty=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
  const el=(tag,cls,t)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(t!=null)x.textContent=t;return x};
  const load=async ([sport,dir,path,kind,countId])=>{
@@ -385,7 +385,7 @@ body.home-overview-refresh main{width:calc(100% - 36px);max-width:1160px;margin:
   if(!Array.isArray(raw))throw Error(path);
   const games=raw.filter(g=>(dir!=='college-baseball'||g.verification!=='attendance_only')&&/^\d{4}-\d{2}-\d{2}$/.test(g.date)).map((g,i)=>{
    const id=dir==='mlb'?g.attendance_id:g.id;const scored=g.away_score!=null&&g.home_score!=null&&g.away_score!==''&&g.home_score!=='';
-   return {sport,dir,id,date:g.date,away:g.away||g.away_team||'Away',home:g.home||g.home_team||'Home',venue:g.arena||g.venue||g.stadium||g.ballpark||g.venue_official||'',score:scored?g.away_score+' – '+g.home_score:'',href:id!=null?'./'+dir+'/game.html?id='+encodeURIComponent(id):'./'+dir+'/index.html',order:i};
+   return {sport,dir,id,embeddedPhoto:dir==='wnba'?g.photo:null,date:g.date,away:g.away||g.away_team||'Away',home:g.home||g.home_team||'Home',venue:g.arena||g.venue||g.stadium||g.ballpark||g.venue_official||'',score:scored?g.away_score+' – '+g.home_score:'',href:id!=null?'./'+dir+'/game.html?id='+encodeURIComponent(id):'./'+dir+'/index.html',order:i};
   });$(countId).textContent=games.length.toLocaleString();return {dir,games};
  };
  const loadPhotos=async dir=>{if(!photoSports.has(dir))return {};return fetch('./'+dir+'/data/game_photos.json?v=20261205-102',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))};
@@ -401,7 +401,7 @@ body.home-overview-refresh main{width:calc(100% - 36px);max-width:1160px;margin:
   for(const g of latest){const card=el('article','home-recent-card');card.append(el('div','home-recent-meta',g.sport+' · '+pretty(g.date)),el('h3','',g.away+' vs. '+g.home));if(g.score)card.append(el('strong','home-recent-score',g.score));if(g.venue)card.append(el('p','',g.venue));const link=el('a','home-section-link','View game ↗');link.href=g.href;card.append(link);recent.append(card);g.card=card}
   if(!latest.length)recent.append(el('p','','No attended games available.'));
   const photoMaps=Object.fromEntries(await Promise.all(good.map(async x=>[x.dir,await loadPhotos(x.dir)])));
-  const photo=g=>{const p=photoMaps[g.dir]?.[String(g.id)];const f=(Array.isArray(p)?p:[p]).find(x=>typeof x==='string'&&/^\.\/assets\/game-photos\/[a-zA-Z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(x));return f?'./'+g.dir+'/'+f.slice(2):null};
+  const photo=g=>{const p=photoMaps[g.dir]?.[String(g.id)]??g.embeddedPhoto;const f=(Array.isArray(p)?p:[p]).find(x=>typeof x==='string'&&/^\.\/assets\/game-photos\/[a-zA-Z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(x));return f?'./'+g.dir+'/'+f.slice(2):null};
   for(const g of latest){const p=photo(g);if(!p)continue;const a=el('a','home-recent-photo');a.href=g.href;const im=el('img');im.src=p;im.alt=g.away+' vs. '+g.home;im.loading='lazy';im.onerror=()=>a.remove();a.append(im);g.card.prepend(a)}
   const pools=good.map(x=>x.games.filter(photo).sort((a,b)=>b.date.localeCompare(a.date)));let slides=[];for(let i=0;i<Math.max(0,...pools.map(p=>p.length));i++)for(const pool of pools)if(pool[i])slides.push(pool[i]);
   let index=0;const img=$('homePhoto'),prev=$('homePhotoPrev'),next=$('homePhotoNext');function show(){if(!slides.length){img.hidden=true;$('homePhotoPosition').textContent='No photos available';prev.disabled=next.disabled=true;return}const g=slides[index];img.hidden=true;img.onload=()=>{img.hidden=false};img.onerror=()=>{slides.splice(index,1);index=slides.length?index%slides.length:0;show()};img.src=photo(g);img.alt=g.away+' vs. '+g.home+' · '+pretty(g.date);$('homePhotoCaption').textContent=g.sport+' · '+pretty(g.date)+' · '+g.away+' vs. '+g.home;$('homePhotoLink').href=g.href;$('homePhotoPosition').textContent=(index+1)+' / '+slides.length;prev.disabled=next.disabled=slides.length<2}

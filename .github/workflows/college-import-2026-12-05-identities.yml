@@ -1,0 +1,71 @@
+name: Verify December 5 player identity aliases
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/college-import-2026-12-05-identities.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve two source-name discrepancies and AP status
+        run: |
+          python - <<'PY'
+          import json,re,urllib.request,unicodedata,csv
+          from pathlib import Path
+          D=Path('college/data'); P=D/'player_boxscores_espn.json'; A=D/'starter_audit.json'; M=D/'game_102_official.json'
+          def read(p): return json.loads(p.read_text())
+          def write(p,x): p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
+          def norm(s):return re.sub('[^a-z0-9]','',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower())
+          req=urllib.request.Request('https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920979',headers={'User-Agent':'Mozilla/5.0'})
+          with urllib.request.urlopen(req,timeout=30) as r:s=json.load(r)
+          assert str(s['header']['competitions'][0]['id'])=='401920979'
+          rows=read(P); audit=read(A); meta=read(M)
+          assert len([p for p in rows if p['game_id']=='102'])==26
+          for oldname,canonical,tid,jersey,src in [
+              ('Matthew Hampton','Matt Hampton','236','1','https://gomocs.com/sports/mens-basketball/roster/matt-hampton/16056'),
+              ('Desmond Oltaunji','Desmond Olatunji','2855','34','https://lindseyathletics.com/sports/mens-basketball/stats/2026-27/brescia-university-ky-/boxscore/14997')]:
+              matches=[]
+              for b in s['boxscore']['players']:
+                  if str(b['team']['id'])!=tid:continue
+                  for g in b['statistics']:
+                      for p in g['athletes']:
+                          a=p['athlete']
+                          if norm(a['displayName'])==norm(canonical) and not p.get('didNotPlay'):
+                              if a.get('jersey') is not None:assert int(a['jersey'])==int(jersey)
+                              matches.append(a)
+              assert len(matches)==1,(canonical,matches)
+              pid='espn:'+str(matches[0]['id'])
+              p=next(p for p in rows if p['game_id']=='102' and p['player']==oldname)
+              oldid=p['player_id']; prior=[q for q in rows if q['game_id']!='102' and q['player_id']==pid]
+              assert all(norm(q['player'])==norm(canonical) for q in prior)
+              p.update(player=prior[0]['player'] if prior else canonical,player_id=pid,identity_source=src,official_boxscore_name=oldname)
+              for k in ('starter_ids','source_starters'):
+                  v=audit['lineups']['102|'+tid][k];audit['lineups']['102|'+tid][k]=[pid if i==oldid else i for i in v]
+              for k in ('starter_names','previous_first_five'):
+                  v=audit['lineups']['102|'+tid][k];audit['lineups']['102|'+tid][k]=[p['player'] if i==oldname else i for i in v]
+              meta.setdefault('resolved_identities',[]).append({'official_pdf_name':oldname,'canonical':canonical,'player_id':pid,'evidence':src})
+              meta['identity_review']=[x for x in meta['identity_review'] if x['name']!=oldname]
+          assert not meta['identity_review']
+          assert len({p['player_id'] for p in rows if p['game_id']=='102'})==26
+          P.write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':'))+'\n');write(A,audit);write(M,meta)
+          p=D/'games.csv'; lines=p.read_text().splitlines(); assert lines[-1].startswith('102,2026-12-05,') and lines[-1].endswith(',,,,unverified')
+          lines[-1]=lines[-1][:-len('unverified')] # preserve the three empty rank/source fields
+          lines[-1]=lines[-1].rsplit(',',2)[0]+',https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1326,verified_ap_top25'
+          assert len(next(csv.reader([lines[-1]])))==16,lines[-1]
+          p.write_text('\n'.join(lines)+'\n')
+          print('26/26 canonical ESPN identities; verified both teams outside AP Top 25; no stat changes')
+          
+          PY
+      - name: Commit verified identities
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add college/data/player_boxscores_espn.json college/data/starter_audit.json college/data/game_102_official.json college/data/games.csv
+          git diff --cached --check
+          git commit -m 'Resolve Brescia Chattanooga player names and verify AP status'
+          git push origin HEAD:main

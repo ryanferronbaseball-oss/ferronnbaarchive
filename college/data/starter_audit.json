@@ -1,8 +1,8 @@
 {
   "summary": {
-    "games": 101,
-    "team_lineups": 202,
-    "verified": 202,
+    "games": 102,
+    "team_lineups": 204,
+    "verified": 204,
     "corrected": 180,
     "unresolved": 0,
     "unresolved_games": 0
@@ -9379,6 +9379,90 @@
       "removed": [],
       "added": [],
       "evidence": "ESPN explicit starter flag or explicitly labeled starting group"
+    },
+    "102|2855": {
+      "game_id": "102",
+      "event_id": "401920979",
+      "date": "2026-12-05",
+      "team": "Brescia",
+      "opponent": "Chattanooga",
+      "team_id": "2855",
+      "status": "verified",
+      "previous_first_five": [
+        "Ty Price",
+        "Ajani Blyden",
+        "Nkel Stevens",
+        "Aaron Morgan",
+        "Kabryen Tinson"
+      ],
+      "source": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/utc.sidearmsports.com/stats/mbb/2026/pdf/20261205025557-261205_Brescia.pdf",
+      "starter_ids": [
+        "espn:5101773",
+        "espn:5467233",
+        "espn:5477220",
+        "espn:5467241",
+        "espn:5250757"
+      ],
+      "starter_names": [
+        "Ty Price",
+        "Ajani Blyden",
+        "Nkel Stevens",
+        "Aaron Morgan",
+        "Kabryen Tinson"
+      ],
+      "source_starters": [
+        "espn:5101773",
+        "espn:5467233",
+        "espn:5477220",
+        "espn:5467241",
+        "espn:5250757"
+      ],
+      "changed": false,
+      "removed": [],
+      "added": [],
+      "evidence": "Official PDF GS asterisks on all five starters"
+    },
+    "102|236": {
+      "game_id": "102",
+      "event_id": "401920979",
+      "date": "2026-12-05",
+      "team": "Chattanooga",
+      "opponent": "Brescia",
+      "team_id": "236",
+      "status": "verified",
+      "previous_first_five": [
+        "Kobe McDowell-White",
+        "Matthew Hampton",
+        "Zach Bleshoy",
+        "Sean Cusano",
+        "Yonatan Levy"
+      ],
+      "source": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/utc.sidearmsports.com/stats/mbb/2026/pdf/20261205025557-261205_Brescia.pdf",
+      "starter_ids": [
+        "espn:5462746",
+        "official:chattanooga:matthew-hampton",
+        "espn:5314471",
+        "espn:5176110",
+        "espn:5262456"
+      ],
+      "starter_names": [
+        "Kobe McDowell-White",
+        "Matthew Hampton",
+        "Zach Bleshoy",
+        "Sean Cusano",
+        "Yonatan Levy"
+      ],
+      "source_starters": [
+        "espn:5462746",
+        "official:chattanooga:matthew-hampton",
+        "espn:5314471",
+        "espn:5176110",
+        "espn:5262456"
+      ],
+      "changed": false,
+      "removed": [],
+      "added": [],
+      "evidence": "Official PDF GS asterisks on all five starters"
     }
   }
 }

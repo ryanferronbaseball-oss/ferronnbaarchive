@@ -89,7 +89,7 @@ function renderRecentGames(list){
 }
 const parseCSVInsights=text=>{const lines=text.trim().split(/\r?\n/),headers=lines.shift().split(',');return lines.map(line=>Object.fromEntries(headers.map((h,i)=>[h,line.split(',')[i]??''])))};
 const insightTeamIds={"Atlanta":"1","Boston":"2","Charlotte":"30","Chicago":"4","Cleveland":"5","Denver":"7","Golden State":"9","Houston":"10","LA Clippers":"12","LA Lakers":"13","Miami":"14","Minnesota":"16","New Orleans":"3","New York":"18","Oklahoma City":"25","Phoenix":"21","Sacramento":"23","San Antonio":"24","Utah":"26"};
-Promise.all([fetch('../data/games.csv?v=home-insights-1',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Games HTTP '+r.status);return r.text()}),fetch('../data/player_boxscores_espn.json?v=home-insights-1',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Player data HTTP '+r.status);return r.json()}),fetch('./data/game_photos.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([csv,players,photos])=>{nbaPhotos=photos||{};
+Promise.all([fetch('../data/games.csv?v=home-insights-1',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Games HTTP '+r.status);return r.text()}),fetch('../data/player_boxscores_espn.json?v=home-insights-1',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Player data HTTP '+r.status);return r.json()}),fetch('./data/game_photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([csv,players,photos])=>{nbaPhotos=photos||{};
  const gs=parseCSVInsights(csv);
  renderArchiveHistory(gs);
  const range=[...new Set(gs.map(g=>g.date.slice(0,4)))].sort();

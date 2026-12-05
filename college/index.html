@@ -153,7 +153,7 @@ function render(){
 }
 Promise.all([
  fetch('./data/games.csv?v=college-step3',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Games HTTP '+r.status);return r.text()}),
- fetch('./data/player_boxscores_espn.json?v=college-step3',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Players HTTP '+r.status);return r.json()}),fetch('./data/game_photos.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
+ fetch('./data/player_boxscores_espn.json?v=college-step3',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Players HTTP '+r.status);return r.json()}),fetch('./data/game_photos.json?v=20261205-102',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))
 ]).then(([csv,rows,photos])=>{collegePhotos=photos||{};games=parseCSV(csv);players=rows;if(!games.length||!players.length)throw Error('College attendance data is empty');const ids=new Set(games.map(g=>String(g.id)));if(ids.size!==games.length||players.some(p=>!ids.has(String(p.game_id))))throw Error('College data game/player references are inconsistent');render()})
 .catch(e=>{$('showing').textContent='Unable to load college attendance: '+e.message;$('features').textContent='Record highlights unavailable.'});
 </script><script src="../assets/site.js?v=search-20261016-v3"></script></body></html>

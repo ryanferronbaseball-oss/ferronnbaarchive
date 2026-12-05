@@ -388,7 +388,7 @@ body.home-overview-refresh main{width:calc(100% - 36px);max-width:1160px;margin:
    return {sport,dir,id,date:g.date,away:g.away||g.away_team||'Away',home:g.home||g.home_team||'Home',venue:g.arena||g.venue||g.stadium||g.ballpark||g.venue_official||'',score:scored?g.away_score+' – '+g.home_score:'',href:id!=null?'./'+dir+'/game.html?id='+encodeURIComponent(id):'./'+dir+'/index.html',order:i};
   });$(countId).textContent=games.length.toLocaleString();return {dir,games};
  };
- const loadPhotos=async dir=>{if(!photoSports.has(dir))return {};return json('./'+dir+'/data/game_photos.json').catch(()=>({}))};
+ const loadPhotos=async dir=>{if(!photoSports.has(dir))return {};return fetch('./'+dir+'/data/game_photos.json?v=20261205-102',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))};
  const venue=$('venueCount');const syncVenue=()=>{if(venue)$('homeVenueCount').textContent=venue.textContent};if(venue){syncVenue();new MutationObserver(syncVenue).observe(venue,{childList:true,characterData:true,subtree:true})}
  Promise.allSettled(sources.map(load)).then(async results=>{
   const good=results.filter(x=>x.status==='fulfilled').map(x=>x.value),games=good.flatMap(x=>x.games).sort((a,b)=>b.date.localeCompare(a.date)||b.order-a.order);

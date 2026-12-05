@@ -14,7 +14,7 @@
  const dir=document.body.dataset.overviewSport,cfg=configs[dir];if(!cfg)return;
  const $=(q,r=document)=>r.querySelector(q);
  const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
- const json=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);return r.json()};
+ const json=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path);return r.json()};
  const gamesPromise=json('./data/'+cfg.file).then(rows=>Array.isArray(rows)?rows.filter(g=>g&&(dir!=='college-baseball'||g.verification!=='attendance_only')&&/^\d{4}-\d{2}-\d{2}$/.test(g.date)).sort((a,b)=>b.date.localeCompare(a.date)):[]).catch(()=>[]);
  const photosPromise=json('./data/game_photos.json').catch(()=>({}));
  const id=g=>String(g[cfg.id||'id']??'');

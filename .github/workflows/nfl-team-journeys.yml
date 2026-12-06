@@ -1,0 +1,26 @@
+name: NFL witnessed team journeys audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - "nfl/team-journeys.js"
+      - "nfl/multiple-teams.js"
+      - "nfl/multiple-teams.html"
+      - "nfl/player.html"
+      - "nfl/scripts/test_team_journeys.cjs"
+      - ".github/workflows/nfl-team-journeys.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          node --check nfl/team-journeys.js
+          node --check nfl/multiple-teams.js
+          node nfl/scripts/test_team_journeys.cjs

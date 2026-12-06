@@ -92,7 +92,7 @@ function table(rows,category,{combined=false,portraits=false,empty="No players w
    x.stat_values.map(s=>'<td>'+esc(s)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
 }
 function nav(active){
- const links=[["index.html","Overview","home"],["game.html","Games","game"],["stats.html","Leaderboards","stats"],["coaches.html","Coaches","coaches"],["hall-of-fame.html","★ Hall of Fame","hof"],["records.html","Records","records"],["touchdowns.html","Touchdowns","touchdowns"]];
+ const links=[["index.html","Overview","home"],["game.html","Games","game"],["stats.html","Leaderboards","stats"],["multiple-teams.html","Multiple Teams","multiple-teams"],["coaches.html","Coaches","coaches"],["hall-of-fame.html","★ Hall of Fame","hof"],["records.html","Records","records"],["touchdowns.html","Touchdowns","touchdowns"]];
  return '<header class="archive-header"><a class="archive-logo" href="./index.html">COURTSIDE ARCHIVE<small>EVERY GAME HAS A STORY · NFL</small></a>'+
    '<nav class="archive-nav" aria-label="NFL archive navigation">'+links.map(([href,title,name])=>'<a href="./'+href+'"'+((active===name||((active==='milestones'||active==='highlights')&&name==='records'))?' aria-current="page"':'')+'>'+title+'</a>').join("")+
    '</nav><a class="back-link" href="../index.html">All archives ↗</a></header>';

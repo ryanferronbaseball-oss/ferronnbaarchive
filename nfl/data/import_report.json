@@ -58,15 +58,30 @@
     },
     {
       "game_id": "nfl-2026-12-06-was-ten",
-      "status": "pending_full_boxscore",
-      "full_boxscore_imported": false,
-      "player_stat_rows": 0,
+      "status": "imported",
+      "full_boxscore_imported": true,
+      "player_stat_rows": 78,
       "espn_event_id": "401873102",
       "official_gamebook_stats_saved": true,
       "official_gamebook_snapshot": "nfl/data/raw/nfl-2026-12-06-was-ten-official-gamebook.json",
       "scoring_plays_verified": 9,
-      "identity_resolution": "ESPN athlete IDs pending; official gamebook statistics available as a separate snapshot."
+      "identity_resolution": "ESPN athlete IDs pending; official gamebook statistics available as a separate snapshot.",
+      "expected_gamebook_rows": 78,
+      "categories": [
+        "defensive",
+        "fumbles",
+        "kickReturns",
+        "kicking",
+        "passing",
+        "puntReturns",
+        "punting",
+        "receiving",
+        "rushing"
+      ],
+      "identity_matches": 67,
+      "unresolved_identities": [],
+      "identity_source_errors": []
     }
   ],
-  "all_games_fully_imported": false
+  "all_games_fully_imported": true
 }

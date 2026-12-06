@@ -22,11 +22,12 @@
   },
   "eligibility": "Players with source passing, rushing or receiving statistical rows",
   "audit": {
-    "player_games": 59,
+    "player_games": 77,
     "games_covered": [
       "nfl-2007-11-25-sf-ari",
       "nfl-2008-12-07-stl-ari",
-      "nfl-2023-12-03-ind-ten"
+      "nfl-2023-12-03-ind-ten",
+      "nfl-2026-12-06-was-ten"
     ],
     "verified_successful_offensive_two_point_conversions": 0,
     "verified_kick_punt_return_touchdowns": 0,
@@ -41,10 +42,10 @@
       }
     ],
     "milestones": {
-      "10": 25,
-      "20": 5,
-      "25": 4,
-      "30": 2,
+      "10": 32,
+      "20": 7,
+      "25": 6,
+      "30": 3,
       "40": 1
     }
   },
@@ -82,7 +83,7 @@
         "receiving",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -117,7 +118,42 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "4871023",
+      "player": "Carnell Tate",
+      "team": "TEN",
+      "opponent": "WAS",
+      "fantasy_ppr": 30.7,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 0,
+        "rushing_tds": 0,
+        "receptions": 6,
+        "receiving_yards": 187,
+        "receiving_tds": 1,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 0.0,
+        "receiving": 30.7,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "receiving"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -152,7 +188,43 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "4688380",
+      "player": "Cam Ward",
+      "team": "TEN",
+      "opponent": "WAS",
+      "fantasy_ppr": 26.1,
+      "stat_line": {
+        "passing_yards": 285,
+        "passing_tds": 2,
+        "interceptions_thrown": 0,
+        "rushing_yards": 7,
+        "rushing_tds": 1,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 19.4,
+        "rushing": 6.7,
+        "receiving": 0.0,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "passing",
+        "rushing"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -188,7 +260,7 @@
         "receiving",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -224,7 +296,44 @@
         "fumbles",
         "passing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "2576980",
+      "player": "Marcus Mariota",
+      "team": "WAS",
+      "opponent": "TEN",
+      "fantasy_ppr": 19.5,
+      "stat_line": {
+        "passing_yards": 240,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 59,
+        "rushing_tds": 1,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0,
+        "fumbles_lost": 1,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 9.6,
+        "rushing": 11.9,
+        "receiving": 0.0,
+        "turnovers": -2.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "fumbles",
+        "passing",
+        "rushing"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -259,7 +368,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -295,7 +404,7 @@
         "passing",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -330,7 +439,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -366,7 +475,7 @@
         "receiving",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -403,7 +512,7 @@
         "passing",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -438,7 +547,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -473,7 +582,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -508,7 +617,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -544,7 +653,7 @@
         "passing",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -580,7 +689,7 @@
         "receiving",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -615,7 +724,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -652,7 +761,7 @@
         "receiving",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -687,7 +796,114 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "4575131",
+      "player": "Jacory Croskey-Merritt",
+      "team": "WAS",
+      "opponent": "TEN",
+      "fantasy_ppr": 11.9,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 45,
+        "rushing_tds": 1,
+        "receptions": 1,
+        "receiving_yards": 4,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 10.5,
+        "receiving": 1.4,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "receiving",
+        "rushing"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "4431353",
+      "player": "Xavier Restrepo",
+      "team": "TEN",
+      "opponent": "WAS",
+      "fantasy_ppr": 11.9,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 0,
+        "rushing_tds": 0,
+        "receptions": 7,
+        "receiving_yards": 49,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 0.0,
+        "receiving": 11.9,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "receiving"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "3916148",
+      "player": "Tony Pollard",
+      "team": "TEN",
+      "opponent": "WAS",
+      "fantasy_ppr": 11.7,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 105,
+        "rushing_tds": 0,
+        "receptions": 1,
+        "receiving_yards": 2,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 10.5,
+        "receiving": 1.2,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "receiving",
+        "rushing"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -723,7 +939,7 @@
         "fumbles",
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -760,7 +976,7 @@
         "passing",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -795,7 +1011,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -830,7 +1046,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -866,7 +1082,7 @@
         "receiving",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -902,7 +1118,7 @@
         "passing",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -938,7 +1154,42 @@
         "receiving",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "4883647",
+      "player": "Elic Ayomanor",
+      "team": "TEN",
+      "opponent": "WAS",
+      "fantasy_ppr": 10.4,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 0,
+        "rushing_tds": 0,
+        "receptions": 2,
+        "receiving_yards": 24,
+        "receiving_tds": 1,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 0.0,
+        "receiving": 10.4,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "receiving"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -973,7 +1224,42 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "4567156",
+      "player": "Treylon Burks",
+      "team": "WAS",
+      "opponent": "TEN",
+      "fantasy_ppr": 9.6,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 0,
+        "rushing_tds": 0,
+        "receptions": 2,
+        "receiving_yards": 76,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 0.0,
+        "receiving": 9.6,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "receiving"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1010,7 +1296,7 @@
         "receiving",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1046,7 +1332,7 @@
         "fumbles",
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1081,7 +1367,7 @@
       "source_categories": [
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1117,7 +1403,7 @@
         "receiving",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1153,7 +1439,7 @@
         "receiving",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1189,7 +1475,7 @@
         "receiving",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1225,7 +1511,7 @@
         "receiving",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1260,7 +1546,42 @@
       "source_categories": [
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "2976212",
+      "player": "Stefon Diggs",
+      "team": "WAS",
+      "opponent": "TEN",
+      "fantasy_ppr": 6.0,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 0,
+        "rushing_tds": 0,
+        "receptions": 3,
+        "receiving_yards": 30,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 0.0,
+        "receiving": 6.0,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "receiving"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1295,7 +1616,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1330,7 +1651,113 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "4361516",
+      "player": "Daniel Bellinger",
+      "team": "TEN",
+      "opponent": "WAS",
+      "fantasy_ppr": 5.3,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 0,
+        "rushing_tds": 0,
+        "receptions": 3,
+        "receiving_yards": 23,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 0.0,
+        "receiving": 5.3,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "receiving"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "3068267",
+      "player": "Austin Ekeler",
+      "team": "WAS",
+      "opponent": "TEN",
+      "fantasy_ppr": 5.2,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 5,
+        "rushing_tds": 0,
+        "receptions": 2,
+        "receiving_yards": 27,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 0.5,
+        "receiving": 4.7,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "receiving",
+        "rushing"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "4690923",
+      "player": "Ben Sinnott",
+      "team": "WAS",
+      "opponent": "TEN",
+      "fantasy_ppr": 4.9,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 0,
+        "rushing_tds": 0,
+        "receptions": 2,
+        "receiving_yards": 29,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 0.0,
+        "receiving": 4.9,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "receiving"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1366,7 +1793,7 @@
         "passing",
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1401,7 +1828,42 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "4361577",
+      "player": "Dyami Brown",
+      "team": "WAS",
+      "opponent": "TEN",
+      "fantasy_ppr": 4.5,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 0,
+        "rushing_tds": 0,
+        "receptions": 1,
+        "receiving_yards": 35,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 0.0,
+        "receiving": 4.5,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "receiving"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1436,7 +1898,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1471,7 +1933,7 @@
       "source_categories": [
         "passing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1506,7 +1968,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1541,7 +2003,42 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "3930066",
+      "player": "Van Jefferson",
+      "team": "WAS",
+      "opponent": "TEN",
+      "fantasy_ppr": 3.7,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 0,
+        "rushing_tds": 0,
+        "receptions": 1,
+        "receiving_yards": 27,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 0.0,
+        "receiving": 3.7,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "receiving"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1576,7 +2073,42 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "4360635",
+      "player": "Chig Okonkwo",
+      "team": "WAS",
+      "opponent": "TEN",
+      "fantasy_ppr": 3.2,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 0,
+        "rushing_tds": 0,
+        "receptions": 2,
+        "receiving_yards": 12,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 0.0,
+        "receiving": 3.2,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "receiving"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1611,7 +2143,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1646,7 +2178,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1681,7 +2213,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1717,7 +2249,7 @@
         "receiving",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1752,7 +2284,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1787,7 +2319,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1822,7 +2354,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1857,7 +2389,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1892,7 +2424,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1927,7 +2459,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1962,7 +2494,7 @@
       "source_categories": [
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -1997,7 +2529,78 @@
       "source_categories": [
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "4426348",
+      "player": "Jayden Daniels",
+      "team": "WAS",
+      "opponent": "TEN",
+      "fantasy_ppr": 0.4,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 4,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 0.4,
+        "receiving": 0.0,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "passing",
+        "rushing"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "4685555",
+      "player": "Nicholas Singleton",
+      "team": "TEN",
+      "opponent": "WAS",
+      "fantasy_ppr": 0.4,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 4,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 0.4,
+        "receiving": 0.0,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "rushing"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -2032,7 +2635,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -2067,7 +2670,7 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -2102,7 +2705,42 @@
       "source_categories": [
         "receiving"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
+      "score_type": "traditional_full_ppr"
+    },
+    {
+      "game_id": "nfl-2026-12-06-was-ten",
+      "date": "2026-12-06",
+      "athlete_id": "4686728",
+      "player": "Gunnar Helm",
+      "team": "TEN",
+      "opponent": "WAS",
+      "fantasy_ppr": 0.0,
+      "stat_line": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions_thrown": 0,
+        "rushing_yards": 0,
+        "rushing_tds": 0,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "receiving_tds": 0,
+        "fumbles_lost": 0,
+        "offensive_two_point_conversions": 0,
+        "kick_punt_return_tds": 0
+      },
+      "ppr_components": {
+        "passing": 0.0,
+        "rushing": 0.0,
+        "receiving": 0.0,
+        "turnovers": -0.0,
+        "two_point": 0.0,
+        "returns": 0.0
+      },
+      "source_categories": [
+        "receiving"
+      ],
+      "source": "Official NFL gamebook (user supplied); ESPN identity verified",
       "score_type": "traditional_full_ppr"
     },
     {
@@ -2138,7 +2776,7 @@
         "fumbles",
         "rushing"
       ],
-      "source": "ESPN archived NFL player box score",
+      "source": "ESPN game summary boxscore",
       "score_type": "traditional_full_ppr"
     }
   ]

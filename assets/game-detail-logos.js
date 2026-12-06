@@ -16,7 +16,8 @@ const nfl={
  "arizonacardinals":[[2005,2022,"https://content.sportslogos.net/logos/7/177/full/arizona_cardinals_logo_primary_20058304.png"]],
  "stlouisrams":[[2000,2015,"https://content.sportslogos.net/logos/7/178/full/1029.png"]],
  "indianapoliscolts":[[2004,2099,"https://content.sportslogos.net/logos/7/158/full/indianapolis_colts_logo_primary_20043652.png"]],
- "tennesseetitans":[[2002,2025,"https://content.sportslogos.net/logos/7/160/full/tennessee-titans-logo-primary-1999-6125.png"]]
+ "tennesseetitans":[[2002,2025,"https://content.sportslogos.net/logos/7/160/full/tennessee-titans-logo-primary-1999-6125.png"],[2026,2099,"https://content.sportslogos.net/logos/7/160/full/tennessee-titans-logo-primary-2026-5825.png"]],
+ "washingtoncommanders":[[2022,2099,"https://content.sportslogos.net/logos/7/6832/full/washington_commanders_logo_primary_20228587.png"]]
 };
 const nhl={
  "phoenixcoyotes":[[2003,2013,"https://content.sportslogos.net/logos/1/23/full/phoenix_coyotes-primary_20048241.png"]],

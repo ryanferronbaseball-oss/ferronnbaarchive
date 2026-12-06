@@ -1,0 +1,62 @@
+name: Commanders Titans official gamebook integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "nfl/scripts/import_20261206_gamebook.py"
+      - ".github/workflows/nfl-gamebook-20261206.yml"
+permissions:
+  contents: write
+concurrency:
+  group: nfl-gamebook-20261206
+  cancel-in-progress: false
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reconcile gamebook players with ESPN identities
+        run: |
+          python -m py_compile nfl/scripts/import_20261206_gamebook.py
+          python nfl/scripts/import_20261206_gamebook.py
+          python nfl/scripts/build_fantasy_ppr.py
+      - name: Verify source rows and publish
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=Path('nfl/data')
+          a=json.loads((d/'official_gamebook_identity_audit.json').read_text())
+          r=json.loads((d/'player_stats.json').read_text())
+          rows=[x for x in r if x['game_id']==a['game_id']]
+          assert len(rows)==a['integrated_rows']
+          assert len([x for x in r if x['game_id']!=a['game_id']])==253
+          assert all(x['athlete_id'].isdigit() for x in rows)
+          assert all('Official NFL gamebook' in x['source'] for x in rows)
+          if a['integrated_rows']==a['expected_rows']:
+              for team,pass_yards,rush_yards in [('WAS',240,113),('TEN',285,116)]:
+                  for cat,total in [('passing',pass_yards),('rushing',rush_yards),('receiving',pass_yards)]:
+                      assert sum(int(x['stat_values'][x['stat_labels'].index('YDS')]) for x in rows if x['team']==team and x['category']==cat)==total
+          print(a['integrated_rows'], 'of', a['expected_rows'], 'gamebook rows integrated')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nfl/data/player_stats.json nfl/data/import_report.json nfl/data/official_gamebook_identity_audit.json nfl/data/fantasy_ppr.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Integrate official 2026-12-06 NFL gamebook with verified ESPN player IDs"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Confirm full identity coverage
+        run: |
+          python - <<'PY'
+          import json
+          a=json.load(open('nfl/data/official_gamebook_identity_audit.json'))
+          assert not a['unresolved'], a['unresolved']
+          assert a['integrated_rows']==a['expected_rows']
+          PY

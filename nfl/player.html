@@ -13,7 +13,7 @@
 <section class="panel" id="fb-panel-games" data-fb-panel="games" role="tabpanel" aria-labelledby="fb-tab-games" hidden><h2>Individual game logs</h2><p class="note">Oldest to newest, grouped by recorded statistical category.</p><div id="gameLogs"></div></section>
 <section class="panel" id="fb-panel-fantasy" data-fb-panel="fantasy" role="tabpanel" aria-labelledby="fb-tab-fantasy" hidden><h2>Full-PPR fantasy performances</h2><div id="pprStats"><div class="empty">Loading fantasy game performance…</div></div></section>
 <section class="panel" id="fb-panel-awards" data-fb-panel="awards" role="tabpanel" aria-labelledby="fb-tab-awards" hidden><section class="nfl-honors-panel" id="careerHonors" hidden><h2>Career Awards &amp; Honors</h2><p class="note">Career NFL honors, separate from the games you attended.</p><div class="nfl-honor-tabs" id="honorTabs" role="tablist" aria-label="Career awards"></div><div id="honorDetails"></div></section></section>
-<footer class="footer">Courtside Archive · NFL player statistics sourced from historical ESPN game box scores. Player photos are requested from ESPN when available; otherwise initials appear.</footer>
+<footer class="footer">Courtside Archive · NFL player statistics sourced from historical ESPN box scores and official NFL gamebooks. Player photos are requested from ESPN when available; otherwise initials appear.</footer>
 </main><script>
 document.addEventListener("DOMContentLoaded",async()=>{
  const A=window.NFLArchive,el=id=>document.getElementById(id);
@@ -92,7 +92,7 @@ const hallOfFameIds=new Set(["1682","1755","10455","668","5528"]),awardRow=el("a
   const gameIDs=[...new Set(personal.map(x=>x.game_id))],seen=games.filter(g=>gameIDs.includes(g.id)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   el("playerName").textContent=name;document.title=name+" | NFL Courtside Archive";
   const portrait=el("playerPortrait"),fallback=el("portraitFallback");fallback.textContent=name.split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();portrait.onerror=()=>{portrait.style.display="none";fallback.style.display="grid"};if(/^\d+$/.test(id)){portrait.onload=()=>{portrait.style.display="block";fallback.style.display="none"};portrait.alt="Portrait of "+name;portrait.src="https://a.espncdn.com/i/headshots/nfl/players/full/"+encodeURIComponent(id)+".png"}
-  el("playerSummary").textContent=teamNames.join(" / ")+" · "+seen.length+" attended NFL game"+(seen.length===1?"":"s")+" with a recorded box-score category.";
+  el("playerSummary").textContent=teamNames.join(" / ")+" · "+seen.length+" attended NFL game"+(seen.length===1?"":"s")+" with verified participation or individual statistics.";
   const relevant=ppr.performances.filter(p=>String(p.athlete_id)===id);
   el("pprStats").innerHTML=relevant.length?'<div class="table-wrap"><table><thead><tr><th>Attended game</th><th>Age</th><th>Fantasy PPR</th><th>Receptions</th><th>Rush YDS</th><th>REC YDS</th><th>PASS YDS</th></tr></thead><tbody>'+
   relevant.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(p=>'<tr><td><a href="./game.html?id='+encodeURIComponent(p.game_id)+'">'+esc(p.date)+'</a></td><td data-nfl-age="'+esc(p.date)+'">—</td><td><strong>'+Number(p.fantasy_ppr).toFixed(2)+'</strong></td><td>'+p.stat_line.receptions+'</td><td>'+p.stat_line.rushing_yards+'</td><td>'+p.stat_line.receiving_yards+'</td><td>'+p.stat_line.passing_yards+'</td></tr>').join("")+'</tbody></table></div>'+

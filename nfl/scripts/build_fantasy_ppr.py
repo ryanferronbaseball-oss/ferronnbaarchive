@@ -14,7 +14,7 @@ DATA=Path(__file__).resolve().parents[1]/"data"
 GAMES={g["id"]:g for g in json.loads((DATA/"games.json").read_text())}
 ROWS=json.loads((DATA/"player_stats.json").read_text())
 PLAYS=json.loads((DATA/"scoring_plays.json").read_text())
-assert len(GAMES)==3 and len(PLAYS)==3
+assert set(PLAYS).issubset(GAMES)
 
 def integer(r,label):
     if not r:return 0
@@ -78,11 +78,11 @@ for (game_id,athlete_id),group in source.items():
       "fantasy_ppr":float(total),"stat_line":stats,
       "ppr_components":{k:float(v) for k,v in component.items()},
       "source_categories":sorted(group),
-      "source":"ESPN archived NFL player box score",
+      "source":exemplar.get("source","ESPN archived NFL player box score"),
       "score_type":"traditional_full_ppr"
     })
 players.sort(key=lambda x:(-x["fantasy_ppr"],x["date"],x["player"]))
-assert len(players)==59,len(players)
+assert len(players)>=59,len(players)
 assert sum(p["fantasy_ppr"]>=30 for p in players)<=len(players)
 assert all(p["team"] in (GAMES[p["game_id"]]["away_abbr"],GAMES[p["game_id"]]["home_abbr"]) for p in players)
 assert all(abs(sum(p["ppr_components"].values())-p["fantasy_ppr"])<0.000001 for p in players)

@@ -1,0 +1,52 @@
+name: Commanders Titans participation closeout
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/nfl-gamebook-participation-20261206.yml"
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reconcile actual participants and cross-sport identities
+        run: |
+          python nfl/scripts/import_20261206_participation.py
+          python scripts/backfill_nfl_player_bios.py
+      - name: Validate and publish
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=Path('nfl/data')
+          a=json.loads((d/'gamebook_participation_20261206.json').read_text())
+          r=json.loads((d/'player_stats.json').read_text())
+          rows=[x for x in r if x['game_id']==a['game_id']]
+          assert a['played']==94
+          assert len([x for x in rows if x['category']!='participation'])==78
+          assert len({x['athlete_id'] for x in rows})==a['matched']
+          assert all(x['played'] for x in a['lineup'] if x.get('athlete_id'))
+          print('Matched',a['matched'],'of',a['played'],'participants')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nfl/data/player_stats.json nfl/data/gamebook_participation_20261206.json nfl/data/gamebook_cfb_crossover_audit_20261206.json nfl/data/player_bios.json nfl/data/player_bio_report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Integrate actual NFL game participation and college crossover audit"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Confirm identity coverage
+        run: |
+          python - <<'PY'
+          import json
+          a=json.load(open('nfl/data/gamebook_participation_20261206.json'))
+          assert a['matched']==a['played'],a['unresolved']
+          PY

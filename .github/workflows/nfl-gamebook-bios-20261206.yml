@@ -1,0 +1,52 @@
+name: Commanders Titans verified player biography enrichment
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/nfl-gamebook-bios-20261206.yml"
+permissions:
+  contents: write
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Enrich matched players without overwriting existing bios
+        run: |
+          python - <<'PY'
+          import sys,json,concurrent.futures
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from backfill_nfl_player_bios import collect
+          d=Path('nfl/data')
+          a=json.loads((d/'official_gamebook_identity_audit.json').read_text())
+          bios=json.loads((d/'player_bios.json').read_text())
+          missing=[(x['id'],{x['name']},'2026-12-06') for x in a['resolved'] if x['id'] not in bios]
+          errors={}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+              for pid,bio,err in ex.map(collect,missing):
+                  if bio['sources']:bios[pid]=bio
+                  if err:errors[pid]=err
+          (d/'player_bios.json').write_text(json.dumps(bios,indent=2,ensure_ascii=False)+'\n')
+          rows=json.loads((d/'player_stats.json').read_text())
+          ids={r['athlete_id'] for r in rows}
+          count=lambda k:sum(bool(bios.get(i,{}).get(k)) for i in ids)
+          report={'players':len(ids),'profiles_with_source':count('sources'),'birth_dates':count('birth_date'),'positions':count('position'),'college':count('college'),'draft_year':count('draft_year'),'source_errors':errors,'gamebook_player_bios':sum(x['id'] in bios for x in a['resolved']),'gamebook_player_count':len(a['resolved'])}
+          (d/'player_bio_report.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(report)
+          PY
+      - name: Publish verified bios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nfl/data/player_bios.json nfl/data/player_bio_report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add identity-verified biographies for newly seen Commanders and Titans"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

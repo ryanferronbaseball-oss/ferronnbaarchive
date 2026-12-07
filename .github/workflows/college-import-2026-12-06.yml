@@ -1,0 +1,179 @@
+name: Import confirmed Murray State vs Georgia Tech
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/college-import-2026-12-06.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import official PDF statistics and integrate archive
+        run: |
+          python - <<'PY'
+          import csv,json,re,unicodedata,urllib.request
+          from pathlib import Path
+          D=Path('college/data')
+          G='103'; DATE='2026-12-06'; PDF='https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/murraystate.sidearmsports.com/stats/mbball/2026/pdf/20261206062603-2934358.pdf'; SITE='https://goracers.com/game-center/11780'
+          def read(p): return json.loads(Path(p).read_text())
+          def write(p,o): Path(p).write_text(json.dumps(o,ensure_ascii=False,indent=2)+'\n')
+          def append(p,row):
+              with Path(p).open('a',newline='') as f: csv.writer(f,lineterminator='\n').writerow(row)
+          def norm(s): return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower())
+          def fetch(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+              with urllib.request.urlopen(req,timeout=30) as r: return json.load(r)
+          # jersey|name|minutes|FGM FGA 3PM 3PA FTM FTA ORB DRB PF AST TO BLK STL PTS
+          raw={
+          'Murray State':'''77|Roman Domon|34|9 18 4 9 12 14 0 4 1 2 4 0 0 34
+          08|Talis Soulhac|21|2 5 2 3 5 6 3 0 4 1 0 0 2 11
+          14|Lachlan Crate|20|2 8 1 4 1 1 0 5 4 0 1 2 0 6
+          11|Brigham Rogers|29|1 1 0 0 3 4 3 5 2 3 0 1 1 5
+          34|Brayden Shorter|20|1 3 1 3 0 0 1 0 2 0 2 0 2 3
+          00|Kaden Magwood|21|6 15 3 7 0 0 0 3 2 1 0 0 2 15
+          06|Christian Jones|18|2 6 2 4 1 2 2 3 4 2 1 0 1 7
+          09|Pavle Nikolic|11|2 2 2 2 0 0 0 1 2 0 1 2 0 6
+          07|Ben Shtolzberg|14|0 1 0 1 1 2 0 4 0 3 0 0 0 1
+          16|Jonas Boulefaa|9|0 2 0 0 0 0 5 2 3 0 1 0 0 0
+          04|Mark Padjen|1|0 0 0 0 0 0 0 0 0 0 0 0 0 0
+          13|Navon Shabazz|1|0 1 0 1 0 0 0 0 0 0 0 1 0 0
+          25|Dillon Butler|1|0 1 0 1 0 0 0 0 0 0 0 0 0 0''',
+          'Georgia Tech':'''00|Colby Garland|33|9 15 3 6 3 3 0 3 2 2 2 0 0 24
+          11|Victor Valdes|33|6 13 2 6 4 6 3 1 2 3 3 1 1 18
+          10|Tylis Jordan|19|3 8 0 0 2 3 3 2 2 1 1 0 0 8
+          12|Kam Craft|32|1 5 1 5 3 4 0 5 1 0 1 0 1 6
+          07|Jackson Fields|19|1 5 0 2 0 0 0 4 1 1 1 2 0 2
+          03|Nasir Whitlock|11|1 6 0 2 4 4 1 1 3 0 1 0 0 6
+          06|Ilja Kurucs|14|2 4 0 0 0 2 2 1 3 0 1 0 0 4
+          02|Kaiden Bailey|10|2 2 0 0 0 0 0 1 5 0 0 0 0 4
+          08|Cole Kirouac|5|1 1 0 0 0 0 1 0 0 0 0 0 0 2
+          14|Jackson McVey|2|1 1 0 0 0 0 1 0 0 0 0 0 0 2
+          30|Courtland Muldrew|9|0 1 0 0 1 2 0 2 1 0 1 0 1 1
+          01|Kayden Allen|6|0 0 0 0 0 0 0 0 0 0 1 0 0 0
+          05|Moustapha Diop|5|0 1 0 1 0 0 0 0 2 0 0 0 0 0
+          09|Haiden Harper|1|0 1 0 0 0 0 1 0 0 0 0 0 0 0
+          35|Cody Cross|1|0 0 0 0 0 0 0 1 0 0 0 0 0 0'''}
+          old=read(D/'player_boxscores_espn.json'); names=read(D/'team_names.json')
+          games=list(csv.DictReader((D/'games.csv').open()))
+          assert not any(g['id']==G or (g['date']==DATE and g['home']=='Georgia Tech') for g in games)
+          assert max(int(g['id']) for g in games)==102
+          # ESPN event/athlete identifiers are used only when independently matched to the PDF.
+          event='401920311'; tids={'Murray State':'93','Georgia Tech':'59'}; buckets={}
+          try:
+              base='https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/'
+              summary=fetch(base+'summary?event='+event)
+              comp=summary['header']['competitions'][0]
+              cs={x['homeAway']:x for x in comp['competitors']}
+              assert 'murraystate' in norm(cs['away']['team']['displayName']) and 'georgiatech' in norm(cs['home']['team']['displayName'])
+              assert int(cs['away']['score'])==88 and int(cs['home']['score'])==77
+              tids={'Murray State':str(cs['away']['team']['id']),'Georgia Tech':str(cs['home']['team']['id'])}
+              for b in summary.get('boxscore',{}).get('players',[]):
+                  tid=str(b['team']['id'])
+                  buckets[tid]=[p['athlete'] for group in b.get('statistics',[]) for p in group.get('athletes',[]) if not p.get('didNotPlay') and p.get('athlete',{}).get('id')]
+          except Exception as exc:
+              print('ESPN summary lookup incomplete:',exc)
+          # Roster fallback is scoped to the correct school and season; never merge by a bare name.
+          for school,tid in tids.items():
+              try:
+                  roster=fetch(base+'teams/'+tid+'/roster?season=2027')
+                  for a in roster.get('athletes',[]):
+                      if a.get('id') and not any(str(p['id'])==str(a['id']) for p in buckets.setdefault(tid,[])):
+                          buckets[tid].append(a)
+              except Exception as exc: print('Roster fallback:',school,exc)
+          for school,tid in tids.items():
+              assert tid not in names or norm(names[tid])==norm(school)
+              names[tid]=school
+          fields='fgm fga fg3m fg3a ftm fta oreb dreb pf ast tov blk stl pts'.split()
+          rows=[]; lineups={}; unresolved=[]
+          audit=read(D/'starter_audit.json')
+          for school,body in raw.items():
+              tid=tids[school]; opp=next(x for x in raw if x!=school)
+              team=[]
+              for i,line in enumerate(body.splitlines()):
+                  jersey,name,minutes,values=line.split('|')
+                  stats=dict(zip(fields,map(int,values.split())))
+                  assert len(stats)==14 and stats['pts']==2*stats['fgm']+stats['fg3m']+stats['ftm']
+                  matches=[a for a in buckets.get(tid,[]) if norm(a.get('displayName',a.get('fullName','')))==norm(name)]
+                  # Known source spelling variants are not guessed; retain official name and an explicit local key if not matched.
+                  pid='official:'+norm(school)+':'+re.sub(r'[^a-z0-9]+','-',name.lower()).strip('-')
+                  if len(matches)==1:
+                      pid='espn:'+str(matches[0]['id'])
+                      previous={p['player'] for p in old if p['player_id']==pid}
+                      assert len(previous)<=1
+                      if previous: name=next(iter(previous))
+                      else: name=matches[0].get('displayName') or matches[0].get('fullName') or name
+                  else:
+                      unresolved.append({'school':school,'name':name,'same_name_existing':[p['player_id'] for p in old if norm(p['player'])==norm(name)][:10]})
+                  p=dict(game_id=G,espn_event_id=event,date=DATE,player_id=pid,player=name,team_id=tid,minutes=minutes,reb=stats['oreb']+stats['dreb'],team=school,opponent=opp,source='Official Murray State Athletics PDF',source_url=PDF,supplemental_official_source=True,official_override_source=False,**stats)
+                  rows.append(p);team.append(p)
+              expected={'Murray State':[25,63,15,35,23,29,14,27,24,12,10,6,8,88],'Georgia Tech':[27,63,6,22,17,24,12,21,22,7,12,3,3,77]}[school]
+              assert [sum(p[k] for p in team) for k in fields]==expected
+              assert sum(int(p['minutes']) for p in team)==200
+              ids=[p['player_id'] for p in team[:5]]
+              audit['lineups'][G+'|'+tid]=dict(game_id=G,event_id=event,date=DATE,team=school,opponent=opp,team_id=tid,status='verified',previous_first_five=[p['player'] for p in team[:5]],source=PDF,starter_ids=ids,starter_names=[p['player'] for p in team[:5]],source_starters=ids,changed=False,removed=[],added=[],evidence='Official PDF GS asterisks on all five starters')
+          assert len(rows)==28 and len({p['player_id'] for p in rows})==28
+          all_lineups=list(audit['lineups'].values())
+          audit['summary']={'games':len(set(p['game_id'] for p in all_lineups)),'team_lineups':len(all_lineups),'verified':sum(p['status']=='verified' for p in all_lineups),'corrected':sum(bool(p.get('changed')) for p in all_lineups if p['status']=='verified'),'unresolved':sum(p['status']!='verified' for p in all_lineups),'unresolved_games':len(set(p['game_id'] for p in all_lineups if p['status']!='verified'))}
+          append(D/'attendance.csv',[G,DATE,'Murray State','Georgia Tech'])
+          append(D/'games.csv',[G,DATE,'Murray State','Georgia Tech','Bridgestone Arena',event,88,77,tids['Murray State'],tids['Georgia Tech'],'complete','neutral','','','https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1326','verified_ap_top25'])
+          append(D/'verified_venues.csv',[G,event,'Bridgestone Arena','neutral',SITE,'Official Murray State Game Center; PDF venue header is erroneous'])
+          (D/'player_boxscores_espn.json').write_text(json.dumps(old+rows,ensure_ascii=False,separators=(',',':'))+'\n')
+          write(D/'team_names.json',names);write(D/'starter_audit.json',audit)
+          def impact(p): return round(p['pts']+.4*p['fgm']-.7*p['fga']-.4*(p['fta']-p['ftm'])+.7*p['oreb']+.3*p['dreb']+p['stl']+.7*p['ast']+.7*p['blk']-.4*p['pf']-p['tov'],1)
+          def link(name):
+              p=next(p for p in rows if norm(p['player'])==norm(name))
+              return '[['+p['player_id']+'|'+p['player']+']]'
+          recaps=read(D/'game_recaps.json')
+          recaps[G]=['Murray State defeated Georgia Tech 88–77 in Nashville, building a 49–33 halftime advantage before holding off the Yellow Jackets. The Racers made 15 three-pointers to Georgia Tech’s six and won the rebounding battle 45–36.','Roman Domon scored a career-high 34 points, including four three-pointers and 12 free throws. Kaden Magwood scored 15 off the bench and Brigham Rogers added eight rebounds. Colby Garland led Georgia Tech with 24 points while Victor Valdes scored 18.','Sources: '+SITE+' · '+PDF]
+          write(D/'game_recaps.json',recaps)
+          # Preserve team rebounds, official attendance, half-by-half score, officials, and source.
+          write(D/'game_103_official.json',{'game_id':G,'source':PDF,'venue_source':SITE,'venue_note':'PDF erroneously lists T-Mobile Center, Kansas City; official game center confirms Bridgestone Arena, Nashville. PDF attendance not independently verified.','attendance':4530,'attendance_status':'reported in PDF; unverified independently','tipoff_local':'15:00','timezone':'America/Chicago','period_scores':{'Murray State':[49,39],'Georgia Tech':[33,44]},'team_stats':{'Murray State':{'reb':45,'oreb':17,'dreb':28,'team_reb':4,'team_tov':1,'paint_pts':14,'bench_pts':29,'second_chance_pts':19,'fast_break_pts':17,'points_off_turnovers':15},'Georgia Tech':{'reb':36,'oreb':13,'dreb':23,'team_reb':3,'team_tov':1,'paint_pts':38,'bench_pts':19,'second_chance_pts':7,'fast_break_pts':10,'points_off_turnovers':16}},'officials':['Don Daily','Vlad Tadal','AJ Desai'],'identity_review':unresolved,'player_of_game':max(rows,key=impact)['player'],'impact_score':max(map(impact,rows))})
+          # Venue index and map.
+          p=Path('venues/data/venues.json'); v=read(p)
+          existing=[x for x in v['venues'] if norm(x['name'])=='bridgestonearena']
+          assert len(existing)<=1
+          if existing:
+              venue=existing[0]; vid=venue['id']
+          else:
+              vid='venue-%04d'%(max(int(x['id'].split('-')[-1]) for x in v['venues'] if re.fullmatch(r'venue-\d+',x['id']))+1)
+              venue=dict(id=vid,name='Bridgestone Arena',sport='College Basketball',city='Nashville, TN',address='501 Broadway, Nashville, TN 37203',visits=0,firstVisit=DATE,lastVisit=DATE,lat=36.1592,lon=-86.7785,coordinateConfidence='High',opened='1996',capacity='Varies by configuration',occupants='Nashville Predators',history='Opened in 1996 as Nashville Arena.',sources=['https://www.bridgestonearena.com/',SITE],factNote='Neutral-site basketball game.',games=[])
+              v['venues'].append(venue)
+          assert not any(x.get('url')=='../college/game.html?id='+G for x in venue['games'])
+          venue['games'].append(dict(id=G,date=DATE,away='Murray State',home='Georgia Tech',awayScore=88,homeScore=77,url='../college/game.html?id='+G,sport='College Basketball'))
+          venue['visits']=len(venue['games']);venue['lastVisit']=max(x['date'] for x in venue['games']);venue['firstVisit']=min(x['date'] for x in venue['games'])
+          v['venues'].sort(key=lambda x:x['name'].lower());v['venueCount']=len(v['venues']);v['mappedGames']=sum(len(x['games']) for x in v['venues']);v['updated']=DATE;write(p,v)
+          # Coaches, confirmed in season-specific sources.
+          p=Path('coach-history/data/college-basketball-coach-assignments.json'); c=read(p)
+          for team,coach,source in [('Murray State','Ryan Miller','https://www.cbssports.com/college-basketball/gametracker/recap/NCAAB_20261206_MURYST%40GATECH/'),('Georgia Tech','Scott Cross','https://ramblinwreck.com/sports/m-baskbl/roster/season/2026-27/staff/scott-cross')]:
+              c['rules'].append({'sport':'College Basketball','team':team,'from':DATE,'to':DATE,'coach':coach,'source':source})
+          write(p,c)
+          # Remove only attended On Deck item and refresh the fallback map counts.
+          p=Path('index.html'); html=p.read_text(); lines=html.splitlines(keepends=True)
+          assert sum("date:'2026-12-06'" in x and "away:'Murray State'" in x for x in lines)==1
+          html=''.join(x for x in lines if not ("date:'2026-12-06'" in x and "away:'Murray State'" in x))
+          html=re.sub(r'(id="venueCount">)\d+',lambda m:m[1]+str(v['venueCount']),html)
+          html=re.sub(r'(id="venueGameCount">)\d+',lambda m:m[1]+str(v['mappedGames']),html)
+          html=re.sub(r'(id="venueMapResult">)\d+',lambda m:m[1]+str(v['venueCount']),html)
+          p.write_text(html)
+          # Preserve game 102 special source; prepend a new game-specific scorecard branch.
+          p=Path('college/game.html'); html=p.read_text()
+          oldmeta='metaHtml:g.id==="102"?'
+          assert oldmeta in html
+          newmeta='metaHtml:g.id==="103"?entries.length+\' player appearances · Halves: 49–33, 39–44 · <a target="_blank" rel="noopener" href="'+PDF+'">Official box score ↗</a>\':g.id==="102"?'
+          p.write_text(html.replace(oldmeta,newmeta,1))
+          print('Verified 28 appearances, 10 starters, 400 player minutes, score 88–77, venue',vid,'POTG',max(rows,key=impact)['player'],max(map(impact,rows)))
+          print('ESPN identity review:',json.dumps(unresolved))
+          
+          PY
+      - name: Commit verified data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add college/data college/game.html venues/data/venues.json coach-history/data/college-basketball-coach-assignments.json index.html
+          git diff --cached --check
+          git commit -m 'Add attended Murray State vs Georgia Tech official box score, venue and milestones'
+          git push origin HEAD:main

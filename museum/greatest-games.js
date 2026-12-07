@@ -1,6 +1,7 @@
 /* Museum game-gallery nominations. Only approved stories are published as full exhibits. */
 (()=>{'use strict';
 const candidates=[
+ ['2026-12-06','NC State','Tennessee','College Basketball','neutral'],
  ['2006-02-26','Boston Celtics','Los Angeles Lakers','NBA'],
  ['2021-02-20','San Diego','San Diego State','College Baseball'],
  ['2026-06-24','Haiti','Morocco','Soccer','neutral'],
@@ -33,6 +34,7 @@ const candidates=[
  ['2026-05-16','Arkansas','Kentucky','College Baseball']
 ].map(([date,away,home,sport,site])=>({date,away,home,sport,site}));
 const stories={
+ "2026-12-06":{"title": "Fourteen Down: NC State Stuns No. 11 Tennessee in Nashville", "score": "NC State 79 · Tennessee 78", "venue": "Bridgestone Arena · Nashville, Tennessee · Bad Boy Mowers Series", "caption": "DECEMBER 6, 2026 · NC STATE VS. TENNESSEE · PHOTO AWAITING UPLOAD", "game": "../college/game.html?id=104", "paragraphs": ["NC State faced No. 11 Tennessee in the second game of a Nashville college basketball doubleheader. Justin Gainey, who spent five seasons on Rick Barnes’ staff, faced his former team for the first time as Wolfpack head coach. Tennessee led by six at halftime and by 14 during the second half.", "With 6:14 remaining, Tennessee led 73–60. Christian Hammond began the comeback with a three-pointer. Paul McNeil Jr. then accounted for 13 consecutive Wolfpack points, tying the game with three free throws and giving NC State its first lead on a three with 1:50 remaining.", "Preston Edmead broke the final tie with three free throws at 1:03. Miles Rubin cut the margin to one, but Tennessee missed two chances to win in the last seven seconds. Robert Jurkovic secured the final rebound. NC State closed on a 19–5 run.", "The Wolfpack hit 14 of 26 three-pointers and 15 of 18 free throws despite Tennessee shooting 62.7 percent from the field and blocking 12 shots. The dramatic ranked upset was personally selected for the Courtside Archive permanent collection."], "columns": ["Performance", "Context", "Highlight"], "players": [["Preston Edmead", "22 points · 7 assists", "4-of-7 3PT", "Three decisive free throws"], ["Paul McNeil Jr.", "19 points · 5 threes", "13 consecutive team points", "Go-ahead three"], ["Christian Hammond", "17 points · 5-of-6 3PT", "Off the bench", "Started the closing run"], ["Miles Rubin", "8 points · 7 blocks", "Tennessee", "Rim protection"], ["DeWayne Brown II", "10 points · 14 rebounds", "Tennessee", "Double-double"], ["Jalen Haralson", "21 points · 9-of-12 FG", "Tennessee", "Team-leading scorer"]]},
  '2012-04-06':{
   title:'A New Era in Anaheim: Pujols’ Debut and Weaver’s Masterpiece',
   score:'Los Angeles Angels 5 · Kansas City Royals 0',

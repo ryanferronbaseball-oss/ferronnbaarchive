@@ -29,7 +29,7 @@ jobs:
               with urllib.request.urlopen(req,timeout=30) as r: return json.load(r)
           # jersey|name|minutes|FGM FGA 3PM 3PA FTM FTA ORB DRB PF AST TO BLK STL PTS
           raw={
-          'NC State':'''00|Preston Edmead|38|6 12 4 7 6 7 0 0 2 7 1 0 1 22
+          'North Carolina State':'''00|Preston Edmead|38|6 12 4 7 6 7 0 0 2 7 1 0 1 22
           02|Paul McNeil Jr.|35|5 13 5 9 4 4 0 1 2 3 1 0 0 19
           22|Ven-Allen Lubin|37|6 12 0 1 2 3 2 4 0 1 0 2 1 14
           33|Zymicah Wilkins|25|3 9 0 0 1 2 5 2 4 3 1 0 2 7
@@ -50,10 +50,10 @@ jobs:
           24|Troy Henderson|7|0 1 0 0 0 0 0 0 0 1 0 0 1 0'''}
           old=read(D/'player_boxscores_espn.json'); names=read(D/'team_names.json')
           games=list(csv.DictReader((D/'games.csv').open()))
-          assert not any(g['id']==G or (g['date']==DATE and set([g['away'],g['home']])=={'NC State','Tennessee'}) for g in games)
+          assert not any(g['id']==G or (g['date']==DATE and set([g['away'],g['home']])=={'North Carolina State','Tennessee'}) for g in games)
           assert max(int(g['id']) for g in games)==103
           # ESPN event/athlete identifiers are used only when independently matched to the PDF.
-          event='401906855'; tids={'NC State':'152','Tennessee':'2633'}; buckets={}
+          event='401906855'; tids={'North Carolina State':'152','Tennessee':'2633'}; buckets={}
           try:
               base='https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/'
               summary=fetch(base+'summary?event='+event)
@@ -107,7 +107,7 @@ jobs:
                       unresolved.append({'school':school,'name':name,'same_name_existing':[p['player_id'] for p in old if norm(p['player'])==norm(name)][:10]})
                   p=dict(game_id=G,espn_event_id=event,date=DATE,player_id=pid,player=name,team_id=tid,minutes=minutes,reb=stats['oreb']+stats['dreb'],team=school,opponent=opp,source='Official NC State Athletics PDF',source_url=PDF,supplemental_official_source=True,official_override_source=False,**stats)
                   rows.append(p);team.append(p)
-              expected={'NC State':[25,57,14,26,15,18,11,15,14,18,5,2,5,79],'Tennessee':[32,51,5,9,9,17,7,20,15,15,9,12,3,78]}[school]
+              expected={'North Carolina State':[25,57,14,26,15,18,11,15,14,18,5,2,5,79],'Tennessee':[32,51,5,9,9,17,7,20,15,15,9,12,3,78]}[school]
               assert [sum(p[k] for p in team) for k in fields]==expected
               assert sum(int(p['minutes']) for p in team)==200
               ids=[p['player_id'] for p in team[:5]]
@@ -115,8 +115,8 @@ jobs:
           assert len(rows)==19 and len({p['player_id'] for p in rows})==19
           all_lineups=list(audit['lineups'].values())
           audit['summary']={'games':len(set(p['game_id'] for p in all_lineups)),'team_lineups':len(all_lineups),'verified':sum(p['status']=='verified' for p in all_lineups),'corrected':sum(bool(p.get('changed')) for p in all_lineups if p['status']=='verified'),'unresolved':sum(p['status']!='verified' for p in all_lineups),'unresolved_games':len(set(p['game_id'] for p in all_lineups if p['status']!='verified'))}
-          append(D/'attendance.csv',[G,DATE,'NC State','Tennessee'])
-          append(D/'games.csv',[G,DATE,'NC State','Tennessee','Bridgestone Arena',event,79,78,tids['NC State'],tids['Tennessee'],'complete','neutral','',11,'https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1326','verified_ap_top25'])
+          append(D/'attendance.csv',[G,DATE,'North Carolina State','Tennessee'])
+          append(D/'games.csv',[G,DATE,'North Carolina State','Tennessee','Bridgestone Arena',event,79,78,tids['North Carolina State'],tids['Tennessee'],'complete','neutral','',11,'https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1326','verified_ap_top25'])
           append(D/'verified_venues.csv',[G,event,'Bridgestone Arena','neutral',PDF,'Official NC State PDF confirms neutral site and venue'])
           (D/'player_boxscores_espn.json').write_text(json.dumps(old+rows,ensure_ascii=False,separators=(',',':'))+'\n')
           write(D/'team_names.json',names);write(D/'starter_audit.json',audit)
@@ -128,7 +128,7 @@ jobs:
           recaps=read(D/'game_recaps.json')
           recaps[G]=['NC State rallied from 14 points down to upset No. 11 Tennessee 79–78 at Bridgestone Arena. Tennessee led 73–60 with 6:14 remaining, but the Wolfpack finished on a 19–5 run. Justin Gainey won his first matchup against his former program and mentor Rick Barnes.',link('Paul McNeil Jr.')+' scored 13 consecutive Wolfpack points, including the go-ahead three at 1:50. '+link('Preston Edmead')+' led NC State with 22 points and seven assists and made three decisive free throws with 1:03 left. '+link('Christian Hammond')+' hit five threes off the bench. Tennessee missed two potential winning shots in the final seven seconds.',link('Jalen Haralson')+' scored 21 points, '+link('DeWayne Brown II')+' had 10 points and 14 rebounds, and '+link('Miles Rubin')+' blocked seven shots. NC State made 14 of 26 threes and 15 of 18 free throws, overcoming Tennessee’s 62.7 percent field-goal shooting.','Sources: '+PDF+' · https://gopack.com/news/2026/12/5/mens-basketball-pack-heads-to-nashville-to-take-on-11th-ranked-vols']
           write(D/'game_recaps.json',recaps)
-          write(D/'game_104_official.json',{'game_id':G,'source':PDF,'venue_source':PDF,'attendance':7287,'attendance_status':'reported in official PDF','tipoff_local':'18:00','timezone':'America/Chicago','period_scores':{'NC State':[35,44],'Tennessee':[41,37]},'team_stats':{'NC State':{'reb':28,'oreb':12,'dreb':16,'team_reb':2,'team_tov':1,'paint_pts':22,'bench_pts':17,'second_chance_pts':12,'fast_break_pts':8,'points_off_turnovers':13},'Tennessee':{'reb':29,'oreb':8,'dreb':21,'team_reb':2,'team_tov':0,'paint_pts':38,'bench_pts':14,'second_chance_pts':13,'fast_break_pts':20,'points_off_turnovers':7}},'officials':['Doug Shows','Tommy Morrissey','Bill Covington Jr'],'identity_review':unresolved,'player_of_game':max(rows,key=impact)['player'],'impact_score':max(map(impact,rows))})
+          write(D/'game_104_official.json',{'game_id':G,'source':PDF,'venue_source':PDF,'attendance':7287,'attendance_status':'reported in official PDF','tipoff_local':'18:00','timezone':'America/Chicago','period_scores':{'North Carolina State':[35,44],'Tennessee':[41,37]},'team_stats':{'North Carolina State':{'reb':28,'oreb':12,'dreb':16,'team_reb':2,'team_tov':1,'paint_pts':22,'bench_pts':17,'second_chance_pts':12,'fast_break_pts':8,'points_off_turnovers':13},'Tennessee':{'reb':29,'oreb':8,'dreb':21,'team_reb':2,'team_tov':0,'paint_pts':38,'bench_pts':14,'second_chance_pts':13,'fast_break_pts':20,'points_off_turnovers':7}},'officials':['Doug Shows','Tommy Morrissey','Bill Covington Jr'],'identity_review':unresolved,'player_of_game':max(rows,key=impact)['player'],'impact_score':max(map(impact,rows))})
           # Venue index and map.
           p=Path('venues/data/venues.json'); v=read(p)
           existing=[x for x in v['venues'] if norm(x['name'])=='bridgestonearena']
@@ -140,12 +140,12 @@ jobs:
               venue=dict(id=vid,name='Bridgestone Arena',sport='College Basketball',city='Nashville, TN',address='501 Broadway, Nashville, TN 37203',visits=0,firstVisit=DATE,lastVisit=DATE,lat=36.1592,lon=-86.7785,coordinateConfidence='High',opened='1996',capacity='Varies by configuration',occupants='Nashville Predators',history='Opened in 1996 as Nashville Arena.',sources=['https://www.bridgestonearena.com/',SITE],factNote='Neutral-site basketball game.',games=[])
               v['venues'].append(venue)
           assert not any(x.get('url')=='../college/game.html?id='+G for x in venue['games'])
-          venue['games'].append(dict(id=G,date=DATE,away='NC State',home='Tennessee',awayScore=79,homeScore=78,url='../college/game.html?id='+G,sport='College Basketball'))
+          venue['games'].append(dict(id=G,date=DATE,away='North Carolina State',home='Tennessee',awayScore=79,homeScore=78,url='../college/game.html?id='+G,sport='College Basketball'))
           venue['visits']=len(venue['games']);venue['lastVisit']=max(x['date'] for x in venue['games']);venue['firstVisit']=min(x['date'] for x in venue['games'])
           v['venues'].sort(key=lambda x:x['name'].lower());v['venueCount']=len(v['venues']);v['mappedGames']=sum(len(x['games']) for x in v['venues']);v['updated']=DATE;write(p,v)
           # Coaches, confirmed in season-specific sources.
           p=Path('coach-history/data/college-basketball-coach-assignments.json'); c=read(p)
-          for team,coach,source in [('NC State','Justin Gainey','https://gopack.com/news/2026/12/5/mens-basketball-pack-heads-to-nashville-to-take-on-11th-ranked-vols'),('Tennessee','Rick Barnes','https://utsports.com/news/2026/12/5/mens-basketball-hoops-central-11-12-tennessee-vs-nc-state')]:
+          for team,coach,source in [('North Carolina State','Justin Gainey','https://gopack.com/news/2026/12/5/mens-basketball-pack-heads-to-nashville-to-take-on-11th-ranked-vols'),('Tennessee','Rick Barnes','https://utsports.com/news/2026/12/5/mens-basketball-hoops-central-11-12-tennessee-vs-nc-state')]:
               c['rules'].append({'sport':'College Basketball','team':team,'from':DATE,'to':DATE,'coach':coach,'source':source})
           write(p,c)
           # Remove only attended On Deck item and refresh the fallback map counts.

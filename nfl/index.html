@@ -86,7 +86,12 @@ document.addEventListener("DOMContentLoaded",async()=>{
   document.getElementById("playerCount").textContent=new Set(rows.map(r=>r.athlete_id)).size;
   document.getElementById("statCount").textContent=rows.length;
   document.getElementById("scoringCount").textContent=Object.values(scoring).reduce((n,g)=>n+g.plays.length,0);
-  document.getElementById("games").innerHTML=games.slice().sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id))).slice(0,3).map(A.gameCard).join("");
+  const gamePhotos=await fetch("./data/game_photos.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+  document.getElementById("games").innerHTML=games.slice().sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id))).slice(0,3).map(g=>{
+   const entry=gamePhotos[g.id],photo=(Array.isArray(entry)?entry:[entry]).find(p=>typeof p==="string"&&/^\.\/assets\/game-photos\/[a-zA-Z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(p));
+   const card=A.gameCard(g);
+   return photo?card.replace('<article class="game-card">','<article class="game-card"><a class="ca-recent-img" href="./game.html?id='+encodeURIComponent(g.id)+'"><img src="'+A.esc(photo)+'" alt="'+A.esc(A.gameTitle(g))+' game photograph" loading="lazy" onerror="this.parentElement.remove()"></a>'):card;
+  }).join("");
   // Counts are based on attended games: both home and away teams count once.
   const nflEsc=A.esc;
   const chart=(id,entries)=>{

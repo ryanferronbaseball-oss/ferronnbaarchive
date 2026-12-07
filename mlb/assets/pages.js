@@ -5,6 +5,29 @@ const {esc,fmt,date,playerUrl,gameUrl,table,bar,tiles,record,mlbRow}=A;
 el("navigation").innerHTML=A.nav(page);
 let d;try{d=await A.load()}catch(err){app.innerHTML='<div class="empty">Unable to load attendance data: '+esc(err.message)+'</div>';return}
 const {games,rows,players,scores,decisions,recaps}=d;
+let managerHall={},managerRules=[],managerPortraits={};
+if(page==="games"||page==="hof"){
+ const get=async name=>{try{const r=await fetch("../coach-history/data/"+name,{cache:"no-store"});return r.ok?await r.json():{}}catch(e){console.warn("Manager honors unavailable",name,e);return {}}};
+ const [hall,assignments,portraits]=await Promise.all([get("mlb-manager-hall-of-famers.json"),get("mlb-manager-assignments.json"),get("mlb-coach-portraits.json")]);
+ managerHall=hall.inductees||{};managerRules=assignments.rules||[];managerPortraits=portraits.portraits||{};
+}
+const managerProfile=name=>"./coaches.html?coach="+encodeURIComponent(name.toLowerCase().trim().replace(/\s+/g,"-"))+"#profile";
+function witnessedManagers(g){
+ return managerRules.filter(r=>r.sport==="MLB"&&r.from<=g.date&&r.to>=g.date&&[g.away,g.home].includes(r.team)&&managerHall[r.coach]).filter((r,i,a)=>a.findIndex(x=>x.coach===r.coach&&x.team===r.team)===i);
+}
+function managerHonorPanel(g){
+ const matches=witnessedManagers(g);
+ return matches.length?'<section class="panel" aria-label="Hall of Fame managers"><h2>★ Hall of Fame managers</h2>'+matches.map(r=>{const h=managerHall[r.coach];return '<p><a href="'+managerProfile(r.coach)+'"><strong>'+esc(r.coach)+'</strong></a> · '+esc(r.team)+' · Class of '+esc(h.year)+(h.status==="elected"?' · Elected':'')+'</p>'}).join("")+'</section>':"";
+}
+function managerHallSection(){
+ const cards=Object.entries(managerHall).map(([name,h])=>({name,h,seen:games.flatMap(g=>witnessedManagers(g).filter(r=>r.coach===name).map(r=>({g,r})))})).filter(x=>x.seen.length).sort((a,b)=>b.seen.length-a.seen.length||a.name.localeCompare(b.name));
+ return '<section id="managerHallOfFame"><h2>Hall of Fame managers</h2><p>Managerial appearances only; separate from the player totals above. Elected members awaiting induction are identified.</p><div class="mlb-hof-grid">'+cards.map(({name,h,seen})=>{
+ const wins=seen.filter(({g,r})=>g.away===r.team?Number(g.away_score)>Number(g.home_score):Number(g.home_score)>Number(g.away_score)).length;
+ const losses=seen.filter(({g,r})=>g.away===r.team?Number(g.away_score)<Number(g.home_score):Number(g.home_score)<Number(g.away_score)).length;
+ return '<article class="mlb-hof-card"><div class="mlb-hof-head">'+(managerPortraits[name]?'<div class="mlb-hof-portrait"><img loading="lazy" alt="" src="'+esc(managerPortraits[name])+'"></div>':'')+'<div class="mlb-hof-title"><span class="mlb-hof-badge">★ HALL OF FAME · MANAGER</span><h2><a href="'+managerProfile(name)+'">'+esc(name)+'</a></h2><div class="mlb-hof-meta">Class of '+esc(h.year)+(h.status==="elected"?' · Elected':'')+' · '+esc([...new Set(seen.map(x=>x.r.team))].join(" / "))+'</div></div></div><div class="mlb-hof-figures">'+[['Games witnessed',seen.length],['Wins',wins],['Losses',losses]].map(([label,value])=>'<div class="mlb-hof-figure"><strong>'+esc(value)+'</strong><small>'+esc(label)+'</small></div>').join("")+'</div><div class="mlb-hof-games"><strong>Games you witnessed</strong>'+seen.map(({g})=>'<a href="'+gameUrl(g)+'">'+date(g.date)+' · '+esc(g.away)+' at '+esc(g.home)+'</a>').join("")+'</div><div class="mlb-hof-links"><a href="'+managerProfile(name)+'">Manager profile ↗</a><a href="'+esc(h.url)+'" target="_blank" rel="noopener">Election / induction source ↗</a></div></article>';
+ }).join("")+'</div></section>';
+}
+
 let portraitFallbacks={};
 if(["player","games","hof","players","records"].includes(page)){
  try{const r=await fetch("./data/player_portrait_fallbacks.json",{cache:"no-store"});if(r.ok)portraitFallbacks=await r.json()}catch(e){console.warn("Portrait fallback registry unavailable",e)}
@@ -309,7 +332,7 @@ function gamePage(){
   +'<div class="mlb-pregame-eyebrow">SIGNATURE PERFORMANCE</div><h2>Player of the Game</h2>'
   +playerCard+impactPanel
   +'<p class="mlb-note">Custom, unofficial one-player impact rating. Hitting rewards total bases, runs, RBI, walks and steals; pitching rewards innings and strikeouts while penalizing runs, hits and walks. Both are compared on one scale, regardless of winning team.</p></section>';
- el("scoreboard").innerHTML=board+'<div id="phase3Meta"></div>'+gamePhotoPanel(g)+innings+decisionsPanel+potgPanel;
+ el("scoreboard").innerHTML=board+'<div id="phase3Meta"></div>'+gamePhotoPanel(g)+innings+decisionsPanel+potgPanel+managerHonorPanel(g);
  el("gameExtras").innerHTML=gameFlow+'<div id="phase3Advanced"></div><div id="sc-game-panel"></div>'+window.CABaseballHomeRuns.render(gameStats,{hr:r=>r.batting?.homeRuns,name:r=>r.name,href:playerUrl,portraits:r=>[mlbPortrait(r.player_id)],credit:r=>photoCredit(portraitFallbacks[String(r.player_id)])})+recapPanel;
  window.MLBStatcast?.renderGame(g,el("sc-game-panel"),{portrait:mlbPortrait,credit:id=>photoCredit(portraitFallbacks[String(id)]),team:id=>gameStats.find(r=>String(r.player_id)===String(id))?.team});
  const order=[["batting","Batting"],["pitching","Pitching"],["fielding","Fielding"]];
@@ -809,7 +832,7 @@ function hofPage(){
   +teams.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("")+'</select><select id="hofClass" aria-label="Induction class"><option value="">All induction classes</option>'+[...new Set(hall.map(m=>m.induction.year))].sort((a,b)=>a-b).map(y=>'<option>'+y+'</option>').join("")+'</select><button id="hofReset" class="mlb-reset" type="button">Reset filters</button></div>'
   +'<p class="mlb-hof-count" id="hofShowing"></p><section class="mlb-hof-grid" id="hofGrid"></section>'
   +'<p class="mlb-note">Hall of Fame classes are matched by exact MLB player ID to official Hall Of Fame induction records. A player can have been inducted after you saw them. Only actual National Baseball Hall of Fame inductees are counted, not nominees or future candidates. '
-  +'<a href="https://www.mlb.com/news/hall-of-fame-inductions-by-year" target="_blank" rel="noopener">Official induction history ↗</a></p>';
+  +'<a href="https://www.mlb.com/news/hall-of-fame-inductions-by-year" target="_blank" rel="noopener">Official induction history ↗</a></p>'+managerHallSection();
  const card=m=>{
   const p=m.p,record=m.induction;
   const portrait='<div class="mlb-hof-portrait"><img loading="lazy" alt="" src="'+esc(mlbPortrait(p.player_id))+'" onerror="this.style.display=\'none\';this.parentNode.textContent=\''+esc(p.name.split(" ").map(s=>s[0]).slice(0,2).join(""))+'\'"></div>';

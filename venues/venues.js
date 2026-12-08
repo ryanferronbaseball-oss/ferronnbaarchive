@@ -14,7 +14,7 @@
   const photosRequest=fetch('./data/photos.json').then(r=>r.ok?r.json():{photos:{}}).catch(()=>({photos:{}}));
   Promise.all([venuesRequest,photosRequest]).then(([data,photoData])=>{
     if(!Array.isArray(data.venues)||data.venues.length===0||data.venueCount!==data.venues.length)throw Error('venue inventory incomplete');
-    if(page==='directory')renderDirectory(data.venues,photoData.photos||{});
+    if(page==='directory'){renderDirectory(data.venues,photoData.photos||{});renderLeagueGoals(data.venues);}
     else if(page==='profile')renderProfile(data.venues,photoData.photos||{});
   }).catch(err=>{
     const target=page==='directory'?$('venueDirectory'):$('venueProfile');
@@ -54,6 +54,20 @@
     for(const b of document.querySelectorAll('.vp-sport-card'))b.addEventListener('click',()=>{sport.value=sport.value===b.dataset.sport?'All':b.dataset.sport;update();$('passport-collection').scrollIntoView({block:'start'})});
     $('venueSurprise').addEventListener('click',()=>{if(found.length)window.location.href=profileHref(found[Math.floor(Math.random()*found.length)])});
     query.addEventListener('input',update);sport.addEventListener('change',update);sort.addEventListener('change',update);update();
+  }
+  async function renderLeagueGoals(venues){
+    const target=$('passportLeagueGoals');if(!target)return;
+    try{
+      const response=await fetch('./data/league-checklists.json',{cache:'no-store'});if(!response.ok)throw Error('checklist unavailable');
+      const config=await response.json();
+      const norm=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+      target.innerHTML=config.leagues.map(l=>{
+        const list=l.names.map(name=>{const names=[name,...(l.aliases[name]||[])].map(norm);const v=venues.find(v=>hasSport(v,l.sport)&&names.includes(norm(v.name)));return {name,v}});
+        const earned=list.filter(x=>x.v).length,total=list.length,percent=Math.round(100*earned/total);
+        const archived=venues.filter(v=>hasSport(v,l.sport)&&!list.some(x=>x.v?.id===v.id)).length;
+        return '<article class="vp-goal"><div class="vp-goal-head"><strong>'+esc(l.sport)+'</strong><span>'+percent+'%</span></div><b class="vp-goal-count">'+earned+'<small> / '+total+'</small></b><div class="vp-progress"><i style="width:'+percent+'%"></i></div><p>'+archived+' additional historical / unmatched venue'+(archived===1?'':'s')+' in your archive.</p><details><summary>View '+(total-earned)+' remaining &amp; '+earned+' collected</summary><ul>'+list.sort((a,b)=>Number(!!b.v)-Number(!!a.v)||a.name.localeCompare(b.name)).map(x=>'<li class="'+(x.v?'is-collected':'')+'">'+(x.v?'✓ <a href="'+profileHref(x.v)+'">'+esc(x.name)+'</a>':'○ '+esc(x.name))+'</li>').join('')+'</ul></details><a class="vp-check-source" href="'+esc(l.source)+'" target="_blank" rel="noopener noreferrer">Season reference ↗</a></article>';
+      }).join('');
+    }catch(e){target.textContent='The current-venue checklist is temporarily unavailable.'}
   }
   function dataGameTotal(venues){return venues.reduce((n,v)=>n+v.visits,0);}
 

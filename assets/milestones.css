@@ -13,3 +13,6 @@
 @media(max-width:930px){.milestone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.milestone-grid{grid-template-columns:1fr}.milestone-card{padding:18px}.milestone-section{margin-bottom:38px}}
 @media(prefers-reduced-motion:reduce){.milestone-card{transition:none}}
+
+/* Attendance milestones: five across on desktop, without changing On Deck. */
+@media(min-width:1024px){#milestoneGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}#milestoneGrid .milestone-card{padding:17px 14px}#milestoneGrid .milestone-card-number{flex-wrap:wrap;gap:4px;letter-spacing:.06em}#milestoneGrid .milestone-card-number strong{font-size:clamp(27px,2.6vw,35px)}#milestoneGrid .milestone-card-matchup{font-size:14px}}

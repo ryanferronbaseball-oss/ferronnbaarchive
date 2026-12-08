@@ -29,7 +29,7 @@
   const image=node('img'),fallback=node('div','ca-overview-fallback'),cap=node('span','ca-overview-caption','From the personal attendance archive'),link=anchor('','./game.html');link.className='ca-overview-photo';
   image.hidden=true;image.alt='';link.append(image,fallback,cap);gallery.append(link);
   const controls=node('div','ca-overview-controls'),prev=node('button','','←'),next=node('button','','→'),pos=node('span','','—');prev.type=next.type='button';prev.setAttribute('aria-label','Previous archived game');next.setAttribute('aria-label','Next archived game');pos.setAttribute('aria-live','polite');controls.append(prev,pos,next);gallery.append(controls);
-  const photographed=games.filter(g=>photo(g,photos));const slides=[...photographed,...games.filter(g=>!photo(g,photos))];let index=0;
+  const slides=window.CACoverRotation.slides(games,g=>photo(g,photos));let index=0;
   function draw(){
    const g=slides[index];image.hidden=true;fallback.hidden=false;fallback.replaceChildren();
    if(!g){fallback.append(node('small','','PERSONAL ATTENDANCE'),node('strong','','Explore the archive'));pos.textContent='No games available';prev.disabled=next.disabled=true;return}
@@ -37,7 +37,7 @@
    link.href=url(g);cap.textContent=date(g)+' · '+matchup(g)+(p?'':' · Matchup card');pos.textContent=(index+1)+' / '+slides.length;prev.disabled=next.disabled=slides.length<2;
    if(p){image.onload=()=>{image.hidden=false;fallback.hidden=true};image.onerror=()=>{image.hidden=true;fallback.hidden=false;cap.textContent=date(g)+' · '+matchup(g)+' · Matchup card'};image.alt=matchup(g)+' · '+date(g);image.src=p}else{image.onload=image.onerror=null;image.removeAttribute('src')}
   }
-  prev.addEventListener('click',()=>{if(slides.length){index=(index+slides.length-1)%slides.length;draw()}});next.addEventListener('click',()=>{if(slides.length){index=(index+1)%slides.length;draw()}});draw();
+  const advance=d=>{if(slides.length){index=(index+d+slides.length)%slides.length;draw()}};prev.addEventListener('click',()=>advance(-1));next.addEventListener('click',()=>advance(1));draw();window.CACoverRotation.rotate({gallery,controls,prev,next,count:()=>slides.length,advance,position:pos});
  }
  function decorateRecent(root,games,photos){
   let headings=[...root.querySelectorAll('h2,h3')];const heading=headings.find(h=>/^(recently attended(?: games)?|recent matches|games attended|latest games attended|most recent games|recent games)$/i.test(h.textContent.trim()));

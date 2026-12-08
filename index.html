@@ -355,6 +355,7 @@ body.home-overview-refresh main{width:calc(100% - 36px);max-width:1160px;margin:
 <section class="home-feature-card" id="fomo-home" aria-labelledby="fomo-home-title"><div><div>The games that got away</div><h2 id="fomo-home-title">FOMO Files</h2><p>Revisit missed opportunities, memorable performances and the personal stories behind the games you almost attended.</p></div><a href="./fomo/index.html">Explore FOMO Files ↗</a></section></div></section>
 <footer class="portal-footer"><span>Courtside Archive · A personal history of the games attended.</span><span>Different leagues. Connected by the experience.</span></footer>
 </main>
+<script src="./assets/cover-rotation.js?v=20261208-1"></script>
 <script>
 (()=>{'use strict';
  const $=id=>document.getElementById(id);
@@ -402,9 +403,9 @@ body.home-overview-refresh main{width:calc(100% - 36px);max-width:1160px;margin:
   const photoMaps=Object.fromEntries(await Promise.all(good.map(async x=>[x.dir,await loadPhotos(x.dir)])));
   const photo=g=>{const p=photoMaps[g.dir]?.[String(g.id)]??g.embeddedPhoto;const f=(Array.isArray(p)?p:[p]).find(x=>typeof x==='string'&&/^\.\/assets\/game-photos\/[a-zA-Z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(x));return f?'./'+g.dir+'/'+f.slice(2):null};
   for(const g of latest){const p=photo(g);if(!p)continue;const a=el('a','home-recent-photo');a.href=g.href;const im=el('img');im.src=p;im.alt=g.away+' vs. '+g.home;im.loading='lazy';im.onerror=()=>a.remove();a.append(im);g.card.prepend(a)}
-  const pools=good.map(x=>x.games.filter(photo).sort((a,b)=>b.date.localeCompare(a.date)));let slides=[];for(let i=0;i<Math.max(0,...pools.map(p=>p.length));i++)for(const pool of pools)if(pool[i])slides.push(pool[i]);
+  const pools=good.map(x=>x.games.filter(photo));let slides=window.CACoverRotation.balanced(pools);
   let index=0;const img=$('homePhoto'),prev=$('homePhotoPrev'),next=$('homePhotoNext');function show(){if(!slides.length){img.hidden=true;$('homePhotoPosition').textContent='No photos available';prev.disabled=next.disabled=true;return}const g=slides[index];img.hidden=true;img.onload=()=>{img.hidden=false};img.onerror=()=>{slides.splice(index,1);index=slides.length?index%slides.length:0;show()};img.src=photo(g);img.alt=g.away+' vs. '+g.home+' · '+pretty(g.date);$('homePhotoCaption').textContent=g.sport+' · '+pretty(g.date)+' · '+g.away+' vs. '+g.home;$('homePhotoLink').href=g.href;$('homePhotoPosition').textContent=(index+1)+' / '+slides.length;prev.disabled=next.disabled=slides.length<2}
-  for(const [b,d] of [[prev,-1],[next,1]])b.addEventListener('click',()=>{if(slides.length){index=(index+d+slides.length)%slides.length;show()}});show();
+  const advance=d=>{if(slides.length){index=(index+d+slides.length)%slides.length;show()}};for(const [b,d] of [[prev,-1],[next,1]])b.addEventListener('click',()=>advance(d));show();window.CACoverRotation.rotate({gallery:img.closest('.home-cover-gallery'),controls:prev.parentElement,prev,next,count:()=>slides.length,advance,position:$('homePhotoPosition')});
  });
 })();
 </script>

@@ -74,7 +74,7 @@
 .gg-game[open] .gg-card-body{padding:20px 25px}
 @media(max-width:560px){.gg-game[open] .gg-card-body{padding:15px}}
 
-/* Editorial cover collection — keep original photos in proportion. */
+/* Editorial cover collection. */
 .gg-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
 .gg-cover-game{border:0;border-radius:9px;background:transparent;box-shadow:none;overflow:visible}
 .gg-cover-game summary{display:block;min-height:0;padding:0;background:transparent!important;border-radius:9px}
@@ -104,3 +104,20 @@
 @media(max-width:950px){.gg-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.gg-magazine{min-height:495px}.gg-mag-masthead{font-size:clamp(25px,4vw,42px)}.gg-mag-headline{font-size:clamp(30px,4.5vw,45px)}}
 @media(max-width:560px){.gg-list{grid-template-columns:1fr;gap:22px}.gg-cover-game:not([open]){max-width:420px;width:100%;justify-self:center}.gg-magazine{min-height:490px}.gg-mag-masthead{font-size:clamp(30px,9vw,42px)}.gg-mag-headline{font-size:clamp(33px,9vw,45px)}.gg-cover-game[open] .gg-open-label{padding:15px;align-items:start;flex-direction:column}.gg-mag-issue{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.gg-magazine{transition:none}.gg-cover-game summary:hover .gg-magazine{transform:none}}
+
+/* Full-bleed covers: size typography to the actual card, not the viewport.
+   Let long copy increase the cover height instead of clipping it. */
+.gg-cover-closed{container-type:inline-size;min-width:0}
+.gg-magazine{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(190px,1fr) auto auto;aspect-ratio:auto;min-height:520px;min-height:max(520px,133.333cqi);box-sizing:border-box}
+.gg-mag-head,.gg-mag-copy,.gg-mag-footer{min-width:0}
+.gg-mag-masthead{font-size:24px;font-size:clamp(16px,8.2cqi,38px);line-height:1.02;letter-spacing:-.06em;white-space:normal;overflow-wrap:normal}
+.gg-mag-masthead>span{display:inline-block}
+.gg-mag-issue,.gg-mag-footer{flex-wrap:wrap}
+.gg-mag-issue>span,.gg-mag-footer>span{min-width:0;overflow-wrap:anywhere}
+.gg-mag-photo{margin:0;border:0;min-height:190px;width:100%}
+.gg-mag-photo img{object-fit:cover;object-position:center;background:transparent}
+.gg-mag-headline{font-size:28px;font-size:clamp(24px,10cqi,42px);line-height:1.06;overflow-wrap:anywhere}
+.gg-mag-feature,.gg-mag-performance,.gg-mag-score{overflow-wrap:anywhere}
+.gg-mag-footer{margin-top:0}
+@media(max-width:950px){.gg-magazine{min-height:495px;min-height:max(495px,133.333cqi)}}
+@media(max-width:560px){.gg-magazine{min-height:490px;min-height:max(490px,133.333cqi)}}

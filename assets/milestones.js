@@ -1,7 +1,8 @@
 /* Chronological milestones across all thirteen collections. */
 (()=>{'use strict';
  const target=document.getElementById('milestoneGrid');if(!target)return;
- const markers=[1,10,25,50,100,150,200,300,400,500,750];
+ const legacyMarkers=[1,10,25,50,100,150,200,300,400,500,750];
+ const milestoneMarkers=total=>{const set=new Set(legacyMarkers);for(const step of [100,250])for(let n=step;n<=total;n+=step)set.add(n);return [...set].sort((a,b)=>a-b)};
  const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const prettyDate=v=>new Date(v+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
  const json=async path=>{const r=await fetch(path);if(!r.ok)throw Error('Archive game list unavailable');return r.json()};
@@ -33,7 +34,7 @@
   }));
  })).then(parts=>{
   const games=parts.flat().filter(g=>/^\d{4}-\d{2}-\d{2}$/.test(g.date)).sort((a,b)=>a.date.localeCompare(b.date)||a.sourceIndex-b.sourceIndex||a.recordIndex-b.recordIndex);
-  target.innerHTML=markers.map(n=>{
+  target.innerHTML=milestoneMarkers(games.length).map(n=>{
    const game=games[n-1];if(!game)return '<div class="milestone-card"><div class="milestone-card-number"><strong>'+n+'</strong>th game</div><div class="milestone-card-matchup">Not reached yet</div></div>';
    const day=games.filter(g=>g.date===game.date),tie=day.length>1;
    return '<a class="milestone-card" href="'+escapeHTML(game.href)+'" aria-label="Game '+n+': '+escapeHTML(game.away+' at '+game.home)+'">'

@@ -73,3 +73,34 @@
 .gg-game[open] .gg-card-image{display:none}
 .gg-game[open] .gg-card-body{padding:20px 25px}
 @media(max-width:560px){.gg-game[open] .gg-card-body{padding:15px}}
+
+/* Editorial cover collection — keep original photos in proportion. */
+.gg-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.gg-cover-game{border:0;border-radius:9px;background:transparent;box-shadow:none;overflow:visible}
+.gg-cover-game summary{display:block;min-height:0;padding:0;background:transparent!important;border-radius:9px}
+.gg-cover-game summary:focus-visible{outline:3px solid #831738;outline-offset:5px}
+.gg-cover-closed{display:flex;flex-direction:column;gap:9px}
+.gg-magazine{--paper:#f9f7ef;--ink:#192e43;--accent:#831738;display:flex;flex-direction:column;min-width:0;min-height:520px;aspect-ratio:3/4;overflow:hidden;background:var(--paper);color:var(--ink);border:1px solid #bcc9d0;border-radius:5px;box-shadow:0 13px 25px #192e431f;position:relative;transition:box-shadow .18s,transform .18s}
+.gg-edition-basketball{--accent:#831738;--paper:#fff8f0}.gg-edition-baseball{--accent:#164d68;--paper:#f8f8ef}.gg-edition-football{--accent:#59422f;--paper:#fbf4e7}.gg-edition-soccer{--accent:#36634c;--paper:#f4f8ef}
+.gg-cover-game summary:hover .gg-magazine{transform:translateY(-3px);box-shadow:0 17px 31px #192e4333}
+.gg-mag-head{display:flex;flex-direction:column;padding:13px 13px 8px;gap:5px;border-top:5px solid var(--accent)}
+.gg-mag-kicker{font:800 9px/1.1 Inter,system-ui,sans-serif;letter-spacing:.13em;color:var(--accent)}
+.gg-mag-masthead{font:900 clamp(24px,3.2vw,43px)/.87 Georgia,serif;letter-spacing:-.085em;white-space:nowrap;color:var(--ink)}
+.gg-mag-masthead>span{color:var(--accent)}
+.gg-mag-issue{display:flex;justify-content:space-between;gap:6px;border-top:1px solid #192e4340;padding-top:7px;font-size:9px;line-height:1.25;font-weight:800;color:var(--ink)}
+.gg-mag-photo{display:grid;place-items:center;position:relative;flex:1 1 0;min-height:155px;margin:0 9px;overflow:hidden;background:#192e43;border:1px solid #192e4340}
+.gg-mag-photo img{width:100%;height:100%;display:block;object-fit:contain;object-position:center;image-orientation:from-image;position:absolute;inset:0;background:#192e43}
+.gg-mag-placeholder{color:#eaf6fc;font-size:48px}
+.gg-mag-copy{display:flex;flex-direction:column;padding:13px 13px 10px;gap:7px}
+.gg-mag-feature{font-size:10px;line-height:1.25;text-transform:uppercase;font-weight:850;letter-spacing:.08em;color:var(--accent)}
+.gg-mag-headline{font:900 clamp(28px,3.5vw,45px)/.99 Georgia,serif;letter-spacing:-.045em;color:var(--ink);overflow-wrap:break-word}
+.gg-mag-performance{font-size:13px;font-weight:850;line-height:1.28;color:var(--accent);border-left:3px solid var(--accent);padding-left:8px}
+.gg-mag-score{font-size:11px;line-height:1.35;color:var(--ink);font-weight:750}
+.gg-mag-footer{margin-top:auto;display:flex;justify-content:space-between;gap:8px;padding:8px 13px;background:var(--accent);color:#fff;font-size:9px;font-weight:850;letter-spacing:.12em}
+.gg-cover-link{display:flex;align-items:start;justify-content:space-between;gap:8px;padding:0 3px;color:#52677b;font-size:11px;line-height:1.4}.gg-cover-link b{white-space:nowrap;color:#831738;font-size:11px}
+.gg-open-label{display:none}.gg-cover-game[open]{background:white;border:1px solid #d4e1e9;border-radius:13px;overflow:hidden;grid-column:1/-1}
+.gg-cover-game[open] .gg-cover-closed{display:none}.gg-cover-game[open] .gg-open-label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px}.gg-open-label>span:first-child{display:grid;gap:6px}.gg-open-label strong{font:700 clamp(23px,3vw,34px)/1.12 Georgia,serif;color:#192e43}.gg-close-story{font-size:12px;font-weight:850;color:#831738;white-space:nowrap}
+.gg-cover-game .gg-photo img{object-fit:contain;image-orientation:from-image}
+@media(max-width:950px){.gg-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.gg-magazine{min-height:495px}.gg-mag-masthead{font-size:clamp(25px,4vw,42px)}.gg-mag-headline{font-size:clamp(30px,4.5vw,45px)}}
+@media(max-width:560px){.gg-list{grid-template-columns:1fr;gap:22px}.gg-cover-game:not([open]){max-width:420px;width:100%;justify-self:center}.gg-magazine{min-height:490px}.gg-mag-masthead{font-size:clamp(30px,9vw,42px)}.gg-mag-headline{font-size:clamp(33px,9vw,45px)}.gg-cover-game[open] .gg-open-label{padding:15px;align-items:start;flex-direction:column}.gg-mag-issue{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.gg-magazine{transition:none}.gg-cover-game summary:hover .gg-magazine{transform:none}}

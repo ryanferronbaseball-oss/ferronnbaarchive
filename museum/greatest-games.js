@@ -1037,6 +1037,163 @@ const stories={
   ]
 }
 };
+const coverEditorial={
+  "2003-07-24": [
+    "Where it all began",
+    "Shawn Green · 11th-inning walk-off",
+    "The first game in the Archive"
+  ],
+  "2006-02-26": [
+    "40 vs. 39",
+    "Kobe Bryant 40 PTS · Paul Pierce 39 PTS",
+    "A one-point rivalry classic"
+  ],
+  "2006-06-28": [
+    "Redemption in the Bronx",
+    "Alex Rodriguez · 12th-inning walk-off HR",
+    "Extra-inning drama"
+  ],
+  "2007-03-18": [
+    "Fifty in Los Angeles",
+    "Kobe Bryant · 50 points",
+    "A historic scoring streak"
+  ],
+  "2007-11-25": [
+    "Gore goes off",
+    "Frank Gore · 214 scrimmage yards",
+    "Overtime in Arizona"
+  ],
+  "2008-01-27": [
+    "Basketball royalty",
+    "LeBron James · 41 points, 9 rebounds",
+    "LeBron vs. Kobe"
+  ],
+  "2008-12-06": [
+    "Dead even",
+    "Amar’e Stoudemire · 22 points, 20 rebounds",
+    "Tied after three quarters"
+  ],
+  "2010-11-22": [
+    "Before Lob City",
+    "Blake Griffin · 24 points, 13 rebounds",
+    "A personal ball-boy memory"
+  ],
+  "2012-04-06": [
+    "A new era",
+    "Jered Weaver · 8 shutout IP, 10 K",
+    "Albert Pujols' Angels debut"
+  ],
+  "2013-08-09": [
+    "Six runs down",
+    "Dodgers · Six-run comeback",
+    "A memorable ninth-inning finish"
+  ],
+  "2018-02-03": [
+    "Landale takes over",
+    "Jock Landale · 34 points, 18 rebounds",
+    "A WCC heavyweight battle"
+  ],
+  "2018-02-17": [
+    "Five hits. Seven runs.",
+    "Andrew Vaughn · 5-for-5",
+    "San Diego's seven-run seventh"
+  ],
+  "2018-09-28": [
+    "The long goodbye",
+    "Freddy Galvis · 15th-inning walk-off double",
+    "Two game-tying homers"
+  ],
+  "2018-11-10": [
+    "1,345 yards",
+    "Anthony Lawrence · 556 passing yards, 7 TD",
+    "An offensive explosion"
+  ],
+  "2019-02-20": [
+    "Storm at Viejas",
+    "Devin Watson · 15 points, 8 assists",
+    "No. 6 Nevada falls"
+  ],
+  "2019-02-22": [
+    "One swing changes it all",
+    "Tyler Hardman · 6 RBI",
+    "Six hitless innings before the grand slam"
+  ],
+  "2019-11-30": [
+    "Seven threes",
+    "Collin Welp · 31 points, 7 threes",
+    "A masterpiece at the Bren"
+  ],
+  "2020-02-28": [
+    "Nine innings. No hits.",
+    "Jake Miller · 10 K, 0 H",
+    "A complete-game no-hitter"
+  ],
+  "2021-02-20": [
+    "Thirty-seven runs",
+    "Adam Lopez · Grand slam, 5 RBI",
+    "Ten innings of crosstown chaos"
+  ],
+  "2022-03-05": [
+    "Fifteen K. Six HR.",
+    "Brycen Mautz · 15 K, 6 HR allowed",
+    "A statistical contradiction"
+  ],
+  "2022-05-28": [
+    "Eleven innings to glory",
+    "Jack Costello · Go-ahead 11th-inning HR",
+    "WCC Tournament champions"
+  ],
+  "2022-06-03": [
+    "Regional shockwave",
+    "Brycen Mautz · 7 IP, 1 ER, 5 K",
+    "San Diego takes down Vanderbilt"
+  ],
+  "2022-10-18": [
+    "488 feet",
+    "Kyle Schwarber · 488-foot home run",
+    "NLCS Game 1"
+  ],
+  "2022-11-17": [
+    "Forty-three",
+    "Eric Williams Jr. · 43 points, 13 rebounds",
+    "A school scoring record"
+  ],
+  "2024-02-23": [
+    "Triple digits",
+    "Brody Brecht · 6 IP, 11 K",
+    "Auburn's late comeback"
+  ],
+  "2025-05-16": [
+    "A record crowd",
+    "Jacob Walsh · 3-for-5",
+    "Oregon erases a four-run deficit"
+  ],
+  "2025-05-23": [
+    "Sixteen strikeouts",
+    "Kade Anderson & Anthony Eyanson · 16 K",
+    "SEC Tournament duel"
+  ],
+  "2026-04-05": [
+    "Four home runs",
+    "Cade Arrambide · 4 HR, 7 RBI",
+    "A twelve-inning epic"
+  ],
+  "2026-05-16": [
+    "Ten up. Nine back.",
+    "Arkansas & Kentucky · 28 combined runs",
+    "A wild SEC slugfest"
+  ],
+  "2026-06-24": [
+    "World Cup night",
+    "Soufiane Rahimi · 78th-minute winner",
+    "Six goals in Atlanta"
+  ],
+  "2026-12-06": [
+    "Fourteen down",
+    "Paul McNeil Jr. · 13 consecutive team points",
+    "Bad Boy Mowers Series · ranked upset"
+  ]
+};
 const root=document.getElementById('greatestGamesList'),sportEl=document.getElementById('greatestGamesSport'),sortEl=document.getElementById('greatestGamesSort'),searchEl=document.getElementById('greatestGamesSearch'),countEl=document.getElementById('greatestGamesCount');
 if(!root)return;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1080,10 +1237,18 @@ const label=g=>g.site==='neutral'?`${g.away} vs. ${g.home}`:`${g.away} @ ${g.hom
 function content(g){const s=stories[g.date];if(!s)return `<div class="gg-pending">${candidatePhotos[g.date]?`<figure class="gg-photo"><img src="${esc(candidatePhotos[g.date])}" alt="${esc(candidatePhotoDetails[g.date]?.alt||'Game photo')}" loading="lazy"><figcaption>${esc(candidatePhotoDetails[g.date]?.caption||'GAME PHOTO')}</figcaption></figure>`:''}<p>This game has been nominated for the permanent collection. The photograph is uploaded; the full story, selected performances and box-score link await review.</p></div>`;
  return `<div class="gg-story-layout"><figure class="gg-photo">${s.image?`<img src="${esc(s.image)}" alt="${esc(s.photoAlt)}" loading="lazy">`:`<span class="gg-sport-symbol" aria-label="Photo awaiting upload">${g.sport==='NBA'||g.sport==='College Basketball'?'🏀':g.sport==='Soccer'?'⚽':g.sport==='NFL'||g.sport==='College Football'?'🏈':'⚾'}</span>`}<figcaption>${esc(s.caption)}</figcaption></figure><div class="gg-narrative"><span class="eyebrow">THE GAME STORY</span><h3>${linkPlayers(s.title,g.date)}</h3><p class="gg-final">${esc(s.score)}</p><p class="gg-venue">${esc(s.venue)}</p>${s.paragraphs.map(p=>`<p>${linkPlayers(p,g.date)}</p>`).join('')}</div></div><div class="gg-performances"><h4>Featured performances</h4><div class="gg-table-wrap"><table><thead><tr><th>Player</th>${s.columns.map(v=>`<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>${s.players.map(p=>`<tr><th scope="row">${linkPlayers(p[0],g.date)}</th>${p.slice(1).map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><a class="gg-box-link" href="${esc(s.game)}">View Courtside Archive box score ↗</a></div>`;
 }
+const issueOrder=new Map(candidates.slice().sort((a,b)=>a.date.localeCompare(b.date)).map((g,i)=>[g.date,String(i+1).padStart(2,'0')]));
+const sportClass={'NBA':'basketball','College Basketball':'basketball','NFL':'football','College Football':'football','MLB':'baseball','College Baseball':'baseball','Soccer':'soccer'};
+function cover(g,s){
+ const e=coverEditorial[g.date]||[s?.title||label(g),s?.players?.[0]?.slice(0,2).join(' · ')||'',''];
+ const image=s?.image||candidatePhotos[g.date],icon=sportClass[g.sport]==='basketball'?'🏀':sportClass[g.sport]==='football'?'🏈':sportClass[g.sport]==='soccer'?'⚽':'⚾';
+ const alt=s?.photoAlt||candidatePhotoDetails[g.date]?.alt||label(g);
+ return '<span class="gg-magazine gg-edition-'+(sportClass[g.sport]||'other')+'"><span class="gg-mag-head"><span class="gg-mag-kicker">THE PERMANENT COLLECTION</span><span class="gg-mag-masthead">COURTSIDE<span> ARCHIVE</span></span><span class="gg-mag-issue"><span>ISSUE '+issueOrder.get(g.date)+' · '+esc(g.sport.toUpperCase())+'</span><span>'+esc(formatDate(g.date))+'</span></span></span><span class="gg-mag-photo"><span class="gg-mag-placeholder" aria-hidden="true">'+icon+'</span>'+(image?'<img src="'+esc(image)+'" alt="'+esc(alt)+'" loading="lazy" decoding="async" onerror="this.remove()">':'')+'</span><span class="gg-mag-copy"><span class="gg-mag-feature">'+esc(e[2]||g.sport)+'</span><strong class="gg-mag-headline">'+esc(e[0])+'</strong><span class="gg-mag-performance">'+esc(e[1])+'</span><span class="gg-mag-score">'+esc(s?.score||'Story pending')+'</span></span><span class="gg-mag-footer"><span>HISTORY, WITNESSED.</span><span>'+esc(g.date.slice(0,4))+'</span></span></span>';
+}
 function render(){root.querySelectorAll('details[open]').forEach(d=>expanded.add(d.dataset.date));
- const sport=sportEl.value,order=sortEl.value,q=searchEl.value.toLowerCase().trim();const matches=candidates.filter(g=>(sport==='all'||g.sport===sport)&&`${g.away} ${g.home} ${g.sport} ${g.date}`.toLowerCase().includes(q)).sort((a,b)=>order==='oldest'?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
+ const sport=sportEl.value,order=sortEl.value,q=searchEl.value.toLowerCase().trim();const matches=candidates.filter(g=>(sport==='all'||g.sport===sport)&&`${g.away} ${g.home} ${g.sport} ${g.date} ${stories[g.date]?.title||""} ${(coverEditorial[g.date]||[]).join(" ")}`.toLowerCase().includes(q)).sort((a,b)=>order==='oldest'?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
  const completed=Object.keys(stories).length;countEl.textContent=`${matches.length} of ${candidates.length} games · ${completed} completed ${completed===1?'story':'stories'}`;
- root.innerHTML=matches.length?matches.map(g=>{const s=stories[g.date],icon=g.sport==='NBA'||g.sport==='College Basketball'?'🏀':g.sport==='NFL'||g.sport==='College Football'?'🏈':g.sport==='Soccer'?'⚽':'⚾';return `<details class="gg-game ${s?'gg-complete':''}" data-date="${g.date}" ${expanded.has(g.date)?'open':''}><summary><span class="gg-card-image">${(s?.image||candidatePhotos[g.date])?`<img src="${esc(s?.image||candidatePhotos[g.date])}" alt="" loading="lazy">`:`<span class="gg-sport-symbol" aria-hidden="true">${icon}</span>`}<span class="gg-card-year">${g.date.slice(0,4)}</span></span><span class="gg-card-body"><span class="gg-card-sport">${esc(g.sport)}</span><strong>${esc(label(g))}</strong><span class="gg-date">${formatDate(g.date)}</span><small>${s?esc(s.score):'Story pending'}</small><span class="gg-card-action">${s?'Explore game story':'View nomination'} <span aria-hidden="true">↗</span></span></span></summary><div class="gg-content">${content(g)}</div></details>`}).join(''):'<p class="gg-empty">No nominated games match these filters.</p>';
+ root.innerHTML=matches.length?matches.map(g=>{const s=stories[g.date];return `<details class="gg-game gg-cover-game ${s?'gg-complete':''}" data-date="${g.date}" ${expanded.has(g.date)?'open':''}><summary aria-label="Read or close ${esc(s?.title||label(g))}"><span class="gg-cover-closed">${cover(g,s)}<span class="gg-cover-link"><span>${esc(label(g))}</span><b>Read the story ↗</b></span></span><span class="gg-open-label"><span><span class="gg-card-sport">ISSUE ${issueOrder.get(g.date)} · ${esc(g.sport)} · ${formatDate(g.date)}</span><strong>${esc(s?.title||label(g))}</strong></span><span class="gg-close-story">Close story ↑</span></span></summary><div class="gg-content">${content(g)}</div></details>`}).join(''):'<p class="gg-empty">No nominated games match these filters.</p>';
  root.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)expanded.add(d.dataset.date);else expanded.delete(d.dataset.date)}));
 }
 [sportEl,sortEl,searchEl].forEach(el=>el.addEventListener(el===searchEl?'input':'change',render));render();

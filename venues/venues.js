@@ -14,7 +14,7 @@
   const photosRequest=fetch('./data/photos.json').then(r=>r.ok?r.json():{photos:{}}).catch(()=>({photos:{}}));
   Promise.all([venuesRequest,photosRequest]).then(([data,photoData])=>{
     if(!Array.isArray(data.venues)||data.venues.length===0||data.venueCount!==data.venues.length)throw Error('venue inventory incomplete');
-    if(page==='directory')renderDirectory(data.venues);
+    if(page==='directory')renderDirectory(data.venues,photoData.photos||{});
     else if(page==='profile')renderProfile(data.venues,photoData.photos||{});
   }).catch(err=>{
     const target=page==='directory'?$('venueDirectory'):$('venueProfile');
@@ -22,19 +22,38 @@
     console.warn('Venue directory:',err.message);
   });
 
-  function renderDirectory(venues){
-    const list=$('venueDirectory'),query=$('venueDirectorySearch'),sport=$('venueDirectorySport');
-    for(const name of sportOrder.filter(s=>venues.some(v=>hasSport(v,s)))){
-      const option=document.createElement('option');option.value=name;option.textContent=name;sport.append(option);
-    }
-    const sorted=venues.slice().sort((a,b)=>b.visits-a.visits||a.name.localeCompare(b.name));
+  const sportAbbr={'College Baseball':'NCAA BASEBALL','MLB':'MLB','MiLB':'MiLB','College Basketball':'NCAA MBB','NBA':'NBA','WNBA':'WNBA','College Football':'NCAA FOOTBALL','NFL':'NFL','Soccer':'PRO SOCCER','NHL':'NHL',"Women's College Basketball":'NCAA WBB',"Men's College Soccer":'NCAA SOCCER',"Women's College Volleyball":'NCAA VOLLEYBALL'};
+  function stamp(v,large=false){
+    const year=String(v.firstVisit).slice(0,4),serial=String(v.id).replace('venue-','');
+    return '<div class="vp-stamp'+(large?' vp-stamp-large':'')+'"><span>COURTSIDE ARCHIVE · '+esc(serial)+'</span><b>VISITED</b><strong>'+esc(fmtShort(v.firstVisit))+'</strong><small>'+esc(v.city)+' · '+esc(year)+'</small></div>';
+  }
+  function venuePhoto(v,photos){const p=photos[v.id];return p&&p.file?'./photos/'+encodeURIComponent(p.file)+'?v=2':null}
+  function renderDirectory(venues,photos){
+    const list=$('venueDirectory'),query=$('venueDirectorySearch'),sport=$('venueDirectorySport'),sort=$('venueDirectorySort');
+    const earliest=venues.slice().sort((a,b)=>a.firstVisit.localeCompare(b.firstVisit)||a.name.localeCompare(b.name));
+    const serial=new Map(earliest.map((v,i)=>[v.id,i+1]));
+    const latest=venues.slice().sort((a,b)=>b.firstVisit.localeCompare(a.firstVisit)||a.name.localeCompare(b.name));
+    const most=venues.slice().sort((a,b)=>b.visits-a.visits||a.name.localeCompare(b.name));
+    const sports=sportOrder.filter(s=>venues.some(v=>hasSport(v,s)));
+    for(const name of sports){const option=document.createElement('option');option.value=name;option.textContent=name;sport.append(option)}
+    const total=dataGameTotal(venues),photoCount=venues.filter(v=>venuePhoto(v,photos)).length,repeat=venues.filter(v=>v.visits>1).length;
+    $('passportHero').innerHTML='<span>COURTSIDE ARCHIVE · VENUE PASSPORT</span><div class="vp-cover-emblem" aria-hidden="true">◇</div><strong>'+venues.length+'</strong><b>STAMPS COLLECTED</b><small>'+esc(earliest[0].firstVisit.slice(0,4))+' — '+esc(venues.map(v=>v.lastVisit).sort().at(-1).slice(0,4))+' · '+sports.length+' SPORTS</small>';
+    $('passportMetrics').innerHTML=[['Venues visited',venues.length],['Linked games',total],['Repeat venues',repeat],['Venue photographs',photoCount]].map(([label,value])=>'<div class="vp-passport-metric"><strong>'+value.toLocaleString()+'</strong><small>'+label+'</small></div>').join('');
+    $('passportMilestones').innerHTML=[['First stamp',earliest[0],fmtShort(earliest[0].firstVisit)],['Most visited',most[0],most[0].visits+' games'],['Newest stamp',latest[0],fmtShort(latest[0].firstVisit)]].map(([label,v,detail])=>'<a class="vp-milestone" href="'+profileHref(v)+'"><span>'+esc(label)+'</span><strong>'+esc(v.name)+'</strong><small>'+esc(detail)+' · '+esc(v.city)+'</small></a>').join('');
+    const counts=sports.map(s=>[s,venues.filter(v=>hasSport(v,s)).length]);const max=Math.max(1,...counts.map(x=>x[1]));
+    $('passportSports').innerHTML=counts.map(([s,n])=>'<button class="vp-sport-card" type="button" data-sport="'+esc(s)+'" aria-pressed="false"><span>'+esc(sportAbbr[s]||s)+'</span><strong>'+n+'</strong><small>'+esc(s)+' · '+(n===1?'venue':'venues')+'</small><div class="vp-progress"><i style="width:'+n/max*100+'%"></i></div></button>').join('');
+    let found=[];
     function update(){
       const q=query.value.trim().toLowerCase(),chosen=sport.value;
-      const found=sorted.filter(v=>(chosen==='All'||hasSport(v,chosen))&&(!q||`${v.name} ${v.city}`.toLowerCase().includes(q)));
-      $('venueDirectoryStatus').textContent=`Showing ${found.length} of ${venues.length} venues · ${dataGameTotal(venues).toLocaleString()} linked games`;
-      list.innerHTML=found.length?found.map(v=>`<a class="vp-venue" href="${profileHref(v)}"><small>${esc(venueSports(v).join(' + '))}</small><strong>${esc(v.name)}</strong><span>${esc(v.city)}</span><em>${v.visits} ${v.visits===1?'game':'games'} attended · First ${fmtShort(v.firstVisit)} →</em></a>`).join(''):'<div class="vp-empty">No venues match this search.</div>';
+      found=venues.filter(v=>(chosen==='All'||hasSport(v,chosen))&&(!q||[v.name,v.city,v.occupants,...venueSports(v)].join(' ').toLowerCase().includes(q))).sort((a,b)=>sort.value==='oldest'?a.firstVisit.localeCompare(b.firstVisit)||a.name.localeCompare(b.name):sort.value==='newest'?b.firstVisit.localeCompare(a.firstVisit)||a.name.localeCompare(b.name):sort.value==='name'?a.name.localeCompare(b.name):b.visits-a.visits||a.name.localeCompare(b.name));
+      $('venueDirectoryStatus').textContent='Showing '+found.length+' of '+venues.length+' stamps · '+dataGameTotal(found).toLocaleString()+' linked games'+(chosen==='All'?'':' at matching venues');
+      document.querySelectorAll('.vp-sport-card').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sport===chosen)));
+      $('venueSurprise').disabled=!found.length;
+      list.innerHTML=found.length?found.map(v=>{const p=venuePhoto(v,photos),photo=photos[v.id];return '<a class="vp-venue vp-passport-card" href="'+profileHref(v)+'"><div class="vp-card-image">'+stamp(v)+(p?'<img src="'+esc(p)+'" alt="'+esc(photo.alt||v.name)+'" loading="lazy" decoding="async" onerror="this.remove()">':'')+'<span class="vp-stamp-number">STAMP '+String(serial.get(v.id)).padStart(3,'0')+'</span></div><div class="vp-card-body"><small>'+esc(venueSports(v).map(s=>sportAbbr[s]||s).join(' · '))+'</small><strong>'+esc(v.name)+'</strong><span>'+esc(v.city)+'</span><div class="vp-card-visits"><div><b>'+v.visits+'</b><small>GAMES</small></div><div><b>'+esc(fmtShort(v.firstVisit))+'</b><small>FIRST VISIT</small></div></div><em>Open venue profile ↗</em></div></a>'}).join(''):'<div class="vp-empty">No venues match this search.</div>';
     }
-    query.addEventListener('input',update);sport.addEventListener('change',update);update();
+    for(const b of document.querySelectorAll('.vp-sport-card'))b.addEventListener('click',()=>{sport.value=sport.value===b.dataset.sport?'All':b.dataset.sport;update();$('passport-collection').scrollIntoView({block:'start'})});
+    $('venueSurprise').addEventListener('click',()=>{if(found.length)window.location.href=profileHref(found[Math.floor(Math.random()*found.length)])});
+    query.addEventListener('input',update);sport.addEventListener('change',update);sort.addEventListener('change',update);update();
   }
   function dataGameTotal(venues){return venues.reduce((n,v)=>n+v.visits,0);}
 
@@ -45,15 +64,15 @@
     document.title=`${v.name} | Courtside Archive`;
     $('venueCrumb').textContent=v.name;
     const first=v.games[0],activeSports=venueSports(v),years=new Set(v.games.map(g=>g.date.slice(0,4))).size;
-    const photoLabel=v.sport.includes('Basketball')||['NBA','WNBA'].includes(v.sport)?'Arena profile':v.sport.includes('Football')||v.sport==='NFL'?'Stadium profile':'Ballpark profile';
+    const photoLabel=v.name;
     const photo=photos[v.id];
     const photoFile=photo?`./photos/${encodeURIComponent(photo.file)}?v=2`:'';
-    const photoMarkup=photo?`<figure class="vp-photo-figure"><a href="${esc(photoFile)}" target="_blank" rel="noopener noreferrer" aria-label="View full-size photograph of ${esc(v.name)}"><img src="${esc(photoFile)}" alt="${esc(photo.alt)}" loading="eager" decoding="async"></a><figcaption>Photo: ${esc(photo.credit)} <a href="${esc(photoFile)}" target="_blank" rel="noopener noreferrer">View full image ↗</a></figcaption></figure>`:`<div class="vp-photo-placeholder" aria-label="Stadium photography will be added later"><span>Courtside Archive</span><strong>${esc(photoLabel)}</strong></div>`;
+    const photoMarkup=photo?`<figure class="vp-photo-figure"><a href="${esc(photoFile)}" target="_blank" rel="noopener noreferrer" aria-label="View full-size photograph of ${esc(v.name)}"><img src="${esc(photoFile)}" alt="${esc(photo.alt)}" loading="eager" decoding="async"></a><figcaption>Photo: ${esc(photo.credit)} <a href="${esc(photoFile)}" target="_blank" rel="noopener noreferrer">View full image ↗</a></figcaption></figure>`:`<div class="vp-photo-placeholder" aria-label="First visit passport stamp">${stamp(v,true)}</div>`;
     const sources=v.sources.map((url,i)=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Venue reference ${i+1} ↗</a></li>`).join('');
     target.innerHTML=`
       <section class="vp-profile-head">
         <div>
-          <span class="vp-sport">${esc(activeSports.join(" + "))}</span>
+          <span class="vp-sport">${esc(activeSports.join(" + "))}</span><span class="vp-profile-stamp">✓ PASSPORT STAMP · ${esc(fmtShort(v.firstVisit))}</span>
           <h1>${esc(v.name)}</h1>
           <p class="vp-place">📍 ${esc(v.city)}</p>
           <p style="font-size:15px;color:#657467;line-height:1.7;max-width:620px">The first recorded Courtside Archive visit was ${fmtDate(v.firstVisit)}. Explore the venue's history, key facts, and all ${v.visits} attended ${v.visits===1?'game':'games'}.</p>
@@ -67,7 +86,7 @@
       <section class="vp-stats" aria-label="Personal attendance overview">
         <div class="vp-stat"><span>Games attended</span><strong>${v.visits.toLocaleString()}</strong></div>
         <div class="vp-stat"><span>First visit</span><strong>${fmtShort(v.firstVisit)}</strong></div>
-        <div class="vp-stat"><span>Most recent visit</span><strong>${fmtShort(v.lastVisit)}</strong></div>
+        <div class="vp-stat"><span>Most recent visit</span><strong>${fmtShort(v.lastVisit)}</strong></div><div class="vp-stat"><span>Years witnessed</span><strong>${years}</strong></div>
       </section>
       <div class="vp-content">
         <div>
@@ -84,12 +103,12 @@
           </section>
         </div>
         <aside>
-          <section class="vp-panel"><h2>First time here</h2><p><strong style="color:#284d3c">${fmtDate(v.firstVisit)}</strong></p><p style="margin-top:10px">${esc(first.away)} at ${esc(first.home)}${score(first)!=='—'?` · ${score(first)}`:''}</p><p style="margin-top:15px"><a href="${esc(first.url)}">View my first game here →</a></p></section>
+          <section class="vp-panel vp-first-visit"><h2>First time here</h2>${stamp(v,true)}<p><strong style="color:#284d3c">${fmtDate(v.firstVisit)}</strong></p><p style="margin-top:10px">${esc(first.away)} at ${esc(first.home)}${score(first)!=='—'?` · ${score(first)}`:''}</p><p style="margin-top:15px"><a href="${esc(first.url)}">View my first game here →</a></p></section>
           <section class="vp-panel"><h2>Location</h2><p>${esc(v.address||v.city)}</p><p style="margin-top:9px"><a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(v.lat)}&amp;mlon=${encodeURIComponent(v.lon)}#map=16/${encodeURIComponent(v.lat)}/${encodeURIComponent(v.lon)}">Open venue location ↗</a></p></section>
           ${sources?`<section class="vp-panel"><h2>Venue references</h2><ul class="vp-sources">${sources}</ul></section>`:''}
         </aside>
       </div>
-      <a class="vp-return" href="./">← Explore all venues</a>`;
+      <a class="vp-return" href="./">← Return to Stadium Passport</a>`;
 
     const rows=$('venueGamesRows'),more=$('venueGamesMore');
     const games=v.games.slice().reverse();let visible=Math.min(15,games.length);

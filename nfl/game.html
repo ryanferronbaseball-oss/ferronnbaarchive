@@ -2,7 +2,22 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NFL Game Box Score | Courtside Archive</title>
 <meta name="description" content="Your attended NFL games with quarter scoring, scoring plays, full passing, rushing, receiving, defensive and special teams box scores.">
-<link rel="stylesheet" href="./assets/archive.css?v=20261106-crosssport-sweep3"><script src="./assets/archive.js?v=20261206-journeys" defer></script><link rel="stylesheet" href="../assets/sport-burgundy-ice.css?v=20261106-crosssport-sweep4"><link rel="stylesheet" href="../assets/basketball-recap-contrast.css?v=20261114-nfl-recap-parity1"><link rel="stylesheet" href="../assets/game-detail-scorecard.css?v=20261123-logo1"><script src="../assets/game-detail-scorecard.js?v=20261123-logo1"></script><script src="../assets/game-detail-logos.js?v=20261124-global2"></script><link rel="stylesheet" href="../assets/potg-portraits.css?v=20261127-1"><script defer src="../assets/recap-source-links.js?v=20261130-1"></script><link rel="stylesheet" href="../assets/cross-sport-game.css?v=20261204-1"><script defer src="../assets/cross-sport-game.js?v=20261204-1"></script></head>
+<link rel="stylesheet" href="./assets/archive.css?v=20261106-crosssport-sweep3"><script src="./assets/archive.js?v=20261206-journeys" defer></script><link rel="stylesheet" href="../assets/sport-burgundy-ice.css?v=20261106-crosssport-sweep4"><link rel="stylesheet" href="../assets/basketball-recap-contrast.css?v=20261114-nfl-recap-parity1"><link rel="stylesheet" href="../assets/game-detail-scorecard.css?v=20261123-logo1"><script src="../assets/game-detail-scorecard.js?v=20261123-logo1"></script><script src="../assets/game-detail-logos.js?v=20261124-global2"></script><link rel="stylesheet" href="../assets/potg-portraits.css?v=20261127-1"><script defer src="../assets/recap-source-links.js?v=20261130-1"></script><link rel="stylesheet" href="../assets/cross-sport-game.css?v=20261204-1"><script defer src="../assets/cross-sport-game.js?v=20261204-1"></script><style>
+/* Compact official gamebook roster; independent of the statistical tables. */
+#participationRoster .participation-team{margin:18px 0 8px;font-size:15px}
+#participationRoster .participation-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:8px;list-style:none;padding:0;margin:0}
+#participationRoster .participation-card{min-width:0;display:flex;align-items:center;gap:8px;padding:8px;border:1px solid rgba(122,135,151,.25);border-radius:10px;background:rgba(122,135,151,.05)}
+#participationRoster .participation-identity{display:flex;flex-direction:column;min-width:0;gap:3px;flex:1}
+#participationRoster .participation-name{font-size:13px;font-weight:750;line-height:1.25;overflow-wrap:anywhere;color:inherit}
+#participationRoster a.participation-name:hover{text-decoration:underline}
+#participationRoster .participation-meta{font-size:11px;line-height:1.25;opacity:.8;overflow-wrap:anywhere}
+#participationRoster .nfl-portrait{position:relative;display:grid;place-items:center;flex:0 0 52px;width:52px;height:46px;min-width:0;min-height:0;max-width:52px;max-height:46px;overflow:hidden;border-radius:7px;background:rgba(122,135,151,.12)}
+#participationRoster .nfl-initials{font-size:12px;font-weight:750;line-height:1}
+#participationRoster .nfl-portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center bottom;opacity:0}
+#participationRoster .nfl-portrait img.is-loaded{opacity:1}
+#participationRoster .nfl-portrait:has(img.is-loaded) .nfl-initials{visibility:hidden}
+@media(max-width:600px){#participationRoster .participation-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#participationRoster .participation-card{padding:6px;gap:6px}#participationRoster .nfl-portrait{flex-basis:40px;width:40px;height:36px;max-width:40px;max-height:36px}#participationRoster .participation-name{font-size:12px}#participationRoster .participation-meta{font-size:10px}}
+</style></head>
 <body class="ca-game-refresh"><main><div id="navigation"></div>
 <div class="eyebrow">NFL · Games / Box Scores</div><h1>Game details.</h1>
 <p class="lead">Game-by-game box scores with full scoring chronology, from opening kickoff to the final score.</p>
@@ -98,7 +113,15 @@ document.addEventListener("DOMContentLoaded",async()=>{
   el("pprTable").innerHTML=ranks.length?'<div class="impact-scroll"><table class="impact-board"><thead><tr><th>Player</th><th>PPR points</th><th>Receiving</th><th>Rushing</th><th>Passing</th></tr></thead><tbody>'+ranks.map(x=>'<tr><td class="impact-player"><a class="player-link" href="./player.html?id='+encodeURIComponent(x.athlete_id)+'">'+A.esc(x.player)+'</a><small>'+A.esc(x.team)+'</small></td><td class="impact-number"><strong>'+Number(x.fantasy_ppr).toFixed(2)+'</strong></td><td>'+A.esc(x.stat_line.receptions)+' REC · '+A.esc(x.stat_line.receiving_yards)+' YDS</td><td>'+A.esc(x.stat_line.rushing_yards)+' YDS</td><td>'+A.esc(x.stat_line.passing_yards)+' YDS</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No offensive fantasy records available.</div>';
   const roster=participation?.game_id===selected.id?participation.lineup.filter(p=>p.played):[];
   el("participationPanel").hidden=!roster.length;
-  el("participationRoster").innerHTML=roster.length?["WAS","TEN"].map(team=>'<h3>'+A.esc(team)+' · '+roster.filter(p=>p.team===team).length+' players</h3><div class="impact-scroll"><table class="impact-board"><thead><tr><th>Player</th><th>Pos.</th><th>Role</th></tr></thead><tbody>'+roster.filter(p=>p.team===team).map(p=>'<tr><td>'+A.playerLink(p.athlete_id,p.player||p.gamebook_name)+'</td><td>'+A.esc(p.position)+'</td><td>'+A.esc(p.status==="subs"?"Substitute":"Starter") +'</td></tr>').join("")+'</tbody></table></div>').join(""):"";
+  el("participationRoster").innerHTML=roster.length?[selected.away_abbr,selected.home_abbr].map(team=>{
+   const players=roster.filter(p=>p.team===team);
+   if(!players.length)return "";
+   return '<h3 class="participation-team">'+A.esc(team)+' · '+players.length+' players</h3><ul class="participation-grid">'+players.map(p=>{
+    const name=p.player||p.gamebook_name,role=p.status==="subs"?"Substitute":"Starter";
+    const label=p.athlete_id?'<a class="participation-name" href="./player.html?id='+encodeURIComponent(p.athlete_id)+'">'+A.esc(name)+'</a>':'<span class="participation-name">'+A.esc(name)+'</span>';
+    return '<li class="participation-card">'+A.portrait(p.athlete_id,name)+'<div class="participation-identity">'+label+'<span class="participation-meta">'+A.esc(p.position||"—")+' · '+A.esc(role)+'</span></div></li>';
+   }).join("")+'</ul>';
+  }).join(""):"";
   renderTabs();
  }
  try{

@@ -812,7 +812,9 @@ function profilePage(){
 
 }
 
-function hofPage(){
+async function hofPage(){
+ const pitcherIds=new Set(["114849","116034","121250","122477","136880","282332"]);let bios={};try{const response=await fetch("./data/player_bios.json",{cache:"no-store"});if(response.ok)bios=(await response.json()).players||{}}catch(e){console.warn("Career positions unavailable",e)}
+ const isPitcher=p=>{const id=String(p.player_id),b=bios[id];return pitcherIds.has(id)||b?.primaryPosition?.code==="1"||["P","SP","RP"].includes(b?.careerPosition)};
  const hall=players.filter(p=>awardsById[String(p.player_id)]?.hall_of_fame).map(p=>{
   const induction=awardsById[String(p.player_id)].hall_of_fame;
   const seasonStats=batting(p.batting),pitchStats=pitching(p.pitching);
@@ -836,7 +838,7 @@ function hofPage(){
  const card=m=>{
   const p=m.p,record=m.induction;
   const portrait='<div class="mlb-hof-portrait"><img loading="lazy" alt="" src="'+esc(mlbPortrait(p.player_id))+'" onerror="this.style.display=\'none\';this.parentNode.textContent=\''+esc(p.name.split(" ").map(s=>s[0]).slice(0,2).join(""))+'\'"></div>';
-  const lastStat=p.pitching.length>p.batting.length?
+  const lastStat=isPitcher(p)?
     ['Ks witnessed',m.pitchStats.strikeOuts]:['Hits witnessed',m.seasonStats.hits];
   return '<article class="mlb-hof-card" data-player-id="'+p.player_id+'">'
    +'<div class="mlb-hof-head">'+portrait+'<div class="mlb-hof-title">'

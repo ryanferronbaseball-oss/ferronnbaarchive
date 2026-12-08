@@ -91,7 +91,7 @@ function personal(){
 }
 personal();
 fetch("../data/player_boxscores_espn.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Stats HTTP "+r.status);return r.json()}).then(logs=>{
- const people=members.map(([id,name,year])=>{const rows=logs.filter(p=>p.player_id==="espn:"+id&&p.minutes!=null&&p.minutes!==""&&p.minutes!=="--"),games=[...new Set(rows.map(p=>p.game_id))],points=rows.reduce((s,p)=>s+Number(p.pts||0),0),best=rows.length?Math.max(...rows.map(p=>Number(p.pts||0))):0,dates=rows.map(p=>p.date).filter(Boolean).sort();return{id,name,year,rows,games,points,best,ppg:games.length?points/games.length:0,first:dates[0],last:dates.at(-1)}}).filter(p=>p.games.length);
+ const people=members.map(([id,name,year])=>{const rows=logs.filter(p=>p.player_id==="espn:"+id&&p.minutes!=null&&p.minutes!==""&&p.minutes!=="--"),games=[...new Set(rows.map(p=>p.game_id||p.espn_event_id||p.date))],points=rows.reduce((s,p)=>s+Number(p.pts||0),0),best=rows.length?Math.max(...rows.map(p=>Number(p.pts||0))):0,dates=rows.map(p=>p.date).filter(Boolean).sort();return{id,name,year,rows,games,points,best,ppg:games.length?points/games.length:0,first:dates[0],last:dates.at(-1)}}).filter(p=>p.games.length);
  const classes=[...new Set(people.map(p=>p.year))].sort((a,b)=>b-a);
  $("count").textContent=fmt(people.length);$("appearances").textContent=fmt(people.reduce((s,p)=>s+p.games.length,0));$("games").textContent=fmt(new Set(people.flatMap(p=>p.games)).size);$("classes").textContent=fmt(classes.length);
  $("yearFilter").innerHTML='<option value="">All classes</option>'+classes.map(y=>'<option value="'+y+'">'+y+'</option>').join("");

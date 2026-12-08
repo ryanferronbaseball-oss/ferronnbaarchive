@@ -116,3 +116,24 @@ body[data-collection="museum"] #exhibit .exhibit-head{background:linear-gradient
 @media(max-width:420px){.hof-plaque .member-body{padding:11px 9px}.hof-frame{padding:4px}.hof-card-stats{gap:4px}.hof-card-stats>div+div{padding-left:6px}.hof-card-stats span{font-size:9px}.hof-overview>div{padding:12px 5px}.hof-overview span{font-size:9px}.hof-plaque .member-body>a{padding:9px 7px}.hof-plaque-top{gap:3px}}
 @media(max-width:330px){body[data-collection="museum"] #inducteeGrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.hof-plaque{transition:none!important}.hof-plaque:hover{transform:none}}
+
+/* Five-across desktop galleries; keep existing tablet/mobile layouts. */
+@media(min-width:1024px){
+ body.ca-collection-refresh[data-collection="museum"] main,
+ body.ca-collection-refresh[data-collection="museum"] .collection-header{max-width:1320px}
+ body[data-collection="museum"] #inducteeGrid,
+ body[data-collection="museum"] #greatestGamesList{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+ body[data-collection="museum"] #inducteeGrid .hof-plaque h3{font-size:clamp(20px,1.8vw,26px)}
+ #inducteeGrid .hof-plaque .member-body{padding:12px 10px}
+ #greatestGamesList .gg-magazine{min-height:420px;min-height:max(420px,133.333cqi);grid-template-rows:auto minmax(145px,1fr) auto auto}
+ #greatestGamesList .gg-mag-photo{min-height:145px}
+ #greatestGamesList .gg-mag-head{padding:10px 9px 7px}
+ #greatestGamesList .gg-mag-copy{padding:10px 9px;gap:6px}
+ #greatestGamesList .gg-mag-masthead{font-size:clamp(16px,8.2cqi,24px);overflow-wrap:anywhere}
+ #greatestGamesList .gg-mag-headline{font-size:clamp(19px,10cqi,27px)}
+ #greatestGamesList .gg-mag-performance{font-size:11px}
+ #greatestGamesList .gg-mag-score{font-size:10px}
+ #greatestGamesList .gg-mag-footer{padding:8px 9px;letter-spacing:.06em}
+ #greatestGamesList .gg-cover-link{flex-wrap:wrap;gap:3px;overflow-wrap:anywhere}
+ #greatestGamesList .gg-cover-game[open]{grid-column:1/-1}
+}

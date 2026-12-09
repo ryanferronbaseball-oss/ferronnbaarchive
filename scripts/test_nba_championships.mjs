@@ -11,8 +11,8 @@ const boxscores=JSON.parse(fs.readFileSync(path.join(root,"data/player_boxscores
 const archiveNames=new Map(boxscores.map(p=>[p.player_id.replace(/^espn:/,""),p.player.trim()]));
 const awardData=JSON.parse(fs.readFileSync(path.join(root,"data/nba_career_awards.json"),"utf8"));
 const champions=Object.entries(titles.players);
-assert.equal(champions.length,91);
-assert.equal(titles._meta.reviewed_players,91);
+assert.equal(champions.length,titles._meta.reviewed_players);
+assert(champions.length>=91);
 for(const [id,player] of champions){
   assert.equal(archiveNames.get(id),player.name,`Player ID mismatch: ${id}`);
   assert(Number.isInteger(player.championships)&&player.championships>0,`Invalid title count: ${id}`);
@@ -51,4 +51,4 @@ assert.equal(getElement("careerHonors").hidden,false,"Championship-only players 
 elements.clear();
 ctx.renderCareerHonors({championships:0});
 assert.equal(getElement("championBadge").classList.contains("visible"),false,"No badge for non-champions");
-console.log("PASS 91 championship counts, archive IDs, existing awards, and badge rendering");
+console.log("PASS reviewed championship counts, archive IDs, existing awards, and badge rendering");

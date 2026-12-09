@@ -1,0 +1,27 @@
+name: MiLB witnessed ejection audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/milb-ejection-audit.yml"
+      - "milb/scripts/audit_ejections.py"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan official feeds for all attended games
+        run: python milb/scripts/audit_ejections.py
+      - name: Preserve review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: milb-ejection-audit
+          path: milb-ejection-audit.json
+          if-no-files-found: error

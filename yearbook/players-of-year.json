@@ -384,9 +384,10 @@
         "team": "Boston Red Sox",
         "teamId": "111",
         "game": "67",
-        "stat": "4 H · 2 HR · 8 RBI",
-        "reason": "An eight-RBI eruption in Toronto.",
-        "status": "provisional"
+        "stat": "4 G · 8-for-17 (.471) · 2 HR · 8 RBI",
+        "reason": "Owner selection: 33.45 cumulative Impact Score, highlighted by four hits, two home runs and eight RBI on July 2 in Toronto.",
+        "status": "confirmed",
+        "selection_method": "owner_selected"
       },
       "CBB": {
         "sport": "CBB",
@@ -395,9 +396,10 @@
         "team": "San Diego",
         "teamId": "301",
         "game": "4",
-        "stat": "20 PTS · 7 REB · 4 AST",
-        "reason": "An early centerpiece of the Toreros basketball attendance era.",
-        "status": "provisional"
+        "stat": "7 G · 15.0 PPG · 6.0 RPG · 2.1 APG",
+        "reason": "Owner selection: led witnessed 2017 men's college basketball with 85.0 cumulative Impact Score.",
+        "status": "confirmed",
+        "selection_method": "owner_selected"
       },
       "CB": {
         "sport": "CB",
@@ -434,6 +436,30 @@
         "reason": "Automatic selection: archive Player of the Match (7.0 Impact Score) in the only men's college soccer game attended in 2017.",
         "status": "confirmed",
         "selection_method": "single_game_player_of_game"
+      },
+      "CFB": {
+        "sport": "CFB",
+        "id": "cfb-wnmu-d-angelo-bowie",
+        "name": "D'Angelo Bowie",
+        "team": "Western New Mexico",
+        "teamId": "WNMU",
+        "game": "cfb-2017-09-02-wnmu-usd",
+        "stat": "19 REC · 263 YDS · 2 TD",
+        "reason": "Owner selection: extraordinary 19-catch performance against San Diego on September 2.",
+        "status": "confirmed",
+        "selection_method": "owner_selected"
+      },
+      "NCAAVB": {
+        "sport": "NCAAVB",
+        "id": "lexi-sun",
+        "name": "Lexi Sun",
+        "team": "Texas",
+        "teamId": "251",
+        "game": "college-volleyball-2017-09-02",
+        "stat": "16 K · .452 HIT% · 19 PTS",
+        "reason": "Owner selection: tied for most cumulative scoring points in the witnessed year despite playing only one match.",
+        "status": "confirmed",
+        "selection_method": "owner_selected"
       }
     },
     "2018": {

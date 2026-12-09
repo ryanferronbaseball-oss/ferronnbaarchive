@@ -7,7 +7,20 @@
     "note": "Season-independent honors. When new players are imported, update this reviewed ESPN-player-ID lookup.",
     "all_star_source": "https://en.wikipedia.org/wiki/List_of_NBA_All-Stars",
     "all_star_definition": "NBA All-Star selections through the 2026 All-Star Game, including unavailable-to-play selections; not All-Star Game appearances.",
-    "count_policy": "Only show a numeric count when a reviewed number is present. Existing Boolean MVP and All-NBA labels remain but are not interpreted as one award."
+    "count_policy": "Only show a numeric count when a reviewed number is present. Existing Boolean MVP and All-NBA labels remain but are not interpreted as one award.",
+    "december_8_2026_review_sources": {
+      "wembanyama": [
+        "https://www.nba.com/spurs/awards2526",
+        "https://www.nba.com/spurs/news/victorwembanyama-namedto-2025-26-kia-nbaall-defensive-firstteam",
+        "https://www.nba.com/news/kia-nba-rookie-of-the-year-2024-25-stephon-castle"
+      ],
+      "barnes": [
+        "https://www.fiba.basketball/en/news/barnes-reflects-on-gold-medal-ride-with-usa"
+      ],
+      "olympics": [
+        "https://www.fiba.basketball/en/news/the-international-edge-fiba-careers-of-san-antonio-spurs-stars"
+      ]
+    }
   },
   "players": {
     "25": {
@@ -300,6 +313,12 @@
     "4066259": {
       "name": "De'Aaron Fox",
       "all_nba": true,
+      "all_star": 2
+    },
+    "5104157": {
+      "name": "Victor Wembanyama",
+      "all_nba": true,
+      "all_nba_count": 1,
       "all_star": 2
     }
   }

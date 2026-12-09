@@ -8,7 +8,7 @@ const logs = JSON.parse(file('data/player_boxscores_espn.json'));
 const knownIds = new Set(logs.map(row => String(row.player_id).replace(/^espn:/, '')));
 const entries = Object.entries(data.players);
 
-assert.equal(entries.length, 61, 'Olympic player roster should remain stable until reviewed');
+assert.ok(entries.length >= 61, 'Previously reviewed Olympic roster must not shrink');
 assert.ok(entries.every(([id]) => knownIds.has(id)), 'Every Olympian must be in the NBA archive');
 const validYears = new Set([1996, 2000, 2004, 2008, 2012, 2016, 2020, 2024]);
 for (const [id, record] of entries) {

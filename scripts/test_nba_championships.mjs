@@ -22,7 +22,7 @@ for(const [id,count] of Object.entries({"347":7,"110":5,"215":5,"1966":4,"2450":
 assert(!titles.players["592"],"Steve Nash must not have a championship badge");
 
 const page=fs.readFileSync(path.join(root,"nba/player.html"),"utf8");
-const inlineScript=page.match(/<script src="\.\.\/assets\/site\.js[^>]*><\/script><script>([\s\S]*?)<\/script>/)?.[1];
+const inlineScript=page.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert(inlineScript,"NBA profile inline script found");
 new vm.Script(inlineScript,{filename:"nba/player.html"});
 const start=page.indexOf("function renderCareerHonors("),end=page.indexOf("\nif(id){",start);

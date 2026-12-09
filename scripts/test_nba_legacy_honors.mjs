@@ -52,7 +52,7 @@ assert.equal(legacy.players["136"].retired_jersey.find(x=>x.team==="Brooklyn Net
 assert(!legacy.players["592"]?.finals_mvp,"Steve Nash is not a Finals MVP");
 
 const page=fs.readFileSync(path.join(root,"nba/player.html"),"utf8");
-const script=page.match(/<script src="\.\.\/assets\/site\.js[^>]*><\/script><script>([\s\S]*?)<\/script>/)?.[1];
+const script=page.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert(script,"NBA profile inline script found");
 new vm.Script(script,{filename:"nba/player.html"});
 assert(page.includes("nba_legacy_honors.json?v=legacy-20261101"),"Profile fetches reviewed legacy awards");

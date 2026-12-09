@@ -21,12 +21,12 @@ function baseball(rows,sport,p){
  const o=total(q,"o"),er=total(q,"er");
  const hit=group("Hitting",[["G",new Set(batting.map(id)).size],["PA",fmt(sum("pa"))],["OPS",fmt(ops,3)],["HR",fmt(hr)],["RBI",fmt(sum("rbi"))]]);
  const pitch=group("Pitching",[["G",new Set(pitching.map(id)).size],["IP",o==null?"—":Math.floor(o/3)+"."+o%3],["ERA",fmt(o>0&&er!==null?27*er/o:null,2)],["K",fmt(total(q,"k"))]]);
- if(p.id==="660271")return [hit,pitch].filter(g=>g.items[0][1]>0);
+ if(batting.length&&pitching.length&&(p.id==="660271"||p.id==="cb-san-diego-austin-smith"))return [hit,pitch];
  return pitchers.has(p.id)||(!batting.length&&pitching.length)?[pitch]:[hit];
 }
 async function stats(p,y){
- if(p.sport==="NBA"||p.sport==="CBB"){
-  const rows=await get(p.sport==="NBA"?"../data/player_boxscores_espn.json":"../college/data/player_boxscores_espn.json");
+ if(p.sport==="NBA"||p.sport==="CBB"||p.sport==="NCAAW"){
+  const rows=await get(p.sport==="NBA"?"../data/player_boxscores_espn.json":p.sport==="NCAAW"?"../college-women/data/player_boxscores_espn.json":"../college/data/player_boxscores_espn.json");
   const a=rows.filter(r=>String(r.player_id)===p.id&&yr(r.date,y)&&!r.did_not_play&&!/DNP|DND|inactive/i.test(String(r.minutes))&&Number.parseFloat(r.minutes)>0);
   if(!a.length)return [];
   return [group(a.length+" games played",[["PPG","pts"],["RPG","reb"],["APG","ast"],["SPG","stl"],["BPG","blk"]].map(([l,k])=>[l,fmt(total(a,k)==null?null:total(a,k)/a.length,1)]))];
@@ -51,6 +51,11 @@ async function stats(p,y){
   const returns=skill.filter(r=>!/^(rushing|receiving)$/.test(r.category)),rushrec=skill.filter(r=>/^(rushing|receiving)$/.test(r.category));
   const yards=add(rushrec,"YDS"),ret=add(returns,"YDS"),td=add(skill,"TD");
   return [group("Skill position",[["All-purpose YDS",fmt(yards===null||ret===null?null:yards+ret)],["TD",fmt(td)]])];
+ }
+ if(p.sport==="SOC"){
+  const matches=await get("../soccer/data/matches.json");const slug=v=>String(v||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const a=matches.filter(m=>yr(m.date,y)).flatMap(m=>(m.player_stats||[]).filter(r=>slug(r.name)===p.id));
+  if(!a.length)return [];return [group("Match totals",[["G",a.length],["Goals",fmt(total(a,"goals"))],["Assists",fmt(total(a,"assists"))],["MIN",fmt(total(a,"minutes"))]])];
  }
  if(p.sport==="NHL"){
   const games=await get("../nhl/data/games.json");const a=games.filter(g=>yr(g.date,y)).flatMap(g=>g.players||[]).filter(x=>x.id===p.id&&x.goalie).map(x=>x.goalie);

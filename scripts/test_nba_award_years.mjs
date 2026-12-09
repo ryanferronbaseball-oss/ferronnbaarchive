@@ -53,7 +53,7 @@ const page=fs.readFileSync(path.join(root,"nba/player.html"),"utf8");
 const hallPage=fs.readFileSync(path.join(root,"nba/hall-of-fame.html"),"utf8");
 const hallRoster=JSON.parse(hallPage.match(/const members=(\[[^;]+\]);/)?.[1]||"[]");
 for(const [id,name,year] of hallRoster)assert(page.includes(`"${id}":${year}`),`Hall-of-Fame induction year mismatch for ${name}`);
-const inline=page.match(/<script src="\.\.\/assets\/site\.js[^>]*><\/script><script>([\s\S]*?)<\/script>/)?.[1];
+const inline=page.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert(inline);
 new vm.Script(inline,{filename:"nba/player.html"});
 assert(page.includes("nba_award_years.json?v=years-20261101"));

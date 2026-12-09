@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "policy": "One editorial player per attended sport per calendar year. Provisional nominations inherited from the first listed former Mount Rushmore candidate in that sport; original list was not a ranking. Confirm or replace after reviewing full annual witnessed stats. Missing sports remain pending, never inferred as winners.",
+  "policy": "One Player of the Year per attended sport per calendar year. If exactly one game was attended in a sport that year, use the archive's Player of the Game automatically once verified. For multiple games, the owner selects after reviewing witnessed performances and annual stats. Provisional candidates are not confirmed winners; missing sports remain pending.",
   "editions": {
     "2003": {
       "MLB": {
@@ -11,8 +11,9 @@
         "teamId": "119",
         "game": "1",
         "stat": "8 IP · 6 K · 0 ER",
-        "reason": "Held Colorado scoreless for eight innings in the archive's first game.",
-        "status": "provisional"
+        "reason": "Automatic selection: the archive's Player of the Game (14.15 Impact Score) in the only MLB game attended in 2003.",
+        "status": "confirmed",
+        "selection_method": "single_game_player_of_game"
       }
     },
     "2005": {

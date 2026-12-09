@@ -87,7 +87,7 @@ function renderRecentGames(list){
  }).join('')||'<div class="empty">No attended games are available yet.</div>';
 }
 const parseCSVInsights=text=>{const lines=text.trim().split(/\r?\n/),headers=lines.shift().split(',');return lines.map(line=>Object.fromEntries(headers.map((h,i)=>[h,line.split(',')[i]??''])))};
-const insightTeamIds={"Atlanta":"1","Boston":"2","Charlotte":"30","Chicago":"4","Cleveland":"5","Denver":"7","Golden State":"9","Houston":"10","LA Clippers":"12","LA Lakers":"13","Miami":"14","Minnesota":"16","New Orleans":"3","New York":"18","Oklahoma City":"25","Phoenix":"21","Sacramento":"23","San Antonio":"24","Utah":"26"};
+const insightTeamIds={"Atlanta":"1","Boston":"2","Charlotte":"30","Chicago":"4","Cleveland":"5","Denver":"7","Golden State":"9","Houston":"10","LA Clippers":"12","LA Lakers":"13","Miami":"14","Minnesota":"16","New Orleans":"3","New York":"18","Oklahoma City":"25","Phoenix":"21","Sacramento":"23","San Antonio":"24","Memphis":"29","Utah":"26"};
 Promise.all([fetch('../data/games.csv?v=home-insights-1',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Games HTTP '+r.status);return r.text()}),fetch('../data/player_boxscores_espn.json?v=home-insights-1',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Player data HTTP '+r.status);return r.json()}),fetch('./data/game_photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([csv,players,photos])=>{nbaPhotos=photos||{};
  const gs=parseCSVInsights(csv);
  renderArchiveHistory(gs);
@@ -108,7 +108,7 @@ function renderFeatures(logs){
 const metrics=[['Scoring record','pts','PTS'],['Rebounding record','reb','REB'],['Playmaking record','ast','AST']];
 const byGame=new Map();
 items.forEach(g=>byGame.set(g.date+'|'+g.away+'|'+g.home,g));
-const teamIds={"Atlanta":"1","Boston":"2","Charlotte":"30","Chicago":"4","Cleveland":"5","Denver":"7","Golden State":"9","Houston":"10","LA Clippers":"12","LA Lakers":"13","Miami":"14","Minnesota":"16","New Orleans":"3","New York":"18","Oklahoma City":"25","Phoenix":"21","Sacramento":"23","San Antonio":"24","Utah":"26"};
+const teamIds={"Atlanta":"1","Boston":"2","Charlotte":"30","Chicago":"4","Cleveland":"5","Denver":"7","Golden State":"9","Houston":"10","LA Clippers":"12","LA Lakers":"13","Miami":"14","Minnesota":"16","New Orleans":"3","New York":"18","Oklahoma City":"25","Phoenix":"21","Sacramento":"23","San Antonio":"24","Memphis":"29","Utah":"26"};
 const events=new Map();logs.forEach(p=>{const id=String(p.espn_event_id);if(!events.has(id))events.set(id,new Set());events.get(id).add(String(p.team_id))});
 document.getElementById('features').innerHTML=metrics.map(([title,metric,suffix])=>{const players=logs.filter(p=>p[metric]!=null).sort((a,b)=>Number(b[metric])-Number(a[metric])||a.date.localeCompare(b.date));const p=players[0];if(!p)return '';const ts=events.get(String(p.espn_event_id));const g=items.find(g=>g.date===p.date&&ts?.has(teamIds[g.away])&&ts?.has(teamIds[g.home]));
 const id=String(p.player_id).replace(/^espn:/,'');const validId=/^\d+$/.test(id);

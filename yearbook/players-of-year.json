@@ -483,9 +483,10 @@
         "team": "San Diego",
         "teamId": "301",
         "game": "16",
-        "stat": "25 PTS · 12 REB",
-        "reason": "A leading figure in the year's Toreros basketball slate.",
-        "status": "provisional"
+        "stat": "12 G · 17.3 PPG · 7.4 RPG · 2.2 APG",
+        "reason": "Owner selection: 149.0 cumulative Impact Score across 12 witnessed games.",
+        "status": "confirmed",
+        "selection_method": "owner_selected"
       },
       "MLB": {
         "sport": "MLB",
@@ -494,9 +495,10 @@
         "team": "San Diego Padres",
         "teamId": "135",
         "game": "79",
-        "stat": "19 K across 3 starts",
-        "reason": "Two scoreless outings and repeated strong starts.",
-        "status": "provisional"
+        "stat": "3 GS · 16.2 IP · 1.08 ERA · 19 K",
+        "reason": "Owner selection: 28.40 cumulative Impact Score with two scoreless starts in three witnessed outings.",
+        "status": "confirmed",
+        "selection_method": "owner_selected"
       },
       "NBA": {
         "sport": "NBA",
@@ -521,6 +523,18 @@
         "reason": "Automatic selection: archive Player of the Match (7.0 Impact Score) in the only men's college soccer match attended in 2018.",
         "status": "confirmed",
         "selection_method": "single_game_player_of_game"
+      },
+      "CB": {
+        "sport": "CB",
+        "id": "cb-san-diego-jay-schuyler",
+        "name": "Jay Schuyler",
+        "team": "San Diego",
+        "teamId": "301",
+        "game": "cb-2018-05-09-arizona-state-san-diego-att0031",
+        "stat": "20 G · .422 AVG (35-for-83) · 5 HR · 23 RBI",
+        "reason": "Owner selection: 93.95 cumulative Impact Score and three curated Player of the Game selections. Recorded two hits, a home run and three RBI against Arizona State on May 9.",
+        "status": "confirmed",
+        "selection_method": "owner_selected"
       }
     },
     "2019": {

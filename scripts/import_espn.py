@@ -104,7 +104,20 @@ def build_players(summary,event_id,game):
                     "tov":int(stats["TO"]) if "TO" in stats else None,
                     "pf":int(stats["PF"]) if "PF" in stats else None,
                     "source":"ESPN summary API"}
+                # ESPN explicitly identifies starting players; never infer from ordering.
+                if type(entry.get("starter")) is bool:
+                    item["starter"]=entry["starter"]
+                pm=next((stats[k] for k in ("+/-","PLUSMINUS","PLUS/MINUS") if k in stats),None)
+                if re.fullmatch(r"[+-]?\d+",str(pm).strip()):
+                    item["plus_minus"]=int(pm)
                 output.append(item)
+    for tid in {p["team_id"] for p in output}:
+        team_rows=[p for p in output if p["team_id"]==tid]
+        other_rows=[p for p in output if p["team_id"]!=tid]
+        if not all(type(p.get("starter")) is bool for p in team_rows) or sum(p.get("starter") is True for p in team_rows)!=5:
+            for p in team_rows: p.pop("starter",None)
+        if not all(type(p.get("plus_minus")) is int for p in team_rows) or sum(p.get("plus_minus",0) for p in team_rows)!=5*(sum(p["pts"] for p in team_rows)-sum(p["pts"] for p in other_rows)):
+            for p in team_rows: p.pop("plus_minus",None)
     if len(output)<10: raise ValueError(f"Only {len(output)} appearing players")
     ids={(p["espn_event_id"],p["player_id"]) for p in output}
     if len(ids)!=len(output):raise ValueError("Duplicate players")

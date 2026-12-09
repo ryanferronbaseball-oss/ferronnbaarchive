@@ -1,0 +1,108 @@
+name: Pro ejection evidence audit
+on:
+  push:
+    branches: ['audit/pro-ejections-20261209']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Match historical ejection records and original feeds
+        shell: bash
+        run: |
+          python -u - <<'PY'
+          import csv, json, re, urllib.request, io, zipfile, concurrent.futures, collections
+          from pathlib import Path
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 Courtside Archive audit','Accept':'*/*'})
+              with urllib.request.urlopen(req,timeout=22) as r: return r.read()
+          def js(url): return json.loads(get(url))
+          def emit(k,v): print(k,json.dumps(v,ensure_ascii=False,separators=(',',':')),flush=True)
+          games=json.loads(Path('mlb/data/games.json').read_text())
+          nba=list(csv.DictReader(Path('data/games.csv').open()))
+          imp=json.loads(Path('data/espn_import_report.json').read_text())
+          boxes=json.loads(Path('data/player_boxscores_espn.json').read_text())
+          print('COUNTS',len(games),len(nba))
+          teams={'Arizona Diamondbacks':'ARI','Atlanta Braves':'ATL','Baltimore Orioles':'BAL','Boston Red Sox':'BOS','Chicago Cubs':'CHN','Chicago White Sox':'CHA','Cincinnati Reds':'CIN','Cleveland Guardians':'CLE','Cleveland Indians':'CLE','Colorado Rockies':'COL','Detroit Tigers':'DET','Houston Astros':'HOU','Kansas City Royals':'KCA','Los Angeles Angels of Anaheim':'ANA','Los Angeles Angels':'ANA','Los Angeles Dodgers':'LAN','Miami Marlins':'MIA','Florida Marlins':'FLO','Milwaukee Brewers':'MIL','Minnesota Twins':'MIN','New York Mets':'NYN','New York Yankees':'NYA','Oakland Athletics':'OAK','Athletics':'OAK','Philadelphia Phillies':'PHI','Pittsburgh Pirates':'PIT','San Diego Padres':'SDN','San Francisco Giants':'SFN','Seattle Mariners':'SEA','St. Louis Cardinals':'SLN','Tampa Bay Rays':'TBA','Texas Rangers':'TEX','Toronto Blue Jays':'TOR','Washington Nationals':'WAS'}
+          try:
+              z=zipfile.ZipFile(io.BytesIO(get('https://www.retrosheet.org/ejections.zip')))
+              emit('RETRO_FILES',z.namelist())
+              rows=[]
+              for fn in z.namelist():
+                  if fn.endswith('/') or 'readme' in fn.lower() or not fn.lower().endswith(('.csv','.txt')): continue
+                  raw=z.read(fn).decode('utf-8-sig',errors='replace')
+                  for row in csv.reader(io.StringIO(raw)):
+                      if row and re.fullmatch(r'[A-Z0-9]{3}[0-9]{9}',row[0].strip().upper()): rows.append(row)
+              emit('RETRO_META',{'rows':len(rows),'sample':rows[:2],'latest':max((r[0][3:11] for r in rows),default='')})
+              matches=collections.defaultdict(list)
+              for r in rows: matches[r[0].strip().upper()].append(r)
+              last=max((r[0][3:11] for r in rows),default='')
+              covered=0
+              for g in games:
+                  home=teams.get(g['home'])
+                  day=g['date'].replace('-','')
+                  if not home or day[:4]>last[:4] or not rows:
+                      emit('RETRO_UNCOVERED',{'date':g['date'],'home':g['home'],'away':g['away'],'pk':g.get('game_pk')});continue
+                  num=str(g.get('game_number') or 1)
+                  suffix=num if str(g.get('double_header','N')).upper() not in ('N','NONE','FALSE','0','') else '0'
+                  keys=[home+day+suffix]
+                  if suffix=='0': keys.append(home+day+'1')
+                  if home=='MIA': keys += ['FLO'+day+s for s in (suffix,'0','1')]
+                  hit=[r for k in set(keys) for r in matches.get(k,[])]
+                  # A unique home/date/number identifies the game; reject mismatched ejected team.
+                  away=teams.get(g['away'])
+                  accepted=[r for r in hit if len(r)>5 and r[5].strip().upper() in {home,away,'FLO' if home=='MIA' or away=='MIA' else ''}]
+                  covered+=1
+                  if hit: emit('RETRO_MATCH',{'date':g['date'],'home':g['home'],'away':g['away'],'pk':g.get('game_pk'),'game_number':num,'rows':accepted,'rejected':[r for r in hit if r not in accepted]})
+              emit('RETRO_COVERED',covered)
+          except Exception as e: emit('RETRO_ERROR',str(e))
+          rx=re.compile(r'\beject(?:ed|ion|s)?\b|\bthrown out of (?:the )?game\b|\btossed from (?:the )?game\b|\bflagrant(?: foul)?(?: type)?[ -]*(?:2|ii)\b|\bsecond technical\b|\bdouble technical\b',re.I)
+          def mlb(g):
+              pk=g.get('game_pk')
+              u=f'https://statsapi.mlb.com/api/v1/game/{pk}/playByPlay'
+              base={'pk':pk,'date':g['date'],'home':g['home'],'away':g['away'],'source':u}
+              try:
+                  d=js(u); plays=d.get('allPlays',[]); found=[]
+                  for p in plays:
+                      for event in [p.get('result',{})]+[e.get('details',{}) for e in p.get('playEvents',[])]:
+                          desc=event.get('description','') or ''; typ=event.get('eventType','') or ''
+                          if 'eject' in typ.lower() or rx.search(desc):
+                              item={'inning':p.get('about',{}).get('inning'),'half':p.get('about',{}).get('halfInning'),'type':typ,'text':desc}
+                              if item not in found: found.append(item)
+                  return dict(base,plays=len(plays),candidates=found,status='ok' if plays else 'missing')
+              except Exception as e: return dict(base,status='error',error=str(e))
+          def nba_audit(g):
+              gid=g['id']; entry=imp.get(gid,{})
+              event=str(entry.get('espn_event_id') or '')
+              if not event:
+                  event=next((str(b['espn_event_id']) for b in boxes if b.get('date')==g['date'] and b.get('espn_event_id')), '')
+              u='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='+event
+              base={'id':gid,'date':g['date'],'home':g['home'],'away':g['away'],'event':event,'source':u}
+              if not event: return dict(base,status='missing_event')
+              try:
+                  d=js(u); plays=d.get('plays',[]); flags=[]; found=[]; count=0
+                  for team in d.get('boxscore',{}).get('players',[]):
+                      for group in team.get('statistics',[]):
+                          for a in group.get('athletes',[]):
+                              count+=1
+                              if a.get('ejected') is True: flags.append({'name':a.get('athlete',{}).get('displayName'),'team':team.get('team',{}).get('displayName')})
+                  for p in plays:
+                      desc=p.get('text','') or ''; typ=p.get('type',{}).get('text','') or ''
+                      if rx.search(desc) or rx.search(typ):
+                          found.append({'period':p.get('period',{}).get('number'),'clock':p.get('clock',{}).get('displayValue'),'type':typ,'text':desc})
+                  return dict(base,plays=len(plays),box_rows=count,flags=flags,candidates=found,status='ok' if plays else 'missing_pbp')
+              except Exception as e: return dict(base,status='error',error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              for r in pool.map(nba_audit,nba): emit('NBA',r)
+          # MLB's original feed is an independent check and covers games after Retrosheet's cutoff.
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              for r in pool.map(mlb,games):
+                  if r.get('candidates') or r['status']!='ok': emit('MLB',r)
+                  else: emit('MLB_OK',{'pk':r['pk'],'date':r['date'],'plays':r['plays']})
+          PY

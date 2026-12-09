@@ -25,6 +25,7 @@ const nba={
  "24":["san-antonio-spurs",2002,2017],
  "25":["oklahoma-city-thunder",[2001,"seattle-supersonics","Seattle SuperSonics"],2008],
  "26":["utah-jazz",1996,2004,2010,2016,2022,2025],
+ "29":["memphis-grizzlies",2004,2018],
  "30":["charlotte-hornets",[2004,"charlotte-bobcats","Charlotte Bobcats","https://content.sportslogos.net/logos/6/258/full/8qy7zreof44lznm0kfwvjmvge.gif"],[2007,"charlotte-bobcats","Charlotte Bobcats"],[2012,"charlotte-bobcats","Charlotte Bobcats"],2014]
 };
 const mlb={

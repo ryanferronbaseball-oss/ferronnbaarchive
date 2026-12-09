@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const names={"1":"Atlanta Hawks","2":"Boston Celtics","3":"New Orleans Hornets","4":"Chicago Bulls","5":"Cleveland Cavaliers","7":"Denver Nuggets","9":"Golden State Warriors","10":"Houston Rockets","12":"LA Clippers","13":"LA Lakers","14":"Miami Heat","16":"Minnesota Timberwolves","18":"New York Knicks","21":"Phoenix Suns","23":"Sacramento Kings","24":"San Antonio Spurs","25":"Oklahoma City Thunder","26":"Utah Jazz","30":"Charlotte Bobcats"};
+const names={"1":"Atlanta Hawks","2":"Boston Celtics","3":"New Orleans Hornets","4":"Chicago Bulls","5":"Cleveland Cavaliers","7":"Denver Nuggets","9":"Golden State Warriors","10":"Houston Rockets","12":"LA Clippers","13":"LA Lakers","14":"Miami Heat","16":"Minnesota Timberwolves","18":"New York Knicks","21":"Phoenix Suns","23":"Sacramento Kings","24":"San Antonio Spurs","29":"Memphis Grizzlies","25":"Oklahoma City Thunder","26":"Utah Jazz","30":"Charlotte Bobcats"};
 const abbr={"1":"atl","2":"bos","3":"no","4":"chi","5":"cle","7":"den","9":"gs","10":"hou","12":"lac","13":"lal","14":"mia","16":"min","18":"ny","21":"phx","23":"sac","24":"sa","25":"okc","26":"utah","30":"cha"};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const valid=p=>p&&p.player_id!=null&&p.team_id!=null&&p.minutes!=null&&p.minutes!==""&&p.minutes!=="--";

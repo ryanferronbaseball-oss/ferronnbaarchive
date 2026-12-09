@@ -470,10 +470,11 @@
         "team": "San Diego",
         "teamId": "301",
         "game": "cfb-2018-11-10-davidson-usd",
-        "stat": "324 receiving yards · 4 TD",
-        "reason": "An extraordinary receiving game against Davidson.",
+        "stat": "10 REC · 324 YDS · 4 TD",
+        "reason": "Automatic selection: archive Player of the Game (66.4 full-PPR points) in the only college football game attended in 2018.",
         "photo": "../museum/michael-bandy-2018-davidson.webp",
-        "status": "provisional"
+        "status": "confirmed",
+        "selection_method": "single_game_player_of_game"
       },
       "CBB": {
         "sport": "CBB",
@@ -496,6 +497,30 @@
         "stat": "19 K across 3 starts",
         "reason": "Two scoreless outings and repeated strong starts.",
         "status": "provisional"
+      },
+      "NBA": {
+        "sport": "NBA",
+        "id": "espn:2991282",
+        "name": "Willie Cauley-Stein",
+        "team": "Sacramento Kings",
+        "teamId": "23",
+        "game": "30",
+        "stat": "23 PTS · 13 REB · 4 AST",
+        "reason": "Automatic selection: archive Player of the Game (21.0 Impact Score) in the only NBA game attended in 2018.",
+        "status": "confirmed",
+        "selection_method": "single_game_player_of_game"
+      },
+      "NCAAMS": {
+        "sport": "NCAAMS",
+        "id": "alex-churness",
+        "name": "Alex Churness",
+        "team": "San Diego",
+        "teamId": "301",
+        "game": "college-soccer-2018-09-16",
+        "stat": "1 G · overtime winner",
+        "reason": "Automatic selection: archive Player of the Match (7.0 Impact Score) in the only men's college soccer match attended in 2018.",
+        "status": "confirmed",
+        "selection_method": "single_game_player_of_game"
       }
     },
     "2019": {

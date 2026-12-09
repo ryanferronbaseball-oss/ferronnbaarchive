@@ -124,3 +124,6 @@ h1 em{font-style:italic;color:#bde3f5}
 .rushmore-grid .rushmore-photo-credit{color:#52677b;font-size:10px;text-decoration:none;align-self:flex-start}
 .rushmore-grid .rushmore-photo-credit[hidden]{display:none!important}
 @media(max-width:480px){.rushmore-grid .rushmore-portrait{height:auto;aspect-ratio:5/4}.rushmore-grid .rushmore-photo{inset:5px 5px 0;width:calc(100% - 10px);height:calc(100% - 5px)}.rushmore-grid .rushmore-identity{gap:5px;align-items:start;min-height:72px}.rushmore-grid .rushmore-teammark{flex-basis:30px;width:30px;height:30px}.rushmore-grid .rushmore-logo{width:25px;height:25px}}
+
+/* Annual sport honors: compact, flexible layout for the number of attended sports. */
+.rushmore-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-items:stretch}.rushmore-grid .rushmore-card{max-width:300px;width:100%}.rushmore-grid .yearly-pending{min-height:135px;border-top-color:#b9cbd5;border-style:dashed;background:#f6fafd;justify-content:center}.yearly-pending .rushmore-body{flex:0;gap:10px}.yearly-status{display:block;font-size:.65rem;font-weight:650;color:#526a7b;margin:2px 0}.rushmore-grid .rushmore-card:only-child{max-width:300px}@media(max-width:480px){.rushmore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rushmore-grid .yearly-pending{min-height:105px}}

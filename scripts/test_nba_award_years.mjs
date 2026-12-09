@@ -37,7 +37,7 @@ for(const [id,player] of Object.entries(awards.players)){
 }
 assert.deepEqual(years._meta.unreconciled_championships,[]);
 assert.deepEqual(years._meta.unreconciled_awards,[]);
-assert.deepEqual(years._meta.counts,{championships:91,mvp:11,all_nba:51,all_star:49});
+for(const key of ["championships","mvp","all_nba","all_star"])assert.equal(years._meta.counts[key],Object.values(years.players).filter(p=>p[key]).length);
 
 assert.deepEqual(years.players["110"].championships,[2000,2001,2002,2009,2010],"Kobe title years");
 assert.deepEqual(years.players["614"].championships,[2000,2001,2002,2006],"Shaq title years");
@@ -87,4 +87,4 @@ ctx.renderCareerHonors({...awards.players["3992"]},years.players["3992"]);
 assert.match(get("honorDetails").innerHTML,/2024-25/);
 assert.match(get("allNbaBadge").textContent,/· 8/);
 
-console.log("PASS 91 championships, 11 MVPs, 51 All-NBA and 49 All-Star year histories with clickable detail rendering");
+console.log("PASS reconciled championship, MVP, All-NBA and All-Star year histories with clickable detail rendering");

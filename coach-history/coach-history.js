@@ -36,8 +36,8 @@ const nhlCoachingChampionships=c=>(c.sports.includes('NHL')?(nhlCoachHonors[c.na
 const portrait=c=>{const src=coachPortraits[c.name];return src?`<div class="coach-portrait"><img src="${esc(src)}" alt="${esc(c.name)}" loading="lazy" decoding="async" onerror="this.closest('.coach-portrait').hidden=true"></div>`:''};
 const hallBadge=c=>{const baseball=c.sports.includes('MLB')&&!c.sports.includes('NBA'),college=c.sports.includes('College Basketball')&&!c.sports.includes('NBA'),h=baseball?mlbHall[c.name]:college?collegeHall[c.name]:nbaHall[c.name];return h&&['Manager','Executive','Contributor','Coach'].includes(h.category)?`<a class="hall-badge" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer" title="${baseball?'National Baseball':'Naismith Basketball'} Hall of Fame: ${h.status==='elected'?'elected, class of '+h.year:'inducted as '+esc(h.category.toLowerCase())+' in '+h.year}">★ Hall of Fame · ${esc(h.category)} · ${h.year}${h.status==='elected'?' · Elected':''}</a>`:''};
 function yearAwardBadges(c){
- const labels={MLB:'Manager of the Year',NFL:'AP Coach of the Year',NBA:'Coach of the Year',NHL:'Jack Adams Award','College Football':'Conference Coach of the Year'};
- return ['MLB','NFL','NBA','NHL','College Football'].filter(sport=>c.sports.includes(sport)).map(sport=>{
+ const labels={MLB:'Manager of the Year',NFL:'AP Coach of the Year',NBA:'Coach of the Year',NHL:'Jack Adams Award','College Football':'Conference Coach of the Year',Soccer:'MLS Coach of the Year'};
+ return ['MLB','NFL','NBA','NHL','College Football','Soccer'].filter(sport=>c.sports.includes(sport)).map(sport=>{
   const wins=coachYearAwards.filter(a=>a.sport===sport&&norm(a.name)===norm(c.name)).sort((a,b)=>a.season.localeCompare(b.season));
   if(!wins.length)return '';
   const seasons=wins.map(a=>a.season+(a.league?' '+a.league:'')).join(', ');

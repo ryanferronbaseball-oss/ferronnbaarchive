@@ -29,7 +29,7 @@
  byId('calendarPrev').addEventListener('click',()=>setMonth(year,month-1));byId('calendarNext').addEventListener('click',()=>setMonth(year,month+1));byId('calendarToday').addEventListener('click',()=>setMonth(today.getFullYear(),today.getMonth()));
  monthSelect.addEventListener('change',()=>setMonth(year,Number(monthSelect.value)));yearSelect.addEventListener('change',()=>setMonth(Number(yearSelect.value),month));
  const filters=byId('calendarFilters');
- const renderFilters=()=>{filters.innerHTML=[{name:'All',color:'#284d3c'},...sports].map(s=>`<button type="button" class="calendar-filter" data-sport="${escape(s.name)}" aria-pressed="${filter===s.name}"><span class="calendar-filter-dot" style="--dot:${s.color}"></span>${escape(s.name)}</button>`).join('')};
+ const renderFilters=()=>{filters.innerHTML=[{name:'All',color:'#831738'},...sports].map(s=>`<button type="button" class="calendar-filter" data-sport="${escape(s.name)}" aria-pressed="${filter===s.name}"><span class="calendar-filter-dot" style="--dot:${s.color}"></span>${escape(s.name)}</button>`).join('')};
  filters.addEventListener('click',e=>{const button=e.target.closest('button[data-sport]');if(!button)return;filter=button.dataset.sport;render()});
  root.addEventListener('click',e=>{const day=e.target.closest('button[data-date]');if(!day)return;selected=day.dataset.date;render()});
  const details=byId('calendarDetails');

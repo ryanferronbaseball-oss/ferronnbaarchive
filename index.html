@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F8FBFD">
 <meta name="description" content="Courtside Archive: one home for games attended in NBA, college basketball, NFL, college football, professional soccer, MLB and college baseball, with detailed historical box scores, players and insights.">
 <title>Courtside Archive — Your Sports History</title>
-<link rel="stylesheet" href="./assets/site.css?v=editorial-ivory-2">
+<link rel="stylesheet" href="./assets/site.css?v=20261210-burgundy-ice">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="./assets/venue-map.css?v=2">
@@ -16,25 +16,25 @@
 <style>
   *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:#FAF8F2;color:#252A2B;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  body{margin:0;background:#F8FBFD;color:#252A2B;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   main{width:min(1140px,calc(100% - 44px));margin:auto;padding:0 0 90px}
-  .skip{position:absolute;left:-200vw;top:12px;padding:12px 18px;background:#284D3C;color:white!important;z-index:99}
+  .skip{position:absolute;left:-200vw;top:12px;padding:12px 18px;background:#831738;color:white!important;z-index:99}
   .skip:focus{left:12px}
   .portal-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid #DEDCD2}
   .portal-brand{display:flex;align-items:center;gap:12px;color:#252A2B!important;text-decoration:none!important}
-  .portal-mark{display:grid;place-items:center;width:45px;height:45px;border-radius:13px;background:#E5EAE2;border:1px solid #C5D3C2}
+  .portal-mark{display:grid;place-items:center;width:45px;height:45px;border-radius:13px;background:#EAF6FC;border:1px solid #C5D3C2}
   .portal-mark svg{width:30px;height:30px}
   .portal-wordmark{font-size:17px;font-weight:900;letter-spacing:.04em;line-height:1.05}
   .portal-wordmark small{display:block;font-size:9px;font-weight:750;letter-spacing:.19em;color:#697A6B;margin-top:5px}
   .portal-nav{display:flex;flex-wrap:wrap;gap:8px}
-  .portal-nav a{padding:10px 15px;font-size:13px;font-weight:750;color:#284D3C!important;border-radius:8px;text-decoration:none!important}
-  .portal-nav a:hover,.portal-nav a:focus-visible{background:#E5EAE2}
+  .portal-nav a{padding:10px 15px;font-size:13px;font-weight:750;color:#831738!important;border-radius:8px;text-decoration:none!important}
+  .portal-nav a:hover,.portal-nav a:focus-visible{background:#EAF6FC}
 
   /* Group the individual sport archives without hiding cross-sport destinations. */
   .portal-sports-dropdown{position:relative;flex:none}
   .portal-sports-dropdown>summary{
     display:flex;align-items:center;gap:9px;padding:10px 15px;
-    border-radius:8px;color:#284D3C;font-size:13px;font-weight:750;
+    border-radius:8px;color:#831738;font-size:13px;font-weight:750;
     cursor:pointer;user-select:none;list-style:none;white-space:nowrap
   }
   .portal-sports-dropdown>summary::-webkit-details-marker{display:none}
@@ -71,22 +71,22 @@
   .hero-annotation{display:flex;flex-wrap:wrap;gap:20px;margin-top:30px;font-size:12px;font-weight:750;color:#5A6B5F}
   .hero-annotation span{display:flex;align-items:center;gap:8px}
   .hero-annotation i{display:inline-block;width:7px;height:7px;background:#6D967C;border-radius:100%}
-  .hero-number{border-radius:24px;background:radial-gradient(circle at 20% 18%,#E7F0E4,#E5EAE2 54%,#D6E4D4);border:1px solid #CFDBCC;padding:30px;position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:end}
+  .hero-number{border-radius:24px;background:radial-gradient(circle at 20% 18%,#E7F0E4,#EAF6FC 54%,#D6E4D4);border:1px solid #CFDBCC;padding:30px;position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:end}
   .hero-number::before{content:"";position:absolute;width:230px;height:230px;border:2px solid #AEC7AE;border-radius:50%;right:-45px;top:-86px;box-shadow:0 0 0 18px #ffffff1f,0 0 0 39px #ffffff18}
-  .hero-number strong{font-size:clamp(70px,9vw,103px);letter-spacing:-.075em;line-height:1;color:#284D3C;font-variant-numeric:tabular-nums;position:relative}
+  .hero-number strong{font-size:clamp(70px,9vw,103px);letter-spacing:-.075em;line-height:1;color:#831738;font-variant-numeric:tabular-nums;position:relative}
   .hero-number small{font-size:13px;color:#476951;font-weight:800;text-transform:uppercase;letter-spacing:.11em;margin-top:10px;position:relative}
   .hero-number p{margin:15px 0 0;max-width:225px;color:#5A6B5F;font-size:13px;line-height:1.5;position:relative}
   .section-top{display:flex;align-items:end;justify-content:space-between;gap:18px;border-top:1px solid #DEDCD2;padding-top:24px;margin-bottom:23px}
   h2{font-size:clamp(26px,3.8vw,38px);letter-spacing:-.045em;color:#252A2B;margin:7px 0}
   .section-top p{font-size:13px;color:#667268;margin:0 0 5px}
   .sport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .sport-card{border-radius:20px;overflow:hidden;border:1px solid #DCDDD2;background:#FFFEFB;display:flex;flex-direction:column;min-width:0}
+  .sport-card{border-radius:20px;overflow:hidden;border:1px solid #DCDDD2;background:#FFFFFF;display:flex;flex-direction:column;min-width:0}
   .sport-graphic{height:190px;position:relative;overflow:hidden;background:#E4ECE1}
   .sport-card.nba .sport-graphic{background:linear-gradient(135deg,#E9ECE5,#D9E4D8)}
   .sport-card.college .sport-graphic{background:linear-gradient(135deg,#F0EBDF,#E7E4D9)}
   .sport-card.college-baseball .sport-graphic{background:linear-gradient(135deg,#E7EDE4,#DCE6D9)}
   .sport-graphic svg{position:absolute;inset:0;width:100%;height:100%}
-  .sport-graphic .type{position:absolute;left:26px;top:25px;font-weight:900;color:#284D3C;font-size:58px;letter-spacing:-.075em}
+  .sport-graphic .type{position:absolute;left:26px;top:25px;font-weight:900;color:#831738;font-size:58px;letter-spacing:-.075em}
   .sport-card.college .sport-graphic .type{font-size:45px;letter-spacing:-.055em}
   .sport-graphic .serial{position:absolute;right:25px;bottom:22px;font-size:12px;font-weight:850;letter-spacing:.19em;color:#667C64}
   .sport-body{padding:26px;display:flex;flex-direction:column;flex:1}
@@ -95,17 +95,17 @@
   .sport-body p{font-size:14px;line-height:1.7;color:#667268;max-width:440px;margin:0 0 20px}
   .sport-metrics{display:flex;flex-wrap:wrap;gap:30px;margin:auto 0 23px}
   .sport-metrics div{display:flex;flex-direction:column;gap:3px}
-  .sport-metrics strong{font-size:28px;letter-spacing:-.05em;color:#284D3C;font-variant-numeric:tabular-nums}
+  .sport-metrics strong{font-size:28px;letter-spacing:-.05em;color:#831738;font-variant-numeric:tabular-nums}
   .sport-metrics small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B796D;font-weight:750}
-  .sport-button{align-self:start;background:#284D3C!important;color:#fff!important;text-decoration:none!important;font-size:14px;font-weight:800;padding:13px 20px;border-radius:10px;display:inline-flex;gap:15px;align-items:center}
-  .sport-button:hover,.sport-button:focus-visible{background:#18392A!important}
+  .sport-button{align-self:start;background:#831738!important;color:#fff!important;text-decoration:none!important;font-size:14px;font-weight:800;padding:13px 20px;border-radius:10px;display:inline-flex;gap:15px;align-items:center}
+  .sport-button:hover,.sport-button:focus-visible{background:#67112D!important}
   .future{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:20px;padding:24px 26px;border:1px dashed #C6D0C2;border-radius:16px;background:#F3F4EC}
   .future small{display:block;letter-spacing:.13em;font-weight:850;color:#58705C;text-transform:uppercase;font-size:11px;margin-bottom:7px}
   .future strong{font-size:20px;color:#334638;letter-spacing:-.02em}
   .future p{color:#667268;font-size:13px;line-height:1.5;margin:6px 0 0}
   .future .planned{font-size:12px;font-weight:850;color:#6C786B;background:#E8EBE3;border-radius:30px;padding:8px 13px;white-space:nowrap}
   .portal-footer{margin-top:60px;padding:22px 0;border-top:1px solid #DEDCD2;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#6D786D;font-size:12px}
-  .portal-footer a{color:#284D3C!important}
+  .portal-footer a{color:#831738!important}
   @media(max-width:760px){.portal-hero{grid-template-columns:1fr;gap:26px;padding:48px 0 54px}.hero-number{min-height:186px}.hero-number strong{font-size:66px}.sport-grid{grid-template-columns:1fr}.sport-graphic{height:164px}.section-top{align-items:start;flex-direction:column;gap:6px}}
   @media(max-width:440px){main{width:calc(100% - 30px)}.portal-header{align-items:start;flex-direction:column;gap:12px;padding:17px 0}.portal-nav a{padding:7px 11px}.sport-body{padding:21px}.sport-metrics{gap:23px}.future{align-items:flex-start;flex-direction:column;padding:20px}.portal-footer{align-items:flex-start;flex-direction:column}h1{font-size:45px}}
 
@@ -187,7 +187,7 @@ body.home-overview-refresh main{width:calc(100% - 36px);max-width:1160px;margin:
 <main>
 <header class="portal-header">
   <a class="portal-brand" href="./index.html" aria-label="Courtside Archive master homepage">
-    <span class="portal-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="#284D3C" stroke-width="1.7"><rect x="3" y="3" width="34" height="34" rx="2"/><path d="M3 20h34M20 3v34M13 3v9h14V3M13 37v-9h14v9"/><circle cx="20" cy="20" r="6"/></svg></span>
+    <span class="portal-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="#831738" stroke-width="1.7"><rect x="3" y="3" width="34" height="34" rx="2"/><path d="M3 20h34M20 3v34M13 3v9h14V3M13 37v-9h14v9"/><circle cx="20" cy="20" r="6"/></svg></span>
     <span class="portal-wordmark">COURTSIDE ARCHIVE<small>EVERY GAME HAS A STORY</small></span>
   </a>
   <nav class="portal-nav" aria-label="Courtside Archive navigation">

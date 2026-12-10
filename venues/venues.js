@@ -117,7 +117,7 @@
           </section>
         </div>
         <aside>
-          <section class="vp-panel vp-first-visit"><h2>First time here</h2>${stamp(v,true)}<p><strong style="color:#284d3c">${fmtDate(v.firstVisit)}</strong></p><p style="margin-top:10px">${esc(first.away)} at ${esc(first.home)}${score(first)!=='—'?` · ${score(first)}`:''}</p><p style="margin-top:15px"><a href="${esc(first.url)}">View my first game here →</a></p></section>
+          <section class="vp-panel vp-first-visit"><h2>First time here</h2>${stamp(v,true)}<p><strong style="color:#831738">${fmtDate(v.firstVisit)}</strong></p><p style="margin-top:10px">${esc(first.away)} at ${esc(first.home)}${score(first)!=='—'?` · ${score(first)}`:''}</p><p style="margin-top:15px"><a href="${esc(first.url)}">View my first game here →</a></p></section>
           <section class="vp-panel"><h2>Location</h2><p>${esc(v.address||v.city)}</p><p style="margin-top:9px"><a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(v.lat)}&amp;mlon=${encodeURIComponent(v.lon)}#map=16/${encodeURIComponent(v.lat)}/${encodeURIComponent(v.lon)}">Open venue location ↗</a></p></section>
           ${sources?`<section class="vp-panel"><h2>Venue references</h2><ul class="vp-sources">${sources}</ul></section>`:''}
         </aside>

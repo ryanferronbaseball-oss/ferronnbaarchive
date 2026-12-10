@@ -1,0 +1,87 @@
+/* Courtside Archive homepage polish — 2026-12-10
+   Loaded last on index.html only. Scoped to body.home-overview-refresh so the
+   50 other pages that share site.css are unaffected.
+
+   1. site.css (editorial-ivory) has a global `button{background:#f0f2eb!important}`
+      rule that overrode the burgundy/ice styling for every homepage button:
+      calendar days, calendar filters (the active filter never turned burgundy),
+      and the hero gallery ←/→/Pause controls. Restore the intended styles.
+   2. On Deck + milestone cards still used the old ivory card background.
+   3. Phones: one-line swipeable nav, and swipeable rails for Latest games,
+      On Deck and Milestones instead of very long single-column stacks.
+*/
+
+/* ---------- 1. Undo the global ivory button override ---------- */
+
+/* Hero gallery controls: translucent on burgundy */
+.home-overview-refresh .home-cover-controls button{
+  background:#ffffff14!important;color:#fff!important;border:1px solid #ffffff59!important;
+  border-radius:8px;min-width:40px;min-height:36px;font-weight:700
+}
+.home-overview-refresh .home-cover-controls button:hover:not(:disabled){background:#ffffff2b!important;border-color:#ffffffa6!important}
+.home-overview-refresh .home-cover-controls{color:#f3dbe4}
+
+/* Calendar toolbar + filters */
+.home-overview-refresh .calendar-selectors select,
+.home-overview-refresh .calendar-navigation button,
+.home-overview-refresh .calendar-filter{
+  background:#edf7fc!important;color:#192e43!important;border:1px solid #c8e3ef!important
+}
+.home-overview-refresh .calendar-navigation button:hover,
+.home-overview-refresh .calendar-filter:hover:not([aria-pressed=true]){background:#d9f0fa!important;border-color:#a9d1e5!important}
+.home-overview-refresh .calendar-filter[aria-pressed=true]{background:#831738!important;border-color:#831738!important;color:#fff!important}
+.home-overview-refresh .calendar-filter[aria-pressed=true] .calendar-filter-dot{box-shadow:0 0 0 2px #ffffffb3}
+
+/* Calendar days: quiet when empty, clearly tappable when a game happened */
+.home-overview-refresh .calendar-day{
+  background:#f7fbfe!important;border:1px solid #e1edf4!important;color:#192e43!important
+}
+.home-overview-refresh .calendar-day:has(.calendar-dot){background:#fff!important;border-color:#c9dfeb!important;box-shadow:0 1px 0 #d4e1e9}
+.home-overview-refresh .calendar-day:not(:has(.calendar-dot)) .calendar-day-number{color:#7d8e9e!important;font-weight:600}
+.home-overview-refresh .calendar-day:hover{background:#e9f6fc!important;border-color:#a9d1e5!important}
+.home-overview-refresh .calendar-day[aria-pressed=true]{background:#fbeef3!important;border:2px solid #831738!important}
+.home-overview-refresh .calendar-day.is-today .calendar-day-number{color:#fff!important;font-weight:800}
+.home-overview-refresh .calendar-day-outside{background:transparent!important;border:1px dashed #e1edf4}
+
+/* ---------- 2. Cards: ivory → white/ice ---------- */
+.home-overview-refresh .milestone-card{background:#fff;border-color:#d4e1e9;transition:border-color .15s,box-shadow .15s,transform .15s}
+.home-overview-refresh a.milestone-card:hover,
+.home-overview-refresh .milestone-card:has(a):hover{border-color:#831738;box-shadow:0 8px 22px #192e4314;transform:translateY(-2px)}
+/* First On Deck card ("Next up") gets a subtle accent */
+.home-overview-refresh #onDeckGrid>.milestone-card:first-child{
+  background:linear-gradient(160deg,#fbeef3,#fff 55%);border-color:#e3bccb;box-shadow:inset 4px 0 0 #831738
+}
+@media(prefers-reduced-motion:reduce){.home-overview-refresh .milestone-card{transition:none}.home-overview-refresh .milestone-card:hover{transform:none}}
+
+/* ---------- 3. Phones ---------- */
+@media(max-width:650px){
+  /* Nav: one swipeable line instead of three wrapped rows */
+  .home-overview-refresh .portal-nav{
+    flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+    padding-right:12px
+    /* no mask-image fade here: a mask would also clip the Sports dropdown */
+  }
+  .home-overview-refresh .portal-nav::-webkit-scrollbar{display:none}
+  .home-overview-refresh .portal-nav>*{flex:none;white-space:nowrap}
+  /* Sports first, so the full sport list is one tap away */
+  .home-overview-refresh .portal-sports-dropdown{order:-1;position:static}
+  .home-overview-refresh .portal-sports-dropdown>summary{background:#d9f0fa;color:#831738}
+  /* Anchor the dropdown to the header (not the scrolling nav) so it isn't clipped */
+  .home-overview-refresh .portal-sports-list{position:absolute!important;top:100%!important;left:0!important;right:0!important;width:auto!important;margin-top:4px}
+
+  /* Swipeable rails */
+  .home-overview-refresh .home-recent-grid,
+  .home-overview-refresh #onDeckGrid,
+  .home-overview-refresh #milestoneGrid{
+    display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;
+    gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+    margin:0 -12px;padding:2px 12px 14px;scroll-padding:0 12px;scrollbar-width:thin
+  }
+  .home-overview-refresh #milestoneGrid{grid-auto-columns:64%}
+  .home-overview-refresh .home-recent-grid>*,
+  .home-overview-refresh #onDeckGrid>*,
+  .home-overview-refresh #milestoneGrid>*{scroll-snap-align:start}
+  /* Notes / loading text inside the grids should not become a narrow slide */
+  .home-overview-refresh :is(.home-recent-grid,#onDeckGrid,#milestoneGrid)>:is(p,.home-data-note,.milestone-loading){grid-column:auto;min-width:80vw}
+  .home-overview-refresh .milestone-card{padding:16px}
+}

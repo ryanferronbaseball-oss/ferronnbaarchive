@@ -98,7 +98,6 @@ function teamBoards(sport,d){
    const boards=[];
    for(const [label,m,a,short,min] of shots){
      boards.push(B('Most missed '+label,-1,'int',r=>miss(r,m,a),r=>shootingDetail(r,m,a),r=>miss(r,m,a)>0,sg+' · ties: fewer makes',[[r=>val(r,m),1]]));
-     boards.push(B('Most missed '+label+' without a make',-1,'int',r=>miss(r,m,a),r=>shootingDetail(r,m,a),r=>r[m]===0&&r[a]>0));
      boards.push(B('Lowest '+short+'%',1,'pct',r=>pct(r,m,a),r=>shootingDetail(r,m,a),r=>r[a]>=min,sg+' · '+min+'+ attempts'));
    }
    const ts=r=>div(val(r,'points'),(add(val(r,'fga'),Number.isFinite(r.fta)?0.44*r.fta:null)??NaN)*2);

@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
   const src=typeof registered==="string"&&/^https:\/\/a\.espncdn\.com\/i\/headshots\/(?:college-football|cfb|nfl)\/players\/full\/\d+\.png$/.test(registered)?registered:/^\d+$/.test(id)?"https://a.espncdn.com/i/headshots/college-football/players/full/"+encodeURIComponent(id)+".png":null;
   portrait.onerror=()=>{portrait.style.display="none";fallback.style.display="grid"};
   if(src){portrait.onload=()=>{if(portrait.naturalWidth<=1)return;portrait.style.display="block";fallback.style.display="none"};portrait.alt="Portrait of "+name;portrait.src=src}
-  el("playerSummary").textContent=teamNames.join(" / ")+" · "+seen.length+" attended College Football game"+(seen.length===1?"":"s")+" with a recorded box-score category.";
+  el("playerSummary").textContent=teamNames.join(" / ")+" · "+seen.length+" attended College Football game"+(seen.length===1?"":"s")+" with verified game participation.";
 
   // Show only verified honors for players present in a witnessed gamebook.
   const history=careerHonors.players?.[String(id)]?.honors||[];
@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
    if(a.category==="all_conference"){
     const conf=shortConference(a.conference||"");
     if(/All-Freshman/i.test(a.award))return conf+" ALL-FRESHMAN · "+yr;
-    const issuer=a.award.startsWith("Phil Steele ")?"PHIL STEELE ":"";
+    const issuer=a.award.startsWith("Phil Steele ")?"PHIL STEELE ":a.award.startsWith("AP ")?"AP ":"";
     return issuer+conf+" ALL-CONFERENCE"+(a.team_level?" · "+rank(a.team_level):"")+" · "+yr;
    }
    return "◆ "+shortConference(a.award)+" · "+yr;
@@ -162,7 +162,8 @@ document.addEventListener("DOMContentLoaded",async()=>{
   relevant.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(p=>'<tr><td><a href="./game.html?id='+encodeURIComponent(p.game_id)+'">'+esc(p.date)+'</a></td><td><strong>'+Number(p.fantasy_ppr).toFixed(2)+'</strong></td><td>'+p.stat_line.receptions+'</td><td>'+p.stat_line.rushing_yards+'</td><td>'+p.stat_line.receiving_yards+'</td><td>'+p.stat_line.passing_yards+'</td></tr>').join("")+'</tbody></table></div>'+
   '<p class="note">Personal PPR total: <strong>'+relevant.reduce((s,p)=>s+p.fantasy_ppr,0).toFixed(2)+'</strong> · Best game: <strong>'+Math.max(...relevant.map(p=>p.fantasy_ppr)).toFixed(2)+'</strong> · <a href="./records.html#milestones">Explore all milestones ↗</a></p>':
   '<div class="empty">Traditional offensive PPR is not defined for this defensive or special-teams-only player. View their actual defensive/special teams statistical categories below.</div>';
-  window.CAFootballProfile.render(A,personal,seen,relevant);
+  window.CAFootballProfile.render(A,personal.filter(r=>r.category!=="participation"),seen,relevant);
+  const verified=personal.filter(r=>r.category==="participation");if(verified.length){el("gameLogs").insertAdjacentHTML("beforeend",'<section class="fb-stat-section"><h3>Official game participation</h3>'+verified.map(r=>'<p><a href="./game.html?id='+encodeURIComponent(r.game_id)+'">'+esc(r.date)+'</a> · #'+esc(r.jersey)+' · '+esc(r.starter?"Starter ("+r.position+")":"Participated")+'</p>').join("")+'</section>');}
  }catch(e){el("playerName").textContent="Player profile unavailable";el("playerSummary").textContent=e.message}
 });
 </script></body></html>

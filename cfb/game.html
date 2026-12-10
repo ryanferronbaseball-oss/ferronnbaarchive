@@ -24,6 +24,7 @@
 <button type="button" role="tab" data-group="special" aria-selected="false">Special Teams</button>
 </div>
 <div id="boxscore" aria-live="polite"></div>
+<section id="officialParticipation" class="panel" hidden aria-label="Official game participation"></section>
 <div class="section-heading"><h2>Scoring plays</h2><span class="caption" id="scoringCount"></span></div>
 <section id="scoring" class="panel" aria-label="Scoring play chronology" aria-live="polite"><div class="empty">Loading scoring plays…</div></section>
 <p class="note">Scoring plays are in actual game order; successful conversions are grouped with their touchdowns. The running score follows the official school scoring summary. Unverified historical player statistics are not invented. Player tables retain source-defined categories, with team-by-team breakdowns. Older games can have missing specialty fields where the original records did not capture them.</p>
@@ -124,6 +125,9 @@ document.addEventListener("DOMContentLoaded",async()=>{
   const ranks=gamePpr.slice().sort((a,b)=>b.fantasy_ppr-a.fantasy_ppr||a.player.localeCompare(b.player)).slice(0,5);
   el("pprTable").innerHTML=ranks.length?'<div class="impact-scroll"><table class="impact-board"><thead><tr><th>Player</th><th>PPR points</th><th>Receiving</th><th>Rushing</th><th>Passing</th></tr></thead><tbody>'+ranks.map(x=>'<tr><td class="impact-player"><a class="player-link" href="./player.html?id='+encodeURIComponent(x.athlete_id)+'">'+A.esc(x.player)+'</a><small>'+A.esc(x.team)+'</small></td><td class="impact-number"><strong>'+Number(x.fantasy_ppr).toFixed(2)+'</strong></td><td>'+A.esc(x.stat_line.receptions)+' REC · '+A.esc(x.stat_line.receiving_yards)+' YDS</td><td>'+A.esc(x.stat_line.rushing_yards)+' YDS</td><td>'+A.esc(x.stat_line.passing_yards)+' YDS</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No offensive fantasy records available.</div>';
   renderTabs();
+  const section=el("officialParticipation"),participants=rows.filter(x=>x.game_id===selected.id&&x.category==="participation");
+  section.hidden=!participants.length;
+  section.innerHTML=participants.length?'<h2>Official game participation · '+participants.length+'</h2><p class="note">Includes starters and other documented participants, even without individual counting statistics.</p>'+[selected.away_abbr,selected.home_abbr].map(team=>'<h3>'+A.esc(team)+'</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">'+participants.filter(p=>p.team===team).sort((a,b)=>Number(b.starter)-Number(a.starter)||Number(a.jersey)-Number(b.jersey)||a.player.localeCompare(b.player)).map(p=>'<a style="display:flex;align-items:center;gap:8px;border:1px solid #d4e1e9;border-radius:10px;padding:8px;text-decoration:none" href="./player.html?id='+encodeURIComponent(p.athlete_id)+'"><span style="min-width:26px;font-weight:800">#'+A.esc(p.jersey)+'</span><span>'+A.esc(p.player)+(p.starter?'<small style="display:block">Starter · '+A.esc(p.position)+'</small>':'')+'</span></a>').join("")+'</div>').join(""):'';
  }
  try{
   const [data,alumni]=await Promise.all([A.load(),fetch("./data/nfl_crosswalk.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("NFL alumni registry unavailable");return r.json()})]);games=data.games;rows=data.rows;score=data.scoring;ppr=data.ppr.performances;nflAlumni=alumni;

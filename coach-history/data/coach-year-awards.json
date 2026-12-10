@@ -1,11 +1,12 @@
 {
   "_meta": {
-    "updated": "2026-11-11",
-    "scope": "Career wins for existing MLB, NFL and NBA coach profiles, plus latest NBA recipients. Displayed only on witnessed coach profiles.",
+    "updated": "2026-12-09",
+    "scope": "Career wins for existing MLB, NFL and NBA coach profiles, plus latest NBA recipients. Displayed only on witnessed coach profiles. Includes verified college football conference coach of the year honors.",
     "definitions": {
       "MLB": "BBWAA AL/NL Manager of the Year; since 1983",
       "NFL": "Associated Press NFL Coach of the Year; season year, not ceremony year",
-      "NBA": "NBA Coach of the Year (Red Auerbach Trophy); full NBA season label"
+      "NBA": "NBA Coach of the Year (Red Auerbach Trophy); full NBA season label",
+      "College Football": "Official postseason conference Coach of the Year"
     },
     "sources": {
       "MLB": [
@@ -20,6 +21,10 @@
         "https://www.neworleanssaints.com/team/history/major-awards",
         "https://www.nfl.com/news/titans-coach-mike-vrabel-named-2021-ap-nfl-coach-of-the-year",
         "https://www.nfl.com/news/mike-vrabel-patriots-coach-of-the-year-2025"
+      ],
+      "College Football": [
+        "https://theacc.com/news/2026/12/4/acc-announces-2026-all-acc-football-teams.aspx",
+        "https://godeacs.com/news/2026/12/7/football-wake-forest-places-seven-on-ap-all-acc-teams"
       ]
     }
   },
@@ -506,6 +511,15 @@
       "name": "Marc Crawford",
       "season": "1994-95",
       "team": "Quebec Nordiques"
+    },
+    {
+      "sport": "College Football",
+      "name": "Jake Dickert",
+      "season": "2026",
+      "team": "Wake Forest",
+      "league": "ACC",
+      "award": "ACC Coach of the Year",
+      "source_url": "https://theacc.com/news/2026/12/4/acc-announces-2026-all-acc-football-teams.aspx"
     }
   ]
 }

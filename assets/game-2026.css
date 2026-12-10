@@ -1,0 +1,10 @@
+/* Game and match detail pages — score first (2026 redesign).
+   The generic "Game details." heading, its label and intro paragraph sat above the
+   scoreboard on every sport (≈550px down on a phone). The heading stays in the page
+   for screen readers; the label and intro are hidden so the scoreboard leads. */
+html body :is(.eyebrow,.nhl-game-eyebrow):has(+ h1){display:none!important}
+html body :is(.eyebrow,.nhl-game-eyebrow) + h1{
+ position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;
+ overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important
+}
+html body :is(.eyebrow,.nhl-game-eyebrow) + h1 + p{display:none!important}

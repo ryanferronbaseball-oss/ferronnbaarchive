@@ -1,0 +1,42 @@
+/* Courtside Archive sitewide design layer — 2026 redesign (approved 2026-12-10).
+   Loaded last on every page except the homepage (which uses home-2026.css).
+   Fonts are self-hosted in assets/fonts/ (fonts.css).
+   - One type system: Inter (text), Inter Tight (headings), Barlow Condensed (scores and stat numbers).
+   - Phones: sport and collection menus become one swipeable row. */
+
+html body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html body :is(input,select,textarea,button){font-family:inherit}
+html body :is(h1,h2,h3,h4):not([class^="gg-mag"]){font-family:"Inter Tight",Inter,system-ui,sans-serif!important;font-style:normal}
+/* Inter Tight is already tight: cap the old per-page negative tracking (tuned for wider fonts) */
+html body h1{letter-spacing:-.025em!important}
+html body :is(h2,h3){letter-spacing:-.015em!important}
+
+/* Wordmarks */
+html body :is(.ca-logo,.ca-logo-text,.ca-wordmark,.portal-wordmark,.vp-brand){font-family:"Inter Tight",Inter,sans-serif!important}
+
+/* Scores and stat figures: condensed, tabular numerals, like a scoreboard */
+html body :is(
+ .ca-game-score-number,.ca-standout-number,.ca-hr-count,.game-score,.score-number,
+ .mlb-feature-value,.record-feature-value,.insights-feature-number,.nhl-overview-feature-number,.hof-feature-value,.triple-count,.vp-goal-count,
+ .metric>strong,.stat>strong,.tile>strong,.data>strong,.record>strong,.records-card>strong,.pog-impact>strong,.mlb-potg-impact>strong,
+ .soccer-tile>strong,.mlb-record>strong,.nhl-stat>strong,.nhl-overview-metric>strong,.nhl-players-metric>strong,.nhl-player-stat-tile>strong,
+ .sc-metric>strong,.milestone-metric>strong,.profile-total>strong,.vp-passport-metric>strong,.nhl-game-pog-highlight>strong,.rating>strong,
+ .hero-number strong,.home-totals strong,.venue-totals strong,.year-tile>strong,.year-tile .year,span.year
+){font-family:"Barlow Condensed",Inter,sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:0!important}
+html body :is(td,th){font-variant-numeric:tabular-nums}
+
+/* Phones: one swipeable row for section menus instead of 3-4 wrapped rows */
+@media(max-width:700px){
+ /* Header search boxes drop to their own full-width row instead of squeezing the logo */
+ html body header.archive-header>:has(input[type=search]){grid-column:1/-1;flex:1 1 100%;width:100%;max-width:none;order:5}
+ html body header.archive-header>:has(input[type=search]) input{width:100%}
+ html body :is(nav.ca-nav,nav.archive-nav,nav.collection-nav,nav.collection-local-nav,nav.insights-jump,nav.fr-jump,header.head>nav,.nhl-topbar>nav){
+  display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:12px;
+  max-width:100%;padding-bottom:2px
+ }
+ html body :is(nav.ca-nav,nav.archive-nav,nav.collection-nav,nav.collection-local-nav,nav.insights-jump,nav.fr-jump,header.head>nav,.nhl-topbar>nav)::-webkit-scrollbar{display:none}
+ html body :is(nav.ca-nav,nav.archive-nav,nav.collection-nav,nav.collection-local-nav,nav.insights-jump,nav.fr-jump,header.head>nav,.nhl-topbar>nav)>*{flex:none!important;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+html body .nhl-mark{font-family:"Inter Tight",Inter,sans-serif!important}

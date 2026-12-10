@@ -1,0 +1,109 @@
+/* Sport archive pages — 2026 redesign, round 2 (approved mockup, 2026-12-10).
+   Loaded last on every page inside the 13 sport folders.
+   Sport homes: white hero (no burgundy block), totals strip, scoreboard latest games, flat cards.
+   All sport pages: white header, underline section tabs. Player pages: white profile header, compact honors. */
+:root{--s26-ink:#13263a;--s26-muted:#4a5f73;--s26-soft:#5b6f82;--s26-line:#dfe8ee;--s26-line2:#edf2f5;--s26-brand:#831738;--s26-brand-dark:#5e0f27;--s26-ice:#f4f8fb;--s26-gold-bg:#fbf3e2;--s26-gold:#7a5a12}
+html body:not(#s26):not(#s27),html:has(body:not(#s26)){background:#fff!important}
+
+/* ---------- Header + section tabs ---------- */
+html body:not(#s26):not(#s27) :is(header.ca-header,header.archive-header,.nhl-topbar,header.head){background:#fff!important;box-shadow:none!important;border-bottom:1px solid var(--s26-line)!important}
+html body:not(#s26):not(#s27) :is(.ca-header,.archive-header,header,.nhl-topbar) :is(nav.ca-nav,nav.archive-nav,nav)>a{
+ background:transparent!important;border-radius:0!important;color:var(--s26-muted)!important;font-weight:500!important;box-shadow:none!important}
+html body:not(#s26):not(#s27) :is(.ca-header,.archive-header,header,.nhl-topbar) :is(nav.ca-nav,nav.archive-nav,nav)>a:hover{color:var(--s26-ink)!important;background:transparent!important}
+html body:not(#s26):not(#s27) :is(.ca-header,.archive-header,header,.nhl-topbar) :is(nav.ca-nav,nav.archive-nav,nav)>a:is(.active,[aria-current="page"]){
+ color:var(--s26-ink)!important;font-weight:700!important;background:transparent!important;box-shadow:inset 0 -3px 0 var(--s26-brand)!important}
+
+/* ---------- Sport home cover ---------- */
+html body:not(#s26):not(#s27) :is(.nba-feature-cover,.ca-overview-cover){
+ background:#fff!important;color:var(--s26-ink)!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ padding:40px 0 8px!important;margin-top:0!important;gap:48px!important;align-items:center!important;overflow:visible!important}
+html body:not(#s26):not(#s27) :is(.nba-feature-cover,.ca-overview-cover)>*{min-width:0!important}
+html body:not(#s26):not(#s27) :is(.nba-feature-cover,.ca-overview-cover)::before,html body:not(#s26):not(#s27) :is(.nba-feature-cover,.ca-overview-cover)::after{display:none!important}
+html body:not(#s26):not(#s27) :is(.nba-cover-copy,.ca-overview-copy) :is(.eyebrow,.nhl-overview-eyebrow){color:var(--s26-brand)!important;font-size:12px!important;font-weight:700!important;letter-spacing:.16em!important;text-transform:uppercase}
+html body:not(#s26):not(#s27) :is(.nba-cover-copy,.ca-overview-copy) h1{color:var(--s26-ink)!important;font-size:clamp(38px,4.6vw,56px)!important;line-height:1.03!important;font-weight:800!important;margin:14px 0 16px!important}
+html body:not(#s26):not(#s27) :is(.nba-cover-copy,.ca-overview-copy) :is(p,.lead,.home-lead,.nhl-overview-lead){color:var(--s26-muted)!important;font-size:17px!important;line-height:1.6!important;max-width:520px}
+html body:not(#s26):not(#s27) :is(.nba-cover-actions,.ca-overview-actions){display:flex;gap:12px;flex-wrap:wrap}
+html body:not(#s26):not(#s27) :is(.nba-cover-actions,.ca-overview-actions)>a{display:inline-flex!important;align-items:center;min-height:46px;padding:0 20px!important;border-radius:8px!important;font-size:15px!important;font-weight:600!important;
+ background:#fff!important;color:var(--s26-ink)!important;border:1px solid #c9d7e1!important;box-shadow:none!important;text-decoration:none!important}
+html body:not(#s26):not(#s27) :is(.nba-cover-actions,.ca-overview-actions)>a:first-child{background:var(--s26-brand)!important;color:#fff!important;border-color:var(--s26-brand)!important}
+html body:not(#s26):not(#s27) :is(.nba-cover-actions,.ca-overview-actions)>a:first-child:hover{background:var(--s26-brand-dark)!important}
+html body:not(#s26):not(#s27) :is(.nba-cover-photo,.ca-overview-photo){max-width:100%!important;border-radius:12px!important;border:0!important;box-shadow:none!important;overflow:hidden}
+html body:not(#s26):not(#s27) :is(.nba-cover-controls,.ca-overview-controls){color:var(--s26-soft)!important}
+html body:not(#s26):not(#s27) :is(.nba-cover-controls,.ca-overview-controls) button{background:#fff!important;color:var(--s26-ink)!important;border:1px solid var(--s26-line)!important;border-radius:16px!important;min-height:32px;padding:0 12px!important;font-weight:600;box-shadow:none!important}
+html body:not(#s26):not(#s27) :is(.nba-cover-controls,.ca-overview-controls) button:hover:not(:disabled){border-color:var(--s26-ink)!important}
+html body:not(#s26):not(#s27) :is(.nba-cover-controls,.ca-overview-controls) :is(span,[aria-live]){color:var(--s26-soft)!important}
+html body:not(#s26):not(#s27) .nhl-overview-action{background:#fff!important;color:var(--s26-ink)!important;border:1px solid #c9d7e1!important;box-shadow:none!important}
+
+/* ---------- Totals strip ---------- */
+html body:not(#s26):not(#s27) :is(.nba-home-totals,.ca-overview-totals){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin:32px 0 0!important;
+ border-top:1px solid var(--s26-line);border-bottom:1px solid var(--s26-line);background:none!important;padding:0!important}
+html body:not(#s26):not(#s27) :is(.nba-home-totals,.ca-overview-totals)>:is(.stat,.metric,.nhl-overview-metric){background:none!important;border:0!important;border-left:1px solid var(--s26-line)!important;border-radius:0!important;box-shadow:none!important;
+ padding:22px 0 22px 28px!important;text-align:left!important;min-height:0!important}
+html body:not(#s26):not(#s27) :is(.nba-home-totals,.ca-overview-totals)>:first-child{border-left:0!important;padding-left:0!important}
+html body:not(#s26):not(#s27) :is(.nba-home-totals,.ca-overview-totals) strong{display:block;font-size:48px!important;font-weight:600!important;line-height:1!important;color:var(--s26-ink)!important}
+html body:not(#s26):not(#s27) :is(.nba-home-totals,.ca-overview-totals) small{display:block;margin-top:6px;font-size:13px!important;color:var(--s26-soft)!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important}
+html body:not(#s26):not(#s27) :is(.nba-coverage-strip,.ca-overview-coverage){background:none!important;border:0!important;padding:10px 0 0!important;font-size:13px!important;color:var(--s26-soft)!important}
+html body:not(#s26):not(#s27) :is(.nba-coverage-strip,.ca-overview-coverage) strong{color:var(--s26-ink)!important}
+
+/* ---------- Section headings ---------- */
+html body:not(#s26):not(#s27) :is(.section-heading,.section-top) h2{font-size:28px!important;font-weight:700!important;color:var(--s26-ink)!important}
+
+/* ---------- Latest games: scoreboard cards (rows built by sport-2026.js) ---------- */
+html body:not(#s26):not(#s27) :is(#recentGames,.ca-overview-recent) .game-card{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
+html body:not(#s26):not(#s27) :is(#recentGames,.ca-overview-recent) .game-card>:is(a.nba-recent-photo,a.ca-recent-img){display:block;margin:0 0 14px!important;border-radius:10px!important;overflow:hidden;aspect-ratio:16/9}
+html body:not(#s26):not(#s27) :is(#recentGames,.ca-overview-recent) .game-card>:is(a.nba-recent-photo,a.ca-recent-img) img{width:100%!important;height:100%!important;object-fit:cover;display:block;border-radius:0!important}
+html body:not(#s26):not(#s27) :is(#recentGames,.ca-overview-recent) .game-card .game-date{color:var(--s26-brand)!important;font-size:12px!important;font-weight:600!important;letter-spacing:.08em;text-transform:uppercase}
+html body:not(#s26):not(#s27) :is(#recentGames,.ca-overview-recent) .game-card .nba-recent-logos{display:none!important}
+html body:not(#s26):not(#s27) .game-card.s26-board>h3,html body:not(#s26):not(#s27) .game-card.s26-board>.game-score{display:none!important}
+html body:not(#s26):not(#s27) .s26-rows{margin:8px 0 4px}
+html body:not(#s26):not(#s27) .s26-team{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;font-size:16px;color:var(--s26-muted)}
+html body:not(#s26):not(#s27) .s26-team+.s26-team{border-top:1px solid var(--s26-line2)}
+html body:not(#s26):not(#s27) .s26-team b{font-family:"Barlow Condensed",Inter,sans-serif;font-size:26px;font-weight:500;font-variant-numeric:tabular-nums;color:inherit}
+html body:not(#s26):not(#s27) .s26-team.s26-w{color:var(--s26-ink);font-weight:700}html body:not(#s26):not(#s27) .s26-team.s26-w b{font-weight:700}
+html body:not(#s26):not(#s27) :is(#recentGames,.ca-overview-recent) .game-card .caption{color:var(--s26-soft)!important;font-size:13px!important}
+html body:not(#s26):not(#s27) :is(#recentGames,.ca-overview-recent) .game-card .action-link{background:none!important;border:0!important;padding:0!important;font-size:14px!important;font-weight:600;color:var(--s26-brand)!important;box-shadow:none!important}
+
+/* ---------- Flat record / feature cards ---------- */
+html body:not(#s26):not(#s27) :is(.ca-feature,.mlb-record,.records-card,.soccer-tile){background:#fff!important;border:0!important;border-top:2px solid var(--s26-ink)!important;border-radius:0!important;box-shadow:none!important;padding:18px 0 0!important}
+html body:not(#s26):not(#s27) :is(.ca-feature,.mlb-record) small{color:var(--s26-soft)!important;letter-spacing:.12em}
+html body:not(#s26):not(#s27) :is(.ca-feature,.mlb-record) strong{color:var(--s26-ink)!important}
+html body:not(#s26):not(#s27) :is(.panel,.soccer-panel){box-shadow:none!important;border-color:var(--s26-line)!important;border-radius:12px!important}
+
+/* ---------- Player header ---------- */
+html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait)){
+ background:#fff!important;color:var(--s26-ink)!important;border:0!important;border-bottom:1px solid var(--s26-line)!important;border-radius:0!important;box-shadow:none!important;padding:20px 0 22px!important}
+html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait))::before,html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait))::after{display:none!important}
+html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait)) :is(h1,h1 *,.name,strong,b){color:var(--s26-ink)!important}
+html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait)) h1{font-size:clamp(30px,4vw,44px)!important;line-height:1.05!important;font-weight:800!important}
+html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait)) :is(.eyebrow,[class*="eyebrow"],[class*="team"]){color:var(--s26-brand)!important}
+html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait)) :where(p,small,span,div,#seen,.muted):where(:not([class*="badge"],[class*="award"],[class*="accolade"],.ca-fallback,[class*="eyebrow"],.ca-personal-hof,.ca-personal-hof *)){color:var(--s26-muted)!important}
+html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait)) a:not([class*="badge"]):not([class*="award"]):not(.ca-personal-hof){color:var(--s26-brand)!important}
+html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait)) :is(.portrait-wrap,[class*="portrait"]){border-radius:50%!important;overflow:hidden;border:0!important;box-shadow:none!important;background:#eaf6fc!important}
+html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait)) .ca-fallback{background:#eaf6fc!important;color:var(--s26-brand)!important;border-radius:50%!important}
+/* Honors: compact chips, gold for Hall of Fame, MVP and personal Hall of Fame */
+html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait)) :is(.accolade-badge,.hof-badge,[class*="award-badge"],.ca-standard-award,.nhl-profile-badge){
+ background:#eef3f6!important;color:var(--s26-ink)!important;border:0!important;box-shadow:none!important;border-radius:14px!important;font-size:12px!important;font-weight:600!important;padding:5px 10px!important;letter-spacing:.02em!important;text-transform:none!important}
+html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait)) :is(.hof-badge,[class*="mvp"],.nba75-badge){background:var(--s26-gold-bg)!important;color:var(--s26-gold)!important}
+html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait)) .ca-personal-hof{background:var(--s26-gold-bg)!important;color:var(--s26-gold)!important;border:0!important;box-shadow:none!important}
+html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait)) .ca-personal-hof *{color:var(--s26-gold)!important}
+html body:not(#s26):not(#s27) .s26-more-honors{border:1px solid var(--s26-line);background:#fff;color:var(--s26-ink);border-radius:14px;font:600 12px Inter,sans-serif;padding:5px 10px;cursor:pointer}
+html body:not(#s26):not(#s27) .s26-more-honors:hover{border-color:var(--s26-ink)}
+html body:not(#s26):not(#s27) .s26-honor-hidden{display:none!important}
+
+@media(max-width:700px){
+ html body:not(#s26):not(#s27) :is(.nba-feature-cover,.ca-overview-cover){padding-top:24px!important;gap:20px!important}
+ html body:not(#s26):not(#s27) :is(.nba-home-totals,.ca-overview-totals)>:is(.stat,.metric,.nhl-overview-metric){padding:14px 0 14px 10px!important}
+ html body:not(#s26):not(#s27) :is(.nba-home-totals,.ca-overview-totals) strong{font-size:30px!important}
+ html body:not(#s26):not(#s27) :is(.nba-home-totals,.ca-overview-totals) small{font-size:11px!important}
+ html body:not(#s26):not(#s27) :is(.section-heading,.section-top) h2{font-size:22px!important}
+}
+
+/* Player stats: a clean strip instead of boxed tiles */
+html body:not(#s26):not(#s27) .ca-player-summary{background:#fff!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:18px 0 0!important}
+html body:not(#s26):not(#s27) :is(.ca-player-headline,.mlb-profile-headline-stats){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important;gap:0!important;border-top:1px solid var(--s26-line)}
+html body:not(#s26):not(#s27) :is(.ca-player-headline,.mlb-profile-headline-stats)>*{background:none!important;border:0!important;border-bottom:1px solid var(--s26-line2)!important;border-radius:0!important;box-shadow:none!important;padding:12px 8px 12px 0!important;text-align:left!important;min-height:0!important}
+html body:not(#s26):not(#s27) :is(.ca-player-headline,.mlb-profile-headline-stats)>* small{display:block;font-size:11px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase;color:var(--s26-soft)!important}
+html body:not(#s26):not(#s27) :is(.ca-player-headline,.mlb-profile-headline-stats)>* strong{display:block;margin-top:2px;font-family:"Barlow Condensed",Inter,sans-serif!important;font-size:30px!important;font-weight:700!important;line-height:1.05!important;color:var(--s26-ink)!important}
+/* Personal Hall of Fame badge: its own row above the name instead of overlapping it */
+html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait)):has(.ca-personal-hof){position:relative!important;padding-top:64px!important}
+html body:not(#s26):not(#s27) .ca-personal-hof{position:absolute!important;top:14px!important;left:0!important;right:auto!important;margin:0!important;border-radius:10px!important;padding:6px 12px!important;transform:none!important}

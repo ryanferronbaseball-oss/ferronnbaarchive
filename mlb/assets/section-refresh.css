@@ -78,3 +78,8 @@ body.mlb-refresh[data-page="three-level"] .triple-initials{width:90px;height:108
 .mlb-refresh[data-page="records"] .mlb-record-game{align-self:start}
 .mlb-refresh[data-page="records"] .sc-highlight .mlb-list-portrait{width:50px;height:60px;flex-basis:50px}
 @media(max-width:480px){.mlb-refresh[data-page="records"] .mlb-feature .mlb-list-portrait{width:44px;height:54px;flex-basis:44px}}
+/* 2026-12-10: .mlb-feature was styled for dark panels; inside white record cards
+   (MLB overview "single-game records") its white stat text was invisible. */
+.mlb-refresh .mlb-record .mlb-feature{border-color:#d4e1e9;background:#fff}
+.mlb-refresh .mlb-record .mlb-feature strong,.mlb-refresh .mlb-record .mlb-feature-value{color:#831738!important}
+.mlb-refresh .mlb-record .mlb-feature small{color:#566879!important}

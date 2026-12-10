@@ -12,7 +12,7 @@
 .ca-game-scorecard .ca-game-score-team.ca-game-score-winner{color:#831738!important}
 .ca-game-scorecard .ca-game-score-number{font-size:clamp(37px,5vw,60px);line-height:1.23;font-weight:850;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#252a2b!important}
 .ca-game-scorecard .ca-game-score-meta{overflow-wrap:anywhere}
-.ca-game-scorecard .ca-game-score-meta a{color:#284d3c!important;text-decoration:none}
+.ca-game-scorecard .ca-game-score-meta a{color:#831738!important;text-decoration:none}
 .ca-game-scorecard a:hover{text-decoration:underline}
 @media(max-width:800px){.ca-game-scorecard .ca-game-score-grid{gap:8px}.ca-game-scorecard .ca-game-score-team{font-size:clamp(16px,3vw,24px)}}
 @media(max-width:530px){.ca-game-scorecard{padding:16px;border-radius:12px}.ca-game-scorecard .ca-game-score-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:14px 0}.ca-game-scorecard .ca-game-score-status{grid-column:1/-1;grid-row:1}.ca-game-scorecard .ca-game-score-kicker{letter-spacing:.11em}.ca-game-scorecard .ca-game-score-number{font-size:42px}}

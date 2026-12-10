@@ -44,7 +44,7 @@ const stories={
   image:'./pujols-angels-opening-day-2012.webp',
   photoAlt:'Albert Pujols batting in his white number 5 Los Angeles Angels uniform',
   caption:'APRIL 6, 2012 · ROYALS AT ANGELS · PUJOLS DEBUT',
-  game:'../mlb/index.html',
+  game:'../mlb/game.html?id=38',
   paragraphs:[
    'Opening Day 2012 marked the beginning of a new era in Anaheim. After 11 legendary seasons with the St. Louis Cardinals, Albert Pujols made his regular-season debut for the Angels in front of 44,106 fans.',
    'Although Pujols went hitless in his first three at-bats, the night belonged to Angels ace Jered Weaver. He dominated Kansas City over eight shutout innings, allowing four hits, striking out 10, and issuing no walks.',
@@ -63,7 +63,7 @@ const stories={
   image:'./saint-marys-usd-2018-landale-pineiro.webp',
   photoAlt:'Jock Landale defending San Diego forward Isaiah Pineiro',
   caption:'FEBRUARY 3, 2018 · SAINT MARY’S AT SAN DIEGO · LANDALE 34 AND 18',
-  game:'../ncaab/index.html',
+  game:'../college/game.html?id=9',
   paragraphs:[
    'On February 3, 2018, No. 13 Saint Mary’s arrived at the Jenny Craig Pavilion riding one of the longest winning streaks in the country. San Diego pushed the Gaels to the final moments in a memorable West Coast Conference matchup.',
    'Saint Mary’s center Jock Landale delivered a remarkable performance: 34 points, 18 rebounds, and four assists while shooting 15-for-22 from the floor. His interior scoring and rebounding proved decisive in a game where every possession mattered.',
@@ -81,7 +81,7 @@ const stories={
   image:'./dodgers-rays-2013.webp',
   photoAlt:'Los Angeles Dodgers teammates celebrating during the August 9, 2013 comeback',
   caption:'AUGUST 9, 2013 · RAYS AT DODGERS · SIX-RUN COMEBACK',
-  game:'../mlb/index.html',
+  game:'../mlb/game.html?id=49',
   paragraphs:[
    'August 9, 2013, was a memorable night at Dodger Stadium, with excellent seats for one of the most remarkable comebacks in Courtside Archive history.',
    'The Dodgers were in the middle of an extraordinary second-half surge, energized by rookie sensation Yasiel Puig and a lineup featuring Adrian Gonzalez, Hanley Ramirez, and Andre Ethier. Tampa Bay brought a talented team led by Evan Longoria, Ben Zobrist, Wil Myers, and former Cy Young Award winner David Price.',

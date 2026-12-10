@@ -2,7 +2,7 @@
    Loaded last on index.html only. Scoped to body.home-overview-refresh so the
    50 other pages that share site.css are unaffected.
 
-   1. site.css (editorial-ivory) has a global `button{background:#f0f2eb!important}`
+   1. site.css (editorial-ivory) has a global `button{background:#edf7fc!important}`
       rule that overrode the burgundy/ice styling for every homepage button:
       calendar days, calendar filters (the active filter never turned burgundy),
       and the hero gallery ←/→/Pause controls. Restore the intended styles.

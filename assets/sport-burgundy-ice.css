@@ -262,3 +262,7 @@ header.ca-header,header.archive-header,.archive-header{
 }
 .soccer-feature .soccer-avatar,.soccer-avatar{background:#eaf6fc!important;color:#831738!important}
 .soccer-profile-head h1,.soccer-final strong,.soccer-tile strong{color:#831738!important}
+
+/* 2026-12-10: on phones, narrow tables (4 columns or fewer) fit the screen instead of
+   inheriting desktop min-widths that pushed most of their columns off-screen. */
+@media(max-width:650px){table:not(:has(tr>:nth-child(5))){min-width:0!important;width:100%}table:not(:has(tr>:nth-child(5))) :is(td,th){white-space:normal!important;min-width:0!important}}

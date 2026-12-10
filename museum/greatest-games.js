@@ -181,7 +181,7 @@ const stories={
   image:'./braves-yankees-walkoff-2006.webp',
   photoAlt:'New York Yankees starting pitcher Chien-Ming Wang preparing to deliver a pitch',
   caption:'JUNE 28, 2006 · BRAVES AT YANKEES · A-ROD WALK-OFF',
-  game:'../mlb/game.html?id=41109',
+  game:'../mlb/game.html?id=6',
   paragraphs:[
    'On June 28, 2006, two of baseball’s most recognizable franchises met at one of the sport’s most historic venues. The Atlanta Braves visited the New York Yankees at the original Yankee Stadium, bringing together an extraordinary collection of established stars, future Hall of Famers, and one of the most dramatic finishes in Courtside Archive history.',
    'The afternoon began with an outstanding pitching matchup between Atlanta’s John Smoltz and New York’s Chien-Ming Wang. Smoltz, already a legendary postseason performer and future Hall of Famer, delivered seven strong innings while allowing just one run. Wang countered with eight innings of two-run baseball, keeping the Yankees within striking distance. Neither starter factored into the decision.',
@@ -201,7 +201,7 @@ const stories={
   image:'./rockies-dodgers-first-game-2003.webp',
   photoAlt:'Los Angeles Dodgers pitcher Kevin Brown holding a baseball in his throwing motion',
   caption:'JULY 24, 2003 · ROCKIES AT DODGERS · THE BEGINNING',
-  game:'../mlb/game.html?id=15785',
+  game:'../mlb/game.html?id=1',
   paragraphs:[
    'On July 24, 2003, the first game in what would eventually become Courtside Archive unfolded at Dodger Stadium. What started as an afternoon between the Colorado Rockies and Los Angeles Dodgers became an extraordinary pitching duel, featuring four future Baseball Hall of Famers and a dramatic walk-off finish.',
    'Dodgers ace Kevin Brown was nearly untouchable, working eight scoreless innings while allowing just three hits, walking two, and striking out six. Colorado countered with Shawn Chacon, who matched Brown’s dominance with seven shutout innings of his own. Neither lineup could break through, and the game remained scoreless through nine innings.',
@@ -257,7 +257,7 @@ const stories={
   image:'./phillies-padres-nlcs-2022.webp',
   photoAlt:'Kyle Schwarber follows through on a swing before a packed Petco Park crowd during the 2022 NLCS',
   caption:'OCTOBER 18, 2022 · PHILLIES AT PADRES · NLCS GAME 1',
-  game:'../mlb/game.html?id=715731',
+  game:'../mlb/game.html?id=101',
   paragraphs:[
    'October 18, 2022, marked a milestone in the Courtside Archive: the first Major League Baseball postseason game attended. With the San Diego Padres hosting the Philadelphia Phillies in Game 1 of the National League Championship Series, Petco Park provided the setting for an unforgettable evening featuring two outstanding starting pitchers and one of the most extraordinary home runs in postseason history.',
    'The game developed into a remarkable pitching duel between Philadelphia’s Zack Wheeler and San Diego’s Yu Darvish. Wheeler was nearly unhittable, throwing seven shutout innings while allowing just one hit and one walk and striking out eight. Darvish was similarly effective, surrendering only three hits and two runs over seven innings while recording seven strikeouts. Neither offense found much success against the opposing starter.',
@@ -435,7 +435,7 @@ const stories={
   "image": "./padres-dbacks-2018.avif",
   "photoAlt": "San Diego Padres players celebrating their September 2018 walk-off victory",
   "caption": "SEPTEMBER 28, 2018 · DIAMONDBACKS AT PADRES · 15-INNING WALK-OFF",
-  "game": "../mlb/index.html",
+  "game": "../mlb/game.html?id=83",
   "paragraphs": [
     "September 28, 2018, was the sort of late-season baseball night that became more interesting the longer it went. Neither Arizona nor San Diego was headed to October, but September’s expanded rosters offered a fascinating mix of established names, developing players and extra bench options. At Petco Park, they needed nearly every bit of that depth during a 15-inning marathon.",
     "The game began as a pitchers’ duel. Rookie Eric Lauer gave San Diego 6⅓ innings without allowing an earned run, while Arizona left-hander Patrick Corbin worked five scoreless frames in what proved to be one of his final starts for the Diamondbacks. Arizona finally broke through in the seventh when Chris Owings scored on a passed ball, but José Pirela answered immediately with a solo home run to tie the game at one.",

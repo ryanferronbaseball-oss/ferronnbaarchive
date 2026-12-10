@@ -45,7 +45,7 @@ function headline(rows,gp,fantasy=[]){
  }else if(c==="Fumbles"){
   add("FUM",S("fumbles","FUM"),"Fumbles");add("LOST",S("fumbles","LOST"),"Fumbles lost");add("FR",S("fumbles","REC"),"Fumbles recovered");
  }else{
-  add("ST",gameCount(rows,["verified_starter"]),"Games explicitly recorded as verified starter-only appearances");
+  add("ST",new Set(rows.filter(r=>r.category==="verified_starter"||(r.category==="participation"&&r.starter)).map(r=>r.game_id)).size,"Games explicitly recorded as verified starts");
  }
  return {role:c,cards};
 }

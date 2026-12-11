@@ -118,3 +118,7 @@ html body:not(#s26):not(#s27) .stats.ca-player-headline{grid-template-columns:re
 @media(max-width:700px){html body:not(#s26):not(#s27) .stats.ca-player-headline{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 /* Two-way strips (MLB, MiLB, approved college players): each role on one row on desktop. */
 @media(min-width:901px){html body:not(#s26):not(#s27) .mlb-profile-two-way .mlb-profile-stat-grid{grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important}}
+/* 2026-12-11: breathing room inside the player profile card (photo, name and stat strip were flush with the card border). */
+html body:not(#s26):not(#s27) :is(.ca-player-masthead,.mlb-profile-masthead){padding:6px 30px 24px!important}
+@media(max-width:700px){html body:not(#s26):not(#s27) :is(.ca-player-masthead,.mlb-profile-masthead){padding:4px 16px 18px!important}}
+@media(max-width:700px){html body:not(#s26):not(#s27) .stats.ca-player-headline>* strong{white-space:nowrap!important;font-size:clamp(19px,5.6vw,24px)!important}}

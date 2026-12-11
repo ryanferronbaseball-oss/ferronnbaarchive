@@ -26,7 +26,7 @@ jobs:
           root=pathlib.Path.cwd();out=root/'tmp/review';out.mkdir(parents=True,exist_ok=True)
           cfg=json.loads((root/'tmp/portrait-verify.json').read_text());targets=cfg['targets'];views=cfg.get('viewports') or [['desktop',1360,900],['mobile',390,844]]
           reg=json.loads((root/'college-baseball/data/player_portraits.json').read_text())
-                    srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(root)))
+          srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(root)))
           threading.Thread(target=srv.serve_forever,daemon=True).start()
           results=[]
           with sync_playwright() as p:

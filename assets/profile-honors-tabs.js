@@ -8,22 +8,57 @@ const tabGroups=".ca-player-tabs,#profileTabs,.ca-soccer-profile-tabs,#nhl-playe
 const heroSelectors=".ca-player-hero,.mlb-profile-head,.hero,.player-hero,.soccer-profile-head,.nhl-player-hero";
 const normalize=s=>String(s||"").toLowerCase().replace(/[_–—-]/g," ").replace(/\s+/g," ").trim();
 const label=e=>normalize((e.dataset.honor||e.dataset.honorLink||"")+" "+e.textContent);
-function honorRank(s){
- if(/hall of fame|\bhof\b/.test(s)&&!/franchise|team hall/.test(s))return 10;
- if(/nba 75|nba75|nfl 100|all time|all decade|retired|franchise honor|ring of honor/.test(s))return 15;
- if(/champion|championship|stanley cup|world series|super bowl|mls cup|supporters.*shield|team titles/.test(s)&&!/mvp|most valuable|most outstanding|conn smythe|player of the year/.test(s))return /conference/.test(s)?55:20;
- if(/finals mvp|world series mvp|super bowl mvp|lcs mvp|conn smythe|cws most outstanding|tournament mvp/.test(s))return 31;
- if(/\bmvp\b|most valuable|ballon d.or|the best fifa|hart trophy|cy young|heisman|national poy|national player of the year|national.*player of the year/.test(s))return 30;
- if(/dpoy|opoy|defensive player|offensive player|rookie|sixth man|most improved|comeback|vezina|norris|calder|selke|hank aaron|gold glove|silver slugger|platinum glove|trophy|golden boot|major.*award/.test(s))return 35;
- if(/all nba|all pro|all mlb|all america|all american|all defense|all defensive|all tournament|all star team/.test(s))return 40;
- if(/all star|pro bowl/.test(s))return 45;
- if(/conference poy|conference player|conference award|major conference/.test(s))return 56;
- if(/all conference|all freshman/.test(s))return 60;
- if(/olymp|world cup|world baseball classic|\bwbc\b|international/.test(s))return 70;
+// Best-to-worst award ladder (owner request 2026-12-11), lower = better. College pages rank every
+// conference honor below national ones. A badge can set data-honor-order to override (college baseball).
+const COLLEGE=/^(college|college-women|college-baseball|cfb|college-soccer|college-volleyball)$/.test(location.pathname.split("/").slice(-2,-1)[0]||"");
+function honorRank(s,college=COLLEGE){
+ const bare=s.replace(/[^a-z0-9& ]/g," ").replace(/\s+/g," ").trim();
+ const team=/second|2nd/.test(s)?1:/third|3rd/.test(s)?2:/\bhm\b|honorable/.test(s)?3:0;
+ // Hall of Fame (the sport's main hall only; team halls are franchise honors)
+ if(/^(hof )?hall of fame|hockey hall of fame|pro football hall|baseball hall of fame|naismith.*hall/.test(bare))return 10;
+ if(/nba 75|nba75|nfl 100|all time team/.test(s))return 12;
+ if(/all decade/.test(s))return 13;
+ // Pathways, draft and cross-level badges (checked early so "nfl draft" etc. never look like awards)
  if(/seen in|seen at|cross.?over/.test(s))return /college.*milb.*mlb/.test(s)?95:96;
- if(/alumn|reached mlb|played in|draft|pro career|professional career|banana ball|\bmls\b|\busl\b|\bg league\b/.test(s))return 90;
+ if(/alumn|reached (mlb|nfl|nba)|nfl roster|draft|\bpick \d|euroleague|pro career|professional progression|banana ball|^(mls|usl championship|usl league one|efl championship|liga mx)$/.test(bare))return 90;
+ // Championship-series MVPs
+ if(/finals mvp|world series mvp|super bowl mvp|lcs mvp|conn smythe|cws most outstanding|most outstanding player|tournament mvp|final four|\bmop\b/.test(s))return /lcs/.test(s)?25:24;
+ // College: anything tied to a conference (POY, DPOY, champion, all-conference, all-freshman)
+ if(college&&!/national|ncaa|all america\b|all american(?! athletic)|golden spikes|howser|heisman|wooden|naismith|walter camp|player of the tournament/.test(s)){
+  if(/all conference|all freshman|first team|second team|third team|^all /.test(bare))return /freshman/.test(s)&&!/all conference/.test(s)?59:56+team;
+  if(/champion/.test(s))return 50;
+  if(/\bpoy\b|player of the year|most valuable|\bmvp\b|co player/.test(s)&&!/defensive|offensive|freshman|newcomer|rookie|pitcher|goalkeeper|midfielder|forward|defender/.test(s))return 51;
+  if(/\bdpoy\b|\bopoy\b|defensive|offensive|pitcher|goalkeeper|midfielder|forward|defender|field player/.test(s))return 52;
+  if(/\bfoy\b|\broy\b|\bnoy\b|freshman|rookie|newcomer/.test(s))return 53;
+  if(/of the year|award/.test(s))return 54;
+ }
+ // League / national MVP-level
+ if(/\bnational poy\b|national player of the year|\bmvp\b|most valuable|ballon d.or|the best fifa|hart trophy|heisman|golden spikes|howser|wooden award/.test(s))return 20;
+ if(/cy young|national pitcher of the year/.test(s))return 21;
+ // Titles
+ if(/(world series|super bowl) champion|stanley cup|mls cup|nba champion|wnba champion|ncaa champion|national champion|league champion|championships$/.test(bare))return 22;
+ if(/supporters.*shield/.test(s))return 23;
+ // Other major individual awards
+ if(/rookie of the year|\broy\b|calder/.test(s))return 28;
+ if(/\bdpoy\b|defensive player of the year|norris|vezina|selke|\bopoy\b|offensive player of the year|nhl individual awards/.test(s))return 26;
+ if(/platinum glove/.test(s))return 27;
+ if(/^caf african player of the year/.test(bare))return 25;
+ if(/world xi/.test(s))return 30;
+ if(/all nba|all wnba|all pro|all mlb|all nhl|all star teams|all star & all rookie|all america\b|all american(?! athletic)/.test(s))return (/freshman/.test(s)?33:30+team);
+ if(/team of the (season|year|tournament)|best xi/.test(s))return /champions league/.test(s)?31:32;
+ if(/sixth man|most improved|comeback|hank aaron|man of the year|golden boot|golden glove|golden shoe|golden bull|top scorer|of the year|of the season|of the tournament|debutant|best foreign player|trophy|award|mls honors|mls individual/.test(s))return 29;
+ if(/all defense|all defensive|gold glove|silver slugger|all rookie/.test(s))return 34;
+ if(/all tournament|all cws/.test(s))return 36;
+ // Franchise honors, then All-Star selections
+ if(/retired|ring of honor|franchise honor|hall of fame|halls/.test(s))return 37;
+ if(/all star|pro bowl/.test(s))return 38;
+ // International
+ if(/olympic medal/.test(s))return 69;
+ if(/olymp|world cup|world baseball classic|\bwbc\b|international|iihf/.test(s))return 70;
+ if(/other pro/.test(s))return 75;
  return 65;
 }
+const honorOrder=e=>e.dataset&&e.dataset.honorOrder!=null&&e.dataset.honorOrder!==""?-1e9+Number(e.dataset.honorOrder):honorRank(label(e));
 function mainRank(s){
  if(/overview|career totals|statistics from|^statistics$/.test(s))return 10;
  if(/advanced/.test(s))return 20;
@@ -55,7 +90,7 @@ function refresh(){
    const badges=[...group.children].filter(e=>e.matches(badgeSelectors));
    // Existing college styles use flex order; replace it with the DOM order.
    badges.forEach(e=>{if(e.style.order!=="0")e.style.order="0"});
-   sortNodes(badges,e=>honorRank(label(e)));
+   sortNodes(badges,honorOrder);
   }
   // Keep career awards ahead of pathway badges where separate rows exist.
   for(const host of new Set([...hero.querySelectorAll(".mlb-profile-achievements,.soccer-career-badges")].map(e=>e.parentElement))){
@@ -67,7 +102,7 @@ function refresh(){
   const items=[...group.children].filter(e=>e.matches("button,a"));
   items.forEach(e=>e.classList.add("ca-standard-tab"));
   const isHonor=group.matches("#honorTabs,.mlb-profile-award-tabs,.nfl-honor-tabs");
-  if(isHonor)sortNodes(items,e=>honorRank(label(e)));
+  if(isHonor)sortNodes(items,honorOrder);
   else if(!group.matches(".mlb-profile-log-tabs"))sortNodes(items,e=>mainRank(normalize(e.textContent)));
  }
  for(const host of document.querySelectorAll("#careerHonors,#soccerCareerHonors,#careerHonorGroups")){

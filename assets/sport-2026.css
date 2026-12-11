@@ -116,3 +116,5 @@ html body:not(#s26):not(#s27) .mlb-profile-role-label{margin:6px 0 4px!important
 /* Basketball: two rows of 8 next to the portrait, as before round 2 (4 per row on phones) */
 html body:not(#s26):not(#s27) .stats.ca-player-headline{grid-template-columns:repeat(8,minmax(0,1fr))!important}
 @media(max-width:700px){html body:not(#s26):not(#s27) .stats.ca-player-headline{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+/* Two-way strips (MLB, MiLB, approved college players): each role on one row on desktop. */
+@media(min-width:901px){html body:not(#s26):not(#s27) .mlb-profile-two-way .mlb-profile-stat-grid{grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important}}

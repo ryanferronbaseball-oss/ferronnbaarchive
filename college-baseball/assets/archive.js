@@ -758,8 +758,17 @@ async function renderPlayer(d){
  const headlineItems=primarilyPitcher
   ?[["Games",pi.games],["GS",pi.starts],["IP",pi.innings],["K",fmt(pi.strikeouts)],["ERA",rate(pi.era,2)],["WHIP",rate(pi.whip,2)]]
   :[["Games",b.games],["PA",fmt(b.plateAppearances)],["Hits",fmt(b.hits)],["HR",fmt(b.homeRuns)],["RBI",fmt(b.rbi)],["AVG",rate(b.average,3)],["OPS",rate(b.ops,3)]];
- const headline='<div class="mlb-profile-headline-stats cb-profile-headline">'+headlineItems.map(([label,value])=>
-  '<div class="mlb-profile-stat"><small>'+esc(label)+'</small><strong>'+esc(value??"—")+'</strong></div>').join("")+'</div>';
+ // Owner-approved two-way players show both roles in the header; everyone else keeps the primary-role rule.
+ const twoWayRegistry=await json("two_way_profiles.json").catch(()=>({player_ids:[]}));
+ const twoWay=qualifiedHit&&qualifiedPitch&&(twoWayRegistry.player_ids||[]).some(x=>x===id||x===requestedId);
+ const headlineTiles=items=>items.map(([label,value])=>
+  '<div class="mlb-profile-stat"><small>'+esc(label)+'</small><strong>'+esc(value??"—")+'</strong></div>').join("");
+ const battingItems=[["Games",b.games],["PA",fmt(b.plateAppearances)],["Hits",fmt(b.hits)],["HR",fmt(b.homeRuns)],["RBI",fmt(b.rbi)],["AVG",rate(b.average,3)],["OPS",rate(b.ops,3)]];
+ const pitchingItems=[["Games",pi.games],["GS",pi.starts],["IP",pi.innings],["K",fmt(pi.strikeouts)],["ERA",rate(pi.era,2)],["WHIP",rate(pi.whip,2)]];
+ const roleGroup=(role,items)=>'<div class="mlb-profile-role-group" data-role="'+role+'"><div class="mlb-profile-role-label">'+(role==="batting"?"BATTING":"PITCHING")+'</div><div class="mlb-profile-stat-grid">'+headlineTiles(items)+'</div></div>';
+ const headline=twoWay
+  ?'<div class="mlb-profile-headline-stats cb-profile-headline is-two-way"><div class="mlb-profile-two-way" data-two-way="true">'+(primarilyPitcher?roleGroup("pitching",pitchingItems)+roleGroup("batting",battingItems):roleGroup("batting",battingItems)+roleGroup("pitching",pitchingItems))+'</div></div>'
+  :'<div class="mlb-profile-headline-stats cb-profile-headline">'+headlineTiles(headlineItems)+'</div>';
  const milestones=[
   ["3+ hit games",p.rows.filter(r=>stat(r.batting?.hits)>=3).length],
   ["Multi-HR games",p.rows.filter(r=>stat(r.batting?.homeRuns)>=2).length],

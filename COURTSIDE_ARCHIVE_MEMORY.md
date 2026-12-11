@@ -190,3 +190,9 @@ These players were checked against official rosters and bio pages and have no us
   2. Match names locally.
   3. A second branch workflow renders every profile at 1360 and 390 wide and saves a contact sheet for visual review.
   4. Remove the temporary pages and workflows before merging.
+
+## Best Uniform Matchups (added 2026-12-11)
+
+- `uniforms/index.html`: site-wide collection (owner chose site-wide over a per-sport Overview tab). Linked from the homepage Collections menus and list, every collection page's nav (after FOMO Files) and the search index collections list.
+- Matchups are **not ranked**: listed in chronological order, oldest first (owner decision 2026-12-11).
+- Each matchup card: date, sport · venue, road team then home team, then two photos side by side — **road on the left, home on the right** — each captioned with the uniform's official name and era (e.g. "2000-01–Present Home / White") under a small team-name line. Photos go in `uniforms/photos/`. An HTML comment above the list explains how to add an entry; placeholder cards carry `is-placeholder` and should be removed as real matchups are added. Update the MATCHUPS count in the hero tile.

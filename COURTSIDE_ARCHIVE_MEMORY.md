@@ -165,7 +165,9 @@ Example: NCAAB #102, 2026-12-05 Brescia at Chattanooga, `college/assets/game-pho
 - **Which photo:** use the newest headshot that school has posted for the player, including seasons after the one Ryan attended (e.g. seen in 2024, use the 2026 photo).
 - Any existing MLB photo is kept as a fallback behind the college photo.
 - **Notre Dame and UC Riverside:** do not touch until Ryan says so (earlier issue).
-- **Progress:** SEC, Big 12 and Oregon State were done earlier, plus most of the ACC and Big Ten. USC was added 2026-12-10: 25 players. `college-baseball/data/usc_portrait_audit.json` records Kaikea Harrison as left for Tulane, and Will Watson as matched to William Watson on the 2024 roster.
+- **Progress:** SEC, Big 12 and Oregon State were done earlier, plus most of the ACC and Big Ten. USC was added 2026-12-10: 25 players. WCC was added 2026-12-10: 438 players, see `wcc_portrait_audit.json`. `college-baseball/data/usc_portrait_audit.json` records Kaikea Harrison as left for Tulane, and Will Watson as matched to William Watson on the 2024 roster.
+- **Reusable workflows:** `.github/workflows/college-portrait-fetch.yml` and `college-portrait-verify.yml` run only on `feature/*-portraits` branches, triggered by `tmp/portrait-fetch.json` and `tmp/portrait-verify.json`.
+- **Merging:** Ryan approved (2026-12-10) that Claude merges its own PRs after checks and screenshots pass, unless he says "hold".
 - **Method used for USC:**
   1. A branch-only workflow saves the official roster pages (all seasons through 2027) into the branch.
   2. Match names locally.

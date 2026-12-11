@@ -199,7 +199,7 @@ function draw(data,allLogs,bio={}){entries=data.filter(valid);if(!entries.length
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(t=>t.classList.toggle('active',t===b));for(const id of ['overview','advanced','games','milestones'])$(id+'Panel').classList.toggle('hidden',id!==b.dataset.tab)}));
 const id=new URLSearchParams(location.search).get('id');
-const hallOfFameYears={"662":2021,"110":2020,"136":2024,"885":2021,"261":2020,"592":2018,"336":2018,"215":2020,"1015":2023,"272":2022,"1987":2023,"614":2016,"996":2023,"1975":2025,"2384":2025,"1722":2016};const hallBadge=document.getElementById("hofBadge");if(hallBadge&&id&&hallOfFameYears[String(id).replace(/^espn:/,"")]){hallBadge.classList.add("visible");document.querySelector(".accolade-row").classList.add("visible")}
+const hallOfFameYears={"662":2021,"110":2020,"136":2024,"885":2021,"261":2020,"592":2018,"336":2018,"215":2020,"1015":2023,"272":2022,"1987":2023,"614":2016,"996":2023,"1975":2025,"2384":2025,"1727":2026,"1722":2016};const hallBadge=document.getElementById("hofBadge");if(hallBadge&&id&&hallOfFameYears[String(id).replace(/^espn:/,"")]){hallBadge.classList.add("visible");document.querySelector(".accolade-row").classList.add("visible")}
 function renderCareerHonors(awards,yearDetails={},olympic=null,olympicCountries={},hofYear=null){
  if(!awards)return;
  const awardCount=key=>Array.isArray(awards[key])?awards[key].length:0;

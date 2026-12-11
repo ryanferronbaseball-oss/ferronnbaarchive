@@ -157,3 +157,17 @@ Use one canonical association by sport + game ID, normally `<sport>/data/game_ph
 Venue profile photographs use the separate `venues/data/photos.json` registry keyed by canonical venue ID. For first visits, check whether a supplied game photo is suitable for the venue profile, but do not replace an existing venue photo or mislabel the image without confirmation. Yearbook, attendance calendar, Museum exhibits and player portraits are separate features; they are not automatic game-photo destinations under the current renderers. Do not assume their links imply a photo is rendered.
 
 Example: NCAAB #102, 2026-12-05 Brescia at Chattanooga, `college/assets/game-photos/BresciaChatt.png`, mapped in `college/data/game_photos.json`. Main and NCAAB recent/cover pages were updated to bypass stale photo-map cache; NBA, NCAAW and shared sport overview cache policies were also refreshed. Verify deployed browser views before reporting all placements green.
+
+## College baseball player photos — school-by-school rules (2026-12-10)
+
+- Photos come only from the school's official roster pages (Sidearm `images.sidearmdev.com` crops, 603×803).
+- **Which school:** a player who played for more than one school gets the photo from the school where he had the most witnessed plate appearances (or outs pitched, for pitchers). Do not add a photo from a minority school; wait for the primary school's pass.
+- **Which photo:** use the newest headshot that school has posted for the player, including seasons after the one Ryan attended (e.g. seen in 2024, use the 2026 photo).
+- Any existing MLB photo is kept as a fallback behind the college photo.
+- **Notre Dame and UC Riverside:** do not touch until Ryan says so (earlier issue).
+- **Progress:** SEC, Big 12 and Oregon State were done earlier, plus most of the ACC and Big Ten. USC was added 2026-12-10: 25 players. `college-baseball/data/usc_portrait_audit.json` records Kaikea Harrison as left for Tulane, and Will Watson as matched to William Watson on the 2024 roster.
+- **Method used for USC:**
+  1. A branch-only workflow saves the official roster pages (all seasons through 2027) into the branch.
+  2. Match names locally.
+  3. A second branch workflow renders every profile at 1360 and 390 wide and saves a contact sheet for visual review.
+  4. Remove the temporary pages and workflows before merging.

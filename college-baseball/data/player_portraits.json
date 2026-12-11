@@ -536,12 +536,22 @@
     "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Farizona.sidearmsports.com%2Fimages%2F2021%2F1%2F19%2FKobe_Kato_210115_BSB_Headshots_Simon_Asher_144.jpg&width=603&height=803&type=webp"
   },
   "cb-arizona-kyson-donahue": {
-    "photo_year": 2021,
+    "fallbacks": [
+      {
+        "photo_year": 2021,
+        "provider": "college",
+        "school": "Arizona",
+        "season": 2021,
+        "source": "https://arizonawildcats.com/sports/baseball/roster/2021",
+        "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Farizona.sidearmsports.com%2Fimages%2F2021%2F1%2F19%2FKyson_Donahue_210115_BSB_Headshots_Simon_Asher_161.jpg&width=603&height=803&type=webp"
+      }
+    ],
+    "photo_year": 2024,
     "provider": "college",
-    "school": "Arizona",
-    "season": 2021,
-    "source": "https://arizonawildcats.com/sports/baseball/roster/2021",
-    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Farizona.sidearmsports.com%2Fimages%2F2021%2F1%2F19%2FKyson_Donahue_210115_BSB_Headshots_Simon_Asher_161.jpg&width=603&height=803&type=webp"
+    "school": "Hawaii",
+    "season": 2024,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2024",
+    "url": "https://hawaiiathletics.com/images/2024/1/22/Donahue__Kyson24_1590_N16kp.jpg"
   },
   "cb-arizona-mac-bingham": {
     "photo_year": 2022,
@@ -4225,19 +4235,271 @@
     "source": "https://cbulancers.com/sports/baseball/roster/2022",
     "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fcalbaptist.sidearmsports.com%2Fimages%2F2021%2F12%2F2%2FUlises_Caballero.jpg&width=603&height=803&type=webp"
   },
+  "cb-cal-poly-alex-mckenna": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2018,
+    "source": "https://gopoly.com/sports/baseball/roster/2018",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Falex_mckenna_bsb_2017_18.jpg&width=603&height=803&type=webp"
+  },
   "cb-cal-poly-andrew-alvarez": {
-    "mlb_player_id": "674841",
-    "provider": "mlb",
-    "source": "https://www.mlb.com/player/674841",
-    "url": "https://img.mlbstatic.com/mlb-photos/image/upload/w_213,q_85/v1/people/674841/headshot/67/current"
+    "fallbacks": [
+      {
+        "mlb_player_id": "674841",
+        "provider": "mlb",
+        "source": "https://www.mlb.com/player/674841",
+        "url": "https://img.mlbstatic.com/mlb-photos/image/upload/w_213,q_85/v1/people/674841/headshot/67/current"
+      }
+    ],
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2021,
+    "source": "https://gopoly.com/sports/baseball/roster/2021",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2021%2F1%2F21%2FAlvarez_71.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-austin-dondanville": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2018,
+    "source": "https://gopoly.com/sports/baseball/roster/2018",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Faustin_dondanville_bsb_2017_18.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-blake-wagenseller": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2020,
+    "source": "https://gopoly.com/sports/baseball/roster/2020",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Fblake_wagenseller_bsb_2019_20.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-bradlee-beesley": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2020,
+    "source": "https://gopoly.com/sports/baseball/roster/2020",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Fbradlee_beesley_bsb_2019_20.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-colby-barrick": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2018,
+    "source": "https://gopoly.com/sports/baseball/roster/2018",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Fcolby_barrick_bsb_2017_18.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-cole-cabrera": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2022,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2022",
+    "url": "https://hawaiiathletics.com/images/2022/2/2/Cabrera_Cole22_9291.jpg"
+  },
+  "cb-cal-poly-connor-redmond": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2018,
+    "source": "https://gopoly.com/sports/baseball/roster/2018",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Fconnor_redmond_bsb_2017_18.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-dylan-doherty": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2019,
+    "source": "https://gopoly.com/sports/baseball/roster/2019",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Fdylan_doherty_bsb_2018_19.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-josh-george": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2018,
+    "source": "https://gopoly.com/sports/baseball/roster/2018",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Fjosh_george_bsb_2017_18.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-kyle-marinconz": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2018,
+    "source": "https://gopoly.com/sports/baseball/roster/2018",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Fkyle_marinconz_bsb_2017_18.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-kyle-smith": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2018,
+    "source": "https://gopoly.com/sports/baseball/roster/2018",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Fkyle_smith_bsb_2017_18.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-michael-clark": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2019,
+    "source": "https://gopoly.com/sports/baseball/roster/2019",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Fmichael_clark_bsb_2018_19.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-myles-emmerson": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2021,
+    "source": "https://gopoly.com/sports/baseball/roster/2021",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2021%2F1%2F21%2FEmmerson.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-nick-dicarlo": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2021,
+    "source": "https://gopoly.com/sports/baseball/roster/2021",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2021%2F1%2F25%2FDiCarlo.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-nick-meyer": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2018,
+    "source": "https://gopoly.com/sports/baseball/roster/2018",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Fnick_meyer_bsb_2017_18.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-scott-ogrin": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2020,
+    "source": "https://gopoly.com/sports/baseball/roster/2020",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Fscott_ogrin_bsb_2019_20.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-tate-samuelson": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2022,
+    "source": "https://gopoly.com/sports/baseball/roster/2022",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2022%2F1%2F9%2F11_Samuelson_Tate_0651.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-taylor-dollard": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2020,
+    "source": "https://gopoly.com/sports/baseball/roster/2020",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Ftaylor_dollard_bsb_2019_20.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-poly-trent-shelton": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "Cal Poly",
+    "season": 2018,
+    "source": "https://gopoly.com/sports/baseball/roster/2018",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgopoly.com%2Fimages%2F2020%2F4%2F14%2Ftrent_shelton_bsb_2017_18.jpg&width=603&height=803&type=webp"
+  },
+  "cb-cal-state-bakersfield-aaron-casillas": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "Cal State Bakersfield",
+    "season": 2022,
+    "source": "https://gorunners.com/sports/baseball/roster/2022",
+    "url": "https://gorunners.com/images/2022/1/17/Aaron_Casillas.jpg"
+  },
+  "cb-cal-state-bakersfield-aaron-charles": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Cal State Bakersfield",
+    "season": 2021,
+    "source": "https://gorunners.com/sports/baseball/roster/2021",
+    "url": "https://gorunners.com/images/2021/2/13/AaronCharlesDD01.jpg"
+  },
+  "cb-cal-state-bakersfield-cody-holtz": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Cal State Bakersfield",
+    "season": 2021,
+    "source": "https://gorunners.com/sports/baseball/roster/2021",
+    "url": "https://gorunners.com/images/2021/3/5/CodyHoltzDKS01.jpg"
+  },
+  "cb-cal-state-bakersfield-eric-charles": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Cal State Bakersfield",
+    "season": 2021,
+    "source": "https://gorunners.com/sports/baseball/roster/2021",
+    "url": "https://gorunners.com/images/2021/2/13/EricCharlesDD01.jpg"
+  },
+  "cb-cal-state-bakersfield-evan-berkey": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Cal State Bakersfield",
+    "season": 2021,
+    "source": "https://gorunners.com/sports/baseball/roster/2021",
+    "url": "https://gorunners.com/images/2021/3/5/EvanBerkeyDKS01.jpg"
+  },
+  "cb-cal-state-bakersfield-jacen-roberson": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Cal State Bakersfield",
+    "season": 2021,
+    "source": "https://gorunners.com/sports/baseball/roster/2021",
+    "url": "https://gorunners.com/images/2021/2/13/JacenRobersonDD01.jpg"
+  },
+  "cb-cal-state-bakersfield-jashia-morrissey": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "Cal State Bakersfield",
+    "season": 2022,
+    "source": "https://gorunners.com/sports/baseball/roster/2022",
+    "url": "https://gorunners.com/images/2022/1/17/Jashia_Morrissey.jpg"
   },
   "cb-cal-state-bakersfield-jo-stevens": {
-    "photo_year": 2024,
+    "fallbacks": [
+      {
+        "photo_year": 2024,
+        "provider": "college",
+        "school": "Purdue",
+        "season": 2024,
+        "source": "https://purduesports.com/sports/baseball/roster/season/2024?view=list",
+        "url": "https://purduesports.com/imgproxy/dM1tayIffder08w7hTxjNH97l8kIjR3jFtX59kS_Ack/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3B1cmR1ZXNwb3J0cy1jb20tcHJvZC8yMDI1LzA1LzE0L0cwbmRWVkpHVnF0ZWNWa2NvSVlMSUFGQXNia2NKVTZoMGlIOXQ1MTIud2VicA.webp"
+      }
+    ],
+    "photo_year": 2021,
     "provider": "college",
-    "school": "Purdue",
+    "school": "Cal State Bakersfield",
+    "season": 2021,
+    "source": "https://gorunners.com/sports/baseball/roster/2021",
+    "url": "https://gorunners.com/images/2021/3/5/JoStevensDKS01.jpg"
+  },
+  "cb-cal-state-bakersfield-kellen-o-connor": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "Cal State Bakersfield",
     "season": 2024,
-    "source": "https://purduesports.com/sports/baseball/roster/season/2024?view=list",
-    "url": "https://purduesports.com/imgproxy/dM1tayIffder08w7hTxjNH97l8kIjR3jFtX59kS_Ack/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3B1cmR1ZXNwb3J0cy1jb20tcHJvZC8yMDI1LzA1LzE0L0cwbmRWVkpHVnF0ZWNWa2NvSVlMSUFGQXNia2NKVTZoMGlIOXQ1MTIud2VicA.webp"
+    "source": "https://gorunners.com/sports/baseball/roster/2024",
+    "url": "https://gorunners.com/images/2023/10/20/Kellen__O_Connor_DD_02.jpg"
+  },
+  "cb-cal-state-bakersfield-nick-grossman": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Cal State Bakersfield",
+    "season": 2021,
+    "source": "https://gorunners.com/sports/baseball/roster/2021",
+    "url": "https://gorunners.com/images/2021/2/13/NickGrossmanDD01.jpg"
+  },
+  "cb-cal-state-bakersfield-tyler-jorgensen": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Cal State Bakersfield",
+    "season": 2021,
+    "source": "https://gorunners.com/sports/baseball/roster/2021",
+    "url": "https://gorunners.com/images/2021/2/13/TylerJorgensenDD01.jpg"
   },
   "cb-cal-state-fullerton-aj-curtis": {
     "photo_year": 2023,
@@ -12215,6 +12477,318 @@
     "source": "https://gocrimson.com/sports/baseball/roster/2027",
     "url": "https://gocrimson.com/images/2026/10/2/20260928_MM_BSB_HEADSHOTS_SHULMAN_TYLER_0053.jpg"
   },
+  "cb-hawaii-aaron-davenport": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2021,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2021",
+    "url": "https://hawaiiathletics.com/images/2021/2/4/Davenport_Aaron21_9255.jpg"
+  },
+  "cb-hawaii-aaron-ujimori": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2024,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2024",
+    "url": "https://hawaiiathletics.com/images/2024/1/22/Ujimori__Aaron24_1643_FekXI.jpg"
+  },
+  "cb-hawaii-alex-baeza": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2021,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2021",
+    "url": "https://hawaiiathletics.com/images/2021/2/4/Baeza_Alex21_8725.jpg"
+  },
+  "cb-hawaii-alton-gyselman": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2023,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2023",
+    "url": "https://hawaiiathletics.com/images/2023/1/18/Gyselman__Alton23_0190_Lg8Bv.jpg"
+  },
+  "cb-hawaii-andy-archer": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2022,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2022",
+    "url": "https://hawaiiathletics.com/images/2022/2/2/Archer_Andy22_9411.jpg"
+  },
+  "cb-hawaii-ben-zeigler-namoa": {
+    "photo_year": 2025,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2026,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2026",
+    "url": "https://hawaiiathletics.com/images/2025/11/14/300dpi_Zeigler-Namoa__Ben25_7547_eMPeh.JPG"
+  },
+  "cb-hawaii-brennen-hancock": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2020,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2020",
+    "url": "https://hawaiiathletics.com/images/2019/10/11/Hancock_Brennen19_2525.JPG"
+  },
+  "cb-hawaii-bronson-rivera": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2024,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2024",
+    "url": "https://hawaiiathletics.com/images/2024/1/22/Rivera__Bronson24_1442_8hPkQ.jpg"
+  },
+  "cb-hawaii-cade-halemanu": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2022,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2022",
+    "url": "https://hawaiiathletics.com/images/2022/2/2/Halemanu_Cade22_9052.jpg"
+  },
+  "cb-hawaii-calvin-turchin": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2021,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2021",
+    "url": "https://hawaiiathletics.com/images/2021/2/4/Turchin_Calvin21_8498.jpg"
+  },
+  "cb-hawaii-cameron-hagan": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2023,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2023",
+    "url": "https://hawaiiathletics.com/images/2023/1/18/Hagan__Cameron23_0102_mK62z.jpg"
+  },
+  "cb-hawaii-carter-loewen": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2020,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2020",
+    "url": "https://hawaiiathletics.com/images/2019/10/11/Loewen_Carter19_2505.JPG"
+  },
+  "cb-hawaii-colin-ashworth": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2019,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2019",
+    "url": "https://hawaiiathletics.com/images/2019/1/17/Ashworth_Colin19_7422.jpg"
+  },
+  "cb-hawaii-connor-butler": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2019,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2019",
+    "url": "https://hawaiiathletics.com/images/2019/1/17/Butler_Connor19_7483.jpg"
+  },
+  "cb-hawaii-connor-harrison": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2024,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2024",
+    "url": "https://hawaiiathletics.com/images/2024/1/22/Harrison__Connor24_1447_RsGap.jpg"
+  },
+  "cb-hawaii-dallas-duarte": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2024,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2024",
+    "url": "https://hawaiiathletics.com/images/2024/1/22/Duarte__Dallas24_1635_7tsUg.jpg"
+  },
+  "cb-hawaii-dalton-renne": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2023,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2023",
+    "url": "https://hawaiiathletics.com/images/2023/1/18/Renne__Dalton23_0127_ybT1a.jpg"
+  },
+  "cb-hawaii-daylen-calicdan": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2020,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2020",
+    "url": "https://hawaiiathletics.com/images/2019/12/9/Calicdan_Daylen19_6856.jpg"
+  },
+  "cb-hawaii-dylan-thomas": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2019,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2019",
+    "url": "https://hawaiiathletics.com/images/2019/1/17/Thomas_Dylan19_7552.jpg"
+  },
+  "cb-hawaii-ethan-lopez": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2019,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2019",
+    "url": "https://hawaiiathletics.com/images/2019/1/17/Lopez_Ethan19_7519.jpg"
+  },
+  "cb-hawaii-harry-gustin": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2023,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2023",
+    "url": "https://hawaiiathletics.com/images/2023/1/18/Gustin__Harry23_0124_72sun.jpg"
+  },
+  "cb-hawaii-jack-kennelly": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2019,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2019",
+    "url": "https://hawaiiathletics.com/images/2019/1/17/Kennelly_Jack19_7465.jpg"
+  },
+  "cb-hawaii-jacob-igawa": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2023,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2023",
+    "url": "https://hawaiiathletics.com/images/2023/1/18/Igawa__Jacob23_0135_KWlEM.jpg"
+  },
+  "cb-hawaii-jared-quandt": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2025,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2025",
+    "url": "https://hawaiiathletics.com/images/2024/12/10/Quandt__Jared24_3672_bvdk2.JPG"
+  },
+  "cb-hawaii-jeremy-wu-yelland": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2020,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2020",
+    "url": "https://hawaiiathletics.com/images/2019/10/11/Wu_Yelland_Jeremy19_2470.JPG"
+  },
+  "cb-hawaii-jordan-donahue": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2025,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2025",
+    "url": "https://hawaiiathletics.com/images/2024/12/10/Danahue__Jordan24_3684_NrcBq.JPG"
+  },
+  "cb-hawaii-levi-kiuchi": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2023,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2023",
+    "url": "https://hawaiiathletics.com/images/2023/1/18/Kiuchi__Levi23_0172_xCgET.jpg"
+  },
+  "cb-hawaii-li-i-pontes": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2022,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2022",
+    "url": "https://hawaiiathletics.com/images/2022/2/2/Pontes_Blaze22_9056.jpg"
+  },
+  "cb-hawaii-maaki-yamazaki": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2019,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2019",
+    "url": "https://hawaiiathletics.com/images/2019/1/17/Yamazaki_Maaki19_7500.jpg"
+  },
+  "cb-hawaii-magnum-hofstetter": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2023,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2023",
+    "url": "https://hawaiiathletics.com/images/2023/1/18/Hofstetter__Magnum23_0217_d6lTI.jpg"
+  },
+  "cb-hawaii-matt-wong": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2023,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2023",
+    "url": "https://hawaiiathletics.com/images/2023/1/18/wong__Matt23_0164_3EYdk.jpg"
+  },
+  "cb-hawaii-naighel-calderon": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2024,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2024",
+    "url": "https://hawaiiathletics.com/images/2024/1/22/Calderon__Naighel_Ali_i24_1473_X1uYd.jpg"
+  },
+  "cb-hawaii-nainoa-cardinez": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2024,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2024",
+    "url": "https://hawaiiathletics.com/images/2024/1/22/Cardinez__Nainoa24_1439_HcNNd.jpg"
+  },
+  "cb-hawaii-scott-bellina": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2019,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2019",
+    "url": "https://hawaiiathletics.com/images/2019/1/17/Bellina_Scotty19_7413.jpg"
+  },
+  "cb-hawaii-scotty-scott": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2022,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2022",
+    "url": "https://hawaiiathletics.com/images/2022/2/2/Scott_Scotty22_9458.jpg"
+  },
+  "cb-hawaii-sean-rimmer": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2024,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2024",
+    "url": "https://hawaiiathletics.com/images/2024/1/22/Rimmer__Sean24_1647_tNY2C.jpg"
+  },
+  "cb-hawaii-stone-miyao": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2024,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2024",
+    "url": "https://hawaiiathletics.com/images/2024/1/22/Miyao__Stone24_1631_tBWPB.jpg"
+  },
+  "cb-hawaii-tai-walton": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2023,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2023",
+    "url": "https://hawaiiathletics.com/images/2023/1/18/Walton__Tai23_0075_7bAS1.jpg"
+  },
+  "cb-hawaii-tyler-best": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Hawaii",
+    "season": 2021,
+    "source": "https://hawaiiathletics.com/sports/baseball/roster/2021",
+    "url": "https://hawaiiathletics.com/images/2021/2/4/Best_Tyler21_8532.jpg"
+  },
   "cb-high-point-brent-herrmann": {
     "photo_year": 2025,
     "provider": "college",
@@ -15536,6 +16110,134 @@
     "season": 2026,
     "source": "https://lrtrojans.com/sports/baseball/roster/season/2026/player/zach-busick",
     "url": "https://lrtrojans.com/imgproxy/VBT6jhKBR9XAIPk-KsKUQ5ral7jsC4a1B60I6akWkKo/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2xydHJvamFucy1jb20tcHJvZC8yMDI2LzA2LzI2L2ZOdE1oNWhxbXJ3REE1RWsxS1JMNlh0NnA0WG9aZFZYWTBxNmR5UnAuanBn.jpg"
+  },
+  "cb-long-beach-state-alfredo-ruiz": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2021,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2021",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2021%2F2%2F27%2FRuiz_Alfredo_02_cqkRm.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-antonio-torres": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2019,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2019",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2019%2F1%2F8%2FBB_Torres_A_3ncQF.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-brooks-stotler": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2019,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2019",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2019%2F1%2F8%2FBB_Stotler_B_TYAa6.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-chase-luttrell": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2022,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2022",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2021%2F10%2F20%2FBB_210914_Luttrell_9lnLh.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-cole-joy": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2021,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2021",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2021%2F2%2F27%2FJoy_Cole_02_d1QFG.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-dominic-campeau": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2019,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2019",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2019%2F1%2F9%2FBB_Campeau_D_5ZdtQ.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-jacob-hughey": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2020,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2020",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2019%2F10%2F23%2FBB_Hughey_zsxEX.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-jake-vander-wal": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2019,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2019",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2019%2F1%2F9%2FBB_VanderWal_J_HIVWN.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-john-sheaks": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2019,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2019",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2019%2F1%2F8%2FBB_Sheaks_J_UqbB7.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-jonathan-carlos": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2023,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2023",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2022%2F9%2F27%2FBB.220913.Carlos_NJucv.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-kaden-hogan": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2019,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2019",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2019%2F1%2F10%2FBB_Hogan_K_w0ihh.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-laine-huffman": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2019,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2019",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2019%2F1%2F3%2FBB_Huffman_L_fPB7V.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-raul-rizo": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2019,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2019",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2019%2F1%2F11%2FBB_Rizo_R_ofqQB.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-tyler-gums": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2020,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2020",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2019%2F10%2F23%2FBB_Gums_xLRib.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-tyler-porter": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2022,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2022",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2021%2F10%2F20%2FBB_210914_Porter_412t8.jpg&width=603&height=803&type=webp"
+  },
+  "cb-long-beach-state-victor-carlino": {
+    "photo_year": 2019,
+    "provider": "college",
+    "school": "Long Beach State",
+    "season": 2020,
+    "source": "https://longbeachstate.com/sports/baseball/roster/2020",
+    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flongbeachstate.com%2Fimages%2F2019%2F10%2F23%2FBB_Carlino_xR77T.jpg&width=603&height=803&type=webp"
   },
   "cb-louisiana-blaine-lucas": {
     "photo_year": 2025,
@@ -35772,6 +36474,30 @@
     "source": "https://gohighlanders.com/sports/baseball/roster/zach-jacobs/6635",
     "url": "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgohighlanders.com%2Fimages%2F2021%2F5%2F27%2FZach_Jacobs.jpg&height=300&type=webp"
   },
+  "cb-uc-san-diego-aaron-kim": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2020/1/31/Aaron_Kim.jpg"
+  },
+  "cb-uc-san-diego-anthony-lucchetti": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2022,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2022",
+    "url": "https://ucsdtritons.com/images/2022/2/17/Anthony_Lucchetti.jpg"
+  },
+  "cb-uc-san-diego-aren-alvarez": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2023,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2023",
+    "url": "https://ucsdtritons.com/images/2023/2/6/Alvarez_Aren.jpg"
+  },
   "cb-uc-san-diego-austin-smith": {
     "photo_year": 2024,
     "provider": "college",
@@ -35779,6 +36505,30 @@
     "season": 2025,
     "source": "https://usdtoreros.com/sports/baseball/roster/austin-smith/12334",
     "url": "https://usdtoreros.com/images/2024/12/10/Austin_Smith.png?width=300"
+  },
+  "cb-uc-san-diego-blake-baumgartner": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2020/11/10/Blake_Baumgartner.jpg"
+  },
+  "cb-uc-san-diego-blake-fitzgerald": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2022,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2022",
+    "url": "https://ucsdtritons.com/images/2022/2/17/Blake_Fitzgerald.jpg"
+  },
+  "cb-uc-san-diego-bradlee-preap": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2024,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2024",
+    "url": "https://ucsdtritons.com/images/2024/2/9/BradleePreap3945.jpg"
   },
   "cb-uc-san-diego-brandon-larson": {
     "photo_year": 2025,
@@ -35788,6 +36538,54 @@
     "source": "https://gostanford.com/sports/baseball/roster/season/2025/player/brandon-larson",
     "url": "https://gostanford.com/imgproxy/8S26PyXm-GgwsgZz3wq_xlK57mznaW-_tVf6819UdsY/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3N0YW5mb3JkLXByb2QvMjAyNS8wMS8yMy81VjBLV0xrZ2VRbktwbTFuOFhBQ2hBazNYUzl0T1Y2Q3BJVDF4REZlLmpwZw.jpg"
   },
+  "cb-uc-san-diego-brandon-stewart": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2020/1/31/Brandon_Stewart.jpg"
+  },
+  "cb-uc-san-diego-brandon-weed": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2020/11/10/Brandon_Weed.jpg"
+  },
+  "cb-uc-san-diego-brock-kleszcz": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2024,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2024",
+    "url": "https://ucsdtritons.com/images/2024/2/9/BrockKleszcz3870.jpg"
+  },
+  "cb-uc-san-diego-cameron-leonard": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2020/11/10/Cameron_Leonard.jpg"
+  },
+  "cb-uc-san-diego-chris-gilmartin": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2023,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2023",
+    "url": "https://ucsdtritons.com/images/2023/2/6/Gilmartin_Chris.jpg"
+  },
+  "cb-uc-san-diego-cole-dale": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2023,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2023",
+    "url": "https://ucsdtritons.com/images/2023/2/6/Dale_Cole.jpg"
+  },
   "cb-uc-san-diego-crew-robinson": {
     "photo_year": 2023,
     "provider": "college",
@@ -35796,13 +36594,343 @@
     "source": "https://ucsdtritons.com/sports/baseball/roster/2023",
     "url": "https://ucsdtritons.com/images/2023/2/6/Robinson_Crew.jpg"
   },
-  "cb-uc-san-diego-tate-soderstrom": {
-    "photo_year": 2019,
+  "cb-uc-san-diego-desmond-cabanilla": {
+    "photo_year": 2021,
     "provider": "college",
-    "school": "Arizona",
-    "season": 2020,
-    "source": "https://arizonawildcats.com/sports/baseball/roster/2020",
-    "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Farizona.sidearmsports.com%2Fimages%2F2019%2F9%2F19%2FSoderstrom_Tate.JPG&width=603&height=803&type=webp"
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2021/2/19/Desmond_Cabanilla.jpg"
+  },
+  "cb-uc-san-diego-devon-hawks": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2020/1/31/Devon_Hawks.jpg"
+  },
+  "cb-uc-san-diego-donovan-chriss": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2024,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2024",
+    "url": "https://ucsdtritons.com/images/2024/2/9/DonovanChriss2518.jpg"
+  },
+  "cb-uc-san-diego-doyle-kane": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2024,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2024",
+    "url": "https://ucsdtritons.com/images/2024/2/9/DoyleKane2494.jpg"
+  },
+  "cb-uc-san-diego-emiliano-gonzalez": {
+    "photo_year": 2025,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2025,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2025",
+    "url": "https://ucsdtritons.com/images/2025/2/9/Gonzales_Emiliano.jpg"
+  },
+  "cb-uc-san-diego-ethan-holt": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2023,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2023",
+    "url": "https://ucsdtritons.com/images/2023/2/6/Holt_Ethan.jpg"
+  },
+  "cb-uc-san-diego-everett-lau": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2020/11/10/Everett_Lau.jpg"
+  },
+  "cb-uc-san-diego-gredan-velasquez": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2021/2/19/Gredan_Velasquez.jpg"
+  },
+  "cb-uc-san-diego-izaak-martinez": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2024,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2024",
+    "url": "https://ucsdtritons.com/images/2024/2/9/IzaakMartinez2015.jpg"
+  },
+  "cb-uc-san-diego-jackson-kritsch": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2021/2/19/Jackson_Kritsch.jpg"
+  },
+  "cb-uc-san-diego-jalen-smith": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2023,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2023",
+    "url": "https://ucsdtritons.com/images/2023/2/6/Smith_Jalen.jpg"
+  },
+  "cb-uc-san-diego-joe-soberon": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2023,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2023",
+    "url": "https://ucsdtritons.com/images/2023/2/6/Soberon_Joe.jpg"
+  },
+  "cb-uc-san-diego-logan-white": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2020/1/31/Logan_White.jpg"
+  },
+  "cb-uc-san-diego-lonnie-morris": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2022,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2022",
+    "url": "https://ucsdtritons.com/images/2022/2/17/Lonnie_Morris.jpg"
+  },
+  "cb-uc-san-diego-luke-glascoe": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2023,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2023",
+    "url": "https://ucsdtritons.com/images/2023/2/6/Glascoe_Luke.jpg"
+  },
+  "cb-uc-san-diego-luke-mattson": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2020/1/31/Luke_Mattson.jpg"
+  },
+  "cb-uc-san-diego-luke-o-brien": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2020/1/31/Luke_O_Brien.jpg"
+  },
+  "cb-uc-san-diego-luke-saunders": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2024,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2024",
+    "url": "https://ucsdtritons.com/images/2024/2/9/LukeSaunders5819.jpg"
+  },
+  "cb-uc-san-diego-luke-solis": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2023,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2023",
+    "url": "https://ucsdtritons.com/images/2023/2/6/Solis_Luke.jpg"
+  },
+  "cb-uc-san-diego-marc-filia": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2022,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2022",
+    "url": "https://ucsdtritons.com/images/2022/2/17/Marc_Filia.jpg"
+  },
+  "cb-uc-san-diego-mark-quinby": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2020/1/31/Mark_Quinby.jpg"
+  },
+  "cb-uc-san-diego-matt-halbach": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2024,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2024",
+    "url": "https://ucsdtritons.com/images/2024/2/9/MattHalbach2463.jpg"
+  },
+  "cb-uc-san-diego-michael-fuhrman": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2023,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2023",
+    "url": "https://ucsdtritons.com/images/2023/2/6/Fuhrman_Michael.jpg"
+  },
+  "cb-uc-san-diego-michael-mitchell": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2023,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2023",
+    "url": "https://ucsdtritons.com/images/2023/2/6/Mitchell_Michael.jpg"
+  },
+  "cb-uc-san-diego-nic-gregson": {
+    "photo_year": 2026,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2026,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2026",
+    "url": "https://ucsdtritons.com/images/2026/1/23/Gregson_Nick.jpg"
+  },
+  "cb-uc-san-diego-nick-costello": {
+    "photo_year": 2026,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2026,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2026",
+    "url": "https://ucsdtritons.com/images/2026/1/23/Costello_Nick.jpg"
+  },
+  "cb-uc-san-diego-noah-conlon": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2022,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2022",
+    "url": "https://ucsdtritons.com/images/2022/2/17/Noah_Conlon_2.jpg"
+  },
+  "cb-uc-san-diego-noah-sudyka": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2024,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2024",
+    "url": "https://ucsdtritons.com/images/2024/2/9/NoahSudyka3880.jpg"
+  },
+  "cb-uc-san-diego-nolan-mccracken": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2023,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2023",
+    "url": "https://ucsdtritons.com/images/2023/2/6/McCracken_Nolan.jpg"
+  },
+  "cb-uc-san-diego-patrick-hackworth": {
+    "photo_year": 2025,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2025,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2025",
+    "url": "https://ucsdtritons.com/images/2025/2/9/Hackworth_Patrick.jpg"
+  },
+  "cb-uc-san-diego-paul-gozzo": {
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2021/2/19/Paul_Gozzo.jpg"
+  },
+  "cb-uc-san-diego-ryan-mcnally": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2022,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2022",
+    "url": "https://ucsdtritons.com/images/2022/2/17/Ryan_McNally.jpg"
+  },
+  "cb-uc-san-diego-ryan-rissas": {
+    "photo_year": 2024,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2024,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2024",
+    "url": "https://ucsdtritons.com/images/2024/2/9/RyanRissas0168.jpg"
+  },
+  "cb-uc-san-diego-ryson-ujimori": {
+    "photo_year": 2026,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2026,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2026",
+    "url": "https://ucsdtritons.com/images/2026/1/23/Ujimori_Ryson.jpg"
+  },
+  "cb-uc-san-diego-sam-hasegawa": {
+    "photo_year": 2025,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2025,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2025",
+    "url": "https://ucsdtritons.com/images/2025/2/9/Hasegawa_Sam.jpg"
+  },
+  "cb-uc-san-diego-seth-sumner": {
+    "photo_year": 2023,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2023,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2023",
+    "url": "https://ucsdtritons.com/images/2023/2/6/Sumner_Seth.jpg"
+  },
+  "cb-uc-san-diego-spencer-seid": {
+    "photo_year": 2025,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2025,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2025",
+    "url": "https://ucsdtritons.com/images/2025/2/9/Seid_Spencer.jpg"
+  },
+  "cb-uc-san-diego-tate-soderstrom": {
+    "fallbacks": [
+      {
+        "photo_year": 2019,
+        "provider": "college",
+        "school": "Arizona",
+        "season": 2020,
+        "source": "https://arizonawildcats.com/sports/baseball/roster/2020",
+        "url": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Farizona.sidearmsports.com%2Fimages%2F2019%2F9%2F19%2FSoderstrom_Tate.JPG&width=603&height=803&type=webp"
+      }
+    ],
+    "photo_year": 2021,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2021/2/19/Tate_Soderstrom.jpg"
+  },
+  "cb-uc-san-diego-tyler-weiner": {
+    "photo_year": 2022,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2022,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2022",
+    "url": "https://ucsdtritons.com/images/2022/2/17/Tyler_Weiner.jpg"
+  },
+  "cb-uc-san-diego-zach-tresemer": {
+    "photo_year": 2020,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2021,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2021",
+    "url": "https://ucsdtritons.com/images/2020/1/31/Zach_Tresemer.jpg"
+  },
+  "cb-uc-san-diego-zack-ernisse": {
+    "photo_year": 2025,
+    "provider": "college",
+    "school": "UC San Diego",
+    "season": 2025,
+    "source": "https://ucsdtritons.com/sports/baseball/roster/2025",
+    "url": "https://ucsdtritons.com/images/2025/2/9/Ernisse_Zack.jpg"
   },
   "cb-ucf-andrew-williamson": {
     "photo_year": 2026,

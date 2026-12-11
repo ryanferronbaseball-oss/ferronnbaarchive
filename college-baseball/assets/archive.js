@@ -790,6 +790,20 @@ async function renderPlayer(d){
   [["Hits Allowed",fmt(pi.hits)],["Earned Runs",fmt(pi.earnedRuns)],["Walks",fmt(pi.walks)],["Strikeouts",fmt(pi.strikeouts)]],
   [["ERA",rate(pi.era,2)],["WHIP",rate(pi.whip,2)],["BB%",percent(pi.walkPct)],["K%",percent(pi.strikeoutPct)]]
  ]):"";
+ // Owner-approved award order (2026-12-11): MLB draft first, then national awards best to worst,
+ // then every conference award oldest to newest (within a year: player awards, then 1st/2nd/3rd team),
+ // then pathway badges. profile-honors-tabs.js sorts by data-honor-order when present.
+ const cbNationalRank=a=>{const s=String(a||"").toLowerCase();
+  if(/golden spikes/.test(s))return 1;if(/howser/.test(s))return 2;if(/pitcher of the year/.test(s))return 3;
+  if(/two-way|olerud/.test(s))return 6;if(/posey|bench/.test(s))return 7;if(/brooks wallace/.test(s))return 8;return 9};
+ const cbConferenceRank=a=>{const s=String(a||"").toLowerCase();
+  if(s==="player of the year")return 1;if(s==="pitcher of the year")return 2;if(s==="field player of the year")return 3;
+  if(/defensive/.test(s))return 4;if(s==="freshman of the year"||s==="rookie of the year")return 5;
+  if(/freshman field/.test(s))return 6;if(/freshman pitcher/.test(s))return 7;if(/newcomer/.test(s))return 8;return 9};
+ const cbTeamRank=t=>/second/i.test(t)?11:/third/i.test(t)?12:10;
+ const cbNational=(sub,year)=>' data-honor-order="'+(1e6+sub*1e4+Number(year||0))+'"';
+ const cbConference=(year,sub)=>' data-honor-order="'+(2e6+Number(year||0)*100+sub)+'"';
+ const cbOther=sub=>' data-honor-order="'+(3e6+sub)+'"';
  $("app").innerHTML='<div class="eyebrow">College Baseball · Player profile</div>'
  +'<section class="mlb-profile-hero mlb-profile-head cb-profile-hero">'
  +portraitMarkup
@@ -797,20 +811,20 @@ async function renderPlayer(d){
  +'<h1>'+esc(p.name)+'</h1>'
  +(p.former_names?.length?'<p class="mlb-profile-seen">Formerly '+esc(p.former_names.join(', '))+'</p>':'')
  +(alumnus||draftTag||cross||matchedMiLB||nationalAwards.length||conferenceAwards.length||allConference.length||baseballAmericaHonors.length||championships.length||cwsAllTournament.length||cwsMops.length||bananaPlayer||wbcEntries.length?'<div class="mlb-profile-achievements">'
-  +(alumnus?'<a class="mlb-profile-badge cb-mlb-alumnus" href="https://www.mlb.com/player/'+encodeURIComponent(alumnus.mlb_player_id)+'" target="_blank" rel="noopener noreferrer" title="Verified MLB debut: '+esc(date(alumnus.mlb_debut))+'">★ MLB ALUMNUS ↗</a>':"")
-  +(draftTag?'<span class="mlb-profile-badge cb-mlb-draft" title="MLB draft year, round, overall pick and drafting team">'+esc(draftTag)+'</span>':"")
-  +(cross?'<a class="mlb-profile-badge cb-dual-level" href="../mlb/player.html?id='+encodeURIComponent(cross.mlb_player_id)+'" title="You attended this player’s college and MLB games">★ SEEN IN COLLEGE + MLB ↗</a>':"")
-  +(tripleLevel?'<a class="mlb-profile-badge cb-triple-level" href="../milb/player.html?id='+encodeURIComponent(matchedMiLB.milb_id)+'" title="You attended this player’s college, minor-league and MLB games">★ SEEN IN COLLEGE + MiLB + MLB ↗</a>':"")
-  +(matchedMiLB?'<a class="mlb-profile-badge cb-dual-level" href="../milb/player.html?id='+encodeURIComponent(matchedMiLB.milb_id)+'" title="You attended this player’s college and minor-league baseball games">★ SEEN IN COLLEGE + MiLB ↗</a>':"")
-  +wbcEntries.map(x=>'<a class="mlb-profile-badge cb-wbc" href="'+esc(x.source_url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(x.year+' World Baseball Classic · '+x.country+' · '+x.games+' appearances')+'">'+esc(x.flag+' '+x.year+' WBC · '+x.country)+'</a>').join("")
-  +(bananaPlayer?'<a class="mlb-profile-badge banana-ball-badge" href="'+esc(bananaPlayer.evidence_url)+'" target="_blank" rel="noopener noreferrer" title="Verified regular Banana Ball playing career">★ BANANA BALL PLAYER ↗</a>':"")
-  +championships.map(c=>'<span class="mlb-profile-badge cb-national-award" title="'+esc(c.school+' · '+c.year+' NCAA Division I national champions · Verified championship roster')+'">🏆 '+esc(c.year+' NATIONAL CHAMPION')+'</span>').join('')
-  +cwsMops.map(a=>'<span class="mlb-profile-badge cb-national-award" title="'+esc(a.school+' · '+a.year+' College World Series Most Outstanding Player')+'">🏆 '+esc(a.year+' CWS MOST OUTSTANDING PLAYER')+'</span>').join('')
-  +cwsAllTournament.map(a=>'<span class="mlb-profile-badge cb-national-award" title="'+esc(a.school+' · '+a.year+' College World Series All-Tournament Team')+'">★ '+esc(a.year+' CWS ALL-TOURNAMENT TEAM')+'</span>').join('')
-  +nationalAwards.map(a=>'<span class="mlb-profile-badge cb-national-award" title="'+esc(a.school+' · '+a.year)+'">★ '+esc(a.year+' '+a.award)+'</span>').join('')
-  +conferenceAwards.map(a=>'<span class="mlb-profile-badge cb-national-award" title="'+esc(a.school+' · '+a.year+' '+a.conference+' '+a.award)+'">★ '+esc(a.year+' '+a.conference+' '+a.award)+'</span>').join('')
-  +allConference.map(a=>'<span class="mlb-profile-badge cb-national-award" title="'+esc(a.school+' · '+a.year+' '+a.conference+' '+a.team+' All-Conference')+'">★ '+esc(a.year+' All-'+a.conference+' '+a.team)+'</span>').join('')
-  +baseballAmericaHonors.map(a=>'<span class="mlb-profile-badge cb-national-award" title="'+esc(a.school+' · '+a.position)+'">★ '+esc(a.year+' Baseball America '+a.team+' All-American')+'</span>').join('')+'</div>':"")
+  +(alumnus?'<a class="mlb-profile-badge cb-mlb-alumnus"'+cbOther(0)+' href="https://www.mlb.com/player/'+encodeURIComponent(alumnus.mlb_player_id)+'" target="_blank" rel="noopener noreferrer" title="Verified MLB debut: '+esc(date(alumnus.mlb_debut))+'">★ MLB ALUMNUS ↗</a>':"")
+  +(draftTag?'<span class="mlb-profile-badge cb-mlb-draft" data-honor-order="0" title="MLB draft year, round, overall pick and drafting team">'+esc(draftTag)+'</span>':"")
+  +(cross?'<a class="mlb-profile-badge cb-dual-level"'+cbOther(1)+' href="../mlb/player.html?id='+encodeURIComponent(cross.mlb_player_id)+'" title="You attended this player’s college and MLB games">★ SEEN IN COLLEGE + MLB ↗</a>':"")
+  +(tripleLevel?'<a class="mlb-profile-badge cb-triple-level"'+cbOther(1)+' href="../milb/player.html?id='+encodeURIComponent(matchedMiLB.milb_id)+'" title="You attended this player’s college, minor-league and MLB games">★ SEEN IN COLLEGE + MiLB + MLB ↗</a>':"")
+  +(matchedMiLB?'<a class="mlb-profile-badge cb-dual-level"'+cbOther(2)+' href="../milb/player.html?id='+encodeURIComponent(matchedMiLB.milb_id)+'" title="You attended this player’s college and minor-league baseball games">★ SEEN IN COLLEGE + MiLB ↗</a>':"")
+  +wbcEntries.map(x=>'<a class="mlb-profile-badge cb-wbc"'+cbOther(3)+' href="'+esc(x.source_url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(x.year+' World Baseball Classic · '+x.country+' · '+x.games+' appearances')+'">'+esc(x.flag+' '+x.year+' WBC · '+x.country)+'</a>').join("")
+  +(bananaPlayer?'<a class="mlb-profile-badge banana-ball-badge"'+cbOther(4)+' href="'+esc(bananaPlayer.evidence_url)+'" target="_blank" rel="noopener noreferrer" title="Verified regular Banana Ball playing career">★ BANANA BALL PLAYER ↗</a>':"")
+  +championships.map(c=>'<span class="mlb-profile-badge cb-national-award"'+cbNational(4,c.year)+' title="'+esc(c.school+' · '+c.year+' NCAA Division I national champions · Verified championship roster')+'">🏆 '+esc(c.year+' NATIONAL CHAMPION')+'</span>').join('')
+  +cwsMops.map(a=>'<span class="mlb-profile-badge cb-national-award"'+cbNational(5,a.year)+' title="'+esc(a.school+' · '+a.year+' College World Series Most Outstanding Player')+'">🏆 '+esc(a.year+' CWS MOST OUTSTANDING PLAYER')+'</span>').join('')
+  +cwsAllTournament.map(a=>'<span class="mlb-profile-badge cb-national-award"'+cbNational(13,a.year)+' title="'+esc(a.school+' · '+a.year+' College World Series All-Tournament Team')+'">★ '+esc(a.year+' CWS ALL-TOURNAMENT TEAM')+'</span>').join('')
+  +nationalAwards.map(a=>'<span class="mlb-profile-badge cb-national-award"'+cbNational(cbNationalRank(a.award),a.year)+' title="'+esc(a.school+' · '+a.year)+'">★ '+esc(a.year+' '+a.award)+'</span>').join('')
+  +conferenceAwards.map(a=>'<span class="mlb-profile-badge cb-national-award"'+cbConference(a.year,cbConferenceRank(a.award))+' title="'+esc(a.school+' · '+a.year+' '+a.conference+' '+a.award)+'">★ '+esc(a.year+' '+a.conference+' '+a.award)+'</span>').join('')
+  +allConference.map(a=>'<span class="mlb-profile-badge cb-national-award"'+cbConference(a.year,cbTeamRank(a.team))+' title="'+esc(a.school+' · '+a.year+' '+a.conference+' '+a.team+' All-Conference')+'">★ '+esc(a.year+' All-'+a.conference+' '+a.team)+'</span>').join('')
+  +baseballAmericaHonors.map(a=>'<span class="mlb-profile-badge cb-national-award"'+cbNational(cbTeamRank(a.team),a.year)+' title="'+esc(a.school+' · '+a.position)+'">★ '+esc(a.year+' Baseball America '+a.team+' All-American')+'</span>').join('')+'</div>':"")
  +'<p class="mlb-profile-seen">'+p.games.length+' attended '+(p.games.length===1?"game":"games")+' · '+esc(yearLabel)+'</p>'
  +'</div></section>'
  +headline

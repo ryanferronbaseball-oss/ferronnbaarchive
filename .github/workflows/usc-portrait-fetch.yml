@@ -31,19 +31,21 @@ jobs:
           with sync_playwright() as p:
               b=p.chromium.launch();pg=b.new_page(viewport={'width':1400,'height':1000},user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36')
               bios={}
-              for y in (2021,2024):
+              for y in range(2021,2028):
                   u=f'https://usctrojans.com/sports/baseball/roster/{y}'
-                  pg.goto(u,wait_until='networkidle',timeout=60000)
+                  try:pg.goto(u,wait_until='networkidle',timeout=60000)
+                  except Exception as e:log.append({'roster':y,'error':str(e)});continue
+                  if pg.url.rstrip('/')!=u:log.append({'roster':y,'redirected':pg.url})
                   for _ in range(12):pg.mouse.wheel(0,2500);pg.wait_for_timeout(400)
                   html=pg.content();(out/f'roster-{y}.html').write_text(html)
                   for a in pg.eval_on_selector_all('a[href*="/sports/baseball/roster/"]','els=>els.map(e=>e.href)'):
                       parts=urlsplit(a).path.rstrip('/').split('/')
-                      if len(parts)>=2 and parts[-1].isdigit() and norm(parts[-2]) in want:bios.setdefault(a,y)
+                      if len(parts)>=2 and parts[-1].isdigit() and norm(parts[-2]) in want:bios.setdefault(a,[]).append(y)
               for a,y in bios.items():
                   try:
                       pg.goto(a,wait_until='networkidle',timeout=60000);pg.wait_for_timeout(800)
                       slug='-'.join(urlsplit(a).path.rstrip('/').split('/')[-2:])
-                      (out/f'bio-{y}-{slug}.html').write_text(pg.content());log.append({'url':a,'roster':y,'final':pg.url})
+                      (out/f'bio-{slug}.html').write_text(pg.content());log.append({'url':a,'roster':y,'final':pg.url})
                   except Exception as e:log.append({'url':a,'error':str(e)})
               b.close()
           (out/'log.json').write_text(json.dumps(log,indent=1))

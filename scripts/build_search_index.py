@@ -45,6 +45,7 @@ COLLECTIONS = [
     ('Champions', 'champions/index.html'), ('Stadium Passport', 'venues/index.html'), ('Colleges', 'colleges/index.html'),
     ('Coach History', 'coach-history/index.html'), ('Worst Performances', 'worst/index.html'), ('Cardio Hall', 'cardio/index.html'),
     ('Ejections', 'ejections/index.html'), ('FOMO Files', 'fomo/index.html'),
+    ('Uniform Matchups', 'uniforms/index.html'),
 ]
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 

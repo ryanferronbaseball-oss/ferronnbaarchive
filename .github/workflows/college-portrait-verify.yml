@@ -1,0 +1,65 @@
+name: College baseball portrait render check
+# Review-branch helper: renders each player listed in tmp/portrait-verify.json and saves a contact sheet to tmp/review/.
+on:
+  push:
+    branches: ['feature/*-portraits']
+    paths: ['tmp/portrait-verify.json']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow && python -m playwright install --with-deps chromium
+      - name: Render each player profile
+        run: |
+          python - <<'PY'
+          import json,pathlib,threading,functools,http.server
+          from urllib.parse import quote
+          from playwright.sync_api import sync_playwright
+          from PIL import Image,ImageDraw
+          root=pathlib.Path.cwd();out=root/'tmp/review';out.mkdir(parents=True,exist_ok=True)
+          targets=json.loads((root/'tmp/portrait-verify.json').read_text())['targets']
+          reg=json.loads((root/'college-baseball/data/player_portraits.json').read_text())
+                    srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(root)))
+          threading.Thread(target=srv.serve_forever,daemon=True).start()
+          results=[]
+          with sync_playwright() as p:
+              b=p.chromium.launch()
+              for mode,w,h in [('desktop',1360,900),('mobile',390,844)]:
+                  pg=b.new_page(viewport={'width':w,'height':h})
+                  for t in targets:
+                      row={'id':t['id'],'name':t['name'],'viewport':mode}
+                      try:
+                          pg.goto(f'http://127.0.0.1:{srv.server_port}/college-baseball/player.html?id='+quote(t['id']),wait_until='domcontentloaded',timeout=30000)
+                          pg.wait_for_function("()=>{const i=document.querySelector('.cb-player-portrait img');return i&&i.complete&&i.naturalWidth>0&&i.parentElement.classList.contains('has-portrait')}",timeout=15000)
+                          row.update(pg.locator('.cb-player-portrait img').evaluate("i=>({src:i.currentSrc,natural:[i.naturalWidth,i.naturalHeight]})"))
+                          row['status']='pass' if row['src']==reg[t['id']]['url'] else 'fallback-used'
+                          pg.locator('.cb-player-portrait').screenshot(path=str(out/f"{mode}-{t['id']}.png"))
+                      except Exception as e:row['status']='fail';row['error']=str(e)[:300]
+                      results.append(row);print(mode,t['name'],row['status'],row.get('natural'),flush=True)
+                  pg.close()
+              b.close()
+          cols=8;sheet=Image.new('RGB',(cols*190,((len(targets)+cols-1)//cols)*235),'#f3f5f7');d=ImageDraw.Draw(sheet)
+          for n,t in enumerate(targets):
+              f=out/f"desktop-{t['id']}.png";x,y=n%cols*190,n//cols*235
+              if f.exists():
+                  im=Image.open(f).convert('RGB');im.thumbnail((175,195));sheet.paste(im,(x+(190-im.width)//2,y+6))
+              else:d.text((x+10,y+90),'FAILED',fill='red')
+              d.text((x+6,y+208),f"{t['name'][:20]} {t.get('label','')}",fill='black')
+          sheet.save(out/'contact-sheet.png')
+          (out/'results.json').write_text(json.dumps(results,indent=1))
+          print('PASS',sum(r['status']=='pass' for r in results),'of',len(results))
+          PY
+      - name: Commit review output to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tmp/review
+          git commit -m "Portrait render check results" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 3; done; exit 1

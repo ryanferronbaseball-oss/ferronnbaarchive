@@ -1,0 +1,45 @@
+/* Courtside Archive — sitewide search (see assets/search-2026.js). */
+html.cs-open,html.cs-open body{overflow:hidden!important}
+.cs-trigger{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,system-ui,sans-serif;color:#13263a;background:#fff;border:1px solid #dfe8ee;cursor:pointer}
+.cs-trigger:hover{border-color:#13263a}
+.cs-trigger:focus-visible{outline:3px solid #831738;outline-offset:3px}
+.cs-trigger.cs-in-header{height:44px;padding:0 16px;border-radius:22px;margin-left:8px;flex:none}
+.h26 .bar .nav{margin-left:auto}
+.cs-trigger.cs-floating{position:fixed;right:18px;bottom:18px;z-index:900;height:48px;padding:0 18px;border-radius:24px;box-shadow:0 8px 24px #13263a2e}
+.cs-overlay{position:fixed;inset:0;z-index:1000;background:#13263a66;display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
+.cs-overlay[hidden]{display:none!important}
+.cs-panel{width:min(680px,100%);max-height:84vh;display:flex;flex-direction:column;background:#fff;border-radius:16px;box-shadow:0 24px 60px #13263a40;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#13263a}
+.cs-bar{display:flex;align-items:center;gap:8px;padding:14px 14px 10px 16px;border-bottom:1px solid #edf2f5}
+.cs-field{flex:1;display:flex;align-items:center;gap:10px;height:48px;border:2px solid #831738;border-radius:24px;padding:0 16px;color:#831738}
+.cs-field input{flex:1;min-width:0;border:0!important;outline:0!important;background:none!important;font:500 16px Inter,system-ui,sans-serif!important;color:#13263a!important;padding:0!important;box-shadow:none!important}
+.cs-field input::-webkit-search-cancel-button{display:none}
+.cs-close{height:44px;padding:0 10px;border:0!important;background:none!important;font:600 14px Inter,sans-serif!important;color:#831738!important;cursor:pointer;box-shadow:none!important}
+.cs-chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px}
+.cs-chips button{min-height:34px;padding:0 13px;border-radius:17px;border:0!important;background:#eef3f6!important;color:#13263a!important;font:600 13px Inter,sans-serif!important;cursor:pointer;box-shadow:none!important}
+.cs-chips button[aria-pressed="true"]{background:#13263a!important;color:#fff!important}
+.cs-results{overflow-y:auto;padding:0 16px 18px;overscroll-behavior:contain}
+.cs-msg{margin:14px 0;font-size:14px;line-height:1.55;color:#5b6f82}
+.cs-group{margin-top:14px}
+.cs-group h3{margin:0 0 2px!important;font:700 11px Inter,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:#831738!important}
+.cs-group h3 span{color:#5b6f82;font-weight:600}
+.cs-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;border:0;border-bottom:1px solid #edf2f5;background:none;text-align:left;color:#13263a!important;text-decoration:none!important;font:inherit;cursor:pointer}
+.cs-row:hover b,.cs-row:focus-visible b{color:#831738}
+.cs-row:focus-visible{outline:3px solid #831738;outline-offset:-3px;border-radius:6px}
+.cs-ava{width:40px;height:40px;border-radius:20px;background:#eaf6fc;color:#831738;display:grid;place-items:center;flex:none;font:800 13px "Inter Tight",Inter,sans-serif}
+.cs-ava.cs-pin{border-radius:10px;background:#eef3f6;color:#13263a}
+.cs-txt{flex:1;min-width:0}
+.cs-txt b{display:block;font-size:15px;font-weight:600;line-height:1.3;color:#13263a}
+.cs-txt small{display:block;font-size:13px;line-height:1.4;color:#5b6f82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-score{font:600 19px "Barlow Condensed",Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cs-go{font-size:13px;font-weight:600;color:#831738;white-space:nowrap}
+.cs-row mark{background:#fbe9ee;color:inherit;border-radius:2px}
+.cs-more{display:inline-flex;align-items:center;min-height:44px;border:0!important;background:none!important;color:#831738!important;font:600 14px Inter,sans-serif!important;padding:0!important;cursor:pointer;box-shadow:none!important}
+@media(max-width:700px){
+ .cs-overlay{padding:0;background:#fff}
+ .cs-panel{width:100%;max-height:none;height:100%;border-radius:0;box-shadow:none}
+ .cs-trigger.cs-in-header{width:44px;padding:0;justify-content:center;border:0;margin-left:0}
+ .cs-trigger.cs-in-header span{display:none}
+ .cs-trigger.cs-floating{right:14px;bottom:14px;width:52px;height:52px;padding:0;justify-content:center;border-radius:26px}
+ .cs-trigger.cs-floating span{display:none}
+}
+@media print{.cs-trigger{display:none!important}}

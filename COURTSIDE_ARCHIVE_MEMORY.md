@@ -85,6 +85,19 @@ College-baseball venue rules: avoid generic automatic host attribution when game
 - Ryan prefers useful depth and unusual connections over exhaustive boilerplate. He can seek a preview to judge a prospective game's value without committing to attend; such a preview should not add the game.
 - As of the November 2026 planning discussion, candidates included SIUE at Lipscomb (Nov 7), Tennessee State at Tennessee (Nov 13), Central Michigan at Northern Kentucky (Nov 14), a Kentucky home game (Nov 16), Texas at Louisville (Dec 1), Bridgestone Arena doubleheader (Dec 6), and Santa Clara–Boise State (Dec 21). These are **historical planning snapshots**, not a current schedule or proof of attendance. Recheck Notion and official schedules before acting.
 
+## Sitewide search — keep the index fresh (added 2026-12-10)
+
+Every page loads `assets/search-2026.js`/`.css` (header button on the homepage, floating Search button elsewhere, "/" shortcut). It reads `assets/search-index.json`: all attended games (same id rules as the homepage), every player linked from a rendered box score (so each sport's own identity merges and DO-NOT-MERGE decisions are respected), venues with aliases, and sports/collections. Teams are derived from games.
+
+**After adding or correcting games, players or venues, rebuild the index** from the repo root and commit it with the data change:
+
+```
+pip install playwright && python -m playwright install chromium
+python3 scripts/build_search_index.py
+```
+
+A stale index only means new games/players don't appear in search yet; nothing else breaks. Built 2026-12-10: 8,720 players, 856 games, 147 venues.
+
 ## Audit and publication discipline
 
 | State | Meaning |

@@ -185,3 +185,23 @@ h1 em{font-style:italic;color:#bde3f5}
 @media(max-width:720px){#year-rushmore .rushmore-grid{gap:10px}#year-rushmore .rushmore-card{flex-basis:calc((100% - 10px)/2)}#year-rushmore .honors-header{padding:17px 14px;gap:10px}#year-rushmore .rushmore-body{padding:10px}}
 @media(max-width:420px){#year-rushmore .rushmore-card{flex-basis:100%;max-width:290px}#year-rushmore .honors-count{min-width:60px;padding:7px 8px}#year-rushmore .honors-header p{font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){#year-rushmore .rushmore-card{transition:none}#year-rushmore .rushmore-card:hover{transform:none}}
+
+/* 2026-12-10: the year's games as a 12-month calendar (replaces the long game list). */
+#games-list .yb-cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 26px;margin-top:6px}
+#games-list .yb-month h4{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid #dfe8ee;font:700 15px "Inter Tight",Inter,sans-serif;color:#13263a}
+#games-list .yb-month h4 small{font:600 12px Inter,sans-serif;color:#831738}
+#games-list .yb-month.is-empty h4 small{color:#a3b1be}
+#games-list .yb-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+#games-list .yb-dow{font:700 10px Inter,sans-serif;color:#8a9aaa;padding:2px 0 4px}
+#games-list .yb-day{position:relative;display:grid;place-items:center;aspect-ratio:1/1;min-height:28px;border-radius:6px;font:500 12px Inter,sans-serif;color:#a3b1be;font-variant-numeric:tabular-nums}
+#games-list button.yb-day{border:0;padding:0;background:#fbe9ee;color:#13263a;font-weight:700;cursor:pointer}
+#games-list button.yb-day:hover{background:#f4d3dd}
+#games-list button.yb-day:focus-visible{outline:3px solid #831738;outline-offset:1px}
+#games-list button.yb-day.is-selected{background:#831738;color:#fff}
+#games-list .yb-day i{position:absolute;left:0;right:0;bottom:3px;display:flex;justify-content:center;gap:2px}
+#games-list .yb-day i b{width:4px;height:4px;border-radius:50%;background:#831738}
+#games-list .yb-day.is-selected i b{background:#fff}
+#games-list .yb-day-detail{margin-top:24px;padding-top:18px;border-top:1px solid #dfe8ee}
+#games-list .yb-hint{margin:0;font-size:14px;color:#5b6f82}
+@media(max-width:1000px){#games-list .yb-cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#games-list .yb-cal{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}#games-list .yb-day{min-height:0;font-size:11px;border-radius:4px}#games-list .yb-day i{bottom:2px}#games-list .yb-day i b{width:3px;height:3px}}

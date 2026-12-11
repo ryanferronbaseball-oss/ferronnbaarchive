@@ -15,7 +15,7 @@
  function load(){
   if(data)return Promise.resolve(data);
   if(loading)return loading;
-  loading=fetch(ROOT+"assets/search-index.json?v=5",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(ix=>{
+  loading=fetch(ROOT+"assets/search-index.json?v=6",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(ix=>{
    const S=ix.sports.map(s=>s[0]);
    const players=ix.players.map(([n,s,u,g])=>({type:"player",name:n,sport:S[s],url:u,n:g,h:norm(n+" "+S[s])}));
    const games=ix.games.map(([d,s,a,h,sc,v,u])=>({type:"game",date:d,sport:S[s],away:a,home:h,score:sc,venue:v,url:u,h:norm([a,h,v,S[s],d,d.slice(0,4)].join(" "))}));

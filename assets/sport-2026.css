@@ -100,10 +100,19 @@ html body:not(#s26):not(#s27) .s26-honor-hidden{display:none!important}
 
 /* Player stats: a clean strip instead of boxed tiles */
 html body:not(#s26):not(#s27) .ca-player-summary{background:#fff!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:18px 0 0!important}
-html body:not(#s26):not(#s27) :is(.ca-player-headline,.mlb-profile-headline-stats){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important;gap:0!important;border-top:1px solid var(--s26-line)}
-html body:not(#s26):not(#s27) :is(.ca-player-headline,.mlb-profile-headline-stats)>*{background:none!important;border:0!important;border-bottom:1px solid var(--s26-line2)!important;border-radius:0!important;box-shadow:none!important;padding:12px 8px 12px 0!important;text-align:left!important;min-height:0!important}
-html body:not(#s26):not(#s27) :is(.ca-player-headline,.mlb-profile-headline-stats)>* small{display:block;font-size:11px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase;color:var(--s26-soft)!important}
-html body:not(#s26):not(#s27) :is(.ca-player-headline,.mlb-profile-headline-stats)>* strong{display:block;margin-top:2px;font-family:"Barlow Condensed",Inter,sans-serif!important;font-size:30px!important;font-weight:700!important;line-height:1.05!important;color:var(--s26-ink)!important}
+html body:not(#s26):not(#s27) :is(.ca-player-headline,.mlb-profile-headline-stats):not(.is-two-way),html body:not(#s26):not(#s27) .mlb-profile-stat-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important;gap:0!important;border-top:1px solid var(--s26-line)}
+html body:not(#s26):not(#s27) :is(:is(.ca-player-headline,.mlb-profile-headline-stats):not(.is-two-way),.mlb-profile-stat-grid)>*{background:none!important;border:0!important;border-bottom:1px solid var(--s26-line2)!important;border-radius:0!important;box-shadow:none!important;padding:12px 8px 12px 0!important;text-align:left!important;min-height:0!important}
+html body:not(#s26):not(#s27) :is(:is(.ca-player-headline,.mlb-profile-headline-stats):not(.is-two-way),.mlb-profile-stat-grid)>* small{display:block;font-size:11px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase;color:var(--s26-soft)!important}
+html body:not(#s26):not(#s27) :is(:is(.ca-player-headline,.mlb-profile-headline-stats):not(.is-two-way),.mlb-profile-stat-grid)>* strong{display:block;margin-top:2px;font-family:"Barlow Condensed",Inter,sans-serif!important;font-size:30px!important;font-weight:700!important;line-height:1.05!important;color:var(--s26-ink)!important}
 /* Personal Hall of Fame badge: its own row above the name instead of overlapping it */
 html body:not(#s26):not(#s27) :is(.ca-player-hero,.mlb-profile-hero,.player-hero,.nhl-player-hero,.soccer-profile-head,.cb-profile-hero,.hero:has(#portrait)):has(.ca-personal-hof){position:relative!important;padding-top:64px!important}
 html body:not(#s26):not(#s27) .ca-personal-hof{position:absolute!important;top:14px!important;left:0!important;right:auto!important;margin:0!important;border-radius:10px!important;padding:6px 12px!important;transform:none!important}
+
+/* Two-way players (MLB, MiLB, college baseball): Batting and Pitching groups, each its own strip */
+html body:not(#s26):not(#s27) .mlb-profile-headline-stats.is-two-way{display:block!important;border:0!important}
+html body:not(#s26):not(#s27) .mlb-profile-two-way{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))!important;gap:8px 40px!important}
+html body:not(#s26):not(#s27) .mlb-profile-role-group{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:0}
+html body:not(#s26):not(#s27) .mlb-profile-role-label{margin:6px 0 4px!important;font:700 11px Inter,sans-serif!important;letter-spacing:.14em!important;color:var(--s26-brand)!important}
+/* Basketball: two rows of 8 next to the portrait, as before round 2 (4 per row on phones) */
+html body:not(#s26):not(#s27) .stats.ca-player-headline{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+@media(max-width:700px){html body:not(#s26):not(#s27) .stats.ca-player-headline{grid-template-columns:repeat(4,minmax(0,1fr))!important}}

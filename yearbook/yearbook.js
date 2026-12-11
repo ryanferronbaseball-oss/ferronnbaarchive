@@ -147,29 +147,58 @@ function renderEdition(){
  byId('filter-sport').value=sportOptions.includes(currentSport)?currentSport:'all';
  renderGameList();
 }
+let calendarDay=null,calendarYear=null;
 function renderGameList(){
  const list=byYear.get(current)||[];
- const sport=byId('filter-sport').value,q=byId('filter-query').value.toLowerCase().trim(),direction=byId('filter-order').value;
+ const sport=byId('filter-sport').value,q=byId('filter-query').value.toLowerCase().trim();
  const filtered=list.filter(g=>(sport==='all'||g.sport===sport)&&(!q||
   [g.date,g.sport,g.away,g.home,g.venue].join(' ').toLowerCase().includes(q)));
- if(direction==='newest')filtered.reverse();
+ if(calendarYear!==current){calendarYear=current;calendarDay=null}
  byId('games-count').textContent=filtered.length+' of '+list.length+' games';
- if(!filtered.length){byId('games-list').innerHTML='<p class="empty">No attended games match these filters.</p>';return}
- let lastMonth='',output='';
- for(const g of filtered){
-  const mk=monthKey(g);
-  if(mk!==lastMonth){lastMonth=mk;output+='<h4 class="month-heading">'+esc(new Date(mk+'-15T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'long',timeZone:'UTC'}))+'</h4>';}
-  output+='<article class="game-item">'
-   +'<time datetime="'+esc(g.date)+'">'+esc(fmtDate(g.date))+'</time>'
-   +'<div class="game-description"><span class="game-sport">'+esc(g.sport)+'</span>'
-   +'<span class="game-matchup">'+esc(matchup(g))+'</span>'
-   +'<span class="game-result">'+esc(scoreLine(g))+'</span></div>'
-   +'<div class="game-venue">'+esc(g.venue||'Venue not recorded')
-   +(nominationKeys.has(memo(g))?'<span class="museum-flag">★ Museum nominee</span>':'')+'</div>'
-   +'<a class="game-link" href="'+esc(g.href)+'" aria-label="View game: '+esc(matchup(g))+'">View game ↗</a>'
-   +'</article>';
+ const byDay=new Map();for(const g of filtered){if(!byDay.has(g.date))byDay.set(g.date,[]);byDay.get(g.date).push(g)}
+ if(calendarDay&&!byDay.has(calendarDay))calendarDay=null;
+ const year=Number(current),names=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ let out='<div class="yb-cal" role="group" aria-label="'+esc(current)+' calendar of attended games">';
+ for(let m=0;m<12;m++){
+  const first=new Date(Date.UTC(year,m,1)),days=new Date(Date.UTC(year,m+1,0)).getUTCDate(),lead=first.getUTCDay();
+  const monthGames=filtered.filter(g=>Number(g.date.slice(5,7))===m+1).length;
+  out+='<section class="yb-month'+(monthGames?'':' is-empty')+'" aria-label="'+names[m]+': '+plural(monthGames,'game')+'"><h4><span>'+names[m]+'</span><small>'+(monthGames?plural(monthGames,'game'):'—')+'</small></h4>'
+   +'<div class="yb-grid"><span class="yb-dow" aria-hidden="true">S</span><span class="yb-dow" aria-hidden="true">M</span><span class="yb-dow" aria-hidden="true">T</span><span class="yb-dow" aria-hidden="true">W</span><span class="yb-dow" aria-hidden="true">T</span><span class="yb-dow" aria-hidden="true">F</span><span class="yb-dow" aria-hidden="true">S</span>';
+  for(let i=0;i<lead;i++)out+='<span class="yb-pad" aria-hidden="true"></span>';
+  for(let d=1;d<=days;d++){
+   const iso=current+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),games=byDay.get(iso);
+   if(!games){out+='<span class="yb-day">'+d+'</span>';continue}
+   out+='<button type="button" class="yb-day has-games'+(iso===calendarDay?' is-selected':'')+'" data-day="'+iso+'" aria-pressed="'+(iso===calendarDay)+'" aria-label="'+esc(fmtDate(iso))+': '+plural(games.length,'game')+'">'+d
+    +'<i aria-hidden="true">'+'<b></b>'.repeat(Math.min(3,games.length))+'</i></button>';
+  }
+  out+='</div></section>';
  }
- byId('games-list').innerHTML=output;
+ out+='</div><div class="yb-day-detail" id="yb-day-detail" aria-live="polite">';
+ if(!filtered.length)out+='<p class="empty">No attended games match these filters.</p>';
+ else if(!calendarDay)out+='<p class="yb-hint">Tap a highlighted day to see its games.</p>';
+ else{
+  out+='<h4 class="month-heading">'+esc(new Date(calendarDay+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}))+'</h4>';
+  for(const g of byDay.get(calendarDay)){
+   out+='<article class="game-item">'
+    +'<time datetime="'+esc(g.date)+'">'+esc(fmtDate(g.date))+'</time>'
+    +'<div class="game-description"><span class="game-sport">'+esc(g.sport)+'</span>'
+    +'<span class="game-matchup">'+esc(matchup(g))+'</span>'
+    +'<span class="game-result">'+esc(scoreLine(g))+'</span></div>'
+    +'<div class="game-venue">'+esc(g.venue||'Venue not recorded')
+    +(nominationKeys.has(memo(g))?'<span class="museum-flag">★ Museum nominee</span>':'')+'</div>'
+    +'<a class="game-link" href="'+esc(g.href)+'" aria-label="View game: '+esc(matchup(g))+'">View game ↗</a>'
+    +'</article>';
+  }
+ }
+ out+='</div>';
+ byId('games-list').innerHTML=out;
+}
+function wireCalendar(){
+ const box=byId('games-list');if(!box||box.dataset.cal)return;box.dataset.cal='1';
+ box.addEventListener('click',e=>{const b=e.target.closest('.yb-day.has-games');if(!b)return;
+  calendarDay=calendarDay===b.dataset.day?null:b.dataset.day;renderGameList();
+  const sel=box.querySelector('.yb-day.is-selected');if(sel)sel.focus();
+  if(calendarDay){const det=byId('yb-day-detail');if(det&&det.getBoundingClientRect().top>innerHeight-80)det.scrollIntoView({behavior:'smooth',block:'nearest'})}});
 }
 function selectYear(year,historyUpdate){
  if(!byYear.has(year))return;
@@ -209,7 +238,8 @@ async function init(){
  tilesForYear();renderEdition();
  byId('prev-year').addEventListener('click',()=>{const previous=years[years.indexOf(current)+1];if(previous)selectYear(previous,true)});
  byId('next-year').addEventListener('click',()=>{const next=years[years.indexOf(current)-1];if(next)selectYear(next,true)});
- for(const key of ['filter-sport','filter-query','filter-order']){
+ wireCalendar();
+ for(const key of ['filter-sport','filter-query']){
   const field=byId(key);field.addEventListener(key==='filter-query'?'input':'change',renderGameList);
  }
  window.addEventListener('popstate',()=>{const year=new URLSearchParams(location.search).get('year');selectYear(byYear.has(year)?year:years[0],false)});

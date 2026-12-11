@@ -6,21 +6,21 @@
 <meta name="theme-color" content="#192e43">
 <meta name="description" content="Courtside Archive Yearbook: explore each calendar year of games personally attended across thirteen sports, with annual stats, teams, stadiums and game histories.">
 <title>Courtside Yearbook | Courtside Archive</title>
-<link rel="stylesheet" href="./yearbook.css?v=20261209-honors-collection">
+<link rel="stylesheet" href="./yearbook.css?v=20261210-calendar">
 <script defer src="../assets/historical-team-logos.js?v=20261123-era1"></script>
 <script defer src="../assets/historical-college-logos.js?v=20261123-quality2"></script>
 <script defer src="../assets/game-detail-logos.js?v=20261125"></script>
 <script defer src="./rushmore-college-data.js?v=1"></script>
 <script defer src="./rushmore-stats.js?v=20261209-honors-collection"></script>
 <script defer src="./mount-rushmore.js?v=20261209-portrait-audit"></script>
-<script defer src="./yearbook.js?v=20261204-all13"></script>
+<script defer src="./yearbook.js?v=20261210-calendar"></script>
 <link rel="stylesheet" href="../assets/collections-refresh.css?v=20261204-1"><link rel="stylesheet" href="../assets/fonts/fonts.css?v=1">
 <link rel="stylesheet" href="../assets/design-2026.css?v=1">
 <script defer src="../assets/nav-2026.js?v=1"></script>
 <link rel="stylesheet" href="../assets/collection-2026.css?v=1">
 <script defer src="../assets/collection-2026.js?v=1"></script>
 <link rel="stylesheet" href="../assets/search-2026.css?v=1">
-<script defer src="../assets/search-2026.js?v=1"></script>
+<script defer src="../assets/search-2026.js?v=2"></script>
 </head>
 <body class="ca-collection-refresh" data-collection="yearbook">
 <a class="skip-link" href="#year-shelf">Skip to the yearbooks</a>
@@ -61,11 +61,10 @@
  </div>
  <section class="memories-panel" aria-labelledby="memories-title"><div class="section-heading compact"><div><div class="eyebrow muted-eyebrow">The stories</div><h3 id="memories-title">Moments from the year</h3></div><a href="../museum/index.html#greatest-games">Visit Greatest Games ↗</a></div><div id="year-memories" class="memories-grid"></div></section>
  <section class="games-section" aria-labelledby="games-title">
-  <div class="section-heading compact"><div><div class="eyebrow muted-eyebrow">Every entry, in order</div><h3 id="games-title">The games you attended</h3></div><span class="games-count" id="games-count"></span></div>
+  <div class="section-heading compact"><div><div class="eyebrow muted-eyebrow">Every game, on the day it happened</div><h3 id="games-title">The year in games</h3></div><span class="games-count" id="games-count"></span></div>
   <div class="game-controls">
    <label>Sport<select id="filter-sport"><option value="all">All sports</option></select></label>
    <label>Find a game<input id="filter-query" type="search" placeholder="Team, stadium, date…" autocomplete="off"></label>
-   <label>Order<select id="filter-order"><option value="oldest">Oldest first</option><option value="newest">Newest first</option></select></label>
   </div>
   <div id="games-list" class="games-list" aria-live="polite"><p class="loading">Loading game history…</p></div>
  </section>

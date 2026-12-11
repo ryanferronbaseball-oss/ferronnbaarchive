@@ -98,6 +98,12 @@ python3 scripts/build_search_index.py
 
 A stale index only means new games/players don't appear in search yet; nothing else breaks. Built 2026-12-10: 8,720 players, 856 games, 147 venues.
 
+## On This Day, Yearbook calendar, player stat strips (added 2026-12-10)
+
+- **On This Day** (`on-this-day/index.html`): reached only from the homepage Collections menu (approved: menu link, nothing on the homepage body). It uses the visitor's local date, or `?d=M-D`, and lists every attended game on that month/day across all 13 sports, grouped by year and newest first. It loads the same 13 data sources and id rules as the homepage; **if a new sport or data file is added to the homepage loader, add it here too.** Empty days say "No games on {date} yet." and offer the date picker (approved).
+- **Yearbook:** the "games you attended" list was replaced (approved) by a 12-month calendar of the selected year, built in `yearbook/yearbook.js` `renderGameList()` and styled at the end of `yearbook/yearbook.css`. Game days are shaded with up to 3 dots. Tapping a day lists its games with "View game" links. The Sport and Find filters still apply; the Order control was removed.
+- **Player stat strips:** basketball headline stats (`.stats.ca-player-headline`) are fixed at **2 rows of 8** on desktop (4 per row on phones); this is an approved user preference. MLB/MiLB genuine two-way players (`.mlb-profile-headline-stats.is-two-way`, e.g. Ohtani) show separate Batting and Pitching strips. `assets/sport-2026.css` must never style the role-group wrappers as stat tiles; style only `.mlb-profile-stat-grid` inside them. College baseball still shows one primary role per player under the existing role rule.
+
 ## Audit and publication discipline
 
 | State | Meaning |

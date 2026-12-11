@@ -1,0 +1,61 @@
+/* Collection pages — 2026 redesign, round 2 (approved mockup, 2026-12-10).
+   Yearbook, Museum, Hall of Famers, Champions, Cardio Hall, Worst Performances, Ejections,
+   FOMO Files, Colleges, Coach History, Stadium Passport and the sport coach pages.
+   The burgundy header blocks become clean white headers; stamps/seals become light panels. */
+:root{--c26-ink:#13263a;--c26-muted:#4a5f73;--c26-soft:#5b6f82;--c26-line:#dfe8ee;--c26-brand:#831738;--c26-brand-dark:#5e0f27;--c26-ice:#f4f8fb}
+html body:not(#c26):not(#c27),html:has(body:not(#c26)){background:#fff!important}
+
+html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.cover,section.hero:not(.ca-player-hero),.collection-hero,.vp-passport-hero){
+ background:#fff!important;color:var(--c26-ink)!important;border:0!important;border-bottom:1px solid var(--c26-line)!important;border-radius:0!important;box-shadow:none!important;
+ padding:40px 0 34px!important;margin-top:8px!important;overflow:visible!important}
+html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.cover,section.hero:not(.ca-player-hero),.collection-hero,.vp-passport-hero)::before,
+html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.cover,section.hero:not(.ca-player-hero),.collection-hero,.vp-passport-hero)::after{display:none!important}
+html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.cover,section.hero:not(.ca-player-hero),.collection-hero,.vp-passport-hero) :where(p,span,div,li,small,em){color:var(--c26-muted)!important}
+html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.cover,section.hero:not(.ca-player-hero),.collection-hero,.vp-passport-hero) :is(h1,h1 *){color:var(--c26-ink)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.cover,section.hero:not(.ca-player-hero),.collection-hero,.vp-passport-hero) h1{font-size:clamp(38px,4.6vw,56px)!important;line-height:1.03!important;font-weight:800!important}
+html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.cover,section.hero:not(.ca-player-hero),.collection-hero,.vp-passport-hero) :is(.eyebrow,[class*="kicker"],[class*="eyebrow"]){color:var(--c26-brand)!important;font-size:12px!important;font-weight:700!important;letter-spacing:.16em!important}
+html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.cover,section.hero:not(.ca-player-hero),.collection-hero,.vp-passport-hero) a{color:var(--c26-brand)!important;border-color:#c9d7e1!important}
+/* Header buttons: first is primary, the rest are outlined */
+html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.cover,section.hero:not(.ca-player-hero),.collection-hero,.vp-passport-hero) :is(.hero-cta,[class*="actions"] a,[class*="cta"] a,a[class*="btn"],a[class*="button"]){
+ display:inline-flex!important;align-items:center;gap:6px;min-height:44px;padding:0 18px!important;border-radius:8px!important;font-weight:600!important;font-size:15px!important;
+ background:#fff!important;color:var(--c26-ink)!important;border:1px solid #c9d7e1!important;box-shadow:none!important;text-decoration:none!important}
+html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.cover,section.hero:not(.ca-player-hero),.collection-hero,.vp-passport-hero) :is(.hero-cta,[class*="actions"] a:first-child,[class*="cta"] a:first-child,a[class*="btn"]:first-of-type,a[class*="button"]:first-of-type){
+ background:var(--c26-brand)!important;color:#fff!important;border-color:var(--c26-brand)!important}
+html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.cover,section.hero:not(.ca-player-hero),.collection-hero,.vp-passport-hero) :is(.hero-cta,[class*="actions"] a:first-child) *{color:#fff!important}
+/* Stamps, seals and side panels: light panels */
+html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.hero:not(.ca-player-hero),.collection-hero) :is(.hero-stamp,.hero-seal,.hero-insignia,.hero-panel,.collection-feature,[class*="seal"]:not([class*="seal"] *)){
+ background:var(--c26-ice)!important;border:1px solid var(--c26-line)!important;box-shadow:none!important;outline:0!important}
+html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.hero:not(.ca-player-hero),.collection-hero) :is(.hero-stamp,.hero-seal,.hero-insignia,.hero-panel,.collection-feature) *{color:var(--c26-soft)!important;border-color:var(--c26-line)!important}
+html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.hero:not(.ca-player-hero),.collection-hero) :is(.hero-stamp,.hero-seal,.hero-insignia,.hero-panel,.collection-feature) strong{color:var(--c26-ink)!important;font-family:"Barlow Condensed",Inter,sans-serif!important}
+/* Stadium Passport keeps its burgundy passport booklet as the illustration */
+html body:not(#c26):not(#c27) .vp-passport-hero.vp-passport-hero.vp-passport-hero :is(.vp-passport-cover,.vp-passport-cover *){color:#fff!important}
+html body:not(#c26):not(#c27) .vp-passport-hero.vp-passport-hero.vp-passport-hero .vp-passport-cover small{color:#f3dbe4!important}
+
+/* Yearbook: games-per-year chart (built by collection-2026.js from the year tiles) */
+html body:not(#c26):not(#c27) .c26-yearchart{margin:8px 0 28px}
+html body:not(#c26):not(#c27) .c26-bars{display:flex;align-items:flex-end;gap:6px;height:220px;border-bottom:1px solid #c9d7e1}
+html body:not(#c26):not(#c27) .c26-bar{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;background:none;border:0;padding:0;cursor:pointer;color:var(--c26-muted);font:inherit}
+html body:not(#c26):not(#c27) .c26-bar:disabled{cursor:default}
+html body:not(#c26):not(#c27) .c26-bar b{font:600 14px "Barlow Condensed",Inter,sans-serif;font-variant-numeric:tabular-nums}
+html body:not(#c26):not(#c27) .c26-bar i{display:block;width:100%;border-radius:4px 4px 0 0;background:#c9a3b0;transition:background .15s}
+html body:not(#c26):not(#c27) .c26-bar:hover:not(:disabled) i{background:#a35a72}
+html body:not(#c26):not(#c27) .c26-bar[aria-pressed="true"] i{background:var(--c26-brand)}
+html body:not(#c26):not(#c27) .c26-bar[aria-pressed="true"] b{color:var(--c26-brand);font-weight:700}
+html body:not(#c26):not(#c27) .c26-bar:focus-visible{outline:3px solid var(--c26-brand);outline-offset:2px}
+html body:not(#c26):not(#c27) .c26-labels{display:flex;gap:6px;margin-top:8px}
+html body:not(#c26):not(#c27) .c26-labels span{flex:1;min-width:0;text-align:center;font:500 13px "Barlow Condensed",Inter,sans-serif;color:var(--c26-soft)}
+html body:not(#c26):not(#c27) .c26-labels span.on{color:var(--c26-brand);font-weight:700}
+html body:not(#c26):not(#c27) .c26-note{margin:10px 0 0;font-size:13px;color:var(--c26-soft)}
+html body:not(#c26):not(#c27) .c26-hidden{display:none!important}
+@media(max-width:700px){
+ html body:not(#c26):not(#c27) .c26-bars{gap:2px;height:170px}
+ html body:not(#c26):not(#c27) .c26-bar b{font-size:10px}
+ html body:not(#c26):not(#c27) .c26-labels{gap:2px}
+ html body:not(#c26):not(#c27) .c26-labels span{font-size:9px}
+ html body:not(#c26):not(#c27) :is(.yearbook-hero,.museum-hero,section.cover,section.hero:not(.ca-player-hero),.collection-hero,.vp-passport-hero){padding:24px 0 26px!important}
+}
+/* Section menus: underline tabs on a white header, matching the sport pages */
+html body:not(#c26):not(#c27) :is(header,.collection-header,.ca-header,.archive-header):has(nav.collection-nav){background:#fff!important;box-shadow:none!important;border-bottom:1px solid var(--c26-line)!important}
+html body:not(#c26):not(#c27) :is(nav.collection-nav,nav.collection-local-nav)>a{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--c26-muted)!important;font-weight:500!important}
+html body:not(#c26):not(#c27) :is(nav.collection-nav,nav.collection-local-nav)>a:hover{color:var(--c26-ink)!important}
+html body:not(#c26):not(#c27) :is(nav.collection-nav,nav.collection-local-nav)>a:is(.active,[aria-current="page"],[aria-current="true"]){color:var(--c26-ink)!important;font-weight:700!important;box-shadow:inset 0 -3px 0 var(--c26-brand)!important}

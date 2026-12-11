@@ -8,3 +8,11 @@ html body :is(.eyebrow,.nhl-game-eyebrow) + h1{
  overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important
 }
 html body :is(.eyebrow,.nhl-game-eyebrow) + h1 + p{display:none!important}
+
+/* Box scores (round 2): pinned player column + game-leader shading (classes set by game-2026.js) */
+html body:not(#g26):not(#g27) .g26-sticky{position:sticky!important;z-index:2;background:#fff!important}
+html body:not(#g26):not(#g27) thead .g26-sticky,html body:not(#g26):not(#g27) th.g26-sticky{z-index:3;background:#f4f8fb!important}
+html body:not(#g26):not(#g27) .g26-sticky-last{box-shadow:1px 0 0 #dfe8ee,4px 0 6px -4px #13263a33!important}
+html body:not(#g26):not(#g27) td.g26-lead{background:#fbe9ee!important;font-weight:800!important;color:#13263a!important}
+html body:not(#g26):not(#g27) .g26-legend{display:flex;align-items:center;gap:8px;margin:6px 0 10px;font-size:12px;color:#5b6f82}
+html body:not(#g26):not(#g27) .g26-legend span{width:12px;height:12px;border-radius:3px;background:#fbe9ee;border:1px solid #e3bccb;flex:none}

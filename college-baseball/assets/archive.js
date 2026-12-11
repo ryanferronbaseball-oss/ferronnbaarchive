@@ -223,8 +223,10 @@ async function load(){
   const displayName=scorebookNeedsCase(r.player)?knownNameCases.get(r.player.toLowerCase())||scorebookNameCase(r.player):r.player;
   const displayed=displayName===r.player?r:{...r,player:displayName};
   const unified=scopedAliases.get(displayed.team+"\u0000"+displayed.player_id);
+  // Keep the scorebook name so official decisions (win/loss/save) still match after a display-name correction.
   return unified?{...displayed,original_school_player_id:displayed.player_id,player_id:unified,
-   player:mergedRowDisplayNames.get(unified)||displayed.player}:displayed;
+   player:mergedRowDisplayNames.get(unified)||displayed.player,
+   original_game_player_name:displayed.original_game_player_name||displayed.player}:displayed;
  });
  if(appliedFixes.size!==fixedNames.size)throw Error("Verified player name correction did not match source game rows");
  // The February 21, 2023 source typo is not a separate program. Keep game IDs, source player IDs and statistics unchanged.

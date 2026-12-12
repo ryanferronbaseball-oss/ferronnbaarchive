@@ -61,17 +61,18 @@ function teamStats(o,A,H){
 
 /* ---------- Game leaders ---------- */
 function leaders(o,A,H){
+ const tieNote=(L,v,p,nm)=>{const o=L.filter(x=>x!==p&&v(x)!=null&&Number(v(x))===Number(v(p))).map(nm);return o.length?'<span class="gl-tie">Tied with '+esc(o.slice(0,2).join(", "))+(o.length>2?" +"+(o.length-2):"")+'</span>':"";};
   const imp=p=>{const v=o.impact?o.impact(p):null;return v==null?-Infinity:v;};
   const pick=(rows,k)=>{const av=rows.filter(p=>num(p[k]));if(!av.length)return null;const max=Math.max(...av.map(p=>Number(p[k])));if(!(max>0))return null;return av.filter(p=>Number(p[k])===max).sort((a,b)=>imp(b)-imp(a)||String(a.player).localeCompare(String(b.player)))[0];};
   const initials=p=>String(p.player).trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
   const val=(p,k)=>num(p[k])?p[k]:"—";
   const line=p=>val(p,"pts")+" PTS · "+val(p,"reb")+" REB · "+val(p,"ast")+" AST";
   const url=p=>o.playerUrl?o.playerUrl(p):"./player.html?id="+encodeURIComponent(p.player_id);
-  const cell=(p,k,abbr,side)=>{if(!p)return '<div class="nba-gl-player nba-gl-'+side+' is-empty"><span>—</span></div>';return '<div class="nba-gl-player nba-gl-'+side+'"><a class="ca-potg-portrait ca-standout-portrait nba-gl-portrait" data-standout-id="'+esc(p.player_id)+'" href="'+esc(url(p))+'" aria-label="View '+esc(p.player)+' player profile"><span class="ca-potg-initials" aria-hidden="true">'+esc(initials(p))+'</span></a><div class="nba-gl-copy"><strong class="nba-gl-num">'+esc(p[k])+'<small> '+abbr+'</small></strong><a class="player-link nba-gl-name" href="'+esc(url(p))+'">'+esc(p.player)+'</a><span class="nba-gl-line">'+line(p)+'</span></div></div>';};
+  const cell=(p,k,abbr,side,L)=>{if(!p)return '<div class="nba-gl-player nba-gl-'+side+' is-empty"><span>—</span></div>';return '<div class="nba-gl-player nba-gl-'+side+'"><a class="ca-potg-portrait ca-standout-portrait nba-gl-portrait" data-standout-id="'+esc(p.player_id)+'" href="'+esc(url(p))+'" aria-label="View '+esc(p.player)+' player profile"><span class="ca-potg-initials" aria-hidden="true">'+esc(initials(p))+'</span></a><div class="nba-gl-copy"><strong class="nba-gl-num">'+esc(p[k])+'<small> '+abbr+'</small></strong><a class="player-link nba-gl-name" href="'+esc(url(p))+'">'+esc(p.player)+'</a><span class="nba-gl-line">'+line(p)+'</span>'+tieNote(L||[],x=>num(x[k])?x[k]:null,p,x=>x.player)+'</div></div>';};
   const cats=[["Points","pts","PTS"],["Rebounds","reb","REB"],["Assists","ast","AST"],["Steals","stl","STL"],["Blocks","blk","BLK"],["Threes","fg3m","3PM"]].map(([l,k,a])=>[l,k,a,pick(A,k),pick(H,k)]).filter(c=>c[3]||c[4]);
   if(!cats.length)return "";
   const head=(s,cls)=>'<div class="nba-gl-team '+cls+'">'+(o.logos?.[s]||"")+'<strong>'+esc(o.short[s])+'</strong></div>';
-  return '<section class="panel nba-game-leaders"><h2>Game leaders</h2><div class="nba-gl-heads">'+head("away","nba-gl-team-a")+'<span></span>'+head("home","nba-gl-team-h")+'</div>'+cats.map(([l,k,a,pa,ph])=>'<div class="nba-gl-row">'+cell(pa,k,a,"a")+'<div class="nba-gl-cat">'+l+'</div>'+cell(ph,k,a,"h")+'</div>').join("")+'</section>';
+  return '<section class="panel nba-game-leaders"><h2>Game leaders</h2><div class="nba-gl-heads">'+head("away","nba-gl-team-a")+'<span></span>'+head("home","nba-gl-team-h")+'</div>'+cats.map(([l,k,a,pa,ph])=>'<div class="nba-gl-row">'+cell(pa,k,a,"a",A)+'<div class="nba-gl-cat">'+l+'</div>'+cell(ph,k,a,"h",H)+'</div>').join("")+'</section>';
 }
 
 /* ---------- Player tables ---------- */

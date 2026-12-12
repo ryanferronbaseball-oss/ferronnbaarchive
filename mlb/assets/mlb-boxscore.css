@@ -33,7 +33,7 @@ html body.mlb-refresh:not(#m1):not(#m2) .mlb-decision-line{display:block;font-si
 html body.mlb-refresh:not(#m1):not(#m2) .mlb-decisions-strip .archive-photo-credit{display:none!important}
 
 /* ---------- Tabs ---------- */
-html body.mlb-refresh:not(#m1):not(#m2) .mlb-game-tabs{display:flex;flex-wrap:nowrap!important;position:sticky;top:var(--mlb-sticky-top,0px);z-index:20;gap:4px;margin:18px 0 6px;padding:5px;background:#fff;border:1px solid #dfe8ee;border-radius:12px;box-shadow:0 4px 12px #13263a14;overflow-x:auto;scrollbar-width:none}
+html body.mlb-refresh:not(#m1):not(#m2) .mlb-game-tabs{display:flex;flex-wrap:nowrap!important;position:relative;z-index:2;gap:4px;margin:18px 0 6px;padding:5px;background:#fff;border:1px solid #dfe8ee;border-radius:12px;box-shadow:0 4px 12px #13263a14;overflow-x:auto;scrollbar-width:none}
 html body.mlb-refresh:not(#m1):not(#m2) .mlb-game-tabs::-webkit-scrollbar{display:none}
 html body.mlb-refresh:not(#m1):not(#m2) .mlb-game-tabs button{flex:1 0 auto;appearance:none;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:8px!important;padding:11px 16px!important;font:700 14px/1 Inter,system-ui,sans-serif!important;color:#5b6f82!important;cursor:pointer;min-height:0!important;white-space:nowrap}
 html body.mlb-refresh:not(#m1):not(#m2) .mlb-game-tabs button[hidden]{display:none!important}

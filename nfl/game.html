@@ -27,7 +27,9 @@
 <link rel="stylesheet" href="../assets/search-2026.css?v=1">
 <script defer src="../assets/search-2026.js?v=7"></script>
 <link rel="stylesheet" href="../assets/game-tabs.css?v=2">
-<script src="../assets/game-tabs.js?v=2"></script>
+<script src="../assets/game-tabs.js?v=3"></script>
+<link rel="stylesheet" href="../assets/football-boxscore.css?v=1">
+<script src="../assets/football-boxscore.js?v=1"></script>
 <script>CAGameTabs.init({"sport": "nfl", "scope": "main", "palette": {"San Francisco 49ers": ["#aa0000", "#b3995d"], "St. Louis Rams": ["#002244", "#b3995d"], "Los Angeles Rams": ["#003594", "#ffa300"], "Arizona Cardinals": ["#97233f", "#000000"], "Indianapolis Colts": ["#002c5f", "#a2aaad"], "Tennessee Titans": ["#0c2340", "#4b92db"], "Washington Commanders": ["#5a1414", "#ffb612"]}, "statsOrder": "away-home"});</script>
 </head>
 <body class="ca-game-refresh"><main><div id="navigation"></div>
@@ -138,7 +140,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
     return '<li class="participation-card">'+A.portrait(p.athlete_id,name)+'<div class="participation-identity">'+label+'<span class="participation-meta">'+A.esc(p.position||"—")+' · '+A.esc(role)+'</span></div></li>';
    }).join("")+'</ul>';
   }).join(""):"";
-  renderTabs();
+  renderTabs();document.dispatchEvent(new CustomEvent("ca:football-game",{detail:{g:selected,rows:rows.filter(x=>x.game_id===selected.id),portrait:A.portrait}}));
  }
  try{
   const data=await A.load();games=data.games;rows=data.rows;score=data.scoring;ppr=data.ppr.performances;

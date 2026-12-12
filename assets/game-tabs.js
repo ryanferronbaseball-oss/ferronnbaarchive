@@ -40,7 +40,7 @@ function classify(el){
  if(el.matches(".ca-game-scorecard"))return "top:score";
  if(el.matches(".nhl-game-scoreboard")||/^(score by quarter|scoring by (period|quarter)|set-by-set|quarter-by-quarter|line score|score by period|scoring summary)/i.test(h))return "top:period";
  if(el.matches("#gamePhoto,.soccer-game-photo,[class*=game-photo]")||(el.matches("figure")&&el.querySelector("img")))return "top:photo";
- if(el.matches(".ca-detail-award,#playerOfGame,.pog,#pprLeaders,.ppr-board")||/top fantasy|top scoring performances|standout performances|three stars|player of the (game|match)/i.test(h))return "leaders";
+ if(el.matches(".ca-detail-award,#playerOfGame,.pog,#pprLeaders,.ppr-board")||/top fantasy|top scoring performances|standout performances|three stars|player of the (game|match)|game leaders/i.test(h))return "leaders";
  if(el.matches("#statTabs,#boxscore,.vb-box-panel,.nhl-game-stat-section,#participationPanel,#officialParticipation")||/player box score|lineups|goalkeeper statistics|participation/i.test(h))return "box";
  if(/^team stat/i.test(h))return "stats";
  if(el.matches("#scoring,section.metrics")||/^scoring plays|^goals\b|match timeline|^penalties/i.test(h))return "scoring";
@@ -143,7 +143,7 @@ function colorHeads(){
 }
 function apply(){
  const wrap=document.getElementById("gtTabsWrap");if(!wrap)return;
- const has=k=>{const p=pane(k);return !!p&&[...p.children].some(c=>text(c).length>0);};
+ const has=k=>{const p=pane(k);return !!p&&[...p.children].some(c=>!c.hidden&&getComputedStyle(c).display!=="none"&&text(c).length>0);};
  wrap.querySelectorAll("[data-gtab]").forEach(b=>{b.hidden=!has(b.dataset.gtab)});
  if(!has(state.tab))state.tab=has("box")?"box":(TABS.find(([k])=>has(k))||["box"])[0];
  wrap.querySelectorAll("[data-gtab]").forEach(b=>{const on=b.dataset.gtab===state.tab;b.classList.toggle("is-active",on);b.setAttribute("aria-selected",on)});
@@ -162,5 +162,5 @@ function init(config){
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
  document.addEventListener("click",e=>{const b=e.target.closest("#gtTabsWrap [data-gtab]");if(!b)return;state.tab=b.dataset.gtab;try{sessionStorage.setItem("caGT:"+cfg.sport,state.tab);}catch(x){}apply();});
 }
-window.CAGameTabs={init};
+window.CAGameTabs={init,colorsFor:(a,h)=>cfg?pick(pair(a),pair(h)):{away:"#831738",home:"#13263a"}};
 })();

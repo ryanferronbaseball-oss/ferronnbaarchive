@@ -239,3 +239,8 @@ These players were checked against official rosters and bio pages and have no us
 - Colors: NFL/NHL/pro-soccer maps in each page's init (Oakland Roots and San Diego Loyal have none); college sports use `CATeamColors`.
 - Pre-existing test failures (identical on main): test_nfl.py (import rows), test_cfb.py (286 identities), test_nfl_alumni.py (five CFB games), test_soccer.py (2026 awards).
 
+## Football extras — NFL + college football (2026-12-12)
+- `assets/football-boxscore.js` + `.css` on `nfl/game.html` and `cfb/game.html`; `setGame()` fires `ca:football-game` with the selected game, its player rows and `A.portrait`. Works alongside `game-tabs.js` (which provides `CAGameTabs.colorsFor`).
+- Adds: Team stats (#fbTeamStats; totals of player lines — total/passing/rushing yards, completions, rushing attempts, offensive TDs, turnovers, sacks allowed, sacks, TFL, field goals, return yards; skipped for partial box scores), Game leaders (#fbLeaders; passing/rushing/receiving yards, tackles, sacks, interceptions per team), quarter winners in the quarter table, team-color box score captions + phone team switch (#fbTeamSwitch), short names on phones, scoring plays grouped by quarter with team color + bold scoring-team score, Player of the Game as one line on phones.
+- Watch out: any repeated DOM write in an observer loop (even setting the same textContent) restarts the game-tabs debounce forever — only write when the value changes.
+

@@ -197,3 +197,10 @@ These players were checked against official rosters and bio pages and have no us
 - Matchups are **not ranked**: listed in chronological order, oldest first (owner decision 2026-12-11).
 - Each matchup card: date, sport · venue, road team then home team, then two photos side by side — **road on the left, home on the right** — each captioned with the uniform's official name and era (e.g. "2000-01–Present Home / White") under a small team-name line. Photos go in `uniforms/photos/`. An HTML comment above the list explains how to add an entry; placeholder cards carry `is-placeholder` and should be removed as real matchups are added. Update the MATCHUPS count in the hero tile.
 - First 7 matchups (basketball) added 2026-12-11. Their road/home photos are crops of each game's existing archive photo (the file mapped in `*/data/game_photos.json`, not the filename, which is sometimes mislabeled). 2006-04-16 Lakers home photo still needed. College uniform eras are season-level unless the design's era is documented (e.g. SDSU Nike N7 turquoise, worn one November home game a year since 2014-15).
+
+## FOMO Files scoring (updated 2026-12-12)
+
+- `fomo/index.html`: missed games, ranked by FOMO Index (0-100). Six parts: Talent 30, Performances 15, Rarity 15, Game 15, Excuse 15, Price 10 (owner decision 2026-12-12; Rarity and Excuse were 20 each before, rescaled ×0.75 and rounded).
+- Price counts only when ticket cost was part of why the owner passed: a bargain he turned down scores up to 10, a genuinely expensive ticket near 0. Games where cost was not a factor, or with no price supplied by the owner, get a neutral 5. Don't research prices on his behalf.
+- Open question: one ticket covering several FOMO games (e.g. 2018 NCAA Tournament sessions at Viejas Arena). Owner wants to decide how to handle this together; until then those games sit at 5.
+- Cancelled events get 0 Performances and 0 Game. Ties share a rank (e.g. #6, #6, #8). Keep the hero "Highest FOMO Index" and the scoring note in sync.

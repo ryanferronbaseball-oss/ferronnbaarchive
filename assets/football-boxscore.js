@@ -54,6 +54,7 @@ function teamStats(){
 
 /* ---------- Game leaders ---------- */
 function leaders(){
+ const tieNote=(L,v,p,nm)=>{const o=L.filter(x=>x!==p&&v(x)!=null&&Number(v(x))===Number(v(p))).map(nm);return o.length?'<span class="gl-tie">Tied with '+esc(o.slice(0,2).join(", "))+(o.length>2?" +"+(o.length-2):"")+'</span>':"";};
  const g=cur.g,A=g.away_abbr,H=g.home_abbr;
  const best=(t,cat,key,min=1)=>{const L=of(t,cat).filter(r=>n(r,key)!=null);if(!L.length)return null;const b=L.slice().sort((x,y)=>n(y,key)-n(x,key)||String(x.player).localeCompare(String(y.player)))[0];return n(b,key)>=min?b:null;};
  const lines={
@@ -67,13 +68,13 @@ function leaders(){
  const cats=[["Passing","passing","passingYards","YDS","passing",1],["Rushing","rushing","rushingYards","YDS","rushing",1],["Receiving","receiving","receivingYards","YDS","receiving",1],
   ["Tackles","defensive","totalTackles","TOT","tackles",1],["Sacks","defensive","sacks","SACK","sacks",0.5],["Interceptions","interceptions","interceptions","INT","ints",1]];
  const url=r=>"./player.html?id="+encodeURIComponent(r.athlete_id);
- const cell=(r,c,side)=>{if(!r)return '<div class="fb-gl-player fb-gl-'+side+' is-empty"><span>—</span></div>';
+ const cell=(r,c,side,t)=>{if(!r)return '<div class="fb-gl-player fb-gl-'+side+' is-empty"><span>—</span></div>';
   const pic=cur.portrait?cur.portrait(r.athlete_id,r.player):'';
-  return '<div class="fb-gl-player fb-gl-'+side+'"><a class="fb-gl-pic" href="'+esc(url(r))+'" aria-label="View '+esc(r.player)+'">'+pic+'</a><div class="fb-gl-copy"><strong class="fb-gl-num">'+esc(raw(r,c[2]))+'<small> '+c[3]+'</small></strong><a class="player-link fb-gl-name" href="'+esc(url(r))+'">'+esc(r.player)+'</a><span class="fb-gl-line">'+esc(lines[c[4]](r).filter(x=>x!=null&&!/^null/.test(String(x))).join(" · "))+'</span></div></div>';};
+  return '<div class="fb-gl-player fb-gl-'+side+'"><a class="fb-gl-pic" href="'+esc(url(r))+'" aria-label="View '+esc(r.player)+'">'+pic+'</a><div class="fb-gl-copy"><strong class="fb-gl-num">'+esc(raw(r,c[2]))+'<small> '+c[3]+'</small></strong><a class="player-link fb-gl-name" href="'+esc(url(r))+'">'+esc(r.player)+'</a><span class="fb-gl-line">'+esc(lines[c[4]](r).filter(x=>x!=null&&!/^null/.test(String(x))).join(" · "))+'</span>'+tieNote(of(t,c[1]),x=>n(x,c[2]),r,x=>x.player)+'</div></div>';};
  const rows=cats.map(c=>[c,best(A,c[1],c[2],c[5]),best(H,c[1],c[2],c[5])]).filter(([,a,h])=>a||h);
  if(!rows.length)return "";
  return '<h2>Game leaders</h2><div class="fb-gl-heads"><strong style="--c:'+colors.away+'">'+esc(A)+'</strong><span></span><strong style="--c:'+colors.home+'">'+esc(H)+'</strong></div>'
-  +rows.map(([c,a,h])=>'<div class="fb-gl-row">'+cell(a,c,"a")+'<div class="fb-gl-cat">'+c[0]+'</div>'+cell(h,c,"h")+'</div>').join("")
+  +rows.map(([c,a,h])=>'<div class="fb-gl-row">'+cell(a,c,"a",A)+'<div class="fb-gl-cat">'+c[0]+'</div>'+cell(h,c,"h",H)+'</div>').join("")
   +(g.verification==="partial_player_boxscore"?'<p class="note">Partial historical box score: leaders come from the verified player lines only.</p>':'');
 }
 

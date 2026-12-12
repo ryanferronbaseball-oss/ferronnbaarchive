@@ -201,6 +201,5 @@ These players were checked against official rosters and bio pages and have no us
 ## FOMO Files scoring (updated 2026-12-12)
 
 - `fomo/index.html`: missed games, ranked by FOMO Index (0-100). Six parts: Talent 30, Performances 15, Rarity 15, Game 15, Excuse 15, Price 10 (owner decision 2026-12-12; Rarity and Excuse were 20 each before, rescaled ×0.75 and rounded).
-- Price counts only when ticket cost was part of why the owner passed: a bargain he turned down scores up to 10, a genuinely expensive ticket near 0. Games where cost was not a factor, or with no price supplied by the owner, get a neutral 5. Don't research prices on his behalf.
-- Open question: one ticket covering several FOMO games (e.g. 2018 NCAA Tournament sessions at Viejas Arena). Owner wants to decide how to handle this together; until then those games sit at 5.
+- Price (owner prices supplied 2026-12-12, applied to every game): judged against what that kind of game usually costs. Free, or already covered by a ticket he held (e.g. the second game of a doubleheader or session), scores 10; a fair price scores about 5-6; a genuinely expensive ticket scores near 0. A session ticket covering several games is judged across all of them, and every game on it gets the same Price score. A game with no known price gets a neutral 5. Ask the owner for the price; don't research it. Each card's reason paragraph ends with a "Ticket:" line.
 - Cancelled events get 0 Performances and 0 Game. Ties share a rank (e.g. #6, #6, #8). Keep the hero "Highest FOMO Index" and the scoring note in sync.

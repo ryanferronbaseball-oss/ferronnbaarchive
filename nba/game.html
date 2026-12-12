@@ -29,7 +29,8 @@
 <link rel="stylesheet" href="../assets/sport-2026.css?v=4">
 <script defer src="../assets/sport-2026.js?v=1"></script>
 <link rel="stylesheet" href="../assets/search-2026.css?v=1">
-<link rel="stylesheet" href="./assets/nba-boxscore.css?v=1">
+<link rel="stylesheet" href="../assets/basketball-boxscore.css?v=2">
+<script src="../assets/basketball-boxscore.js?v=2"></script>
 <script defer src="../assets/search-2026.js?v=7"></script>
 </head><body class="nba-game-refresh"><main><header class="ca-header"><a class="ca-logo ca-logo-text" href="./index.html" aria-label="NBA archive home">COURTSIDE ARCHIVE<small>EVERY GAME HAS A STORY · NBA</small></a><nav class="ca-nav" aria-label="Main navigation"><a href="./index.html" data-nav="index">Overview</a><a href="./game.html" data-nav="game" aria-current="page">Games</a><a href="./stats.html" data-nav="stats">Players</a><a href="./franchises.html" data-nav="franchises">Franchises</a><a href="./multiple-teams.html" data-nav="multiple-teams">Multiple Teams</a><a href="./hall-of-fame.html" data-nav="hof">★ Hall of Fame</a><a href="./records.html" data-nav="milestones">Records</a><a href="./witnessed-milestones.html" data-nav="witnessed-milestones">Witnessed Milestones</a><a href="./insights.html" data-nav="insights">Insights</a><a href="./coaches.html" data-nav="coaches">Coaches</a></nav><a class="ca-hub-link" href="../index.html" aria-label="Return to all sports archives">All archives ↗</a></header>
 <div class="eyebrow" style="margin-top:38px">My NBA attendance · Game archive</div><h1>Game details.</h1><p>Revisit every NBA game you attended: final scores, top performances, and both teams' full player box scores.</p>
@@ -43,94 +44,21 @@ const TEAMS={"Atlanta":"1","Boston":"2","New Orleans":"3","Chicago":"4","Clevela
 const NAMES={"1":"Atlanta Hawks","2":"Boston Celtics","3":"New Orleans Hornets","4":"Chicago Bulls","5":"Cleveland Cavaliers","7":"Denver Nuggets","9":"Golden State Warriors","10":"Houston Rockets","12":"LA Clippers","13":"LA Lakers","14":"Miami Heat","16":"Minnesota Timberwolves","18":"New York Knicks","21":"Phoenix Suns","23":"Sacramento Kings","24":"San Antonio Spurs","29":"Memphis Grizzlies","25":"Oklahoma City Thunder","26":"Utah Jazz","30":"Charlotte Bobcats"};
 const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const m=(p,k)=>p[k]==null?"—":p[k];const shots=(p,k1,k2)=>m(p,k1)+"-"+m(p,k2);
-let games=[],logs=[],writtenRecaps={},gamePhotos={},periodScores={};
+let games=[],logs=[],writtenRecaps={},gamePhotos={},periodScores={},gameContext={};
+const BAR={"1":"#c8102e","2":"#007a33","3":"#1d428a","4":"#ce1141","5":"#860038","7":"#0e2240","9":"#1d428a","10":"#ce1141","12":"#c8102e","13":"#552583","14":"#98002e","16":"#0c2340","18":"#006bb6","21":"#1d1160","23":"#5a2d81","24":"#6f7b82","29":"#5d76a9","25":"#007ac1","26":"#002b5c","30":"#1d8e98"};
 function csvParse(text){const lines=text.trim().split(/\r?\n/);const headers=lines.shift().split(",");return lines.map(line=>{let values=line.split(",");return Object.fromEntries(headers.map((h,i)=>[h,values[i]??""]))})}
 function gameLogs(g){const home=TEAMS[g.home],away=TEAMS[g.away];return logs.filter(p=>p.date===g.date&&(String(p.team_id)===home||String(p.team_id)===away)).filter(p=>p.minutes&&p.minutes!=="--")}
 function score(players,teamId){return players.filter(p=>String(p.team_id)===teamId).reduce((sum,p)=>sum+p.pts,0)}
-const BAR={"1":"#c8102e","2":"#007a33","3":"#1d428a","4":"#ce1141","5":"#860038","7":"#0e2240","9":"#1d428a","10":"#ce1141","12":"#c8102e","13":"#552583","14":"#98002e","16":"#0c2340","18":"#006bb6","21":"#1d1160","23":"#5a2d81","24":"#6f7b82","29":"#5d76a9","25":"#007ac1","26":"#002b5c","30":"#1d8e98"};
-let gameContext={},currentTab="summary",currentTeam="away";
-try{currentTab=sessionStorage.getItem("nbaGameTab")||"summary";currentTeam=sessionStorage.getItem("nbaGameTeam")||"away";}catch(e){}
-const saveTabs=()=>{try{sessionStorage.setItem("nbaGameTab",currentTab);sessionStorage.setItem("nbaGameTeam",currentTeam);}catch(e){}};
-const nick=name=>String(name||"").trim().split(/\s+/).slice(-1)[0]||name;
-const shortName=n=>{const w=String(n||'').trim().split(/\s+/);return w.length>1&&w[0].length>2?w[0][0]+'. '+w.slice(1).join(' '):String(n||'');};
-const sum=(rows,k)=>rows.reduce((s,p)=>s+(Number(p[k])||0),0);
-const allKnown=(rows,k)=>rows.length&&rows.every(p=>p[k]!=null&&p[k]!==""&&Number.isFinite(Number(p[k])));
-const pct=(a,b)=>b>0?(100*a/b).toFixed(1)+"%":"—";
-function teamColors(away,home){const a=BAR[away]||"#831738";let h=BAR[home]||"#13263a";if(h===a)h="#13263a";return {away:a,home:h};}
-function boxLeaders(players){
-  const marks=new Set();
-  for(const k of ["pts","reb","ast"]){
-    const max=Math.max(...players.map(p=>Number(p[k])||0));if(!(max>0))continue;
-    const hits=players.filter(p=>Number(p[k])===max);if(hits.length>3)continue;
-    hits.forEach(p=>marks.add(p.player_id+"|"+k));
-  }
-  return marks;
-}
-function teamTable(players,name,id,date,side,leaders){
+function teamTable(players,name,id,date){
 const rows=players.filter(p=>String(p.team_id)===id);
 const verified=rows.length>=5&&rows.every(p=>typeof p.starter==="boolean")&&rows.filter(p=>p.starter).length===5;
 const starters=rows.filter(p=>p.starter===true),bench=rows.filter(p=>p.starter===false);
 const totals=k=>rows.reduce((s,p)=>s+(p[k]??0),0);
-const td=(v,cls)=>'<td'+(cls?' class="'+cls+'"':'')+'>'+v+'</td>';
-const lead=(p,k)=>leaders.has(p.player_id+"|"+k)?' g26-lead':'';
-const pm=v=>{if(v==null||v==="")return td("—","nba-pm");const n=Number(v);return td((n>0?"+":"")+esc(v),"nba-pm"+(n>0?" nba-pm-pos":n<0?" nba-pm-neg":""));};
-const statRow=p=>'<tr><td class="name"><a class="player-link" href="./player.html?id='+encodeURIComponent(p.player_id)+'"><span class="nba-n-full">'+esc(p.player)+'</span><span class="nba-n-short" aria-hidden="true">'+esc(shortName(p.player))+'</span></a></td>'+td(esc(p.minutes),"nba-min")+td(p.pts,"nba-key"+lead(p,"pts"))+td(p.reb,"nba-key"+lead(p,"reb"))+td(m(p,"oreb"),"nba-sec")+td(m(p,"dreb"),"nba-sec")+td(p.ast,"nba-key"+lead(p,"ast"))+td(m(p,"stl"))+td(m(p,"blk"))+td(shots(p,"fgm","fga"))+td(shots(p,"fg3m","fg3a"))+td(shots(p,"ftm","fta"))+td(m(p,"tov"))+td(m(p,"pf"),"nba-sec")+pm(p.plus_minus)+'</tr>';
+const statRow=p=>'<tr><td class="name"><a class="player-link" href="./player.html?id='+encodeURIComponent(p.player_id)+'">'+esc(p.player)+'</a></td><td>'+esc(p.minutes)+'</td><td>'+p.pts+'</td><td>'+p.reb+'</td><td>'+m(p,"oreb")+'</td><td>'+m(p,"dreb")+'</td><td>'+p.ast+'</td><td>'+m(p,"stl")+'</td><td>'+m(p,"blk")+'</td><td>'+shots(p,"fgm","fga")+'</td><td>'+shots(p,"fg3m","fg3a")+'</td><td>'+shots(p,"ftm","fta")+'</td><td>'+m(p,"tov")+'</td><td>'+m(p,"pf")+'</td><td>'+m(p,"plus_minus")+'</td></tr>';
 const divider=title=>'<tr class="lineup-divider"><td colspan="15">'+title+'</td></tr>';
 const body=verified?divider("Starters")+starters.map(statRow).join("")+divider("Bench")+bench.map(statRow).join(""):divider("Players · starting lineups not verified")+rows.map(statRow).join("");
-const th=(l,cls)=>'<th'+(cls?' class="'+cls+'"':'')+'>'+l+'</th>';
-const head=th("Player")+th("MIN","nba-min")+th("PTS","nba-key")+th("REB","nba-key")+th("OREB","nba-sec")+th("DREB","nba-sec")+th("AST","nba-key")+th("STL")+th("BLK")+th("FG")+th("3PT")+th("FT")+th("TO")+th("PF","nba-sec")+th("+/-","nba-pm");
-const shoot='<tr class="nba-pct-row"><td>Shooting</td><td colspan="8"></td>'+td(pct(totals("fgm"),totals("fga")))+td(pct(totals("fg3m"),totals("fg3a")))+td(pct(totals("ftm"),totals("fta")))+'<td colspan="3"></td></tr>';
-return '<section class="panel nba-team-boxscore nba-box-'+side+'" data-team-side="'+side+'"><div class="nba-team-box-header">'+window.CAHistoricalLogos.image("nba",id,date,name)+'<h2>'+esc(name)+'</h2><span class="nba-side-tag">'+(side==="away"?"Away":"Home")+'</span></div><div class="scroll"><table data-g26s="1" data-g26l="1"><thead><tr>'+head+'</tr></thead><tbody>'+body+'<tr class="totals"><td>Player totals</td><td class="nba-min">—</td>'+td(totals("pts"),"nba-key")+td(totals("reb"),"nba-key")+td(totals("oreb"),"nba-sec")+td(totals("dreb"),"nba-sec")+td(totals("ast"),"nba-key")+td(totals("stl"))+td(totals("blk"))+td(totals("fgm")+'-'+totals("fga"))+td(totals("fg3m")+'-'+totals("fg3a"))+td(totals("ftm")+'-'+totals("fta"))+td(totals("tov"))+td(rows.every(p=>p.pf!=null)?totals("pf"):"—","nba-sec")+td("—","nba-pm")+'</tr>'+shoot+'</tbody></table></div></section>'
+return '<section class="panel nba-team-boxscore"><div class="nba-team-box-header">'+window.CAHistoricalLogos.image("nba",id,date,name)+'<h2>'+esc(name)+'</h2></div><div class="scroll"><table><thead><tr><th>Player</th><th>MIN</th><th>PTS</th><th>REB</th><th>OREB</th><th>DREB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG</th><th>3PT</th><th>FT</th><th>TO</th><th>PF</th><th>+/-</th></tr></thead><tbody>'+body+'<tr class="totals"><td>Player totals</td><td>—</td><td>'+totals("pts")+'</td><td>'+totals("reb")+'</td><td>'+totals("oreb")+'</td><td>'+totals("dreb")+'</td><td>'+totals("ast")+'</td><td>'+totals("stl")+'</td><td>'+totals("blk")+'</td><td>'+totals("fgm")+'-'+totals("fga")+'</td><td>'+totals("fg3m")+'-'+totals("fg3a")+'</td><td>'+totals("ftm")+'-'+totals("fta")+'</td><td>'+totals("tov")+'</td><td>'+(rows.every(p=>p.pf!=null)?totals("pf"):"—")+'</td><td>—</td></tr></tbody></table></div></section>'
 }
-function teamStatsPanel(players,away,home,date,names,colors){
-  const A=players.filter(p=>String(p.team_id)===away),H=players.filter(p=>String(p.team_id)===home);
-  const verified=r=>r.length>=5&&r.every(p=>typeof p.starter==="boolean")&&r.filter(p=>p.starter).length===5;
-  const rows=[];
-  const shoot=(label,mk,ak)=>{if(!allKnown(A,mk)||!allKnown(A,ak)||!allKnown(H,mk)||!allKnown(H,ak))return;const am=sum(A,mk),aa=sum(A,ak),hm=sum(H,mk),ha=sum(H,ak);if(!aa&&!ha)return;const ap=aa?am/aa:0,hp=ha?hm/ha:0;rows.push({label,a:pct(am,aa),h:pct(hm,ha),as:am+"-"+aa,hs:hm+"-"+ha,av:ap,hv:hp,better:ap>hp?"a":hp>ap?"h":""});};
-  const count=(label,k,lowerBetter)=>{if(!allKnown(A,k)||!allKnown(H,k))return;const a=sum(A,k),h=sum(H,k);rows.push({label,a,h,av:a,hv:h,better:a===h?"":(lowerBetter?(a<h?"a":"h"):(a>h?"a":"h"))});};
-  shoot("Field goals","fgm","fga");shoot("3-pointers","fg3m","fg3a");shoot("Free throws","ftm","fta");
-  count("Rebounds","reb");count("Offensive rebounds","oreb");count("Assists","ast");count("Steals","stl");count("Blocks","blk");count("Turnovers","tov",true);
-  if(verified(A)&&verified(H)){const a=sum(A.filter(p=>p.starter===false),"pts"),h=sum(H.filter(p=>p.starter===false),"pts");rows.push({label:"Bench points",a,h,av:a,hv:h,better:a>h?"a":h>a?"h":""});}
-  count("Fouls","pf",true);
-  if(!rows.length)return "";
-  const row=r=>{const t=r.av+r.hv,aw=t>0?Math.round(1000*r.av/t)/10:50;return '<div class="nba-ts-row"><div class="nba-ts-vals"><span class="nba-ts-a'+(r.better==="a"?" is-better":"")+'">'+r.a+(r.as?'<small>'+r.as+'</small>':'')+'</span><span class="nba-ts-label">'+r.label+'</span><span class="nba-ts-h'+(r.better==="h"?" is-better":"")+'">'+r.h+(r.hs?'<small>'+r.hs+'</small>':'')+'</span></div><div class="nba-ts-bar" aria-hidden="true"><i class="nba-ts-bar-a'+(r.better==="a"?" is-better":"")+'" style="width:'+aw+'%"></i><i class="nba-ts-bar-h'+(r.better==="h"?" is-better":"")+'" style="width:'+(100-aw)+'%"></i></div></div>';};
-  const side=(id,name,cls)=>'<div class="nba-ts-team '+cls+'">'+(window.CAHistoricalLogos.image("nba",id,date,name)||"")+'<strong>'+esc(nick(name))+'</strong></div>';
-  return '<section class="panel nba-team-stats" style="--a:'+colors.away+';--h:'+colors.home+'"><div class="nba-ts-head">'+side(away,names.away,"nba-ts-team-a")+'<h2>Team stats</h2>'+side(home,names.home,"nba-ts-team-h")+'</div>'+rows.map(row).join("")+'<p class="nba-ts-note">Totals of player box score lines. Team rebounds not credited to a player aren’t included.</p></section>';
-}
-function gameLeadersPanel(players,away,home,date,names,colors){
-  const cats=[["Points","pts","PTS"],["Rebounds","reb","REB"],["Assists","ast","AST"]];
-  const pick=(rows,k)=>{const avail=rows.filter(p=>p[k]!=null&&Number.isFinite(Number(p[k])));if(!avail.length)return null;const max=Math.max(...avail.map(p=>Number(p[k])));if(!(max>0))return null;return avail.filter(p=>Number(p[k])===max).sort((a,b)=>(archiveImpact(b)??-Infinity)-(archiveImpact(a)??-Infinity)||String(a.player).localeCompare(String(b.player)))[0];};
-  const initials=p=>String(p.player).trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
-  const line=p=>[p.pts+" PTS",p.reb+" REB",p.ast+" AST"].join(" · ");
-  const cell=(p,k,abbr,side)=>{if(!p)return '<div class="nba-gl-player nba-gl-'+side+' is-empty"><span>—</span></div>';const url='./player.html?id='+encodeURIComponent(p.player_id);return '<div class="nba-gl-player nba-gl-'+side+'"><a class="ca-potg-portrait ca-standout-portrait nba-gl-portrait" data-standout-id="'+esc(p.player_id)+'" href="'+esc(url)+'" aria-label="View '+esc(p.player)+' player profile"><span class="ca-potg-initials" aria-hidden="true">'+esc(initials(p))+'</span></a><div class="nba-gl-copy"><strong class="nba-gl-num">'+esc(p[k])+'<small> '+abbr+'</small></strong><a class="player-link nba-gl-name" href="'+esc(url)+'">'+esc(p.player)+'</a><span class="nba-gl-line">'+line(p)+'</span></div></div>';};
-  const A=players.filter(p=>String(p.team_id)===away),H=players.filter(p=>String(p.team_id)===home);
-  const head=(id,name,cls)=>'<div class="nba-gl-team '+cls+'">'+(window.CAHistoricalLogos.image("nba",id,date,name)||"")+'<strong>'+esc(nick(name))+'</strong></div>';
-  return '<section class="panel nba-game-leaders" style="--a:'+colors.away+';--h:'+colors.home+'"><h2>Game leaders</h2><div class="nba-gl-heads">'+head(away,names.away,"nba-gl-team-a")+'<span></span>'+head(home,names.home,"nba-gl-team-h")+'</div>'+cats.map(([label,k,abbr])=>'<div class="nba-gl-row">'+cell(pick(A,k),k,abbr,"a")+'<div class="nba-gl-cat">'+label+'</div>'+cell(pick(H,k),k,abbr,"h")+'</div>').join("")+'</section>';
-}
-function tabBar(hasRecap,recapLabel,names,away,home,date){
-  const tabs=[["summary","Summary"],["box","Box score"]].concat(hasRecap?[["recap",recapLabel]]:[]);
-  return '<nav class="nba-game-tabs" role="tablist" aria-label="Game sections">'+tabs.map(([k,l])=>'<button type="button" role="tab" data-tab="'+k+'">'+l+'</button>').join("")+'</nav>';
-}
-function teamSwitch(names,away,home,date){
-  const b=(side,id,name)=>'<button type="button" data-team="'+side+'">'+(window.CAHistoricalLogos.image("nba",id,date,name)||"")+'<span>'+esc(nick(name))+'</span></button>';
-  return '<div class="nba-team-switch" role="group" aria-label="Choose team">'+b("away",away,names.away)+b("home",home,names.home)+'</div>';
-}
-function applyTabs(){
-  const root=$("game");if(!root.querySelector(".nba-game-tabs"))return;
-  if(currentTab==="recap"&&!root.querySelector('[data-tab="recap"]'))currentTab="summary";
-  root.dataset.tab=currentTab;root.dataset.team=currentTeam;
-  root.querySelectorAll(".nba-game-tabs [data-tab]").forEach(b=>{const on=b.dataset.tab===currentTab;b.setAttribute("aria-selected",on);b.classList.toggle("is-active",on)});
-  root.querySelectorAll(".nba-team-switch [data-team]").forEach(b=>{const on=b.dataset.team===currentTeam;b.setAttribute("aria-pressed",on);b.classList.toggle("is-active",on)});
-}
-function stickyTop(){const hd=document.querySelector(".ca-header"),g=$("game");if(!g)return;const top=hd&&["sticky","fixed"].includes(getComputedStyle(hd).position)?Math.round(hd.getBoundingClientRect().height):0;g.style.setProperty("--nba-sticky-top",top+"px");}
-window.addEventListener("resize",stickyTop);
-if(window.ResizeObserver){const hd=document.querySelector(".ca-header");if(hd)new ResizeObserver(stickyTop).observe(hd);}
-document.addEventListener("click",e=>{
-  const t=e.target.closest(".nba-game-tabs [data-tab]");
-  if(t){currentTab=t.dataset.tab;saveTabs();applyTabs();const tabs=document.querySelector(".nba-game-tabs");if(tabs&&tabs.getBoundingClientRect().top<0)tabs.scrollIntoView({block:"start"});return;}
-  const s=e.target.closest(".nba-team-switch [data-team]");
-  if(s){currentTeam=s.dataset.team;saveTabs();applyTabs();}
-});
 function archiveImpact(p){
   // Hollinger Game Score, using 0.5 total rebounds only where the split is unavailable.
   const required=['pts','fgm','fga','fta','ftm','ast','stl','blk','pf','tov'];
@@ -154,7 +82,7 @@ function playerOfGame(players){
     +'<h2>Player of the Game</h2>'
     +'<div class="pog-head"><div><div class="pog-player"><a class="player-link" href="./player.html?id='+encodeURIComponent(p.player_id)+'">'+esc(p.player)+'</a></div><div class="sub">'+esc(NAMES[String(p.team_id)]||"")+'</div></div>'
     +'<div class="pog-impact"><strong>'+archiveImpact(p)+'</strong><span>Impact score</span></div></div>'
-    +'<div class="pog-line">'+[p.pts+' PTS',p.reb+' REB',p.ast+' AST'].concat(Number(p.stl)>0?[p.stl+' STL']:[],Number(p.blk)>0?[p.blk+' BLK']:[],p.fga!=null?[p.fgm+'-'+p.fga+' FG']:[],Number(p.fg3a)>0?[p.fg3m+'-'+p.fg3a+' 3PT']:[]).map(x=>'<span>'+esc(x)+'</span>').join('<i aria-hidden="true"> · </i>')+'</div>'+'<div class="pog-stats">'
+    +'<div class="pog-stats">'
     +cell("MIN",p.minutes)+cell("PTS",m(p,"pts"))+cell("REB",m(p,"reb"))+cell("AST",m(p,"ast"))
     +cell("STL",m(p,"stl"))+cell("BLK",m(p,"blk"))+cell("OREB",m(p,"oreb"))+cell("DREB",m(p,"dreb"))
     +cell("FG",shots(p,"fgm","fga"))+cell("3PT",shots(p,"fg3m","fg3a"))+cell("FT",shots(p,"ftm","fta"))+cell("TO",m(p,"tov"))
@@ -164,8 +92,8 @@ function periodPanel(event,away,home,awayScore,homeScore){
  const data=periodScores[String(event)],a=data?.[away],h=data?.[home];
  if(!Array.isArray(a)||!Array.isArray(h)||a.length<4||a.length!==h.length||[...a,...h].some(n=>!Number.isInteger(n)||n<0)||a.reduce((s,n)=>s+n,0)!==awayScore||h.reduce((s,n)=>s+n,0)!==homeScore)return '';
  const periods=a.map((_,i)=>i<4?'Q'+(i+1):'OT'+(i-3));
- const row=(name,values,total,other,otherTotal)=>'<tr'+(total>otherTotal?' class="nba-period-winner"':'')+'><td>'+esc(name)+'</td>'+values.map((n,i)=>'<td'+(n>other[i]?' class="nba-q-win"':'')+'>'+n+'</td>').join('')+'<td><strong>'+total+'</strong></td></tr>';
- return '<section class="panel nba-period-panel"><h2>Scoring by period</h2><div class="scroll"><table class="period-table"><thead><tr><th>Team</th>'+periods.map(x=>'<th>'+x+'</th>').join('')+'<th>Final</th></tr></thead><tbody>'+row(NAMES[away],a,awayScore,h,homeScore)+row(NAMES[home],h,homeScore,a,awayScore)+'</tbody></table></div></section>';
+ const row=(name,values,total)=>'<tr><td>'+esc(name)+'</td>'+values.map(n=>'<td>'+n+'</td>').join('')+'<td><strong>'+total+'</strong></td></tr>';
+ return '<section class="panel"><h2>Scoring by period</h2><div class="scroll"><table class="period-table"><thead><tr><th>Team</th>'+periods.map(x=>'<th>'+x+'</th>').join('')+'<th>Final</th></tr></thead><tbody>'+row(NAMES[away],a,awayScore)+row(NAMES[home],h,homeScore)+'</tbody></table></div></section>';
 }
 function gamePhotoPanel(g){
   const entry=gamePhotos[String(g.id)];
@@ -188,17 +116,17 @@ function updateGameNav(idx){$("gamePosition").textContent="Game "+(idx+1)+" of "
 function show(id){const idx=games.findIndex(g=>g.id===String(id));if(idx<0){$("game").innerHTML='<section class="panel empty">Game not found in attendance history.</section>';return}const g=games[idx];$("gameSelect").value=g.id;updateGameNav(idx);const entries=gameLogs(g),home=TEAMS[g.home],away=TEAMS[g.away];const ids=[...new Set(entries.map(x=>String(x.espn_event_id)))];
 if(!home||!away||entries.filter(p=>String(p.team_id)===home).length<5||entries.filter(p=>String(p.team_id)===away).length<5||ids.length!==1){$("game").innerHTML='<section class="panel empty">The box score for this matchup could not be isolated safely. No player statistics have been displayed.</section>';return}
 const awayScore=score(entries,away),homeScore=score(entries,home);if((g.away_score!==""&&Number(g.away_score)!==awayScore)||(g.home_score!==""&&Number(g.home_score)!==homeScore)){$("game").innerHTML='<section class="panel empty">The player totals do not reconcile to the recorded final score. Box score withheld pending verification.</section>';return;}const winning=awayScore>homeScore?"away":homeScore>awayScore?"home":"tie";const sourceId=ids[0];
-const names={away:window.CAHistoricalLogos.name("nba",away,g.date,NAMES[away]||g.away),home:window.CAHistoricalLogos.name("nba",home,g.date,NAMES[home]||g.home)};const colors=teamColors(away,home);const ctx=gameContext[String(g.id)]?.label;
-const photoHtml=gamePhotoPanel(g),recapHtml=gameRecap(g,entries,awayScore,homeScore),hasRecap=!!(photoHtml||recapHtml);
-$("game").innerHTML=window.CAGameScore.render({headingHtml:esc(g.date)+' · '+esc(g.arena)+(ctx?' · <span class="nba-game-context">'+esc(ctx)+'</span>':''),away:names.away,home:names.home,awayScore,homeScore,awayLogo:window.CAHistoricalLogos.resolve("nba",away,g.date),homeLogo:window.CAHistoricalLogos.resolve("nba",home,g.date),metaHtml:entries.length+' player appearances · <a target="_blank" rel="noopener" href="https://www.espn.com/nba/boxscore/_/gameId/'+encodeURIComponent(sourceId)+'">View ESPN source ↗</a>'})
-+tabBar(hasRecap,recapHtml?"Recap":"Photo")
-+'<div class="nba-pane nba-pane-summary">'+periodPanel(sourceId,away,home,awayScore,homeScore)+teamStatsPanel(entries,away,home,g.date,names,colors)+'</div>'
-+'<div class="nba-pane nba-pane-recap">'+photoHtml+recapHtml+'</div>'
-+'<div class="nba-pane nba-pane-summary nba-pane-people">'+playerOfGame(entries)+gameLeadersPanel(entries,away,home,g.date,names,colors)+'</div>'
-+'<div class="nba-pane nba-pane-box"><div class="boxscore-section-heading"><h2>Player box score</h2></div>'+teamSwitch(names,away,home,g.date)
-+(()=>{const lead=boxLeaders(entries);return teamTable(entries,names.away,away,g.date,"away",lead)+teamTable(entries,names.home,home,g.date,"home",lead)})()+'</div>';
-applyTabs();stickyTop();$("game").style.setProperty("--box-a",colors.away);$("game").style.setProperty("--box-h",colors.home);
-{const sides=$("game").querySelectorAll(".ca-game-score-side");if(winning==="away"&&sides[1])sides[1].classList.add("nba-score-loser");if(winning==="home"&&sides[0])sides[0].classList.add("nba-score-loser");const h1=document.querySelector("main h1");if(h1)h1.textContent=names.away+" at "+names.home+", "+g.date;}
+$("game").innerHTML=window.CAGameScore.render({headingHtml:esc(g.date)+' · '+esc(g.arena),away:window.CAHistoricalLogos.name("nba",away,g.date,NAMES[away]||g.away),home:window.CAHistoricalLogos.name("nba",home,g.date,NAMES[home]||g.home),awayScore,homeScore,awayLogo:window.CAHistoricalLogos.resolve("nba",away,g.date),homeLogo:window.CAHistoricalLogos.resolve("nba",home,g.date),metaHtml:entries.length+' player appearances · <a target="_blank" rel="noopener" href="https://www.espn.com/nba/boxscore/_/gameId/'+encodeURIComponent(sourceId)+'">View ESPN source ↗</a>'})
++gamePhotoPanel(g)
++periodPanel(sourceId,away,home,awayScore,homeScore)
+ +gameRecap(g,entries,awayScore,homeScore)
++playerOfGame(entries)
++standoutPerformers(entries)
++'<div class="boxscore-section-heading"><h2>Player box score</h2></div>'
++teamTable(entries,window.CAHistoricalLogos.name("nba",away,g.date,NAMES[away])+" · Away",away,g.date)+teamTable(entries,window.CAHistoricalLogos.name("nba",home,g.date,NAMES[home])+" · Home",home,g.date);
+{const names={away:window.CAHistoricalLogos.name("nba",away,g.date,NAMES[away]||g.away),home:window.CAHistoricalLogos.name("nba",home,g.date,NAMES[home]||g.home)};const nick=n=>String(n).trim().split(/\s+/).slice(-1)[0];
+window.CABox.upgrade($("game"),{sport:"nba",players:entries,away,home,names,short:{away:nick(names.away),home:nick(names.home)},logos:{away:window.CAHistoricalLogos.image("nba",away,g.date,names.away),home:window.CAHistoricalLogos.image("nba",home,g.date,names.home)},colors:{away:BAR[away],home:BAR[home]},impact:archiveImpact,context:gameContext[String(g.id)]?.label});
+const h1=document.querySelector("main h1");if(h1)h1.textContent=names.away+" at "+names.home+", "+g.date;}
 const scorecard=document.querySelector(".ca-game-scorecard");if(scorecard){const colors={"1":"#e03a3e","2":"#007a33","3":"#1d428a","4":"#ce1141","5":"#860038","7":"#fec524","9":"#ffc72c","10":"#ce1141","12":"#c8102e","13":"#fdb927","14":"#98002e","16":"#78be20","18":"#f58426","21":"#e56020","23":"#6379ba","24":"#c4ced4","29":"#5d76a9","25":"#007ac1","26":"#f9a01b","30":"#1d8e98"};scorecard.style.setProperty("--away-accent",colors[away]||"#dceffb");scorecard.style.setProperty("--home-accent",colors[home]||"#dceffb");}
 $("pagination").innerHTML=(idx>0?'<a href="?id='+encodeURIComponent(games[idx-1].id)+'">← Previous game</a>':'<span></span>')+(idx<games.length-1?'<a href="?id='+encodeURIComponent(games[idx+1].id)+'">Next game →</a>':'<span></span>');document.title=NAMES[away]+' @ '+NAMES[home]+' · '+g.date+' | Courtside Archive';if(history.replaceState)history.replaceState(null,"","?id="+encodeURIComponent(g.id));
 }

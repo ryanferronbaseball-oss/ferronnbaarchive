@@ -212,6 +212,6 @@ These players were checked against official rosters and bio pages and have no us
 ## College school colors — every college sport (2026-12-12)
 - `assets/college-team-colors.js`: `CACollegeColors` (ESPN team id → {color, alt}, 202 schools), `CACollegeColorNames` (archive spellings, nicknames and abbreviations → ESPN id) and `CATeamColors` helpers (lookup, pick, accent). Source: ESPN team API `team.color`/`team.alternateColor`.
 - Basketball game pages use it through `CABox`. Football, baseball, soccer and volleyball game pages load `assets/college-colors-apply.js`, which reads the two team names in the score header and colors the header stripes, team section headings, team-stat table columns, team dots in inning/quarter/set tables, and short team labels.
-- No published colors (default look): Dallas Baptist, Angelo State, Barton, Indianapolis, Lenoir-Rhyne, Point Loma Nazarene, Tampa, Vanguard, Western New Mexico, Brescia, San Diego Christian, Life Pacific, Carolina University.
+- Owner-picked colors (2026-12-12, no ESPN colors): Dallas Baptist navy, Point Loma green, Lenoir-Rhyne black, Vanguard navy with gold, Barton royal blue (`custom-*` keys). Skipped by owner (default look): Angelo State, Indianapolis, Tampa, Western New Mexico, Brescia, San Diego Christian, Life Pacific, Carolina University.
 - New opponent: add its ESPN id + colors to `CACollegeColors` and its archive spelling(s) to `CACollegeColorNames`.
 

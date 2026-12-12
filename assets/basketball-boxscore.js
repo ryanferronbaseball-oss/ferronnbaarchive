@@ -18,6 +18,25 @@ const text=el=>(el?.textContent||"").replace(/\s+/g," ").trim();
 const label=el=>text(el).toUpperCase();
 const shortName=n=>{const w=String(n||"").trim().split(/\s+/);return w.length>1&&w[0].length>2&&!/^(?:de|la|le|van|von)$/i.test(w[0])?w[0][0]+". "+w.slice(1).join(" "):String(n||"");};
 const parseShot=t=>{const m=/^(\d+)\s*-\s*(\d+)$/.exec(String(t).trim());return m?[Number(m[1]),Number(m[2])]:null;};
+/* Team colors for bars/accents: primary unless too light on white (then the alternate),
+   and the home side switches to its alternate (or navy/grey) when both teams look alike. */
+const hex=c=>typeof c==="string"&&/^#[0-9a-f]{6}$/i.test(c);
+const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const lum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};const [r,g,b]=rgb(c);return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+const dist=(a,b)=>{const x=rgb(a),y=rgb(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])};
+function pickColors(a,h){
+  const norm=x=>typeof x==="string"?{color:x}:(x||{});
+  const bar=(t,fb)=>hex(t.color)&&lum(t.color)<.55?t.color:hex(t.alt)&&lum(t.alt)<.45?t.alt:hex(t.color)?t.color:fb;
+  const A=norm(a),H=norm(h);
+  const away=bar(A,"#831738");let home=bar(H,"#13263a");
+  if(dist(away,home)<70){
+    const alt=[H.alt,H.color!==home?H.color:null,"#13263a","#8a99a6"].find(c=>hex(c)&&lum(c)<.55&&dist(away,c)>=70);
+    home=alt||"#8a99a6";
+  }
+  return {away,home};
+}
+/* Accent stripe on the dark burgundy score header: needs a lighter color. */
+function accent(t){t=typeof t==="string"?{color:t}:(t||{});if(hex(t.color)&&lum(t.color)>=.08)return t.color;if(hex(t.alt)&&lum(t.alt)>=.08)return t.alt;return null;}
 let state={tab:"summary",team:"away",sport:"basketball"};
 const KEY=k=>"caBox:"+state.sport+":"+k;
 function load(){try{state.tab=sessionStorage.getItem(KEY("tab"))||"summary";state.team=sessionStorage.getItem(KEY("team"))||"away";}catch(e){}}
@@ -151,8 +170,7 @@ function upgrade(root,o){
   const score=root.querySelector(".ca-game-scorecard");if(!score)return;
   root.dataset.cabox="1";
   o.short=o.short||o.names||{away:"Away",home:"Home"};
-  const colors={away:o.colors?.away||"#831738",home:o.colors?.home||"#13263a"};
-  if(colors.home===colors.away)colors.home="#13263a";
+  const colors=pickColors(o.colors?.away,o.colors?.home);
   root.style.setProperty("--a",colors.away);root.style.setProperty("--h",colors.home);
   root.style.setProperty("--box-a",colors.away);root.style.setProperty("--box-h",colors.home);
 
@@ -213,5 +231,5 @@ function upgrade(root,o){
   // the tab bar sits after the score header; the panes follow it
   apply(root);stickyTop();
 }
-window.CABox={upgrade,shortName};
+window.CABox={upgrade,shortName,pickColors,accent};
 })();

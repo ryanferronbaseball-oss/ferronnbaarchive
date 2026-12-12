@@ -1,0 +1,82 @@
+/* Football game pages (NFL + CFB) — team stats, game leaders, box/scoring polish (2026-12).
+   Markup from assets/football-boxscore.js. */
+.fb-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:baseline}
+html body.gt-page:not(#f1):not(#f2) table.quarters td.fb-q-win{font-weight:850;color:#13263a!important;background:#f4f8fb!important}
+html body.gt-page:not(#f1):not(#f2) table.quarters tr.fb-q-winner td:first-child{font-weight:850}
+html body.gt-page:not(#f1):not(#f2) table.quarters tr:not(.fb-q-winner) td:last-child strong{color:#6b7d8d}
+
+/* Team stats */
+html body.gt-page:not(#f1):not(#f2) #fbTeamStats{padding:22px 26px}
+.fb-ts-head,.fb-gl-heads{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
+.fb-ts-head strong,.fb-gl-heads strong{font-size:15px;color:#13263a;border-bottom:3px solid var(--c)}
+.fb-ts-row{padding:9px 0;border-top:1px solid #e8eef2}
+.fb-ts-vals{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums}
+.fb-ts-vals span:first-child,.fb-ts-vals span:last-child{font-size:17px;font-weight:600;color:#5b6f82}
+.fb-ts-vals span:last-child{text-align:right}
+.fb-ts-vals span.is-better{color:#13263a;font-weight:850}
+.fb-ts-label{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5b6f82;text-align:center}
+.fb-ts-bar{display:flex;gap:3px;height:6px;margin-top:6px}
+.fb-ts-bar i{display:block;height:100%;border-radius:3px;background:#dfe8ee}
+.fb-ts-bar i.is-better{background:var(--c)}
+
+/* Game leaders */
+html body.gt-page:not(#f1):not(#f2) #fbLeaders{padding:22px 26px}
+.fb-gl-heads{display:grid;grid-template-columns:1fr 110px 1fr}
+.fb-gl-heads strong:last-child{justify-self:end}
+.fb-gl-heads strong:first-child{justify-self:start}
+.fb-gl-row{display:grid;grid-template-columns:1fr 110px 1fr;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #e8eef2}
+.fb-gl-cat{text-align:center;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#831738}
+.fb-gl-player{display:flex;align-items:center;gap:12px;min-width:0}
+.fb-gl-h{flex-direction:row-reverse;text-align:right}
+.fb-gl-player.is-empty{color:#8a99a6}
+html body.gt-page:not(#f1):not(#f2) .fb-gl-pic{flex:0 0 52px;width:52px;height:52px;border-radius:50%;overflow:hidden;display:block;background:#eaf3f8;border:1px solid #d4e1e9;text-decoration:none}
+html body.gt-page:not(#f1):not(#f2) .fb-gl-pic .nfl-portrait{width:100%!important;height:100%!important;border-radius:50%!important;margin:0!important;display:grid!important;place-items:center}
+html body.gt-page:not(#f1):not(#f2) .fb-gl-pic .nfl-portrait img{width:100%;height:100%;object-fit:cover;object-position:top}
+.fb-gl-copy{display:flex;flex-direction:column;min-width:0}
+.fb-gl-num{font-size:24px;line-height:1.05;font-weight:850;color:#13263a;font-variant-numeric:tabular-nums}
+.fb-gl-num small{font-size:12px;font-weight:700;color:#5b6f82;letter-spacing:.05em}
+html body.gt-page:not(#f1):not(#f2) .fb-gl-name{font-weight:750;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-gl-line{font-size:12px;color:#6b7d8d;white-space:nowrap}
+
+/* Box score */
+html body.gt-page:not(#f1):not(#f2) .fb-team-cap{border-left:4px solid var(--c)!important;padding-left:8px!important;color:#13263a!important}
+html body.gt-page:not(#f1):not(#f2) #boxscore :is(th,td).fb-key{font-weight:800;color:#13263a!important}
+html body.gt-page:not(#f1):not(#f2) #boxscore td.fb-sec{color:#7d8f9f!important}
+html body.gt-page:not(#f1):not(#f2) #boxscore th.fb-sec{color:#9aa9b6!important}
+html body.gt-page:not(#f1):not(#f2) .fb-n-short{display:none}
+html body.gt-page:not(#f1):not(#f2) .fb-team-switch{display:none}
+
+/* Scoring */
+html body.gt-page:not(#f1):not(#f2) .fb-quarter-head{font-size:12px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:#831738;margin:18px 0 4px;padding-bottom:4px;border-bottom:1px solid #e8eef2}
+html body.gt-page:not(#f1):not(#f2) .fb-quarter-head:first-child{margin-top:4px}
+html body.gt-page:not(#f1):not(#f2) .fb-play{border-left:4px solid var(--c)!important;padding-left:12px!important}
+html body.gt-page:not(#f1):not(#f2) .fb-play .play-score strong{color:#13263a;font-weight:850}
+
+/* Player of the Game one-liner (phones) */
+html body.gt-page:not(#f1):not(#f2) .pog-line{display:none}
+
+@media (max-width:700px){
+ html body.gt-page:not(#f1):not(#f2) #fbTeamStats,html body.gt-page:not(#f1):not(#f2) #fbLeaders{padding:16px}
+ .fb-ts-vals span:first-child,.fb-ts-vals span:last-child{font-size:15px}
+ .fb-ts-label{font-size:11px;letter-spacing:.03em}
+ .fb-gl-heads,.fb-gl-row{grid-template-columns:1fr 70px 1fr;gap:6px}
+ .fb-gl-player{flex-direction:column!important;align-items:flex-start;gap:6px;text-align:left!important}
+ .fb-gl-h{align-items:flex-end}
+ .fb-gl-h .fb-gl-copy{align-items:flex-end;text-align:right}
+ html body.gt-page:not(#f1):not(#f2) .fb-gl-pic{flex:0 0 42px;width:42px;height:42px}
+ .fb-gl-num{font-size:20px}
+ html body.gt-page:not(#f1):not(#f2) .fb-gl-name{font-size:13px;white-space:normal;line-height:1.25}
+ .fb-gl-line{white-space:normal;font-size:11px}
+ .fb-gl-cat{font-size:10px;letter-spacing:.05em}
+ html body.gt-page:not(#f1):not(#f2) .fb-team-switch{display:flex;gap:6px;margin:10px 0 0}
+ html body.gt-page:not(#f1):not(#f2) .fb-team-switch button{flex:1;appearance:none;border:1px solid #dfe8ee!important;background:#fff!important;border-radius:10px!important;padding:10px 8px!important;font:750 14px/1 Inter,system-ui,sans-serif!important;color:#5b6f82!important;cursor:pointer;box-shadow:none!important}
+ html body.gt-page:not(#f1):not(#f2) .fb-team-switch button.is-active{border-color:#13263a!important;color:#13263a!important;box-shadow:inset 0 -3px 0 #831738!important}
+ html body.gt-page[data-fbteam="away"]:not(#f1):not(#f2) #boxscore [data-fbside="home"],
+ html body.gt-page[data-fbteam="home"]:not(#f1):not(#f2) #boxscore [data-fbside="away"]{display:none!important}
+ html body.gt-page:not(#f1):not(#f2) .fb-n-full{display:none}
+ html body.gt-page:not(#f1):not(#f2) .fb-n-short{display:inline}
+ html body.gt-page:not(#f1):not(#f2) #playerOfGame .pog-stats{display:none!important}
+ html body.gt-page:not(#f1):not(#f2) .pog-line{display:block;font-size:15px;font-weight:750;color:#13263a;line-height:1.5;margin:6px 0 0}
+ html body.gt-page:not(#f1):not(#f2) .pog-line span{white-space:nowrap}
+ html body.gt-page:not(#f1):not(#f2) .pog-line i{font-style:normal;color:#9aa9b6}
+}

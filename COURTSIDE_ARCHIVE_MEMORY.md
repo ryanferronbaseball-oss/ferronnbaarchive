@@ -231,3 +231,11 @@ These players were checked against official rosters and bio pages and have no us
 - College: the tab area sits inside `#cb-game-details` (`inside:true`) so that container still holds the whole game.
 - Pre-existing test failures (fail identically on main): MiLB `test_milb_games.py` (old `.mlb-score .side` selector), `test_pitching_decisions.py` (audit count), college `test_college_baseball.py` (draft-pick data assertion), MLB `test_mlb.py` (profile tabs).
 - 2026-12-12 owner preference: baseball box score column labels (AB, R, H…) do NOT stick while scrolling down (MLB, MiLB, college). Basketball unchanged unless asked.
+
+## Shared tab layout — NFL, college football, NHL, soccer, college soccer, college volleyball (2026-12-12)
+- `assets/game-tabs.js` + `.css`, set up in each `*/game.html` head with `CAGameTabs.init({sport, scope, palette, statsOrder, prosLabel})`. It works from the rendered page (no data hooks): sections are sorted into tabs by heading/id/class; a MutationObserver re-sorts when the page renders another game.
+- Always visible: score header (loser dimmed, team-color stripes), the quarter/period/set table, photo. Tabs (Box score opens first, scroll with the page): Box score · Team stats · Scoring · Leaders · Recap · Pros (cfb "NFL players"). Empty tabs are hidden.
+- "Team statistics" tables become comparison bars (table hidden, kept in the page). Soccer tables list the home team first (`statsOrder:"home-away"`). Lower-is-better: fouls, turnovers, errors, cards, penalties…; neutral: possession, saves, attempts.
+- Colors: NFL/NHL/pro-soccer maps in each page's init (Oakland Roots and San Diego Loyal have none); college sports use `CATeamColors`.
+- Pre-existing test failures (identical on main): test_nfl.py (import rows), test_cfb.py (286 identities), test_nfl_alumni.py (five CFB games), test_soccer.py (2026 awards).
+

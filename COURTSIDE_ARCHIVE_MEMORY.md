@@ -215,3 +215,10 @@ These players were checked against official rosters and bio pages and have no us
 - Owner-picked colors (2026-12-12, no ESPN colors): Dallas Baptist navy, Point Loma green, Lenoir-Rhyne black, Vanguard navy with gold, Barton royal blue (`custom-*` keys). Skipped by owner (default look): Angelo State, Indianapolis, Tampa, Western New Mexico, Brescia, San Diego Christian, Life Pacific, Carolina University.
 - New opponent: add its ESPN id + colors to `CACollegeColors` and its archive spelling(s) to `CACollegeColorNames`.
 
+
+## MLB game page — box score revamp + tabs (2026-12-12)
+- `mlb/assets/pages.js` render() now ends by setting `window.MLBGameState={g,rows,decision}` and firing `mlb:game`. `mlb/assets/mlb-boxscore.js` + `.css` (loaded last on `mlb/game.html`) rearrange the page; pages.js keeps rendering its own containers (#scoreboard, #gameStats, #gameExtras) and a MutationObserver places later async content (attendance, win probability, Statcast).
+- Always visible: score header (loser dimmed, club-color stripes, attendance + duration in the header), line score (scoring innings bold, R set apart, club dots, short names on phones), W/L/S strip with each pitcher's line, photo.
+- Tabs: Box score (Batting/Pitching/Fielding sub-toggle; batting totals row + 2B/3B/HR/RBI/SB notes; W/L/S tags on pitchers; phone team switch, short names, 2B/3B hidden on phones) · Team stats (player-line totals with club-color bars) · Scoring (game flow + scoring plays in club colors) · Leaders (Player of the Game + top five) · Statcast (win probability in the home club's color, pitch mix, Statcast summary, home runs) · Recap. Box score opens first; choice remembered (sessionStorage).
+- Club colors live in the COLORS map at the top of mlb-boxscore.js (keyed by team name, incl. Florida Marlins / Cleveland Indians / Athletics).
+- QA 2026-12-12: all 131 games at 1440 and 390; batting totals match the line score R and H in every game.

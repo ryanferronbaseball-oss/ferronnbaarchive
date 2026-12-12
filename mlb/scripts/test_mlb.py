@@ -92,10 +92,12 @@ try:
    visit("mlb/game.html?id=94","document.querySelector('#gameStats #box tbody tr')!==null")
    check(page.locator("#gameSelect option").count()==131,f"{width} game selector lists all 131")
    check("Colorado Rockies" in page.locator("#scoreboard").inner_text(),f"{width} first doubleheader game loaded")
-   check(page.locator("#scoreboard #pitchingDecisions").count()==1 and page.locator("#scoreboard #playerOfGame").count()==1,
-         f"{width} official decisions and one Player of the Game appear immediately beneath score")
-   check(page.locator("#scoreboard > section#pitchingDecisions + section#playerOfGame").count()==1,
-         f"{width} W/L/Save section appears before Player of the Game")
+   # 2026-12-12 layout: W/L/S strip stays under the score; Player of the Game lives in the Leaders tab.
+   page.wait_for_function("document.querySelector('.mlb-pane[data-mpane=\"leaders\"] #playerOfGame')!==null",timeout=30000)
+   check(page.locator("#scoreboard #pitchingDecisions").count()==1 and page.locator("#playerOfGame").count()==1,
+         f"{width} official decisions under the score and exactly one Player of the Game")
+   check(page.locator('.mlb-pane[data-mpane="leaders"] #playerOfGame').count()==1,
+         f"{width} Player of the Game sits in the Leaders tab")
    check(page.locator("#pitchingDecisions [data-decision]").count()==3,
          f"{width} three labeled W/L/Save decisions show for each game")
    check("Yu Darvish" in page.locator('#pitchingDecisions [data-decision="winner"]').inner_text() and

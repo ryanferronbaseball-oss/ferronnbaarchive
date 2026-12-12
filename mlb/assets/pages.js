@@ -384,7 +384,7 @@ function gamePage(){
  const scoring=scores[String(g.game_pk)]||[];
  el("scoring").innerHTML=scoring.length?'<div class="scoring-list">'+scoring.map(p=>'<div class="play" data-at-bat="'+esc(p.at_bat_index)+'"><div class="play-time">'+esc(p.half==="top"?"Top":"Bot")+' '+esc(p.inning)+'</div><div><div class="play-label">'+esc(p.event||"Scoring play")+'</div><div class="play-description">'+esc(p.description)+'</div></div></div>').join("")+'</div>':'<div class="empty">Full scoring-play chronology is not available for this game yet. See the inning line score and official box score.</div>';
  window.MLBGameDetails?.render(g,gameStats,{meta:el("phase3Meta"),advanced:el("phase3Advanced"),scoring:el("scoring")});
- window.MLBGameState={g,rows:gameStats,decision:decisionVerified?officialDecision:null};document.dispatchEvent(new CustomEvent("mlb:game",{detail:window.MLBGameState}));
+ document.dispatchEvent(new CustomEvent("ca:baseball-game",{detail:{g:{id:g.attendance_id,away:g.away,home:g.home},rows:gameStats.map(r=>({...r,pitching:r.pitching?.gamesPitched>0?r.pitching:null,fielding:r.fielding&&Object.keys(r.fielding).length?r.fielding:null})),decision:decisionVerified?officialDecision:null}}));
  document.title=esc(g.away)+" at "+esc(g.home)+" · "+g.date+" | MLB Archive";
  }
  select.addEventListener("change",()=>{const g=games.find(x=>String(x.attendance_id)===select.value);if(g){history.replaceState(null,"",gameUrl(g));render(g)}});

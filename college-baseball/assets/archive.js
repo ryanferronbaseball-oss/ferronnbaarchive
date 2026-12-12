@@ -500,7 +500,7 @@ async function renderGames(d){
  if(selected&&d.gameMap.has(selected))picker.value=selected;
  function showGame(){
   const g=d.gameMap.get(picker.value);
-  if(!g){$("cb-game-details").innerHTML=pending(d.games.length?"Select a game to open its official scoreboard and player box score.":"No college baseball games imported yet.");return}
+  if(!g){$("cb-game-details").innerHTML=pending(d.games.length?"Select a game to open its official scoreboard and player box score.":"No college baseball games imported yet.");document.dispatchEvent(new CustomEvent("ca:baseball-game",{detail:null}));return}
   const source=link(g.source_url),players=d.rows.filter(x=>x.game_id===g.id);
   const pros=new Map(players.filter(p=>mlbIds.has(p.player_id)).map(p=>[p.player_id,p.player]));
   const proSection='<section class="game-pro-alumni"><h2>Future MLB players in this game · '+pros.size+'</h2>'
@@ -552,7 +552,14 @@ async function renderGames(d){
    +draftSection
    +window.CABaseballHomeRuns.render(players,{hr:r=>r.batting?.homeRuns,name:r=>r.player,href:playerUrl,portraits:r=>playerPortraitCandidates(decisionPortraitRegistry[r.player_id],decisionProfiles.get(r.player_id)?.rows||[r])})
    +recap;
-  if(!players.length)return;
+  const baseballDetail=()=>{const dec=g.pitching_decisions||null,who=n=>n?{name:n}:null;
+   return {g:{id:g.id,away:g.away,home:g.home},
+    rows:players.map(r=>{const p=r.pitching,o=stat(p?.outs);return {side:r.team===g.away?"away":r.team===g.home?"home":null,name:r.player,player_id:r.player_id,batting_slot:r.batting_slot,
+     batting:r.batting||null,
+     pitching:p?{inningsPitched:o==null?null:Math.floor(o/3)+"."+(o%3),hits:p.hits,earnedRuns:p.earnedRuns,baseOnBalls:p.baseOnBalls,strikeOuts:p.strikeOuts,numberOfPitches:p.numberOfPitches}:null,
+     fielding:null};}),
+    decision:dec?{winner:who(dec.win||dec.winner),loser:who(dec.loss||dec.loser),save:who(dec.save)}:null};};
+  if(!players.length){document.dispatchEvent(new CustomEvent("ca:baseball-game",{detail:baseballDetail()}));return;}
   const tabs=$("cb-game-details").querySelectorAll("[data-cat]");
   const showCategory=category=>{
    tabs.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.cat===category)));
@@ -561,6 +568,7 @@ async function renderGames(d){
   };
   tabs.forEach(b=>b.addEventListener("click",()=>showCategory(b.dataset.cat)));
   showCategory("batting");
+  document.dispatchEvent(new CustomEvent("ca:baseball-game",{detail:baseballDetail()}));
  }
  picker.addEventListener("change",()=>{
   if(picker.value)history.replaceState(null,"","?id="+encodeURIComponent(picker.value));

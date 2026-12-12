@@ -150,7 +150,7 @@ function apply(root){
   root.querySelectorAll(".nba-game-tabs [data-tab]").forEach(b=>{const on=b.dataset.tab===state.tab;b.setAttribute("aria-selected",on);b.classList.toggle("is-active",on)});
   root.querySelectorAll(".nba-team-switch [data-team]").forEach(b=>{const on=b.dataset.team===state.team;b.setAttribute("aria-pressed",on);b.classList.toggle("is-active",on)});
 }
-function stickyTop(){const hd=document.querySelector(".ca-header");const top=hd&&["sticky","fixed"].includes(getComputedStyle(hd).position)?Math.round(hd.getBoundingClientRect().height):0;document.documentElement.style.setProperty("--nba-sticky-top",top+"px");const bar=document.querySelector(".nba-game-tabs");document.documentElement.style.setProperty("--nba-thead-top",(top+(bar?Math.round(bar.getBoundingClientRect().height):0))+"px");}
+function stickyTop(){const hd=document.querySelector(".ca-header");const top=hd&&["sticky","fixed"].includes(getComputedStyle(hd).position)?Math.round(hd.getBoundingClientRect().height):0;document.documentElement.style.setProperty("--nba-sticky-top",top+"px");const bar=document.querySelector(".nba-game-tabs");document.documentElement.style.setProperty("--nba-thead-top",top+"px");}
 let wired=false;
 function wire(){
   if(wired)return;wired=true;

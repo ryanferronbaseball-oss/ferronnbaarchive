@@ -226,7 +226,7 @@ function apply(){
  wrap.querySelectorAll("[data-mteam]").forEach(b=>{const on=b.dataset.mteam===state.team;b.classList.toggle("is-active",on);b.setAttribute("aria-pressed",on)});
  stickyTop();
 }
-function stickyTop(){const hd=document.querySelector(".ca-header,#navigation header,header");const top=hd&&["sticky","fixed"].includes(getComputedStyle(hd).position)?Math.round(hd.getBoundingClientRect().height):0;document.documentElement.style.setProperty("--mlb-sticky-top",top+"px");const bar=document.querySelector(".mlb-game-tabs");document.documentElement.style.setProperty("--mlb-thead-top",(top+(bar?Math.round(bar.getBoundingClientRect().height):0))+"px");}
+function stickyTop(){const hd=document.querySelector(".ca-header,#navigation header,header");const top=hd&&["sticky","fixed"].includes(getComputedStyle(hd).position)?Math.round(hd.getBoundingClientRect().height):0;document.documentElement.style.setProperty("--mlb-sticky-top",top+"px");const bar=document.querySelector(".mlb-game-tabs");document.documentElement.style.setProperty("--mlb-thead-top",top+"px");}
 
 document.addEventListener("mlb:game",e=>{
  cur=e.detail;colors=pick(cur.g.away,cur.g.home);

@@ -37,9 +37,9 @@ function pickColors(a,h){
 }
 /* Accent stripe on the dark burgundy score header: needs a lighter color. */
 function accent(t){t=typeof t==="string"?{color:t}:(t||{});if(hex(t.color)&&lum(t.color)>=.08)return t.color;if(hex(t.alt)&&lum(t.alt)>=.08)return t.alt;return null;}
-let state={tab:"summary",team:"away",sport:"basketball"};
+let state={tab:"box",team:"away",sport:"basketball"};
 const KEY=k=>"caBox:"+state.sport+":"+k;
-function load(){try{state.tab=sessionStorage.getItem(KEY("tab"))||"summary";state.team=sessionStorage.getItem(KEY("team"))||"away";}catch(e){}}
+function load(){try{state.tab=sessionStorage.getItem(KEY("tab"))||"box";if(state.tab==="summary")state.tab="box";state.team=sessionStorage.getItem(KEY("team"))||"away";}catch(e){}}
 function save(){try{sessionStorage.setItem(KEY("tab"),state.tab);sessionStorage.setItem(KEY("team"),state.team);}catch(e){}}
 
 /* ---------- Team stats ---------- */
@@ -144,12 +144,13 @@ function pogLine(pog){
 /* ---------- Tabs ---------- */
 function apply(root){
   if(!root.querySelector(".nba-game-tabs"))return;
-  if(state.tab==="recap"&&!root.querySelector('.nba-game-tabs [data-tab="recap"]'))state.tab="summary";
+  if(!root.querySelector('.nba-game-tabs [data-tab="'+state.tab+'"]'))state.tab=root.querySelector(".nba-game-tabs [data-tab]")?.dataset.tab||"box";
   root.dataset.tab=state.tab;root.dataset.team=state.team;
+  root.querySelectorAll(".nba-pane[data-pane]").forEach(p=>{p.hidden=p.dataset.pane!==state.tab});
   root.querySelectorAll(".nba-game-tabs [data-tab]").forEach(b=>{const on=b.dataset.tab===state.tab;b.setAttribute("aria-selected",on);b.classList.toggle("is-active",on)});
   root.querySelectorAll(".nba-team-switch [data-team]").forEach(b=>{const on=b.dataset.team===state.team;b.setAttribute("aria-pressed",on);b.classList.toggle("is-active",on)});
 }
-function stickyTop(){const hd=document.querySelector(".ca-header");const top=hd&&["sticky","fixed"].includes(getComputedStyle(hd).position)?Math.round(hd.getBoundingClientRect().height):0;document.documentElement.style.setProperty("--nba-sticky-top",top+"px");}
+function stickyTop(){const hd=document.querySelector(".ca-header");const top=hd&&["sticky","fixed"].includes(getComputedStyle(hd).position)?Math.round(hd.getBoundingClientRect().height):0;document.documentElement.style.setProperty("--nba-sticky-top",top+"px");const bar=document.querySelector(".nba-game-tabs");document.documentElement.style.setProperty("--nba-thead-top",(top+(bar?Math.round(bar.getBoundingClientRect().height):0))+"px");}
 let wired=false;
 function wire(){
   if(wired)return;wired=true;
@@ -204,30 +205,34 @@ function upgrade(root,o){
   const leadersHtml=A.length&&H.length?leaders(o,A,H):"";
   const frag=s=>{const t=document.createElement("template");t.innerHTML=s;return t.content;};
 
-  const hasRecap=g.recap.length>0;
-  const tabs=frag('<nav class="nba-game-tabs" role="tablist" aria-label="Game sections"><button type="button" role="tab" data-tab="summary">Summary</button><button type="button" role="tab" data-tab="box">Box score</button>'+(hasRecap?'<button type="button" role="tab" data-tab="recap">Recap</button>':'')+'</nav>');
-  const pane=cls=>{const d=document.createElement("div");d.className="nba-pane "+cls;return d;};
-  const sum1=pane("nba-pane-summary"),rec=pane("nba-pane-recap"),sum2=pane("nba-pane-summary nba-pane-people"),box=pane("nba-pane-box");
-  g.photo.forEach(el=>sum1.append(el));
-  g.period.forEach(el=>{enhancePeriod(el);sum1.append(el)});
-  if(statsHtml)sum1.append(frag(statsHtml));
-  g.recap.forEach(el=>rec.append(el));
-  const pog=g.people.find(el=>el.matches(".pog"));if(pog){pogLine(pog);sum2.append(pog);}
-  if(leadersHtml)sum2.append(frag(leadersHtml));
-  g.people.filter(el=>el!==pog).forEach(el=>sum2.append(el));
-  if(g.heading)box.append(g.heading);
-  if(g.boxes.length===2){
-    const b=(s)=>'<button type="button" data-team="'+s+'">'+(o.logos?.[s]||"")+'<span>'+esc(o.short[s])+'</span></button>';
-    box.append(frag('<div class="nba-team-switch" role="group" aria-label="Choose team">'+b("away")+b("home")+'</div>'));
-    g.boxes.forEach((el,i)=>{const s=i?"home":"away";el.classList.add("nba-box-"+s);el.dataset.teamSide=s;
-      const h=el.querySelector(".nba-team-box-header h2");
-      if(h&&!el.querySelector(".nba-side-tag")){h.textContent=text(h).replace(/\s*·\s*(Away|Home)$/i,"");h.insertAdjacentHTML("afterend",'<span class="nba-side-tag">'+(i?"Home":"Away")+'</span>');}
-    });
-    enhanceTables(g.boxes);
-  }
-  g.boxes.forEach(el=>box.append(el));
-  g.tail.forEach(el=>box.append(el));
-  score.after(tabs,sum1,rec,sum2,box);
+  // Always visible: score header, scoring by period, photo. Everything else sits behind tabs.
+  const top=[];
+  g.period.forEach(el=>{enhancePeriod(el);top.push(el)});
+  g.photo.forEach(el=>top.push(el));
+  const pane=key=>{const d=document.createElement("div");d.className="nba-pane nba-pane-"+key;d.dataset.pane=key;d.setAttribute("role","tabpanel");return d;};
+  const panes=[];const add=(key,lab,fill)=>{const d=pane(key);fill(d);if(d.childNodes.length)panes.push([key,lab,d]);};
+  add("box","Box score",box=>{
+    if(g.heading)box.append(g.heading);
+    if(g.boxes.length===2){
+      const b=(s)=>'<button type="button" data-team="'+s+'">'+(o.logos?.[s]||"")+'<span>'+esc(o.short[s])+'</span></button>';
+      box.append(frag('<div class="nba-team-switch" role="group" aria-label="Choose team">'+b("away")+b("home")+'</div>'));
+      g.boxes.forEach((el,i)=>{const s=i?"home":"away";el.classList.add("nba-box-"+s);el.dataset.teamSide=s;
+        const h=el.querySelector(".nba-team-box-header h2");
+        if(h&&!el.querySelector(".nba-side-tag")){h.textContent=text(h).replace(/\s*·\s*(Away|Home)$/i,"");h.insertAdjacentHTML("afterend",'<span class="nba-side-tag">'+(i?"Home":"Away")+'</span>');}
+      });
+      enhanceTables(g.boxes);
+    }
+    g.boxes.forEach(el=>box.append(el));
+    g.tail.forEach(el=>box.append(el));
+  });
+  add("stats","Team stats",d=>{if(statsHtml)d.append(frag(statsHtml));});
+  const pog=g.people.find(el=>el.matches(".pog"));
+  add("leaders","Leaders",d=>{if(pog){pogLine(pog);d.append(pog);}if(leadersHtml)d.append(frag(leadersHtml));});
+  add("recap","Recap",d=>g.recap.forEach(el=>d.append(el)));
+  const pros=g.people.filter(el=>el!==pog);
+  add("pros",/wnba/i.test(pros.map(text).join(" "))?"WNBA players":"NBA players",d=>pros.forEach(el=>d.append(el)));
+  const tabs=frag('<nav class="nba-game-tabs" role="tablist" aria-label="Game sections">'+panes.map(([k,l])=>'<button type="button" role="tab" data-tab="'+k+'">'+l+'</button>').join("")+'</nav>');
+  score.after(...top,tabs,...panes.map(p=>p[2]));
   // the tab bar sits after the score header; the panes follow it
   apply(root);stickyTop();
 }

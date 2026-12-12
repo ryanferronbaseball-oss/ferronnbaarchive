@@ -9,8 +9,15 @@ html body.nba-game-refresh:not(#n1):not(#n2) .ca-game-scorecard .nba-score-loser
 html body.nba-game-refresh:not(#n1):not(#n2) .ca-game-scorecard .ca-game-score-winner{text-decoration:none!important}
 html body.nba-game-refresh:not(#n1):not(#n2) .nba-game-context{display:inline-block;background:#fbf3e2;color:#7a5a12;border-radius:999px;padding:2px 9px;margin-left:2px;letter-spacing:.06em;font-weight:800}
 
-/* ---------- Section tabs (phones only) ---------- */
-html body.nba-game-refresh:not(#n1):not(#n2) .nba-game-tabs{display:none}
+/* ---------- Section tabs (all sizes) ---------- */
+html body.nba-game-refresh:not(#n1):not(#n2) .nba-game-tabs{display:flex;flex-wrap:nowrap!important;position:sticky;top:var(--nba-sticky-top,0px);z-index:20;gap:4px;margin:18px 0 6px;padding:5px;background:#fff;border:1px solid #dfe8ee;border-radius:12px;box-shadow:0 4px 12px #13263a14;overflow-x:auto;scrollbar-width:none}
+html body.nba-game-refresh:not(#n1):not(#n2) .nba-game-tabs::-webkit-scrollbar{display:none}
+html body.nba-game-refresh:not(#n1):not(#n2) .nba-game-tabs button{flex:1 0 auto;appearance:none;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:8px!important;padding:11px 16px!important;font:700 14px/1 Inter,system-ui,sans-serif!important;color:#5b6f82!important;cursor:pointer;min-height:0!important;white-space:nowrap}
+html body.nba-game-refresh:not(#n1):not(#n2) .nba-game-tabs button:hover{color:#13263a!important;background:#f4f8fb!important}
+html body.nba-game-refresh:not(#n1):not(#n2) .nba-game-tabs button.is-active{background:#831738!important;color:#fff!important}
+html body.nba-game-refresh:not(#n1):not(#n2) .nba-pane[hidden]{display:none!important}
+html body.nba-game-refresh:not(#n1):not(#n2) .nba-pane-box .boxscore-section-heading{display:none!important}
+html body.nba-game-refresh:not(#n1):not(#n2) .nba-pane>:first-child{margin-top:8px}
 html body.nba-game-refresh:not(#n1):not(#n2) .nba-team-switch{display:none}
 
 /* ---------- Team stats ---------- */
@@ -92,7 +99,7 @@ html body.nba-game-refresh:not(#n1):not(#n2) .nba-team-boxscore tbody tr.totals 
 @media (min-width:1000px){
  html body.nba-game-refresh:not(#n1):not(#n2) .nba-team-boxscore .scroll{overflow:visible!important}
  html body.nba-game-refresh:not(#n1):not(#n2) .nba-team-boxscore table{min-width:0!important}
- html body.nba-game-refresh:not(#n1):not(#n2) .nba-team-boxscore thead th{position:sticky!important;top:var(--nba-sticky-top,0px)!important;z-index:4!important;background:#edf7fc!important;box-shadow:0 1px 0 #d4e1e9}
+ html body.nba-game-refresh:not(#n1):not(#n2) .nba-team-boxscore thead th{position:sticky!important;top:var(--nba-thead-top,var(--nba-sticky-top,0px))!important;z-index:4!important;background:#edf7fc!important;box-shadow:0 1px 0 #d4e1e9}
 }
 
 html body.nba-game-refresh:not(#n1):not(#n2) .nba-n-short{display:none}
@@ -105,13 +112,8 @@ html body.nba-game-refresh:not(#n1):not(#n2) .nba-n-short{display:none}
  html body.nba-game-refresh:not(#n1):not(#n2) .nba-team-boxscore table th:first-child,html body.nba-game-refresh:not(#n1):not(#n2) .nba-team-boxscore table td:first-child:not([colspan]){min-width:118px!important;max-width:150px;white-space:normal;line-height:1.25}
  html body.nba-game-refresh:not(#n1):not(#n2) .nba-team-boxscore :is(th,td){padding-left:8px!important;padding-right:8px!important}
  html body.nba-game-refresh:not(#n1):not(#n2) .ca-game-scorecard .ca-game-score-status{justify-self:center!important;width:auto!important;padding:4px 12px!important;font-size:11px!important;letter-spacing:.1em}
- html body.nba-game-refresh:not(#n1):not(#n2) .nba-game-tabs{display:flex;position:sticky;top:var(--nba-sticky-top,0px);z-index:20;gap:4px;margin:14px 0 4px;padding:5px;background:#fff;border:1px solid #dfe8ee;border-radius:12px;box-shadow:0 4px 12px #13263a14}
- html body.nba-game-refresh:not(#n1):not(#n2) .nba-game-tabs button{flex:1;appearance:none;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:8px!important;padding:10px 6px!important;font:700 14px/1 Inter,system-ui,sans-serif!important;color:#5b6f82!important;cursor:pointer;min-height:0!important}
- html body.nba-game-refresh:not(#n1):not(#n2) .nba-game-tabs button.is-active{background:#831738!important;color:#fff!important}
- html body.nba-game-refresh:not(#n1):not(#n2) [data-cabox][data-tab="summary"] .nba-pane:not(.nba-pane-summary),
- html body.nba-game-refresh:not(#n1):not(#n2) [data-cabox][data-tab="box"] .nba-pane:not(.nba-pane-box),
- html body.nba-game-refresh:not(#n1):not(#n2) [data-cabox][data-tab="recap"] .nba-pane:not(.nba-pane-recap){display:none!important}
-
+ html body.nba-game-refresh:not(#n1):not(#n2) .nba-game-tabs{margin:14px 0 4px}
+ html body.nba-game-refresh:not(#n1):not(#n2) .nba-game-tabs button{flex:0 0 auto;padding:10px 12px!important}
  html body.nba-game-refresh:not(#n1):not(#n2) .nba-team-switch{display:flex;gap:6px;margin:12px 0 0}
  html body.nba-game-refresh:not(#n1):not(#n2) .nba-team-switch button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;appearance:none;border:1px solid #dfe8ee!important;background:#fff!important;border-radius:10px!important;padding:9px 8px!important;font:750 14px/1 Inter,system-ui,sans-serif!important;color:#5b6f82!important;cursor:pointer;min-width:0;box-shadow:none!important}
  html body.nba-game-refresh:not(#n1):not(#n2) .nba-team-switch button img{width:24px;height:24px;object-fit:contain}

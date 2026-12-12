@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="./assets/archive.css?v=mlb-20261210">
 <script defer src="./assets/archive.js?v=20261204-franchises"></script>
 <script defer src="./assets/game-details.js?v=mlb-phase5c-20261203"></script>
-<script defer src="./assets/pages.js?v=20261212-tabs"></script>
+<script defer src="./assets/pages.js?v=20261212-tabs2"></script>
 <link rel="stylesheet" href="./assets/statcast.css?v=20261127-statcast-leaders"><script defer src="./assets/statcast-ui.js?v=20261204-refresh"></script><link rel="stylesheet" href="../assets/sport-burgundy-ice.css?v=20261210-tables"><link rel="stylesheet" href="../assets/game-detail-scorecard.css?v=20261123-logo1"><script src="../assets/game-detail-scorecard.js?v=20261124-localmirror2"></script><script src="../assets/historical-team-logos.js?v=20261123-era1"></script><script src="../assets/game-detail-logos.js?v=20261124-localmirror2"></script><style>
 .mlb-decisions-panel .decision-person{display:flex;align-items:center;gap:12px;min-width:0}
 .mlb-decisions-panel .decision-portrait-link{display:block;flex:0 0 auto;text-decoration:none;color:inherit}
@@ -25,8 +25,9 @@
 <script defer src="../assets/sport-2026.js?v=1"></script>
 <link rel="stylesheet" href="../assets/search-2026.css?v=1">
 <script defer src="../assets/search-2026.js?v=7"></script>
-<link rel="stylesheet" href="./assets/mlb-boxscore.css?v=2">
-<script src="./assets/mlb-boxscore.js?v=2"></script>
+<link rel="stylesheet" href="../assets/baseball-boxscore.css?v=1">
+<script src="../assets/baseball-boxscore.js?v=1"></script>
+<script>CABaseballBox.init({sport:"mlb",anchor:"#scoreboard",sources:["scoreboard","gameStats","gameExtras"],keep:["gameStats","gameExtras"],tabs:[["box","Box score"],["stats","Team stats"],["scoring","Scoring"],["leaders","Leaders"],["statcast","Statcast"],["recap","Recap"]],homeRuns:"statcast",palette:"mlb"});</script>
 </head><body data-page="games" class="ca-game-refresh mlb-refresh"><main><div id="navigation"></div><div id="app"><div class="empty">Loading your MLB attendance history…</div></div>
 <footer class="footer">Courtside Archive · Independent personal MLB attendance records. Official results, player box scores and scoring plays provided by MLB's StatsAPI.</footer>
 </main></body></html>

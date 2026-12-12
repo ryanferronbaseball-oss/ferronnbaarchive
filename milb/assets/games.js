@@ -183,6 +183,13 @@ function show(g,all,rows,innings,plays,decisions,recaps){
  }
  document.querySelectorAll("#gameStats [data-cat]").forEach(btn=>btn.addEventListener("click",()=>selectTab(btn.dataset.cat)));
  selectTab("batting");
+ document.dispatchEvent(new CustomEvent("ca:baseball-game",{detail:{g:{id:g.id,away:g.away_team,home:g.home_team},
+  rows:selected.map(r=>{const b=r.batting,p=r.pitching,o=num(r.batting_order);return {side:r.side,name:r.name,player_id:r.player_id,
+   batting_slot:r.batting_slot??(o!==null&&o>=100&&o<1000?Math.floor(o/100):null),
+   batting:b?{atBats:b.ab,plateAppearances:b.pa,runs:b.r,hits:b.h,doubles:b.doubles,triples:b.triples,homeRuns:b.hr,rbi:b.rbi,baseOnBalls:b.bb,strikeOuts:b.so,stolenBases:b.sb}:null,
+   pitching:p?{inningsPitched:p.ip,hits:p.h,earnedRuns:p.er,baseOnBalls:p.bb,strikeOuts:p.so,numberOfPitches:p.pitches}:null,
+   fielding:r.fielding&&r.fielding.errors!=null?{errors:r.fielding.errors}:null};}),
+  decision:(()=>{const d=decisions[String(g.source_game_id)];return d&&d.status==="verified"?d:null;})()}}));
  document.title=g.away_team+" at "+g.home_team+" · "+g.date+" | MiLB Archive";
 }
 async function load(){

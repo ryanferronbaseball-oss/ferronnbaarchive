@@ -217,9 +217,17 @@ These players were checked against official rosters and bio pages and have no us
 
 
 ## MLB game page — box score revamp + tabs (2026-12-12)
-- `mlb/assets/pages.js` render() now ends by setting `window.MLBGameState={g,rows,decision}` and firing `mlb:game`. `mlb/assets/mlb-boxscore.js` + `.css` (loaded last on `mlb/game.html`) rearrange the page; pages.js keeps rendering its own containers (#scoreboard, #gameStats, #gameExtras) and a MutationObserver places later async content (attendance, win probability, Statcast).
+- (Superseded the same day by the shared baseball module below.) `mlb/assets/pages.js` render() fires `ca:baseball-game`; the shared module rearranges the page; pages.js keeps rendering its own containers (#scoreboard, #gameStats, #gameExtras) and a MutationObserver places later async content (attendance, win probability, Statcast).
 - Always visible: score header (loser dimmed, club-color stripes, attendance + duration in the header), line score (scoring innings bold, R set apart, club dots, short names on phones), W/L/S strip with each pitcher's line, photo.
 - Tabs: Box score (Batting/Pitching/Fielding sub-toggle; batting totals row + 2B/3B/HR/RBI/SB notes; W/L/S tags on pitchers; phone team switch, short names, 2B/3B hidden on phones) · Team stats (player-line totals with club-color bars) · Scoring (game flow + scoring plays in club colors) · Leaders (Player of the Game + top five) · Statcast (win probability in the home club's color, pitch mix, Statcast summary, home runs) · Recap. Box score opens first; choice remembered (sessionStorage).
-- Club colors live in the COLORS map at the top of mlb-boxscore.js (keyed by team name, incl. Florida Marlins / Cleveland Indians / Athletics).
+- Club colors live in the MLB map at the top of `assets/baseball-boxscore.js` (keyed by team name, incl. Florida Marlins / Cleveland Indians / Athletics).
 - QA 2026-12-12: all 131 games at 1440 and 390; batting totals match the line score R and H in every game.
 - 2026-12-12 owner preference: game-page tab bars (basketball and MLB) must NOT stay on screen when scrolling; they scroll with the page. Desktop box-score column headers still stick under the site header.
+
+## Shared baseball game layout — MLB, MiLB, college baseball (2026-12-12)
+- `assets/baseball-boxscore.js` + `.css`. Each game page calls `CABaseballBox.init({...})` in its head (sport, anchor, source containers, kept containers, tabs, home-run tab, palette) and its renderer fires `ca:baseball-game` with normalized `{g:{id,away,home}, rows, decision}` (null detail = no game selected). Renderers: `mlb/assets/pages.js`, `milb/assets/games.js` (maps ab/h/hr… to MLB keys), `college-baseball/assets/archive.js` (outs → IP; decisions by name).
+- Tabs: MLB Box score · Team stats · Scoring · Leaders · Statcast · Recap. MiLB Box score · Team stats · Scoring · Leaders (incl. home runs) · Recap. College Box score · Team stats · Leaders (incl. home runs) · MLB players (future MLB players + draftees) · Recap.
+- Colors: MLB club map; college via `CATeamColors` (college-team-colors.js) — `college-colors-apply.js` is no longer loaded on the college baseball game page; MiLB has no color list yet (burgundy/navy defaults).
+- College: the tab area sits inside `#cb-game-details` (`inside:true`) so that container still holds the whole game.
+- Pre-existing test failures (fail identically on main): MiLB `test_milb_games.py` (old `.mlb-score .side` selector), `test_pitching_decisions.py` (audit count), college `test_college_baseball.py` (draft-pick data assertion), MLB `test_mlb.py` (profile tabs).
+

@@ -1,92 +1,233 @@
-/* College team colors (ESPN team API: team.color / team.alternateColor), keyed by ESPN team id.
-   Collected 2026-12-12 for every school in the men's and women's college basketball archives.
-   Not listed (no colors published): Brescia 2855, San Diego Christian 3096, Life Pacific 109670, Carolina University. */
+/* College team colors for every college sport (ESPN team API: team.color / team.alternateColor).
+   CACollegeColors: keyed by ESPN team id. CACollegeColorNames: school names, nicknames and
+   abbreviations used in the archives -> ESPN team id. Collected 2026-12-12.
+   No colors published (default look): Brescia, San Diego Christian, Life Pacific, Carolina University,
+   Dallas Baptist, Angelo State, Barton, Indianapolis, Lenoir-Rhyne, Point Loma Nazarene, Tampa, Vanguard,
+   Western New Mexico. Add a school by its ESPN id and add its archive spellings to the names list. */
 window.CACollegeColors={
- "2005":{"color":"#003594","alt":"#ffffff"}, // Air Force
- "9":{"color":"#ffc627","alt":"#8c1d40"}, // Arizona State
- "8":{"color":"#a32136","alt":"#ffffff"}, // Arkansas
- "2":{"color":"#002b5c","alt":"#f26522"}, // Auburn
- "252":{"color":"#0047ba","alt":"#002e5d"}, // BYU
- "2057":{"color":"#182142","alt":"#c9262d"}, // Belmont
- "68":{"color":"#0033a0","alt":"#d64309"}, // Boise State
- "2094":{"color":"#3b2361","alt":"#fec223"}, // Cal Lutheran
- "13":{"color":"#1e4d2b","alt":"#eed897"}, // Cal Poly
- "2239":{"color":"#003767","alt":"#ff8300"}, // Cal State Fullerton
- "2463":{"color":"#b50000"}, // Cal State Northridge
- "25":{"color":"#041e42","alt":"#ffc72c"}, // California
- "2097":{"color":"#000000"}, // Campbell
- "2117":{"color":"#4c0027","alt":"#fbab18"}, // Central Michigan
- "236":{"color":"#00386b","alt":"#dca71d"}, // Chattanooga
- "232":{"color":"#7a2531","alt":"#9e8959"}, // College of Charleston
- "38":{"color":"#cfb87c","alt":"#000000"}, // Colorado
- "36":{"color":"#004c23","alt":"#c8c372"}, // Colorado State
- "2172":{"color":"#98002e","alt":"#a8996e"}, // Denver
- "2181":{"color":"#005596","alt":"#bec0c2"}, // Drake
- "150":{"color":"#00539b","alt":"#ffffff"}, // Duke
- "2197":{"color":"#000000","alt":"#bebab9"}, // Eastern Illinois
- "2199":{"color":"#006938","alt":"#ffffff"}, // Eastern Michigan
- "526":{"color":"#00885a","alt":"#076c3b"}, // Florida Gulf Coast
- "52":{"color":"#782f40","alt":"#ceb888"}, // Florida State
- "278":{"color":"#b1102b","alt":"#13284c"}, // Fresno State
- "59":{"color":"#b3a369","alt":"#ffffff"}, // Georgia Tech
- "2250":{"color":"#041e42","alt":"#c8102e"}, // Gonzaga
- "2755":{"color":"#ee8601","alt":"#ffd10a"}, // Grambling
- "42":{"color":"#d60008","alt":"#000000"}, // Hartford
- "108":{"color":"#990000","alt":"#dbdbdb"}, // Harvard
- "62":{"color":"#005737","alt":"#000000"}, // Hawaii
- "2275":{"color":"#003594","alt":"#ffc72c"}, // Hofstra
- "107":{"color":"#582c83","alt":"#ffffff"}, // Holy Cross
- "96":{"color":"#0033a0","alt":"#ffffff"}, // Kentucky
- "2318":{"color":"#004812","alt":"#f89828"}, // La Verne
- "288":{"color":"#20366c","alt":"#f6b734"}, // Lipscomb
- "2031":{"color":"#ad0000","alt":"#898d8f"}, // Little Rock
- "2344":{"color":"#003273","alt":"#9ea2a3"}, // Longwood
- "97":{"color":"#c9001f","alt":"#ffffff"}, // Louisville
- "2351":{"color":"#880029","alt":"#00345b"}, // Loyola Marymount
- "311":{"color":"#127dbe"}, // Maine
- "2390":{"color":"#f47423","alt":"#035131"}, // Miami
- "130":{"color":"#00274c","alt":"#ffcb05"}, // Michigan
- "127":{"color":"#173f35","alt":"#ffffff"}, // Michigan State
- "344":{"color":"#5d1725","alt":"#c1c6c8"}, // Mississippi State
- "93":{"color":"#002148","alt":"#000e00"}, // Murray State
- "2440":{"color":"#041e42","alt":"#8a8d8f"}, // Nevada
- "167":{"color":"#ba0c2f","alt":"#a7a8aa"}, // New Mexico
- "2450":{"color":"#0c8968","alt":"#fdb813"}, // Norfolk State
- "153":{"color":"#7bafd4","alt":"#13294b"}, // North Carolina
- "152":{"color":"#cc0000","alt":"#ffffff"}, // North Carolina State
- "249":{"color":"#068f33","alt":"#ffffff"}, // North Texas
- "2464":{"color":"#003976","alt":"#1b3069"}, // Northern Arizona
- "2458":{"color":"#13558d","alt":"#ffc533"}, // Northern Colorado
- "94":{"color":"#ffc82e","alt":"#000000"}, // Northern Kentucky
- "2483":{"color":"#00934b","alt":"#fff41b"}, // Oregon
- "279":{"color":"#f47820","alt":"#c2c3c0"}, // Pacific
- "2492":{"color":"#003a72","alt":"#dc762f"}, // Pepperdine
- "2501":{"color":"#330072","alt":"#a8b3ba"}, // Portland
- "2502":{"color":"#00311e","alt":"#ebebeb"}, // Portland State
- "2523":{"color":"#00214d","alt":"#a21d2b"}, // Robert Morris
- "2565":{"color":"#eb1c23","alt":"#080808"}, // SIU Edwardsville
- "2608":{"color":"#d80024","alt":"#003057"}, // Saint Mary's
- "301":{"color":"#2f99d4","alt":"#2f99d4"}, // San Diego
- "21":{"color":"#a6192e","alt":"#000000"}, // San Diego State
- "2539":{"color":"#005a36","alt":"#ffffff"}, // San Francisco
- "2541":{"color":"#690b0b","alt":"#101010"}, // Santa Clara
- "2579":{"color":"#73000a","alt":"#000000"}, // South Carolina
- "24":{"color":"#8c1515","alt":"#ffffff"}, // Stanford
- "2633":{"color":"#ff8200","alt":"#ffffff"}, // Tennessee
- "2634":{"color":"#171796","alt":"#f0f0f0"}, // Tennessee State
- "245":{"color":"#500000","alt":"#ffffff"}, // Texas A&M
- "302":{"color":"#002855","alt":"#c3c4c6"}, // UC Davis
- "300":{"color":"#002b5c","alt":"#fec52e"}, // UC Irvine
- "27":{"color":"#14234f"}, // UC Riverside
- "28":{"color":"#000000","alt":"#ffcd00"}, // UC San Diego
- "26":{"color":"#2774ae","alt":"#f2a900"}, // UCLA
- "2427":{"color":"#003da5","alt":"#ffffff"}, // UNC Asheville
- "350":{"color":"#00665e","alt":"#ffda00"}, // UNC Wilmington
- "2439":{"color":"#cf0a2c","alt":"#cac8c8"}, // UNLV
- "250":{"color":"#004b7c","alt":"#f58024"}, // UT Arlington
- "2636":{"color":"#0c2340","alt":"#f15a22"}, // UTSA
- "328":{"color":"#0f2439","alt":"#ffffff"}, // Utah State
- "238":{"color":"#000000","alt":"#cfae70"}, // Vanderbilt
- "154":{"color":"#ceb888","alt":"#2c2a29"}, // Wake Forest
- "2692":{"color":"#18005a","alt":"#ebebeb"} // Weber State
+ "2005":{"color":"#003594","alt":"#ffffff"} /* Air Force */,
+ "333":{"color":"#9e1b32","alt":"#ffffff"} /* Alabama */,
+ "12":{"color":"#cc0033","alt":"#003366"} /* Arizona */,
+ "9":{"color":"#ffc627","alt":"#8c1d40"} /* Arizona State */,
+ "8":{"color":"#a32136","alt":"#ffffff"} /* Arkansas */,
+ "2":{"color":"#002b5c","alt":"#f26522"} /* Auburn */,
+ "2046":{"color":"#8e0b0b"} /* Austin Peay */,
+ "252":{"color":"#0047ba","alt":"#002e5d"} /* BYU */,
+ "239":{"color":"#154734","alt":"#ffb81c"} /* Baylor */,
+ "91":{"color":"#000000"} /* Bellarmine */,
+ "2057":{"color":"#182142","alt":"#c9262d"} /* Belmont */,
+ "2066":{"color":"#00614a","alt":"#f0f0f0"} /* Binghamton */,
+ "68":{"color":"#0033a0","alt":"#d64309"} /* Boise State */,
+ "2803":{"color":"#000000","alt":"#9f8343"} /* Bryant */,
+ "2083":{"color":"#000060","alt":"#00316e"} /* Bucknell */,
+ "2086":{"color":"#0d1361","alt":"#00a3e0"} /* Butler */,
+ "13":{"color":"#1e4d2b","alt":"#eed897"} /* Cal Poly */,
+ "2934":{"color":"#003bab"} /* Cal State Bakersfield */,
+ "2239":{"color":"#003767","alt":"#ff8300"} /* Cal State Fullerton */,
+ "2463":{"color":"#b50000"} /* Cal State Northridge */,
+ "25":{"color":"#041e42","alt":"#ffc72c"} /* California */,
+ "2856":{"color":"#000080"} /* California Baptist */,
+ "2097":{"color":"#000000"} /* Campbell */,
+ "2110":{"color":"#a7a9ac","alt":"#8e959a"} /* Central Arkansas */,
+ "2117":{"color":"#4c0027","alt":"#fbab18"} /* Central Michigan */,
+ "232":{"color":"#7a2531","alt":"#9e8959"} /* Charleston */,
+ "236":{"color":"#00386b","alt":"#dca71d"} /* Chattanooga */,
+ "2132":{"color":"#000000","alt":"#e00122"} /* Cincinnati */,
+ "228":{"color":"#f56600","alt":"#ffffff"} /* Clemson */,
+ "324":{"color":"#006f71","alt":"#a27752"} /* Coastal Carolina */,
+ "38":{"color":"#cfb87c","alt":"#000000"} /* Colorado */,
+ "36":{"color":"#004c23","alt":"#c8c372"} /* Colorado State */,
+ "172":{"color":"#b31b1b","alt":"#ffffff"} /* Cornell */,
+ "2166":{"color":"#000000","alt":"#e51837"} /* Davidson */,
+ "48":{"color":"#00539f","alt":"#ffd200"} /* Delaware */,
+ "2172":{"color":"#98002e","alt":"#a8996e"} /* Denver */,
+ "2181":{"color":"#005596","alt":"#bec0c2"} /* Drake */,
+ "150":{"color":"#00539b","alt":"#ffffff"} /* Duke */,
+ "151":{"color":"#582c83","alt":"#ffc72c"} /* East Carolina */,
+ "2193":{"color":"#002d61","alt":"#ffc423"} /* East Tennessee State */,
+ "2197":{"color":"#000000","alt":"#bebab9"} /* Eastern Illinois */,
+ "2198":{"color":"#660819","alt":"#f0f0f0"} /* Eastern Kentucky */,
+ "2199":{"color":"#006938","alt":"#ffffff"} /* Eastern Michigan */,
+ "57":{"color":"#0021a5","alt":"#fa4616"} /* Florida */,
+ "526":{"color":"#00885a","alt":"#076c3b"} /* Florida Gulf Coast */,
+ "52":{"color":"#782f40","alt":"#ceb888"} /* Florida State */,
+ "278":{"color":"#b1102b","alt":"#13284c"} /* Fresno State */,
+ "2241":{"color":"#c12535","alt":"#909090"} /* Gardner-Webb */,
+ "2244":{"color":"#016600","alt":"#ecb010"} /* George Mason */,
+ "45":{"color":"#002843","alt":"#e8d2a1"} /* George Washington */,
+ "46":{"color":"#110e42","alt":"#001c58"} /* Georgetown */,
+ "61":{"color":"#ba0c2f","alt":"#2c2a29"} /* Georgia */,
+ "290":{"color":"#041e42","alt":"#a3aaae"} /* Georgia Southern */,
+ "2247":{"color":"#0039a6","alt":"#ffffff"} /* Georgia State */,
+ "59":{"color":"#b3a369","alt":"#ffffff"} /* Georgia Tech */,
+ "2250":{"color":"#041e42","alt":"#c8102e"} /* Gonzaga */,
+ "2755":{"color":"#ee8601","alt":"#ffd10a"} /* Grambling */,
+ "2253":{"color":"#522398","alt":"#ffffff"} /* Grand Canyon */,
+ "108":{"color":"#990000","alt":"#dbdbdb"} /* Harvard */,
+ "62":{"color":"#005737","alt":"#000000"} /* Hawai'i */,
+ "2272":{"color":"#330072","alt":"#ffffff"} /* High Point */,
+ "2275":{"color":"#003594","alt":"#ffc72c"} /* Hofstra */,
+ "107":{"color":"#582c83","alt":"#ffffff"} /* Holy Cross */,
+ "356":{"color":"#ff5f05","alt":"#13294b"} /* Illinois */,
+ "84":{"color":"#970310","alt":"#ffffff"} /* Indiana */,
+ "282":{"color":"#00669a","alt":"#f0f0f0"} /* Indiana State */,
+ "2294":{"color":"#231f20","alt":"#fcd116"} /* Iowa */,
+ "256":{"color":"#450084","alt":"#cbb677"} /* James Madison */,
+ "2306":{"color":"#330a57","alt":"#e2e3e4"} /* Kansas State */,
+ "338":{"color":"#0b1315","alt":"#fdbb30"} /* Kennesaw State */,
+ "96":{"color":"#0033a0","alt":"#ffffff"} /* Kentucky */,
+ "99":{"color":"#461d76","alt":"#fdd023"} /* LSU */,
+ "2335":{"color":"#0a254e","alt":"#b72025"} /* Liberty */,
+ "288":{"color":"#20366c","alt":"#f6b734"} /* Lipscomb */,
+ "2031":{"color":"#ad0000","alt":"#898d8f"} /* Little Rock */,
+ "299":{"color":"#000000","alt":"#f1f2f3"} /* Long Beach State */,
+ "2344":{"color":"#003273","alt":"#9ea2a3"} /* Longwood */,
+ "309":{"color":"#ce181e","alt":"#000000"} /* Louisiana */,
+ "97":{"color":"#c9001f","alt":"#ffffff"} /* Louisville */,
+ "2351":{"color":"#880029","alt":"#00345b"} /* Loyola Marymount */,
+ "311":{"color":"#127dbe"} /* Maine */,
+ "2368":{"color":"#e53730","alt":"#f0f0f0"} /* Marist */,
+ "276":{"color":"#00b140","alt":"#000000"} /* Marshall */,
+ "120":{"color":"#ce1126","alt":"#ffffff"} /* Maryland */,
+ "2382":{"color":"#ff7f29","alt":"#080808"} /* Mercer */,
+ "2390":{"color":"#f47423","alt":"#035131"} /* Miami */,
+ "130":{"color":"#00274c","alt":"#ffcb05"} /* Michigan */,
+ "127":{"color":"#173f35","alt":"#ffffff"} /* Michigan State */,
+ "2393":{"color":"#036eb7","alt":"#ffffff"} /* Middle Tennessee */,
+ "270":{"color":"#000000","alt":"#ffc20e"} /* Milwaukee */,
+ "135":{"color":"#5e0a2f","alt":"#fab41c"} /* Minnesota */,
+ "344":{"color":"#5d1725","alt":"#c1c6c8"} /* Mississippi State */,
+ "142":{"color":"#f1b82d","alt":"#000000"} /* Missouri */,
+ "2623":{"color":"#5e0009","alt":"#ffffff"} /* Missouri State */,
+ "2405":{"color":"#051844"} /* Monmouth */,
+ "93":{"color":"#002148","alt":"#000e00"} /* Murray State */,
+ "152":{"color":"#cc0000","alt":"#ffffff"} /* NC State */,
+ "158":{"color":"#e31937","alt":"#ffffff"} /* Nebraska */,
+ "2440":{"color":"#041e42","alt":"#8a8d8f"} /* Nevada */,
+ "167":{"color":"#ba0c2f","alt":"#a7a8aa"} /* New Mexico */,
+ "166":{"color":"#7e141b","alt":"#231f20"} /* New Mexico State */,
+ "2447":{"color":"#c41230","alt":"#f0f0f0"} /* Nicholls */,
+ "2450":{"color":"#0c8968","alt":"#fdb813"} /* Norfolk State */,
+ "2453":{"color":"#663399"} /* North Alabama */,
+ "153":{"color":"#7bafd4","alt":"#13294b"} /* North Carolina */,
+ "249":{"color":"#068f33","alt":"#ffffff"} /* North Texas */,
+ "111":{"color":"#cc0001","alt":"#c2c3c0"} /* Northeastern */,
+ "2464":{"color":"#003976","alt":"#1b3069"} /* Northern Arizona */,
+ "2458":{"color":"#13558d","alt":"#ffc533"} /* Northern Colorado */,
+ "94":{"color":"#ffc82e","alt":"#000000"} /* Northern Kentucky */,
+ "2466":{"color":"#492f91","alt":"#ed6118"} /* Northwestern State */,
+ "87":{"color":"#062340","alt":"#c99700"} /* Notre Dame */,
+ "195":{"color":"#154734","alt":"#ffffff"} /* Ohio */,
+ "201":{"color":"#990000","alt":"#ffffff"} /* Oklahoma */,
+ "197":{"color":"#fe5c00","alt":"#000000"} /* Oklahoma State */,
+ "295":{"color":"#003768","alt":"#a1d2f1"} /* Old Dominion */,
+ "145":{"color":"#13294b","alt":"#cf142b"} /* Ole Miss */,
+ "2483":{"color":"#00934b","alt":"#fff41b"} /* Oregon */,
+ "204":{"color":"#dc4405","alt":"#000000"} /* Oregon State */,
+ "279":{"color":"#f47820","alt":"#c2c3c0"} /* Pacific */,
+ "2492":{"color":"#003a72","alt":"#dc762f"} /* Pepperdine */,
+ "221":{"color":"#003594","alt":"#ffb81c"} /* Pittsburgh */,
+ "2501":{"color":"#330072","alt":"#a8b3ba"} /* Portland */,
+ "2502":{"color":"#00311e","alt":"#ebebeb"} /* Portland State */,
+ "2506":{"color":"#194896","alt":"#990134"} /* Presbyterian */,
+ "163":{"color":"#000000","alt":"#ff6000"} /* Princeton */,
+ "2509":{"color":"#ceb888","alt":"#000000"} /* Purdue */,
+ "2511":{"color":"#192c66","alt":"#857040"} /* Queens University */,
+ "2514":{"color":"#041b43"} /* Quinnipiac */,
+ "227":{"color":"#091f3f","alt":"#5ab3e8"} /* Rhode Island */,
+ "257":{"color":"#9e0712","alt":"#b90b2e"} /* Richmond */,
+ "2523":{"color":"#00214d","alt":"#a21d2b"} /* Robert Morris */,
+ "164":{"color":"#ce0e2d","alt":"#ffffff"} /* Rutgers */,
+ "2545":{"color":"#215732","alt":"#ffc72c"} /* SE Louisiana */,
+ "2565":{"color":"#eb1c23","alt":"#080808"} /* SIU Edwardsville */,
+ "16":{"color":"#00573c","alt":"#cdb97d"} /* Sacramento State */,
+ "2603":{"color":"#9e1b32","alt":"#6c6f70"} /* Saint Joseph's */,
+ "139":{"color":"#00539c","alt":"#ebebeb"} /* Saint Louis */,
+ "2608":{"color":"#d80024","alt":"#003057"} /* Saint Mary's */,
+ "2534":{"color":"#f56423","alt":"#ffffff"} /* Sam Houston */,
+ "301":{"color":"#2f99d4","alt":"#2f99d4"} /* San Diego */,
+ "21":{"color":"#a6192e","alt":"#000000"} /* San Diego State */,
+ "2539":{"color":"#005a36","alt":"#ffffff"} /* San Francisco */,
+ "2541":{"color":"#690b0b","alt":"#101010"} /* Santa Clara */,
+ "2547":{"color":"#bf2e1a","alt":"#c2c3c0"} /* Seattle U */,
+ "2561":{"color":"#037961","alt":"#eea60f"} /* Siena */,
+ "6":{"color":"#00205b","alt":"#bf0d3e"} /* South Alabama */,
+ "2579":{"color":"#73000a","alt":"#000000"} /* South Carolina */,
+ "79":{"color":"#85283d","alt":"#c2c3c0"} /* Southern Illinois */,
+ "2572":{"color":"#ffc72c","alt":"#231f20"} /* Southern Miss */,
+ "179":{"color":"#70261d"} /* St. Bonaventure */,
+ "2599":{"color":"#d10000","alt":"#101010"} /* St. John's */,
+ "24":{"color":"#8c1515","alt":"#ffffff"} /* Stanford */,
+ "284":{"color":"#000000"} /* Stonehill */,
+ "2619":{"color":"#990000"} /* Stony Brook */,
+ "2628":{"color":"#4d1979","alt":"#ffffff"} /* TCU */,
+ "2633":{"color":"#ff8200","alt":"#ffffff"} /* Tennessee */,
+ "2634":{"color":"#171796","alt":"#f0f0f0"} /* Tennessee State */,
+ "2635":{"color":"#5a4099","alt":"#ffde00"} /* Tennessee Tech */,
+ "251":{"color":"#af5c37","alt":"#ffffff"} /* Texas */,
+ "245":{"color":"#500000","alt":"#ffffff"} /* Texas A&M */,
+ "2643":{"color":"#7badd3","alt":"#002856"} /* The Citadel */,
+ "2653":{"color":"#862633","alt":"#b1b1b1"} /* Troy */,
+ "2655":{"color":"#006747","alt":"#418fde"} /* Tulane */,
+ "5":{"color":"#1a5632","alt":"#fdb913"} /* UAB */,
+ "302":{"color":"#002855","alt":"#c3c4c6"} /* UC Davis */,
+ "300":{"color":"#002b5c","alt":"#fec52e"} /* UC Irvine */,
+ "27":{"color":"#14234f"} /* UC Riverside */,
+ "28":{"color":"#000000","alt":"#ffcd00"} /* UC San Diego */,
+ "2116":{"color":"#000000","alt":"#b4a169"} /* UCF */,
+ "26":{"color":"#2774ae","alt":"#f2a900"} /* UCLA */,
+ "41":{"color":"#0c2340","alt":"#a2aaad"} /* UConn */,
+ "2427":{"color":"#003da5","alt":"#ffffff"} /* UNC Asheville */,
+ "2430":{"color":"#003559","alt":"#ffd90a"} /* UNC Greensboro */,
+ "350":{"color":"#00665e","alt":"#ffda00"} /* UNC Wilmington */,
+ "2439":{"color":"#cf0a2c","alt":"#cac8c8"} /* UNLV */,
+ "30":{"color":"#9d2235","alt":"#ffc72c"} /* USC */,
+ "250":{"color":"#004b7c","alt":"#f58024"} /* UT Arlington */,
+ "2630":{"color":"#ff6700","alt":"#102a5c"} /* UT Martin */,
+ "2636":{"color":"#0c2340","alt":"#f15a22"} /* UTSA */,
+ "254":{"color":"#be0000","alt":"#ffffff"} /* Utah */,
+ "328":{"color":"#0f2439","alt":"#ffffff"} /* Utah State */,
+ "2670":{"color":"#ffaf00","alt":"#000000"} /* VCU */,
+ "2678":{"color":"#ae122a","alt":"#000000"} /* VMI */,
+ "238":{"color":"#000000","alt":"#cfae70"} /* Vanderbilt */,
+ "222":{"color":"#00205b","alt":"#13b5ea"} /* Villanova */,
+ "258":{"color":"#232d4b","alt":"#f84c1e"} /* Virginia */,
+ "259":{"color":"#6a2c3e","alt":"#cf4520"} /* Virginia Tech */,
+ "2681":{"color":"#00483a","alt":"#ffffff"} /* Wagner */,
+ "154":{"color":"#ceb888","alt":"#2c2a29"} /* Wake Forest */,
+ "264":{"color":"#33006f","alt":"#e8d3a2"} /* Washington */,
+ "2692":{"color":"#18005a","alt":"#ebebeb"} /* Weber State */,
+ "277":{"color":"#eaaa00","alt":"#002855"} /* West Virginia */,
+ "98":{"color":"#e13a3e","alt":"#ffffff"} /* Western Kentucky */,
+ "2711":{"color":"#532e1f","alt":"#f1c500"} /* Western Michigan */,
+ "2724":{"color":"#ffcd00","alt":"#27251f"} /* Wichita State */,
+ "2729":{"color":"#115740","alt":"#f0b323"} /* William & Mary */,
+ "2737":{"color":"#9e0b0e","alt":"#fdb41e"} /* Winthrop */,
+ "2752":{"color":"#21304e","alt":"#a5a7a8"} /* Xavier */,
+ "2094":{"color":"#3b2361","alt":"#fec223"},
+ "2318":{"color":"#004812","alt":"#f89828"},
+ "42":{"color":"#d60008","alt":"#000000"}
 };
+window.CACollegeColorNames={"af":"2005","air force":"2005","air force falcons":"2005","ala":"333","alabama":"333","alabama crimson tide":"333","apsu":"2046","ariz":"12","arizona":"12","arizona state":"9","arizona state sun devils":"9","arizona wildcats":"12","ark":"8","arkansas":"8","arkansas razorbacks":"8","asu":"9","aub":"2","auburn":"2","auburn tigers":"2","austin peay":"2046","austin peay governors":"2046","bay":"239","baylor":"239","baylor bears":"239","bel":"2057","bell":"91","bellarmine":"91","bellarmine knights":"91","belmont":"2057","belmont bruins":"2057","bing":"2066","binghamton":"2066","binghamton bearcats":"2066","bois":"68","boise state":"68","boise state broncos":"68","bry":"2803","bryant":"2803","bryant bulldogs":"2803","btlr":"2086","buck":"2083","bucknell":"2083","bucknell bison":"2083","butler":"2086","butler bulldogs":"2086","byu":"252","byu cougars":"252","cal":"25","cal baptist":"2856","cal poly":"13","cal poly mustangs":"13","cal state bakersfield":"2934","cal state bakersfield roadrunners":"2934","cal state fullerton":"2239","cal state fullerton titans":"2239","cal state northrdige":"2463","cal state northridge":"2463","cal state northridge matadors":"2463","california":"25","california baptist":"2856","california baptist lancers":"2856","california golden bears":"25","cam":"2097","campbell":"2097","campbell fighting camels":"2097","cark":"2110","cbu":"2856","ccu":"324","central arkansas":"2110","central arkansas bears":"2110","central michigan":"2117","central michigan chippewas":"2117","charleston":"232","charleston cougars":"232","chattanooga":"236","chattanooga mocs":"236","cin":"2132","cincinnati":"2132","cincinnati bearcats":"2132","cit":"2643","clem":"228","clemson":"228","clemson tigers":"228","cmu":"2117","coastal carolina":"324","coastal carolina chanticleers":"324","cofc":"232","college of charleston":"232","colo":"38","colorado":"38","colorado buffaloes":"38","colorado state":"36","colorado state rams":"36","conn":"41","connecticut":"41","cor":"172","cornell":"172","cornell big red":"172","cp":"13","csu":"36","csub":"2934","csuf":"2239","csun":"2463","dav":"2166","davidson":"2166","davidson wildcats":"2166","del":"48","delaware":"48","delaware blue hens":"48","delaware fightin blue hens":"48","den":"2172","denver":"2172","denver pioneers":"2172","drake":"2181","drake bulldogs":"2181","drke":"2181","duke":"150","duke blue devils":"150","east carolina":"151","east carolina pirates":"151","east tennessee state":"2193","east tennessee state buccaneers":"2193","eastern illinois":"2197","eastern illinois panthers":"2197","eastern kentucky":"2198","eastern kentucky colonels":"2198","eastern michigan":"2199","eastern michigan eagles":"2199","ecu":"151","eiu":"2197","eku":"2198","emu":"2199","etsu":"2193","fgcu":"526","fla":"57","florida":"57","florida gators":"57","florida gulf coast":"526","florida gulf coast eagles":"526","florida state":"52","florida state seminoles":"52","fres":"278","fresno state":"278","fresno state bulldogs":"278","fsu":"52","gardner webb":"2241","gardner webb runnin bulldogs":"2241","gaso":"290","gast":"2247","gcu":"2253","george mason":"2244","george mason patriots":"2244","george washington":"45","george washington revolutionaries":"45","georgetown":"46","georgetown hoyas":"46","georgia":"61","georgia bulldogs":"61","georgia southern":"290","georgia southern eagles":"290","georgia state":"2247","georgia state panthers":"2247","georgia tech":"59","georgia tech yellow jackets":"59","gmu":"2244","gonz":"2250","gonzaga":"2250","gonzaga bulldogs":"2250","gram":"2755","grambling":"2755","grambling tigers":"2755","grand canyon":"2253","grand canyon lopes":"2253","gt":"59","gtwn":"46","gw":"45","gweb":"2241","harv":"108","harvard":"108","harvard crimson":"108","haw":"62","hawaii":"62","hawaii rainbow warriors":"62","hc":"107","high point":"2272","high point panthers":"2272","hof":"2275","hofstra":"2275","hofstra pride":"2275","holy cross":"107","holy cross crusaders":"107","hpu":"2272","ill":"356","illinois":"356","illinois fighting illini":"356","indiana":"84","indiana hoosiers":"84","indiana state":"282","indiana state sycamores":"282","inst":"282","iowa":"2294","iowa hawkeyes":"2294","iu":"84","james madison":"256","james madison dukes":"256","jmu":"256","joes":"2603","kansas state":"2306","kansas state wildcats":"2306","kenn":"338","kennesaw state":"338","kennesaw state owls":"338","kentucky":"96","kentucky wildcats":"96","ksu":"2306","lbsu":"299","lib":"2335","liberty":"2335","liberty flames":"2335","lip":"288","lipscomb":"288","lipscomb bisons":"288","little rock":"2031","little rock trojans":"2031","lmu":"2351","long":"2344","long beach state":"299","long beach state beach":"299","longwood":"2344","longwood lancers":"2344","lou":"97","louisiana":"309","louisiana ragin cajuns":"309","louisville":"97","louisville cardinals":"97","loyola marymount":"2351","loyola marymount lions":"2351","lr":"2031","lsu":"99","lsu tigers":"99","maine":"311","maine black bears":"311","marist":"2368","marist red foxes":"2368","marshall":"276","marshall thundering herd":"276","maryland":"120","maryland terrapins":"120","md":"120","me":"311","mer":"2382","mercer":"2382","mercer bears":"2382","mia":"2390","miami":"2390","miami hurricanes":"2390","mich":"130","michigan":"130","michigan state":"127","michigan state spartans":"127","michigan wolverines":"130","middle tennessee":"2393","middle tennessee blue raiders":"2393","middle tennessee state":"2393","milw":"270","milwaukee":"270","milwaukee panthers":"270","minn":"135","minnesota":"135","minnesota golden gophers":"135","miss":"145","mississippi state":"344","mississippi state bulldogs":"344","missouri":"142","missouri state":"2623","missouri state bears":"2623","missouri tigers":"142","miz":"142","monm":"2405","monmouth":"2405","monmouth hawks":"2405","most":"2623","mrsh":"276","mrst":"2368","msst":"344","msu":"127","mtsu":"2393","mur":"93","murray state":"93","murray state racers":"93","nau":"2464","nc state":"152","nc state wolfpack":"152","ncs":"152","ncsu":"152","nd":"87","ne":"111","neb":"158","nebraska":"158","nebraska cornhuskers":"158","nev":"2440","nevada":"2440","nevada wolf pack":"2440","new mexico":"167","new mexico lobos":"167","new mexico state":"166","new mexico state aggies":"166","nich":"2447","nicholls":"2447","nicholls colonels":"2447","nku":"94","nmsu":"166","norf":"2450","norfolk state":"2450","norfolk state spartans":"2450","north alabama":"2453","north alabama lions":"2453","north carolina":"153","north carolina tar heels":"153","north texas":"249","north texas mean green":"249","northeastern":"111","northeastern huskies":"111","northern arizona":"2464","northern arizona lumberjacks":"2464","northern colorado":"2458","northern colorado bears":"2458","northern kentucky":"94","northern kentucky norse":"94","northwestern state":"2466","northwestern state demons":"2466","notre dame":"87","notre dame fighting irish":"87","nwst":"2466","odu":"295","ohio":"195","ohio bobcats":"195","oklahoma":"201","oklahoma sooners":"201","oklahoma state":"197","oklahoma state cowboys":"197","okst":"197","old dominion":"295","old dominion monarchs":"295","ole miss":"145","ole miss rebels":"145","ore":"2483","oregon":"2483","oregon ducks":"2483","oregon state":"204","oregon state beavers":"204","orst":"204","ou":"201","pac":"279","pacific":"279","pacific tigers":"279","pepp":"2492","pepperdine":"2492","pepperdine waves":"2492","pitt":"221","pittsburgh":"221","pittsburgh panthers":"221","por":"2501","port":"2501","portland":"2501","portland pilots":"2501","portland state":"2502","portland state vikings":"2502","pres":"2506","presbyterian":"2506","presbyterian blue hose":"2506","prin":"163","princeton":"163","princeton tigers":"163","prst":"2502","pur":"2509","purdue":"2509","purdue boilermakers":"2509","quc":"2511","queens":"2511","queens university":"2511","queens university royals":"2511","quin":"2514","quinnipiac":"2514","quinnipiac bobcats":"2514","rhode island":"227","rhode island rams":"227","rich":"257","richmond":"257","richmond spiders":"257","rmu":"2523","robert morris":"2523","robert morris colonials":"2523","rutg":"164","rutgers":"164","rutgers scarlet knights":"164","sac":"16","sacramento state":"16","sacramento state hornets":"16","saint josephs":"2603","saint josephs hawks":"2603","saint louis":"139","saint louis billikens":"139","saint marys":"2608","saint marys gaels":"2608","sam houston":"2534","sam houston bearkats":"2534","sam houston state":"2534","san diego":"301","san diego state":"21","san diego state aztecs":"21","san diego toreros":"301","san francisco":"2539","san francisco dons":"2539","santa clara":"2541","santa clara broncos":"2541","sbu":"179","sc":"2579","scu":"2541","sdsu":"21","se louisiana":"2545","se louisiana lions":"2545","sea":"2547","seattle":"2547","seattle u":"2547","seattle u redhawks":"2547","sela":"2545","sf":"2539","shsu":"2534","sie":"2561","siena":"2561","siena saints":"2561","siu":"79","siu edwardsville":"2565","siue":"2565","siue cougars":"2565","sju":"2599","slu":"139","smc":"2608","south alabama":"6","south alabama jaguars":"6","south carolina":"2579","south carolina gamecocks":"2579","southeastern louisiana":"2545","southern california":"30","southern illinois":"79","southern illinois salukis":"79","southern miss":"2572","southern miss golden eagles":"2572","southern mississippi":"2572","st bonaventure":"179","st bonaventure bonnies":"179","st joes":"2603","st johns":"2599","st johns red storm":"2599","st louis":"139","stan":"24","stanford":"24","stanford cardinal":"24","stbk":"2619","sto":"284","stonehill":"284","stonehill skyhawks":"284","stony brook":"2619","stony brook seawolves":"2619","ta&m":"245","tcu":"2628","tcu horned frogs":"2628","tenn":"2633","tennessee":"2633","tennessee state":"2634","tennessee state tigers":"2634","tennessee tech":"2635","tennessee tech golden eagles":"2635","tennessee volunteers":"2633","tex":"251","texas":"251","texas a&m":"245","texas a&m aggies":"245","texas longhorns":"251","the citadel":"2643","the citadel bulldogs":"2643","tnst":"2634","tntc":"2635","troy":"2653","troy trojans":"2653","tulane":"2655","tulane green wave":"2655","tuln":"2655","uab":"5","uab blazers":"5","uc davis":"302","uc davis aggies":"302","uc irvine":"300","uc irvine anteaters":"300","uc riverside":"27","uc riverside highlanders":"27","uc san diego":"28","uc san diego tritons":"28","ucd":"302","ucf":"2116","ucf knights":"2116","uci":"300","ucla":"26","ucla bruins":"26","uconn":"41","uconn huskies":"41","ucr":"27","ucsd":"28","uga":"61","uk":"96","ul":"309","una":"2453","unc":"153","unc asheville":"2427","unc asheville bulldogs":"2427","unc greensboro":"2430","unc greensboro spartans":"2430","unc wilmington":"350","unc wilmington seahawks":"350","unca":"2427","uncg":"2430","unco":"2458","uncw":"350","unlv":"2439","unlv rebels":"2439","unm":"167","unt":"249","uri":"227","usa":"6","usc":"30","usc trojans":"30","usd":"301","usf":"2539","usm":"2572","usu":"328","ut arlington":"250","ut arlington mavericks":"250","ut martin":"2630","ut martin skyhawks":"2630","uta":"250","utah":"254","utah state":"328","utah state aggies":"328","utah utes":"254","utc":"236","utm":"2630","utsa":"2636","utsa roadrunners":"2636","uva":"258","van":"238","vanderbilt":"238","vanderbilt commodores":"238","vcu":"2670","vcu rams":"2670","vill":"222","villanova":"222","villanova wildcats":"222","virginia":"258","virginia cavaliers":"258","virginia tech":"259","virginia tech hokies":"259","vmi":"2678","vmi keydets":"2678","vt":"259","w&m":"2729","wag":"2681","wagner":"2681","wagner seahawks":"2681","wake":"154","wake forest":"154","wake forest demon deacons":"154","wash":"264","washington":"264","washington huskies":"264","web":"2692","weber state":"2692","weber state wildcats":"2692","west virginia":"277","west virginia mountaineers":"277","western kentucky":"98","western kentucky hilltoppers":"98","western michigan":"2711","western michigan broncos":"2711","wfu":"154","wich":"2724","wichita state":"2724","wichita state shockers":"2724","william & mary":"2729","william & mary tribe":"2729","william and mary":"2729","win":"2737","winthrop":"2737","winthrop eagles":"2737","wku":"98","wmu":"2711","wvu":"277","xav":"2752","xavier":"2752","xavier musketeers":"2752"};
+/* Helpers shared by the college game pages. */
+window.CATeamColors=(function(){
+ const norm=s=>String(s||"").toLowerCase().replace(/['’]/g,"").replace(/é/g,"e").replace(/[^a-z0-9&]+/g," ").replace(/\s+/g," ").trim();
+ const clean=s=>String(s||"").replace(/\s*·\s*(away|home)\s*$/i,"").replace(/^\s*(?:#|no\.\s*)\d+\s+/i,"").trim();
+ const idFor=name=>window.CACollegeColorNames[norm(clean(name))]||null;
+ const lookup=name=>{const id=idFor(name);return id?window.CACollegeColors[id]||null:null;};
+ const hex=c=>typeof c==="string"&&/^#[0-9a-f]{6}$/i.test(c);
+ const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+ const lum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};const [r,g,b]=rgb(c);return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+ const dist=(a,b)=>{const x=rgb(a),y=rgb(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])};
+ /* Colors on white: primary unless too light (then the alternate); home changes when both look alike. */
+ function pick(a,h){
+  const n=x=>typeof x==="string"?{color:x}:(x||{});
+  const bar=(t,fb)=>hex(t.color)&&lum(t.color)<.55?t.color:hex(t.alt)&&lum(t.alt)<.45?t.alt:hex(t.color)?t.color:fb;
+  const A=n(a),H=n(h),away=bar(A,"#831738");let home=bar(H,"#13263a");
+  if(dist(away,home)<70)home=[H.alt,H.color!==home?H.color:null,"#13263a","#8a99a6"].find(c=>hex(c)&&lum(c)<.55&&dist(away,c)>=70)||"#8a99a6";
+  return {away,home};
+ }
+ /* Stripe on the dark burgundy score header. */
+ function accent(t){t=typeof t==="string"?{color:t}:(t||{});if(hex(t.color)&&lum(t.color)>=.08)return t.color;if(hex(t.alt)&&lum(t.alt)>=.08)return t.alt;return null;}
+ return {norm,clean,idFor,lookup,pick,accent};
+})();

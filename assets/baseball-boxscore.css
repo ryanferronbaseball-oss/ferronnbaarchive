@@ -55,10 +55,7 @@ html body.ca-bbx:not(#m1):not(#m2) .mlb-dec-L{background:#5b6f82}
 html body.ca-bbx:not(#m1):not(#m2) .mlb-dec-S{background:#13263a}
 html body.ca-bbx:not(#m1):not(#m2) .mlb-bat-notes{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 2px 0;font-size:13px;color:#33475b;line-height:1.5}
 html body.ca-bbx:not(#m1):not(#m2) .mlb-bat-notes b{color:#831738}
-@media (min-width:1000px){
- html body.ca-bbx:not(#m1):not(#m2) .mlb-team-box .table-wrap{overflow:visible!important}
- html body.ca-bbx:not(#m1):not(#m2) .mlb-team-box thead th{position:sticky!important;top:var(--mlb-thead-top,0px)!important;z-index:4!important;box-shadow:0 1px 0 #d4e1e9}
-}
+
 
 /* ---------- Team stats ---------- */
 html body.ca-bbx:not(#m1):not(#m2) .mlb-team-stats{padding:22px 26px}
@@ -122,3 +119,6 @@ html body.ca-bbx:not(#m1):not(#m2) .mlb-potg-panel table :is(th,td):nth-child(1)
 html body.ca-bbx:not(#m1):not(#m2) .mlb-potg-panel h3{margin-top:22px!important}
 
 html body.ca-bbx:not(#m1):not(#m2) #bbxTabsWrap[hidden]{display:none!important}
+/* Column labels scroll with the table (owner preference 2026-12-12) */
+html body.ca-bbx:not(#m1):not(#m2) .mlb-team-box thead th{position:static!important;top:auto!important}
+html body.ca-bbx:not(#m1):not(#m2) .mlb-team-box thead th.g26-sticky{position:sticky!important}

@@ -230,4 +230,4 @@ These players were checked against official rosters and bio pages and have no us
 - Colors: MLB club map; college via `CATeamColors` (college-team-colors.js) — `college-colors-apply.js` is no longer loaded on the college baseball game page; MiLB has no color list yet (burgundy/navy defaults).
 - College: the tab area sits inside `#cb-game-details` (`inside:true`) so that container still holds the whole game.
 - Pre-existing test failures (fail identically on main): MiLB `test_milb_games.py` (old `.mlb-score .side` selector), `test_pitching_decisions.py` (audit count), college `test_college_baseball.py` (draft-pick data assertion), MLB `test_mlb.py` (profile tabs).
-
+- 2026-12-12 owner preference: baseball box score column labels (AB, R, H…) do NOT stick while scrolling down (MLB, MiLB, college). Basketball unchanged unless asked.

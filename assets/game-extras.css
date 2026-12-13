@@ -10,6 +10,12 @@ html body.gt-page:not(#x1):not(#x2) .gx-ast{background:#eaf3f8}
 html body.gt-page:not(#x1):not(#x2) .gx-og{background:#fbe9ee;color:#831738}
 html body.gt-page:not(#x1):not(#x2) .gx-yel{width:11px;min-width:11px;height:15px;padding:0;border-radius:2px;background:#f5c518;border-color:#d9ab00}
 html body.gt-page:not(#x1):not(#x2) .gx-red{width:11px;min-width:11px;height:15px;padding:0;border-radius:2px;background:#d7263d;border-color:#b11d31}
+html body.gt-page:not(#x1):not(#x2) .gx-team-box{margin-top:18px}
+html body.gt-page:not(#x1):not(#x2) .gx-team-box h3{margin:0 0 8px}
+html body.gt-page:not(#x1):not(#x2) .gx-team-box td.name{white-space:nowrap;text-align:left}
+html body.gt-page:not(#x1):not(#x2) .gx-team-box :is(th,td){text-align:center}
+html body.gt-page:not(#x1):not(#x2) .gx-team-box th:first-child{text-align:left}
+html body.gt-page:not(#x1):not(#x2) .gx-sub{font-size:11px;color:#7d8f9f;font-weight:600}
 @media (max-width:700px){
  html body.gt-page:not(#x1):not(#x2) .gx-panel{padding:16px}
  html body.gt-page[data-gxteam="away"]:not(#x1):not(#x2) [data-gxside="home"],

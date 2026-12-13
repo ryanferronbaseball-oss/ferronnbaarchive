@@ -97,16 +97,36 @@ const ADAPT={
 };
 ADAPT["college-soccer"]=ADAPT.soccer;
 
+/* ---------- Soccer player stats table ---------- */
+function soccerPlayerStats(g){
+ const ps=g.player_stats||[];if(!ps.length)return "";
+ const ev={};const bump=(n,k)=>{const key=norm(n);if(!key)return;ev[key]=ev[key]||{g:0,a:0,y:0,r:0};ev[key][k]++;};
+ for(const e of g.events||[]){if(e.type==="goal"||e.type==="penalty_goal"){bump(e.player,"g");if(e.assist)bump(e.assist,"a");}if(e.type==="yellow")bump(e.player,"y");if(e.type==="red")bump(e.player,"r");}
+ const cols=[["POS",p=>p.position],["MIN",p=>p.minutes],["G",p=>ev[norm(p.name)]?.g||0],["A",p=>ev[norm(p.name)]?.a||0],["SH",p=>p.shots],["SOT",p=>p.shots_on_target],["FC",p=>p.fouls_committed],["OFF",p=>p.offsides],["YC",p=>ev[norm(p.name)]?.y||0],["RC",p=>ev[norm(p.name)]?.r||0]]
+  .filter(([l,f])=>["G","A","YC","RC"].includes(l)||ps.some(p=>f(p)!=null&&f(p)!==""));
+ const links=pageLinks();
+ const team=side=>{
+  const abbr=g[side+"_abbr"],order=[...(g[side+"_starters"]||[]),...(g[side+"_subs_used"]||[])].map(norm);
+  const rows=ps.filter(p=>p.team===abbr).sort((a,b)=>{const ia=order.indexOf(norm(a.name)),ib=order.indexOf(norm(b.name));return (ia<0?999:ia)-(ib<0?999:ib);});
+  if(!rows.length)return "";
+  const starters=new Set((g[side+"_starters"]||[]).map(norm));
+  const tr=p=>'<tr><td class="name">'+(links.get(norm(p.name))?'<a class="player-link" href="'+esc(links.get(norm(p.name)))+'">'+esc(p.name)+'</a>':esc(p.name))+(starters.size&&!starters.has(norm(p.name))?' <small class="gx-sub">sub</small>':'')+'</td>'+cols.map(([l,f])=>{const v=f(p);return '<td class="'+(["G","A","SH","SOT"].includes(l)?"fb-key":"")+'">'+(v==null||v===""?"—":esc(v))+'</td>';}).join("")+'</tr>';
+  return '<div class="gx-team-box"><h3>'+esc(g[side])+'</h3><div class="table-wrap"><table><thead><tr><th>Player</th>'+cols.map(([l])=>'<th class="'+(["G","A","SH","SOT"].includes(l)?"fb-key":"")+'">'+l+'</th>').join("")+'</tr></thead><tbody>'+rows.map(tr).join("")+'</tbody></table></div></div>';
+ };
+ const body=team("away")+team("home");if(!body)return "";
+ return '<h2>Player stats</h2>'+body+'<p class="note">Goals, assists and cards come from the verified match events. Minutes, shots, fouls and offsides come from each player\'s verified line; — means the value was not available in the sources.</p>';
+}
+
 /* ---------- Page pieces ---------- */
 function section(id,html,paneKey,afterSel){
  let s=document.getElementById(id);
  if(!s){s=document.createElement("section");s.id=id;s.className="panel gx-panel";
   const pane=document.querySelector('#gtTabsWrap .gt-pane[data-gpane="'+paneKey+'"]'),after=afterSel&&document.querySelector(afterSel);
-  if(pane&&paneKey==="leaders"&&after&&pane.contains(after))after.after(s);else if(pane)pane.prepend(s);else if(after)after.after(s);else{const sc=document.querySelector(".ca-game-scorecard"),scope=sc?.parentElement||document.querySelector("main");
+  if(pane&&after&&pane.contains(after))after.after(s);else if(pane)pane.prepend(s);else if(after)after.after(s);else{const sc=document.querySelector(".ca-game-scorecard"),scope=sc?.parentElement||document.querySelector("main");
    const stand=[...scope.children].find(c=>/^standout performances/i.test(text(c.querySelector(":scope > h2"))));
    const stop=[...scope.children].find(c=>c.matches(".vb-pagination,nav.vb-pagination,footer,.nextprev"));
    if(stand)stand.after(s);else if(stop)stop.before(s);else scope.append(s);}}
- const content=html||'<h2>'+(id==="gxTeamStats"?"Team stats":"Game leaders")+'</h2>';
+ const content=html||'<h2>'+({gxTeamStats:"Team stats",gxPlayerStats:"Player stats"}[id]||"Game leaders")+'</h2>';
  if(s.innerHTML!==content)s.innerHTML=content;
  if(s.hidden!==!html)s.hidden=!html;
  return s;
@@ -162,7 +182,7 @@ function lineupBadges(){
  }
 }
 function boxScore(){
- const boxes=[...document.querySelectorAll(".nhl-game-team-box,.vb-box-panel")];
+ const boxes=[...document.querySelectorAll(".nhl-game-team-box,.vb-box-panel,.gx-team-box")];
  for(const b of boxes){if(b.dataset.gxside)continue;const h=b.querySelector("h3");const s=sideOf(text(h).replace(/\s*·\s*(away|home)\s*$/i,""));if(s)b.dataset.gxside=s;}
  const first=boxes.find(b=>b.dataset.gxside);
  if(first&&!document.getElementById("gxTeamSwitch")){
@@ -174,7 +194,7 @@ function boxScore(){
  if(sw)for(const [k,v] of [["away",names.away],["home",names.home]]){const b=sw.querySelector('[data-gxteam="'+k+'"]');const lab=String(v).replace(/^\s*#\d+\s+/,"");if(b.textContent!==lab)b.textContent=lab;}
  const KEY={nhl:["G","A","PTS","SOG","SV","SV%"],vb:["K","PTS","DIG","AST","SA"]},SEC={nhl:["PIM","TOI","POS"],vb:["E","SE","BE","BHE","RE","TA","SP"]};
  const kind=cfg.sport==="nhl"?"nhl":"vb";
- for(const t of document.querySelectorAll(".nhl-game-team-box table,.vb-box-panel table,#nhl-game-box table")){
+ for(const t of document.querySelectorAll(".nhl-game-team-box table,.vb-box-panel table,#nhl-game-box table,.gx-team-box table")){
   if(t.dataset.gx)continue;t.dataset.gx="1";
   const head=[...(t.tHead?.rows[0]?.cells||[])].map(c=>text(c).toUpperCase());
   for(const r of [t.tHead.rows[0],...t.tBodies[0].rows])[...r.cells].forEach((c,i)=>{if(KEY[kind].includes(head[i]))c.classList.add("fb-key");else if(SEC[kind].includes(head[i]))c.classList.add("fb-sec");});
@@ -193,7 +213,7 @@ function pogLine(){
 function run(){
  if(!data)return;
  const g=currentGame();if(!g)return;
- const changed=g!==game||!document.getElementById("gxLeaders");game=g;
+ const changed=g!==game||!document.getElementById("gxLeaders")||(/soccer/.test(cfg.sport)&&!document.getElementById("gxPlayerStats"));game=g;
  const sc=document.querySelector(".ca-game-scorecard");
  const t=[...sc.querySelectorAll(".ca-game-score-team")].map(text);names={away:t[0],home:t[1]};
  colors=window.CAGameTabs?.colorsFor?window.CAGameTabs.colorsFor(names.away,names.home):colors;
@@ -201,6 +221,7 @@ function run(){
   const info=ADAPT[cfg.sport](g);
   const L=document.getElementById("gxLeaders");if(L)delete L.dataset.game;
   section("gxLeaders",leadersHtml(info.cats),"leaders",".ca-detail-award,#playerOfGame,.soccer-potm").dataset.game=g.id;
+  if(/soccer/.test(cfg.sport)){const lineup=[...document.querySelectorAll(".soccer-panel")].find(x=>/lineups/i.test(text(x.querySelector(":scope > h2"))));const ps=section("gxPlayerStats",soccerPlayerStats(g),"box",lineup?"#"+(lineup.id||(lineup.id="gxLineupPanel")):null);if(ps)ps.dataset.game=g.id;}
   if(info.team.length)section("gxTeamStats",teamStatsHtml(info.team,info.note),"stats",".ca-detail-award,#playerOfGame");
   else{const s=document.getElementById("gxTeamStats");if(s&&!s.hidden)s.hidden=true;}
   // volleyball: per-team leaders replace the six standout cards

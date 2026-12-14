@@ -1,4 +1,4 @@
-/* Historical attendance calendar — automatically indexes all thirteen archive datasets. */
+/* Historical attendance calendar — automatically indexes all fourteen archive datasets. */
 (()=>{'use strict';
  const root=document.getElementById('calendarGrid');if(!root)return;
  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -15,6 +15,7 @@
   {name:'NHL',color:'#6a689a',path:'./nhl/data/games.json',url:'./nhl/game.html?id='},
   {name:'Women’s College Basketball',color:'#bd5d9a',path:'./college-women/data/games.csv',kind:'csv',url:'./college-women/game.html?id='},
   {name:'Men’s College Soccer',color:'#267d49',path:'./college-soccer/data/matches.json',url:'./college-soccer/game.html?id='},
+  {name:'Women’s College Soccer',color:'#2f8f83',path:'./college-women-soccer/data/matches.json',url:'./college-women-soccer/game.html?id='},
   {name:'Women’s College Volleyball',color:'#d27b45',path:'./college-volleyball/data/matches.json',url:'./college-volleyball/game.html?id='}
  ];
  const today=new Date();let year=today.getFullYear(),month=today.getMonth(),selected=null,filter='All',games=[],loaded=false;

@@ -1,4 +1,4 @@
-/* Chronological milestones across all thirteen collections. */
+/* Chronological milestones across all fourteen collections. */
 (()=>{'use strict';
  const target=document.getElementById('milestoneGrid');if(!target)return;
  const legacyMarkers=[1,10,25,50,100,150,200,300,400,500,750];
@@ -24,6 +24,7 @@
   ['NHL','./nhl/data/games.json',json,'./nhl/game.html?id='],
   ["Women's College Basketball",'./college-women/data/games.csv',csv,'./college-women/game.html?id='],
   ["Men's College Soccer",'./college-soccer/data/matches.json',json,'./college-soccer/game.html?id='],
+  ["Women's College Soccer",'./college-women-soccer/data/matches.json',json,'./college-women-soccer/game.html?id='],
   ["Women's College Volleyball",'./college-volleyball/data/matches.json',json,'./college-volleyball/game.html?id=']
  ];
  Promise.all(sources.map(async ([sport,path,loader,prefix],sourceIndex)=>{

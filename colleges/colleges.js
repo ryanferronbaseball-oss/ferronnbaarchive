@@ -32,6 +32,7 @@ const sportInfo = [
  {key:'football',title:'Football',icon:'🏈',href:'../cfb/index.html'},
  {key:'womens-basketball',title:'Women’s Basketball',icon:'🏀',href:'../college-women/index.html',unit:'Points'},
  {key:'mens-soccer',title:'Men’s Soccer',icon:'⚽',href:'../college-soccer/index.html',unit:'Goals'},
+ {key:'womens-soccer',title:'Women’s Soccer',icon:'⚽',href:'../college-women-soccer/index.html',unit:'Goals'},
  {key:'womens-volleyball',title:'Women’s Volleyball',icon:'🏐',href:'../college-volleyball/index.html',unit:'Sets'}
 ];
 const blank = () => ({games:[],wins:0,losses:0,ties:0,unscored:0,for:0,against:0});
@@ -157,7 +158,7 @@ function select(id,scroll,updateUrl){
 }
 async function boot(){
  try{
- const [basketball,football,baseball,corrections,logoData,additionalLogos,womensBasketball,mensSoccer,womensVolleyball]=await Promise.all([
+ const [basketball,football,baseball,corrections,logoData,additionalLogos,womensBasketball,mensSoccer,womensVolleyball,womensSoccer]=await Promise.all([
   getCSV('../college/data/games.csv'),
   getJSON('../cfb/data/games.json'),
   getJSON('../college-baseball/data/games.json'),
@@ -166,7 +167,8 @@ async function boot(){
   getJSON('./logo_overrides.json'),
   getCSV('../college-women/data/games.csv'),
   getJSON('../college-soccer/data/matches.json'),
-  getJSON('../college-volleyball/data/matches.json')
+  getJSON('../college-volleyball/data/matches.json'),
+  getJSON('../college-women-soccer/data/matches.json')
  ]);
  logos={...logoData,...additionalLogos};
  const replaced=new Map((corrections.games||[]).filter(c=>c.replaces_game_id&&c.game).map(c=>[c.replaces_game_id,c.game]));
@@ -181,6 +183,7 @@ async function boot(){
  for(const g of womensBasketball)addGame(map,'womens-basketball',{...g,venue:g.arena});
  for(const g of mensSoccer)addGame(map,'mens-soccer',g);
  for(const g of womensVolleyball)addGame(map,'womens-volleyball',g);
+ for(const g of womensSoccer)addGame(map,'womens-soccer',g);
  schools=[...map.values()].sort((a,b)=>a.name.localeCompare(b.name));
  const total=schools.reduce((n,s)=>n+totalGames(s),0);
  $('schoolCount').textContent=format(schools.length);

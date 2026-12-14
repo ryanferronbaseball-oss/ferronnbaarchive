@@ -2,7 +2,7 @@
 /* Annual players of the year: one editable editorial selection per attended sport. */
 (()=>{'use strict';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sports={MLB:['mlb','MLB'],MiLB:['milb','MiLB'],CB:['college-baseball','College Baseball'],NBA:['nba','NBA'],CBB:['college','College Basketball'],NFL:['nfl','NFL'],CFB:['cfb','College Football'],NHL:['nhl','NHL'],SOC:['soccer','Soccer'],WNBA:['wnba','WNBA'],NCAAW:['college-women','Women’s College Basketball'],NCAAMS:['college-soccer','Men’s College Soccer'],NCAAVB:['college-volleyball','Women’s College Volleyball']};
+const sports={MLB:['mlb','MLB'],MiLB:['milb','MiLB'],CB:['college-baseball','College Baseball'],NBA:['nba','NBA'],CBB:['college','College Basketball'],NFL:['nfl','NFL'],CFB:['cfb','College Football'],NHL:['nhl','NHL'],SOC:['soccer','Soccer'],WNBA:['wnba','WNBA'],NCAAW:['college-women','Women’s College Basketball'],NCAAMS:['college-soccer','Men’s College Soccer'],NCAAWS:['college-women-soccer','Women’s College Soccer'],NCAAVB:['college-volleyball','Women’s College Volleyball']};
 const data=fetch('./players-of-year.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Annual honors unavailable');return r.json()});
 let renderToken=0;
 function image(src,alt,fallback,cls){if(!src)return '';return '<img class="'+esc(cls)+'" loading="lazy" src="'+esc(src)+'" alt="'+esc(alt)+'"'+(fallback?' data-fallback="'+esc(fallback)+'"':'')+'>'; }
@@ -17,6 +17,7 @@ const portraitPaths={
  NHL:'../nhl/data/player_portraits.json',
  WNBA:'../wnba/data/player_portraits.json',
  NCAAMS:'../college-soccer/data/player_portraits.json',
+ NCAAWS:'../college-women-soccer/data/player_portraits.json',
  NCAAVB:'../college-volleyball/data/player_portraits.json',
  NBA:'../data/nba_player_bios.json',
  identity:'../college-baseball/data/player_identity_crosswalk.json',
@@ -69,7 +70,7 @@ function portraitCandidates(p,registries,year){
  return out;
 }
 function portraitImage(p,registries,year){const candidates=portraitCandidates(p,registries,year);if(!candidates.length)return '';return '<img class="rushmore-photo" loading="lazy" decoding="async" alt="'+esc('Portrait of '+p.name)+'" src="'+esc(candidates[0].url)+'" data-candidates="'+esc(JSON.stringify(candidates))+'" data-portrait-index="0">';}
-function logo(p,date){if(p.sport==='NBA'||p.sport==='MLB')return window.CAHistoricalLogos?.resolve(p.sport.toLowerCase(),p.teamId,date);if(['CB','CBB','CFB','NCAAW','NCAAMS','NCAAVB'].includes(p.sport))return window.CACollegeLogos?.resolve(p.teamId,date);if(p.sport==='MiLB'||p.sport==='NFL'||p.sport==='NHL'||p.sport==='SOC')return window.CAGameLogos?.resolve(p.sport.toLowerCase(),p.team,date,p.teamId);return null;}
+function logo(p,date){if(p.sport==='NBA'||p.sport==='MLB')return window.CAHistoricalLogos?.resolve(p.sport.toLowerCase(),p.teamId,date);if(['CB','CBB','CFB','NCAAW','NCAAMS','NCAAWS','NCAAVB'].includes(p.sport))return window.CACollegeLogos?.resolve(p.teamId,date);if(p.sport==='MiLB'||p.sport==='NFL'||p.sport==='NHL'||p.sport==='SOC')return window.CAGameLogos?.resolve(p.sport.toLowerCase(),p.team,date,p.teamId);return null;}
 window.CAYearbookRushmore={async render(year,games){const el=document.getElementById('year-rushmore'),grid=document.getElementById('rushmore-grid');const token=++renderToken;el.hidden=true;grid.replaceChildren();try{const registry=await data;if(token!==renderToken)return;const edition=registry.editions?.[year]||{};const attended=new Set(games.map(g=>g.sport));const slots=Object.entries(sports).filter(([code,[dir,label]])=>attended.has(label));const entries=slots.map(([code])=>edition[code]||null);const pending=(label,reason='Annual selection pending')=>'<article class="rushmore-card yearly-pending"><div class="honors-card-top"><span class="rushmore-sport">'+esc(label)+'</span></div><div class="rushmore-body"><h4>To be selected</h4><p class="rushmore-team">'+esc(reason)+'</p></div></article>';
 const [summaries,registries]=await Promise.all([Promise.all(entries.map(p=>p?window.CARushmoreStats.stats(p,year).catch(err=>{console.warn('Annual stats unavailable',p.name,err);return []}):Promise.resolve([]))),portraitRegistries]);if(token!==renderToken)return;
 const cards=entries.map((p,i)=>{const [code,[dir,label]]=slots[i];if(!p)return pending(label);if(p.sport!==code)return pending(label,'Selection requires verification');const profile='../'+dir+'/player.html?id='+encodeURIComponent(canonicalAwardId(p,registries)),target='../'+dir+'/game.html?id='+encodeURIComponent(p.game),game=games.find(g=>g.href===target);if(!game)return pending(label,'Candidate game requires verification');const date=game.date,mark=logo(p,date),initials=p.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase(),dateLabel=new Date(date+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});

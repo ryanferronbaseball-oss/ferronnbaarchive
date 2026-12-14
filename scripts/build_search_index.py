@@ -37,6 +37,7 @@ SPORTS = [  # label, folder, data file, kind
     ('College Football', 'cfb', 'cfb/data/games.json', 'json'),
     ('Professional Soccer', 'soccer', 'soccer/data/matches.json', 'json'),
     ("Men's College Soccer", 'college-soccer', 'college-soccer/data/matches.json', 'json'),
+    ("Women's College Soccer", 'college-women-soccer', 'college-women-soccer/data/matches.json', 'json'),
     ('NHL', 'nhl', 'nhl/data/games.json', 'json'),
     ("Women's College Volleyball", 'college-volleyball', 'college-volleyball/data/matches.json', 'json'),
 ]

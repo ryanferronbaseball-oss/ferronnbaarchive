@@ -10,6 +10,7 @@ const sources=[
  {label:'NFL',path:'../nfl/data/player_stats.json',sport:'Football',profile:'../nfl/player.html?id=',game:'../nfl/game.html?id=',key:'player',id:'athlete_id'},
  {label:'College Football',path:'../cfb/data/player_stats.json',sport:'Football',profile:'../cfb/player.html?id=',game:'../cfb/game.html?id=',key:'player',id:'athlete_id'},
  {label:'Men’s College Soccer',path:'../college-soccer/data/matches.json',sport:'Soccer',profile:'../college-soccer/player.html?id=',game:'../college-soccer/game.html?id=',key:'player',id:'player_id',soccer:true},
+ {label:'Women’s College Soccer',path:'../college-women-soccer/data/matches.json',sport:'Soccer',profile:'../college-women-soccer/player.html?id=',game:'../college-women-soccer/game.html?id=',key:'player',id:'player_id',soccer:true},
  {label:'Professional Soccer',path:'../soccer/data/matches.json',sport:'Soccer',profile:'../soccer/player.html?id=',game:'../soccer/game.html?id=',key:'player',id:'player_id',soccer:true},
  {label:'Women’s College Volleyball',path:'../college-volleyball/data/player_boxscores.json',sport:'Volleyball',profile:'../college-volleyball/player.html?id=',game:'../college-volleyball/game.html?id=',key:'player',id:'id'}
 ];

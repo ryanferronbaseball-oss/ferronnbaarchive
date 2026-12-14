@@ -5,7 +5,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,' ').trim().toLowerCase();
 const slug=s=>norm(s).replace(/\s+/g,'-');
 const dateLabel=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
-const sports=['NBA','WNBA','College Basketball','NFL','College Football','MLB','College Baseball','MiLB','Soccer','NHL',"Men's College Soccer","Women's College Basketball","Women's College Volleyball"];
+const sports=['NBA','WNBA','College Basketball','NFL','College Football','MLB','College Baseball','MiLB','Soccer','NHL',"Men's College Soccer","Women's College Soccer","Women's College Basketball","Women's College Volleyball"];
 const scopedSport=document.body.dataset.sport||'all';
 const assignmentPath=document.body.dataset.assignmentPath||'./data/verified-assignments.json';
 const feeds=[
@@ -20,6 +20,7 @@ const feeds=[
  {sport:'Soccer',url:'../soccer/data/matches.json',id:'id',away:'away',home:'home',urlPrefix:'../soccer/game.html?id='},
  {sport:'NHL',url:'../nhl/data/games.json',id:'id',away:'away',home:'home',urlPrefix:'../nhl/game.html?id='},
  {sport:"Men's College Soccer",url:'../college-soccer/data/matches.json',id:'id',away:'away',home:'home',urlPrefix:'../college-soccer/game.html?id='},
+ {sport:"Women's College Soccer",url:'../college-women-soccer/data/matches.json',id:'id',away:'away',home:'home',urlPrefix:'../college-women-soccer/game.html?id='},
  {sport:"Women's College Basketball",url:'../college-women/data/games.csv',format:'csv',id:'id',away:'away',home:'home',urlPrefix:'../college-women/game.html?id='},
  {sport:"Women's College Volleyball",url:'../college-volleyball/data/matches.json',id:'id',away:'away',home:'home',urlPrefix:'../college-volleyball/game.html?id='}
 ];
@@ -80,7 +81,7 @@ function headCoachingStops(c){
    if(r.sport!==sport)return false;
    const matches=sport==='NBA'?franchiseKey(r.team)===franchiseKey(team):
     sport==='MLB'?mlbFranchise(r.team)===mlbFranchise(team):
-    ['College Basketball','College Football','College Baseball',"Men's College Soccer","Women's College Basketball","Women's College Volleyball"].includes(sport)?
+    ['College Basketball','College Football','College Baseball',"Men's College Soccer","Women's College Soccer","Women's College Basketball","Women's College Volleyball"].includes(sport)?
       (collegeKey(r.team).startsWith(collegeKey(team))||collegeKey(team).startsWith(collegeKey(r.team))):
       norm(r.team)===norm(team);
    const year=Number(r.date.slice(0,4));

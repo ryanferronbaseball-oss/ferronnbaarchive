@@ -5,7 +5,7 @@ const sport=location.pathname.split("/").filter(Boolean).slice(-2,-1)[0],id=new 
 const member=(window.CAMuseumMembers||[]).find(m=>m.profileIds?.[sport]===id);
 if(!member)return;
 const norm=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
-const selector={nba:".hero",college:".hero","college-women":".hero",nfl:".player-hero",cfb:".player-hero",mlb:".mlb-profile-hero.mlb-profile-head",milb:".mlb-profile-hero","college-baseball":".cb-profile-hero",soccer:".soccer-profile-head","college-soccer":".soccer-profile-head","college-volleyball":".soccer-profile-head",nhl:".nhl-player-hero"}[sport];
+const selector={nba:".hero",college:".hero","college-women":".hero",nfl:".player-hero",cfb:".player-hero",mlb:".mlb-profile-hero.mlb-profile-head",milb:".mlb-profile-hero","college-baseball":".cb-profile-hero",soccer:".soccer-profile-head","college-soccer":".soccer-profile-head","college-women-soccer":".soccer-profile-head","college-volleyball":".soccer-profile-head",nhl:".nhl-player-hero"}[sport];
 if(!selector)return;
 function apply(){
  const hero=document.querySelector(selector),name=hero?.querySelector("h1");

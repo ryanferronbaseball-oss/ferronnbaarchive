@@ -250,3 +250,8 @@ These players were checked against official rosters and bio pages and have no us
 - Soccer (pro + college): Game leaders (goals and assists from verified match events, own goals excluded; shots from player lines; saves from goalkeepers matched by lineup), lineup badges (goal, own goal, assist, yellow/red card), team colors on goals/timeline, timeline split into first half / second half / extra time.
 - Volleyball: per-team Game leaders (kills, assists, digs, total blocks = BS + ½ BA, aces, points) replace the six Standout cards (hidden, kept in page), phone team switch + short names.
 - 2026-12-13: soccer + college soccer Box score tab now has a Player stats table per team (#gxPlayerStats, built by game-extras.js): POS, MIN, G, A, SH, SOT, FC, OFF, YC, RC (columns with no data in that sport are dropped). Goals/assists/cards from verified events; other values from player lines; missing = —. Team totals deliberately not summed (sources note provider differences).
+
+## Women's college soccer (2026-12-13)
+- New sport: `college-women-soccer/` mirrors `college-soccer/` (same pages, data format and site-wide hooks: homepage bars/menus, calendar, milestones, yearbook, On This Day, colleges, museum, venues, coach history, worst performances, search). The site now has fourteen sports.
+- First match: 2026 Women's College Cup final, Vanderbilt vs. Duke, 2–1 Duke (2OT), First Horizon Stadium at WakeMed Soccer Park (new venue-0148). Duke added to Champions.
+- Portraits, awards, pro careers, nationalities, coaches and rankings still to do.

@@ -14,7 +14,7 @@ assert.equal(data.mappedGames,venues.reduce((sum,v)=>sum+v.games.length,0));
 assert.equal(data.excludedUnassignedGames,7);
 assert.equal(new Set(venues.map(v=>v.id)).size,venues.length);
 assert.equal(new Set(venues.map(v=>v.name)).size,venues.length);
-assert.equal(new Set(venues.map(v=>v.sport)).size,8);
+assert.equal(new Set(venues.map(v=>v.sport)).size,9);
 const expected={'College Baseball':84,'College Basketball':21,'MLB':18,'College Football':3,'NBA':2,'NFL':2,'Soccer':2};
 const venueSports=v=>Array.isArray(v.sports)&&v.sports.length?v.sports:[v.sport];
 assert.ok(venues.filter(v=>venueSports(v).includes('MiLB')).length>=4);

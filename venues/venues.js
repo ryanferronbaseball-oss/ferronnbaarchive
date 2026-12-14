@@ -3,8 +3,8 @@
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmtDate=iso=>new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
   const fmtShort=iso=>new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
-  const sportRoutes={'NBA':'../nba/','WNBA':'../wnba/','College Basketball':'../college/','NFL':'../nfl/','College Football':'../cfb/','Soccer':'../soccer/','MiLB':'../milb/','MLB':'../mlb/','College Baseball':'../college-baseball/','NHL':'../nhl/',"Women's College Basketball":'../college-women/',"Men's College Soccer":'../college-soccer/',"Women's College Volleyball":'../college-volleyball/'};
-  const sportOrder=['College Baseball','MLB','MiLB','College Basketball','NBA','WNBA','College Football','NFL','Soccer','NHL',"Women's College Basketball","Men's College Soccer","Women's College Volleyball"];
+  const sportRoutes={'NBA':'../nba/','WNBA':'../wnba/','College Basketball':'../college/','NFL':'../nfl/','College Football':'../cfb/','Soccer':'../soccer/','MiLB':'../milb/','MLB':'../mlb/','College Baseball':'../college-baseball/','NHL':'../nhl/',"Women's College Basketball":'../college-women/',"Men's College Soccer":'../college-soccer/',"Women's College Soccer":'../college-women-soccer/',"Women's College Volleyball":'../college-volleyball/'};
+  const sportOrder=['College Baseball','MLB','MiLB','College Basketball','NBA','WNBA','College Football','NFL','Soccer','NHL',"Women's College Basketball","Men's College Soccer","Women's College Soccer","Women's College Volleyball"];
   const venueSports=v=>Array.isArray(v.sports)&&v.sports.length?v.sports:[v.sport];
   const hasSport=(v,s)=>venueSports(v).includes(s);
   const profileHref=v=>`./venue.html?id=${encodeURIComponent(v.id)}`;
@@ -22,7 +22,7 @@
     console.warn('Venue directory:',err.message);
   });
 
-  const sportAbbr={'College Baseball':'NCAA BASEBALL','MLB':'MLB','MiLB':'MiLB','College Basketball':'NCAA MBB','NBA':'NBA','WNBA':'WNBA','College Football':'NCAA FOOTBALL','NFL':'NFL','Soccer':'PRO SOCCER','NHL':'NHL',"Women's College Basketball":'NCAA WBB',"Men's College Soccer":'NCAA SOCCER',"Women's College Volleyball":'NCAA VOLLEYBALL'};
+  const sportAbbr={'College Baseball':'NCAA BASEBALL','MLB':'MLB','MiLB':'MiLB','College Basketball':'NCAA MBB','NBA':'NBA','WNBA':'WNBA','College Football':'NCAA FOOTBALL','NFL':'NFL','Soccer':'PRO SOCCER','NHL':'NHL',"Women's College Basketball":'NCAA WBB',"Men's College Soccer":'NCAA SOCCER',"Women's College Soccer":'NCAA W SOCCER',"Women's College Volleyball":'NCAA VOLLEYBALL'};
   function stamp(v,large=false){
     const year=String(v.firstVisit).slice(0,4),serial=String(v.id).replace('venue-','');
     return '<div class="vp-stamp'+(large?' vp-stamp-large':'')+'"><span>COURTSIDE ARCHIVE · '+esc(serial)+'</span><b>VISITED</b><strong>'+esc(fmtShort(v.firstVisit))+'</strong><small>'+esc(v.city)+' · '+esc(year)+'</small></div>';

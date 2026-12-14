@@ -8,6 +8,7 @@
   cfb:{title:'College football, witnessed.',file:'games.json'},
   soccer:{title:'The beautiful game, witnessed.',file:'matches.json'},
   'college-soccer':{title:'College soccer, witnessed.',file:'matches.json'},
+  'college-women-soccer':{title:'Women’s college soccer, witnessed.',file:'matches.json'},
   nhl:{title:'Hockey, witnessed.',file:'games.json'},
   'college-volleyball':{title:'College volleyball, witnessed.',file:'matches.json'}
  };

@@ -4,7 +4,7 @@
    scoring/timeline with period/half headers, soccer lineup badges (goals, assists, cards),
    a phone team switch + short names in box scores, and a one-line Player of the Game on phones.
    Sections are placed into tabs by assets/game-tabs.js; colors come from CAGameTabs.colorsFor.
-   CAGameExtras.init({sport:"nhl"|"soccer"|"college-soccer"|"college-volleyball"}) */
+   CAGameExtras.init({sport:"nhl"|"soccer"|"college-soccer"|"college-women-soccer"|"college-volleyball"}) */
 (()=>{"use strict";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const text=el=>(el?.textContent||"").replace(/\s+/g," ").trim();
@@ -13,7 +13,7 @@ const num=v=>v!=null&&v!==""&&Number.isFinite(Number(v));
 const shortName=n=>{const w=String(n||"").trim().split(/\s+/);return w.length>1&&w[0].length>2?w[0][0]+". "+w.slice(1).join(" "):String(n||"");};
 let cfg=null,data=null,game=null,colors={away:"#831738",home:"#13263a"},names={away:"",home:""},team="away";
 
-const FILES={"nhl":["./data/games.json"],"soccer":["./data/matches.json"],"college-soccer":["./data/matches.json"],"college-volleyball":["./data/matches.json","./data/player_boxscores.json"]};
+const FILES={"nhl":["./data/games.json"],"soccer":["./data/matches.json"],"college-soccer":["./data/matches.json"],"college-women-soccer":["./data/matches.json"],"college-volleyball":["./data/matches.json","./data/player_boxscores.json"]};
 async function load(){
  if(data)return data;
  const [games,extra]=await Promise.all(FILES[cfg.sport].map(f=>fetch(f,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)));
@@ -96,6 +96,7 @@ const ADAPT={
  }
 };
 ADAPT["college-soccer"]=ADAPT.soccer;
+ADAPT["college-women-soccer"]=ADAPT.soccer;
 
 /* ---------- Soccer player stats table ---------- */
 function soccerPlayerStats(g){

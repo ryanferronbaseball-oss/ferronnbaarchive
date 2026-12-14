@@ -14,6 +14,7 @@ const specs={
  milb:[".mlb-profile-hero",".mlb-profile-headline-stats","#profileTabs","#profile-overview"],
  soccer:[".soccer-profile-head",".ca-soccer-headline",".ca-soccer-profile-tabs","#soccer-panel-overview"],
  "college-soccer":[".soccer-profile-head",".ca-soccer-headline",".ca-soccer-profile-tabs","#soccer-panel-overview"],
+ "college-women-soccer":[".soccer-profile-head",".ca-soccer-headline",".ca-soccer-profile-tabs","#soccer-panel-overview"],
  "college-volleyball":[".soccer-profile-head",".metrics"],
  nhl:[".nhl-player-hero",".nhl-player-metrics","#nhl-player-tabs","#nhl-player-overview"]
 };

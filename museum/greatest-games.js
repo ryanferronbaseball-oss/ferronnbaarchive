@@ -32,7 +32,8 @@ const candidates=[
  ['2025-05-16','Oregon','Iowa','College Baseball'],
  ['2025-05-23','Texas A&M','LSU','College Baseball','neutral'],
  ['2026-04-05','LSU','Tennessee','College Baseball'],
- ['2026-05-16','Arkansas','Kentucky','College Baseball']
+ ['2026-05-16','Arkansas','Kentucky','College Baseball'],
+ ['2026-12-13','Vanderbilt','Duke','Women’s College Soccer','neutral']
 ].map(([date,away,home,sport,site])=>({date,away,home,sport,site}));
 const stories={
  "2022-02-03":{"title":"Courtside for Chet: Eleven Points in 98 Seconds","score":"No. 2 Gonzaga 92 · San Diego 62","venue":"Jenny Craig Pavilion · San Diego, California · West Coast Conference","image":"./61fcbe888c0c1.hires.webp","fallbackImage":"../college/assets/game-photos/2022-02-03-gonzaga-san-diego.jpg","photoAlt":"Chet Holmgren finishing a two-handed dunk against San Diego on February 3, 2022","caption":"FEBRUARY 3, 2022 · GONZAGA AT SAN DIEGO · COURTSIDE ARCHIVE","game":"../college/game.html?id=54","source":"https://static.gozags.com/custompages/sports/m-baskbl/stats/2021-2022/gonmbb20.htm","paragraphs":["On February 3, 2022, No. 2 Gonzaga visited the Jenny Craig Pavilion. For me, the night offered a rare perspective: the USD Baseball team and I were able to sit on the floor and watch one of college basketball’s most intriguing freshmen, Chet Holmgren, from just a few feet away.","The defining sequence came in the second half. Holmgren hit a three-pointer with 8:50 remaining, then another at 8:18. He blocked Terrell Brown at the rim at 7:53, secured the defensive rebound at 7:46 and went coast to coast for a layup at 7:44. After another defensive rebound, he hit his third three-pointer of the run at 7:12.","In 98 seconds between his first and last baskets, Holmgren scored 11 points; eight of those came in the final 66 seconds. Including the rebound at 8:55 that preceded his first three, the sequence also contained four defensive rebounds and a block. Gonzaga went from a 64–49 lead to 75–50, and Holmgren finished with a season-high 23 points, 12 rebounds and four blocks in 29 minutes, shooting 9-for-12 from the field and 3-for-5 from three.","Gonzaga won 92–62, but the margin is not why this game belongs in the museum. Sitting courtside with USD Baseball and watching the future No. 2 NBA draft pick combine rim protection, ballhandling and perimeter shooting in such a short stretch was unforgettable. It was one of those nights when the view from the floor made an already extraordinary performance feel even more special."],"columns":["Performance","Shooting","Highlight"],"players":[["Chet Holmgren","23 points · 12 rebounds · 4 blocks","9-of-12 FG · 3-of-5 3PT","11 points in 98 seconds"]]},
@@ -980,6 +981,64 @@ const stories={
     ]
   ]
 },
+ '2026-12-13':{
+  "title": "Golden Goal in Cary: Duke's First National Championship",
+  "score": "Duke 2 · No. 1 Vanderbilt 1 · 2OT · College Cup final",
+  "venue": "First Horizon Stadium at WakeMed Soccer Park · Cary, North Carolina · Attendance: 4,677",
+  "caption": "DECEMBER 13, 2026 · VANDERBILT VS. DUKE · WOMEN'S COLLEGE CUP FINAL",
+  "game": "../college-women-soccer/game.html?id=college-women-soccer-2026-12-13",
+  "source": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/goduke.com/stats/wsoc/2026/pdf/20261213084741-418365.pdf",
+  "paragraphs": [
+    "Duke had reached the women's College Cup final three times before — 1992, 2011 and 2015 — and lost all three. On a December night in Cary, the third-seeded Blue Devils finally finished the job, beating top-seeded Vanderbilt 2–1 in the second overtime for the program's first national championship.",
+    "Sam Courtwright put Duke ahead in the 16th minute, scoring for the third straight game off a move from Yuna Marui and Avery Oder. Vanderbilt, playing in its first College Cup, answered seven minutes later through Olivia Stafford, set up by Megan Hinnenkamp and Courtney Jones. The final was level at the half.",
+    "The match turned less than two minutes into the second half, when Vanderbilt defender Grace Freeman was sent off. The Commodores played the last 56 minutes with ten players and still held on through regulation and a full first overtime, with goalkeepers Alexa Gianoplus and Molly Vapensky making three saves apiece.",
+    "Two and a half minutes into the second overtime, Oder worked toward the end line and chipped a shot from just outside the box inside the far post. The golden goal ended the season on the spot and set off Duke's celebration.",
+    "For the Archive, the night opened a new sport — the first women's college soccer game in the collection — and was a national championship witnessed in person. It also sent Duke into Champions I've Witnessed. It is the second soccer exhibit in the Greatest Games collection, after Morocco–Haiti at the World Cup."
+  ],
+  "columns": [
+    "Team",
+    "Minute",
+    "Moment"
+  ],
+  "players": [
+    [
+      "Sam Courtwright · DUKE",
+      "Duke",
+      "16′",
+      "Opening goal"
+    ],
+    [
+      "Olivia Stafford · VAN",
+      "Vanderbilt",
+      "24′",
+      "Equalizer"
+    ],
+    [
+      "Grace Freeman · VAN",
+      "Vanderbilt",
+      "47′",
+      "Red card"
+    ],
+    [
+      "Avery Oder · DUKE",
+      "Duke",
+      "103′",
+      "Golden goal; assist on first goal"
+    ],
+    [
+      "Yuna Marui · DUKE",
+      "Duke",
+      "16′",
+      "Assist"
+    ],
+    [
+      "Molly Vapensky · DUKE",
+      "Duke",
+      "103 min",
+      "3 saves"
+    ]
+  ]
+},
  '2026-06-24':{
   "title": "Two Haiti Leads, Four Morocco Goals: A World Cup Night in Atlanta",
   "score": "Morocco 4 · Haiti 2 · FIFA World Cup Group C",
@@ -1191,6 +1250,11 @@ const coverEditorial={
     "Soufiane Rahimi · 78th-minute winner",
     "Six goals in Atlanta"
   ],
+  "2026-12-13": [
+    "Golden goal",
+    "Avery Oder · 103rd-minute winner",
+    "Duke's first national title"
+  ],
   "2026-12-06": [
     "Fourteen down",
     "Paul McNeil Jr. · 13 consecutive team points",
@@ -1238,10 +1302,10 @@ const candidatePhotoDetails={'2018-09-28':{alt:'San Diego Padres players celebra
 const expanded=new Set();
 const label=g=>g.site==='neutral'?`${g.away} vs. ${g.home}`:`${g.away} @ ${g.home}`;
 function content(g){const s=stories[g.date];if(!s)return `<div class="gg-pending">${candidatePhotos[g.date]?`<figure class="gg-photo"><img src="${esc(candidatePhotos[g.date])}" alt="${esc(candidatePhotoDetails[g.date]?.alt||'Game photo')}" loading="lazy"><figcaption>${esc(candidatePhotoDetails[g.date]?.caption||'GAME PHOTO')}</figcaption></figure>`:''}<p>This game has been nominated for the permanent collection. The photograph is uploaded; the full story, selected performances and box-score link await review.</p></div>`;
- return `<div class="gg-story-layout"><figure class="gg-photo">${s.image?`<img src="${esc(s.image)}" alt="${esc(s.photoAlt)}" loading="lazy"${s.fallbackImage?` data-fallback="${esc(s.fallbackImage)}" onerror="this.onerror=null;this.src=this.dataset.fallback"`:''}>`:`<span class="gg-sport-symbol" aria-label="Photo awaiting upload">${g.sport==='NBA'||g.sport==='College Basketball'?'🏀':g.sport==='Soccer'?'⚽':g.sport==='NFL'||g.sport==='College Football'?'🏈':'⚾'}</span>`}<figcaption>${esc(s.caption)}</figcaption></figure><div class="gg-narrative"><span class="eyebrow">THE GAME STORY</span><h3>${linkPlayers(s.title,g.date)}</h3><p class="gg-final">${esc(s.score)}</p><p class="gg-venue">${esc(s.venue)}</p>${s.paragraphs.map(p=>`<p>${linkPlayers(p,g.date)}</p>`).join('')}${s.source?`<p><a href="${esc(s.source)}" target="_blank" rel="noopener noreferrer">Official play-by-play ↗</a></p>`:''} </div></div><div class="gg-performances"><h4>Featured performances</h4><div class="gg-table-wrap"><table><thead><tr><th>Player</th>${s.columns.map(v=>`<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>${s.players.map(p=>`<tr><th scope="row">${linkPlayers(p[0],g.date)}</th>${p.slice(1).map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><a class="gg-box-link" href="${esc(s.game)}">View Courtside Archive box score ↗</a></div>`;
+ return `<div class="gg-story-layout"><figure class="gg-photo">${s.image?`<img src="${esc(s.image)}" alt="${esc(s.photoAlt)}" loading="lazy"${s.fallbackImage?` data-fallback="${esc(s.fallbackImage)}" onerror="this.onerror=null;this.src=this.dataset.fallback"`:''}>`:`<span class="gg-sport-symbol" aria-label="Photo awaiting upload">${g.sport==='NBA'||g.sport==='College Basketball'?'🏀':/Soccer/.test(g.sport)?'⚽':g.sport==='NFL'||g.sport==='College Football'?'🏈':'⚾'}</span>`}<figcaption>${esc(s.caption)}</figcaption></figure><div class="gg-narrative"><span class="eyebrow">THE GAME STORY</span><h3>${linkPlayers(s.title,g.date)}</h3><p class="gg-final">${esc(s.score)}</p><p class="gg-venue">${esc(s.venue)}</p>${s.paragraphs.map(p=>`<p>${linkPlayers(p,g.date)}</p>`).join('')}${s.source?`<p><a href="${esc(s.source)}" target="_blank" rel="noopener noreferrer">Official play-by-play ↗</a></p>`:''} </div></div><div class="gg-performances"><h4>Featured performances</h4><div class="gg-table-wrap"><table><thead><tr><th>Player</th>${s.columns.map(v=>`<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>${s.players.map(p=>`<tr><th scope="row">${linkPlayers(p[0],g.date)}</th>${p.slice(1).map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><a class="gg-box-link" href="${esc(s.game)}">View Courtside Archive box score ↗</a></div>`;
 }
 const issueOrder=new Map(candidates.slice().sort((a,b)=>a.date.localeCompare(b.date)).map((g,i)=>[g.date,String(i+1).padStart(2,'0')]));
-const sportClass={'NBA':'basketball','College Basketball':'basketball','NFL':'football','College Football':'football','MLB':'baseball','College Baseball':'baseball','Soccer':'soccer'};
+const sportClass={'NBA':'basketball','College Basketball':'basketball','NFL':'football','College Football':'football','MLB':'baseball','College Baseball':'baseball','Soccer':'soccer','Men’s College Soccer':'soccer','Women’s College Soccer':'soccer'};
 function cover(g,s){
  const e=coverEditorial[g.date]||[s?.title||label(g),s?.players?.[0]?.slice(0,2).join(' · ')||'',''];
  const image=s?.image||candidatePhotos[g.date],icon=sportClass[g.sport]==='basketball'?'🏀':sportClass[g.sport]==='football'?'🏈':sportClass[g.sport]==='soccer'?'⚽':'⚾';

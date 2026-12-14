@@ -994,7 +994,7 @@ const stories={
     "Duke had reached the women's College Cup final three times before — 1992, 2011 and 2015 — and lost all three. On a December night in Cary, the third-seeded Blue Devils finally finished the job, beating top-seeded Vanderbilt 2–1 in the second overtime for the program's first national championship.",
     "Sam Courtwright put Duke ahead in the 16th minute, scoring for the third straight game off a move from Yuna Marui and Avery Oder. Vanderbilt, playing in its first College Cup, answered seven minutes later through Olivia Stafford, set up by Megan Hinnenkamp and Courtney Jones. The final was level at the half.",
     "The match turned less than two minutes into the second half, when Vanderbilt defender Grace Freeman was sent off. The Commodores played the last 56 minutes with ten players and still held on through regulation and a full first overtime, with goalkeepers Alexa Gianoplus and Molly Vapensky making three saves apiece.",
-    "Two and a half minutes into the second overtime, Oder worked toward the end line and chipped a shot from just outside the box inside the far post. The golden goal ended the season on the spot and set off Duke's celebration.",
+    "Two and a half minutes into the second overtime, Oder worked toward the end line and chipped a shot from just outside the box inside the far post. The golden goal ended the season on the spot and set off Duke's celebration. Oder was named the College Cup's Most Outstanding Offensive Player, and defender Daya King took the defensive award.",
     "For the Archive, the night opened a new sport — the first women's college soccer game in the collection — and was a national championship witnessed in person. It also sent Duke into Champions I've Witnessed. It is the second soccer exhibit in the Greatest Games collection, after Morocco–Haiti at the World Cup."
   ],
   "columns": [
@@ -1025,7 +1025,13 @@ const stories={
       "Avery Oder · DUKE",
       "Duke",
       "103′",
-      "Golden goal; assist on first goal"
+      "Golden goal; assist on first goal; Offensive M.O.P."
+    ],
+    [
+      "Daya King · DUKE",
+      "Duke",
+      "103 min",
+      "Defensive M.O.P."
     ],
     [
       "Yuna Marui · DUKE",

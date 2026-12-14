@@ -983,11 +983,11 @@ const stories={
 },
  '2026-12-13':{
   "title": "Golden Goal in Cary: Duke's First National Championship",
-  "image": "./duke-vanderbilt-2026.webp",
-  "photoAlt": "Duke number 17 Sam Courtwright and Vanderbilt number 6 Adysen Armenta chasing the ball, with Vanderbilt number 24 Courtney Jones trailing, in the College Cup final",
+  "image": "./duke-vanderbilt-2026-oder.webp",
+  "photoAlt": "Duke number 10 Avery Oder winding up to strike the ball as Vanderbilt number 6 Adysen Armenta closes in during the College Cup final",
   "score": "Duke 2 · No. 1 Vanderbilt 1 · 2OT · College Cup final",
   "venue": "First Horizon Stadium at WakeMed Soccer Park · Cary, North Carolina · Attendance: 4,677",
-  "caption": "DECEMBER 13, 2026 · DUKE'S SAM COURTWRIGHT VS. VANDERBILT · WOMEN'S COLLEGE CUP FINAL",
+  "caption": "DECEMBER 13, 2026 · DUKE'S AVERY ODER VS. VANDERBILT · WOMEN'S COLLEGE CUP FINAL",
   "game": "../college-women-soccer/game.html?id=college-women-soccer-2026-12-13",
   "source": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/goduke.com/stats/wsoc/2026/pdf/20261213084741-418365.pdf",
   "paragraphs": [

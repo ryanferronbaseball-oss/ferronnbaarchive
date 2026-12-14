@@ -52,8 +52,8 @@ async function stats(p,y){
   const yards=add(rushrec,"YDS"),ret=add(returns,"YDS"),td=add(skill,"TD");
   return [group("Skill position",[["All-purpose YDS",fmt(yards===null||ret===null?null:yards+ret)],["TD",fmt(td)]])];
  }
- if(p.sport==="SOC"){
-  const matches=await get("../soccer/data/matches.json");const slug=v=>String(v||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ if(p.sport==="SOC"||p.sport==="NCAAMS"||p.sport==="NCAAWS"){
+  const matches=await get({SOC:"../soccer/data/matches.json",NCAAMS:"../college-soccer/data/matches.json",NCAAWS:"../college-women-soccer/data/matches.json"}[p.sport]);const slug=v=>String(v||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   const a=matches.filter(m=>yr(m.date,y)).flatMap(m=>(m.player_stats||[]).filter(r=>slug(r.name)===p.id));
   if(!a.length)return [];return [group("Match totals",[["G",a.length],["Goals",fmt(total(a,"goals"))],["Assists",fmt(total(a,"assists"))],["MIN",fmt(total(a,"minutes"))]])];
  }

@@ -17,8 +17,14 @@ const FILES={"nhl":["./data/games.json"],"soccer":["./data/matches.json"],"colle
 async function load(){
  if(data)return data;
  const [games,extra]=await Promise.all(FILES[cfg.sport].map(f=>fetch(f,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)));
- data={games:Array.isArray(games)?games:(games?.games||[]),extra};return data;
+ data={games:Array.isArray(games)?games:(games?.games||[]),extra};
+ // Leader photos: fall back to the sport's portrait registry when the player has no photo elsewhere on the page.
+ if(PORTRAIT_SPORTS.has(cfg.sport)){try{const r=await fetch("./data/player_portraits.json",{cache:"no-store"});if(r.ok)portraitReg=await r.json()}catch(e){}}
+ return data;
 }
+const PORTRAIT_SPORTS=new Set(["soccer","college-soccer","college-women-soccer","college-volleyball"]);
+let portraitReg={};
+const regPic=href=>{const id=(/[?&]id=([^&#]+)/.exec(href||"")||[])[1];if(!id)return null;const u=portraitReg[decodeURIComponent(id)]?.url;return typeof u==="string"&&(/^https:\/\/[^\s"'<>]+$/.test(u)||/^\.\/assets\/portraits\/[\w\/.-]+$/.test(u))?u:null;};
 function currentGame(){
  const sc=document.querySelector(".ca-game-scorecard");if(!sc||!data)return null;
  const t=[...sc.querySelectorAll(".ca-game-score-team")].map(text);if(t.length!==2)return null;
@@ -36,7 +42,7 @@ function leadersHtml(cats){
  const links=pageLinks(),pics=pagePics();
  const initials=n=>String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
  const cell=(p,c,side,L)=>{if(!p)return '<div class="fb-gl-player fb-gl-'+side+' is-empty"><span>—</span></div>';
-  const href=links.get(norm(p.name))||"#",pic=pics.get(href);
+  const href=links.get(norm(p.name))||"#",pic=pics.get(href)||regPic(href);
   return '<div class="fb-gl-player fb-gl-'+side+'"><a class="fb-gl-pic gx-pic" href="'+esc(href)+'" aria-label="View '+esc(p.name)+'">'+(pic?'<img src="'+esc(pic)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<span>'+esc(initials(p.name))+'</span></a><div class="fb-gl-copy"><strong class="fb-gl-num">'+esc(c.show?c.show(p):c.v(p))+'<small> '+c.abbr+'</small></strong><a class="player-link fb-gl-name" href="'+esc(href)+'">'+esc(p.name)+'</a><span class="fb-gl-line">'+esc(c.line?c.line(p):"")+'</span>'+tieNote(L||[],x=>num(c.v(x))?c.v(x):null,p,x=>x.name)+'</div></div>';};
  const best=(list,c)=>{const L=list.filter(p=>num(c.v(p)));if(!L.length)return null;const top=L.slice().sort((a,b)=>c.v(b)-c.v(a)||String(a.name).localeCompare(String(b.name)))[0];return c.v(top)>0?top:null;};
  const rows=cats.map(c=>[c,best(c.away,c),best(c.home,c)]).filter(([,a,h])=>a||h);

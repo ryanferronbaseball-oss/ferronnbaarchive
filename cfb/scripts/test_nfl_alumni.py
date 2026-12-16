@@ -30,21 +30,31 @@ expected = {
     "cfb-wfu-karon-prunty": ("nfl", 171, 1),
     "cfb-ncs-justin-joly": ("nfl", 152, 1),
     "cfb-usd-reid-sinnett": ("roster_only", None, 2),
+    "cfb-ncs-brandon-cleveland": ("nfl", 229, 1),
+    "cfb-ncs-caden-fordham": ("nfl", None, 1),
+    "cfb-ncs-sabastian-harsh": ("nfl", None, 1),
+    "cfb-ncs-cian-slone": ("nfl", None, 1),
+    "cfb-ucd-daniel-whelan": ("nfl", None, 1),
 }
+N_NFL = sum(v[0] == "nfl" for v in expected.values())
+N_ROSTER = sum(v[0] == "roster_only" for v in expected.values())
+N_DRAFTED = sum(v[0] == "drafted_no_debut" for v in expected.values())
+N_PICKS = sum(v[1] is not None for v in expected.values())
+N_NCSTATE = sum(x.get("draft_school") == "NC State" for x in cross)
 
 def check(condition, message):
     assert condition, message
     print("PASS", message, flush=True)
 
-check(len(games) == 5, "Existing five CFB attendance games intact")
-check(len(cross) == len(expected), "All seven independently identified NFL links are included")
+check(len(games) == 6, "Existing six CFB attendance games intact")
+check(len(cross) == len(expected), f"All {len(expected)} independently identified NFL links are included")
 check(len(set(x["athlete_id"] for x in cross)) == len(cross), "No duplicate football player IDs")
 check(set(x["athlete_id"] for x in cross) == set(expected), "NFL crosswalk uses exact CFB gamebook IDs")
 check(all(p["source_url"].startswith("https://") for p in cross), "NFL appearance evidence links provided")
-check(all(p["category"] in ("nfl", "roster_only") for p in cross), "Rosters not conflated with game appearances")
-check(sum(p["category"] == "nfl" for p in cross) == 6, "Six verified NFL appearance alumni")
-check(sum(p["category"] == "roster_only" for p in cross) == 1, "One separately labeled NFL roster/preseason player")
-check(sum(p.get("draft_pick") is not None for p in cross) == 4, "Four verified NFL draft picks")
+check(all(p["category"] in ("nfl", "roster_only", "drafted_no_debut") for p in cross), "Rosters not conflated with game appearances")
+check(sum(p["category"] == "nfl" for p in cross) == N_NFL, f"{N_NFL} verified NFL appearance alumni")
+check(sum(p["category"] == "roster_only" for p in cross) == N_ROSTER, f"{N_ROSTER} separately labeled NFL roster/preseason player(s)")
+check(sum(p.get("draft_pick") is not None for p in cross) == N_PICKS, f"{N_PICKS} verified NFL draft picks")
 check(sum(p.get("draft_pick") is not None and p["draft_pick"] <= 32 for p in cross) == 1,
       "One first-round pick: Dalton Kincaid")
 seen = set()
@@ -90,16 +100,16 @@ try:
             page.on("pageerror", lambda err: errors.append(str(err)))
             response = page.goto(base + "/cfb/nfl-alumni.html", wait_until="domcontentloaded")
             check(response.status == 200, f"{width} college to NFL page opens")
-            page.wait_for_function("document.getElementById('nflCount').textContent === '6'",
+            page.wait_for_function("document.getElementById('nflCount').textContent === '" + str(N_NFL) + "'",
                                    timeout=15000)
             check(page.locator("nav a[aria-current='page'][href='./nfl-alumni.html']").count() == 1,
                   f"{width} To the NFL navigation active")
-            check(page.locator("#rosterCount").inner_text() == "1" and
+            check(page.locator("#draftedCount").inner_text() == str(N_DRAFTED) and
                   page.locator("#seenCount").inner_text() == "4" and
                   page.locator("#firstCount").inner_text() == "1",
                   f"{width} verified career pathway summary totals")
-            check(page.locator(".cards .player").count() == 6,
-                  f"{width} all six independently verified NFL player cards display")
+            check(page.locator(".cards .player").count() == N_NFL,
+                  f"{width} all {N_NFL} independently verified NFL player cards display")
             check(page.locator('.player[data-player-id="cfb-usd-dalton-kincaid"]').count() == 1,
                   f"{width} Dalton Kincaid college player profile present")
             k = page.locator('.player[data-player-id="cfb-usd-dalton-kincaid"]')
@@ -121,19 +131,19 @@ try:
             page.locator("#search").fill("Bandy")
             check(page.locator(".cards .player").count() == 1, f"{width} player search")
             page.locator("#search").fill("NC State")
-            check(page.locator(".cards .player").count() == 1, f"{width} college search")
+            check(page.locator(".cards .player").count() == N_NCSTATE, f"{width} college search")
             page.locator("#search").fill("Utah")
             check(page.locator(".cards .player").count() == 1, f"{width} transfer/draft school search")
             page.locator("#search").fill("")
             page.locator("#sort").select_option("name")
-            check(page.locator(".cards .player").count() == 6, f"{width} sorting keeps all alumni")
+            check(page.locator(".cards .player").count() == N_NFL, f"{width} sorting keeps all alumni")
             page.locator('[data-group="roster_only"]').click()
             check(page.locator(".cards .player").count() == 1
                   and "Reid Sinnett" in page.locator(".cards").inner_text()
                   and "no verified regular-season" in page.locator(".cards").inner_text(),
                   f"{width} NFL roster-only category does not imply verified NFL games")
             page.locator('[data-group="nfl"]').click()
-            check(page.locator(".cards .player").count() == 6, f"{width} tab switch returns all NFL alumni")
+            check(page.locator(".cards .player").count() == N_NFL, f"{width} tab switch returns all NFL alumni")
             check(page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),
                   f"{width} no horizontal overflow")
             check(not errors, f"{width} no uncaught JavaScript errors: {errors}")
@@ -143,8 +153,8 @@ try:
 finally:
     server.shutdown()
 (OUT / "review-manifest.json").write_text(json.dumps({
-    "status": "PASS", "scope": "seven reviewed college football NFL connections",
-    "verified_nfl_alumni": 6, "nfl_roster_only": 1,
+    "status": "PASS", "scope": f"{len(expected)} reviewed college football NFL connections",
+    "verified_nfl_alumni": N_NFL, "nfl_roster_only": N_ROSTER, "nfl_drafted_no_debut": N_DRAFTED,
     "games_with_verified_connections": len(seen),
     "desktop_screenshot": "nfl-alumni-1280.png",
     "mobile_screenshot": "nfl-alumni-390.png"

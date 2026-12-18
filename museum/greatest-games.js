@@ -29,6 +29,7 @@ const candidates=[
  ['2022-05-28','San Diego','Gonzaga','College Baseball','neutral'],
  ['2022-06-03','San Diego','Vanderbilt','College Baseball','neutral'],
  ['2024-02-23','Iowa','Auburn','College Baseball','neutral'],
+ ['2024-06-08','Florida','Clemson','College Baseball'],
  ['2025-05-16','Oregon','Iowa','College Baseball'],
  ['2025-05-23','Texas A&M','LSU','College Baseball','neutral'],
  ['2026-04-05','LSU','Tennessee','College Baseball'],
@@ -286,6 +287,25 @@ const stories={
   ],
   columns:['H-AB / IP','HR / H','RBI / ER','BB / K'],
   players:[['Brody Brecht (P)','6.0 IP','2 H','1 ER','4 BB · 11 K'],['Bobby Peirce','1-4','1','2','—'],['Christian Hall','2-4','1','2','—'],['Mason Maners','1-2','1','1','2 BB'],['Sam Petersen','1-4','1','2','—']]
+ },
+ '2024-06-08':{
+  title:'One swing, seven runs: Florida flips Game 1 of the Clemson Super Regional',
+  score:'Florida 10 · Clemson 7',
+  venue:'Doug Kingsmore Stadium · Clemson, South Carolina · NCAA Super Regional, Game 1',
+  image:'./florida-clemson-2024-caglianone.webp',
+  fallbackImage:'../college-baseball/assets/game-photos/2024FloridaClemson.png',
+  photoAlt:'Florida’s Jac Caglianone, number 14, greeted by teammates at home plate after his go-ahead three-run home run at Clemson',
+  caption:'JUNE 8, 2024 · FLORIDA AT CLEMSON · SUPER REGIONAL GAME 1',
+  game:'../college-baseball/game.html?id=cb-2024-06-08-florida-clemson-att0295',
+  paragraphs:[
+   'On June 8, 2024, Florida came to Doug Kingsmore Stadium for Game 1 of the best-of-three Clemson Super Regional. The Gators had entered the NCAA Tournament as a No. 3 regional seed; Clemson was the No. 6 national seed, fresh off its first regional title since 2010, and 6,492 fans packed the ballpark.',
+   'Clemson scored in each of the first three innings. Two wild pitches and a bases-loaded walk by Jack Crighton produced three runs, and Jimmy Obertop added a solo home run in the third. Florida answered with an Ashton Wilson sacrifice fly and a Tyler Shelnut solo homer, but the Tigers still led 4–2 entering the fifth.',
+   'Then the inning turned on one swing. Michael Robertson walked, Cade Kurland singled him to third, and Jac Caglianone drove a three-run home run to left, his 32nd of the season, for a 5–4 Florida lead. The Gators kept going against two Clemson relievers: walks to Wilson and Colby Shelton, a Luke Heyman RBI single, a run-scoring fielder’s choice by Dale Thomas, an RBI sacrifice bunt from Brody Donay and an RBI single by Robertson. Seven runs crossed, and Florida led 9–4.',
+   'Clemson did not go quietly. Tristan Bissetta homered in the bottom of the fifth, and a Jacob Hinderleider sacrifice fly and a Blake Wright RBI groundout in the sixth cut the lead to 9–7. That was as close as the Tigers came. Brandon Neely finished the game with four scoreless innings, allowing one hit and striking out seven on 59 pitches for the save, and Fisher Jameson earned the win. Heyman’s solo home run in the ninth made it 10–7.',
+   'The next day, Florida won 11–10 in 13 innings on a Robertson walk-off double to sweep the series, send the Gators to the College World Series and end Clemson’s 44–16 season. Five weeks later, the Kansas City Royals took Caglianone sixth overall in the MLB Draft. For the Archive, Game 1 is a postseason road upset swung by a single at-bat: the future first-round two-way star turning a two-run deficit into a five-run lead in one inning.'
+  ],
+  columns:['H-AB / IP','HR / H','RBI / ER','BB / K'],
+  players:[['Jac Caglianone','2-4','1','3','1 BB'],['Luke Heyman','2-5','1','2','—'],['Brandon Neely (P)','4.0 IP','1 H','0 ER','1 BB · 7 K'],['Fisher Jameson (P)','4.0 IP','4 H','3 ER','1 BB · 4 K'],['Jimmy Obertop','2-4','1','1','1 BB']]
  },
  '2025-05-16':{
   title:'A record Iowa crowd witnesses Oregon’s four-run comeback',
@@ -1232,6 +1252,11 @@ const coverEditorial={
     "Triple digits",
     "Brody Brecht · 6 IP, 11 K",
     "Auburn's late comeback"
+  ],
+  "2024-06-08": [
+    "Seven in the fifth",
+    "Jac Caglianone · Go-ahead 3-run HR",
+    "NCAA Super Regional · Game 1"
   ],
   "2025-05-16": [
     "A record crowd",

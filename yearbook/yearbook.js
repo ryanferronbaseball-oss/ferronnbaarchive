@@ -47,7 +47,7 @@ const nominated=[
  ['2003-07-24','MLB'],['2006-06-28','MLB'],['2012-04-06','MLB'],['2013-08-09','MLB'],
  ['2018-09-28','MLB'],['2022-10-18','MLB'],['2018-02-17','College Baseball'],
  ['2019-02-22','College Baseball'],['2020-02-28','College Baseball'],['2022-03-05','College Baseball'],
- ['2022-05-28','College Baseball'],['2022-06-03','College Baseball'],['2024-02-23','College Baseball'],
+ ['2022-05-28','College Baseball'],['2022-06-03','College Baseball'],['2024-02-23','College Baseball'],['2024-06-08','College Baseball'],
  ['2025-05-16','College Baseball'],['2025-05-23','College Baseball'],
  ['2026-04-05','College Baseball'],['2026-05-16','College Baseball']
 ];

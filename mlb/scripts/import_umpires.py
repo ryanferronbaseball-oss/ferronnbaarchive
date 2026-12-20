@@ -89,6 +89,42 @@ def person(pid):
 with ThreadPoolExecutor(6) as ex:
     crews = list(ex.map(crew, games))
 
+# Retrosheet ejection records for attended dates (names the ejecting umpire
+# when the MLB feed leaves it blank). Matched to the game's crew by name.
+import csv, io, unicodedata
+def norm(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return "".join(ch for ch in s if ch.isalpha() or ch == " ").strip()
+retro = []
+try:
+    req = urllib.request.Request("https://www.retrosheet.org/Ejecdata.txt", headers={"User-Agent": "CourtsideArchive/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        text = r.read().decode("latin-1")
+    retro = list(csv.reader(io.StringIO(text)))
+except Exception as e:
+    print("Retrosheet ejections unavailable:", e)
+by_date = {}
+for rec in retro:
+    if len(rec) >= 11 and "/" in rec[1]:
+        m, d_, y = rec[1].split("/")
+        by_date.setdefault(f"{y}-{m}-{d_}", []).append(rec)
+gmeta = {g["attendance_id"]: g for g in games}
+for c in crews:
+    g = gmeta[c["attendance_id"]]
+    hits = []
+    for rec in by_date.get(g["date"], []):
+        gameno = rec[2].strip()
+        if g.get("double_header") in ("Y", "S") and gameno and gameno != str(g.get("game_number")):
+            continue
+        ump = next((o for o in c["officials"] if norm(o["name"]).split()[-1:] == norm(rec[8]).split()[-1:]), None)
+        if not ump:
+            continue  # same date, different game
+        hits.append({"ejected": rec[4], "role": {"P": "Player", "M": "Manager", "C": "Coach"}.get(rec[6], rec[6]),
+                     "team": rec[5], "umpire": rec[8], "umpire_id": ump["id"], "inning": rec[9], "reason": rec[10],
+                     "retrosheet_game": rec[0]})
+    if hits:
+        c["retrosheet_ejections"] = hits
+
 ump_ids = sorted({o["id"] for c in crews for o in c["officials"]})
 with ThreadPoolExecutor(6) as ex:
     bios = dict(ex.map(person, ump_ids))

@@ -55,6 +55,18 @@ def crew(g):
             officials.append({"id": p["id"], "name": p["fullName"], "position": POS.get(t, t)})
         out["officials"] = officials
         out["verified"] = bool(officials)
+        # Ejections, as worded in the official play-by-play.
+        feed = request(f"https://statsapi.mlb.com/api/v1.1/game/{pk}/feed/live")
+        ej = []
+        for play in feed.get("liveData", {}).get("plays", {}).get("allPlays", []):
+            about = play.get("about", {})
+            for ev in play.get("playEvents", []):
+                det = ev.get("details", {})
+                if det.get("eventType") == "ejection" or "ejected" in (det.get("description") or "").lower():
+                    ej.append({"description": det.get("description", ""), "inning": about.get("inning"),
+                               "half": about.get("halfInning")})
+        if ej:
+            out["ejections"] = ej
     except Exception as e:  # keep the gap visible
         out["officials"] = []
         out["verified"] = False

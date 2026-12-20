@@ -1,0 +1,30 @@
+name: MLB umpires import (branch only)
+on:
+  workflow_dispatch:
+  push:
+    branches: ["feature/mlb-umpires"]
+    paths:
+      - "mlb/scripts/import_umpires.py"
+      - ".github/workflows/mlb-umpires-import.yml"
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Import official umpire crews
+        run: python mlb/scripts/import_umpires.py
+      - name: Commit umpire data to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mlb/data/umpires.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Import official MLB umpire crews for attended games"
+            git push origin HEAD:feature/mlb-umpires
+          fi

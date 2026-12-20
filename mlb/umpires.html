@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#831738"><meta name="description" content="Every umpire who worked an MLB game Ryan attended: games by position, plate-game numbers and the ejections witnessed.">
+<title>MLB Umpires | Courtside Archive MLB</title>
+<link rel="stylesheet" href="./assets/archive.css?v=mlb-20261210">
+<link rel="stylesheet" href="../assets/sport-burgundy-ice.css?v=20261210-tables">
+<script defer src="./assets/archive.js?v=20261220-umpires"></script>
+<style>
+:root{--u-red:#831738;--u-red-dk:#67112d;--u-ink:#192e43;--u-muted:#566879;--u-ice:#eaf6fc;--u-ice2:#d9f0fa;--u-line:#d4e1e9}
+.ump-hero{margin:32px 0 22px;padding:clamp(22px,4vw,40px);border:1px solid var(--u-line);border-radius:18px;background:#fff;color:var(--u-ink)}
+.ump-hero .eyebrow{margin:0 0 9px;color:var(--u-red);font-weight:800;letter-spacing:.06em;font-size:12px}
+.ump-hero h1{color:var(--u-red);font-family:'Inter Tight',Inter,sans-serif;font-size:clamp(36px,5vw,58px);line-height:1.02;margin:0 0 12px}
+.ump-hero p{max-width:720px;line-height:1.65;margin:0;color:var(--u-muted)}
+.ump-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.ump-tile{background:var(--u-ice);border:1px solid var(--u-ice2);border-radius:12px;padding:14px 16px;min-width:0}
+.ump-tile b{display:block;font-family:'Barlow Condensed',Inter,sans-serif;font-size:34px;line-height:1;color:var(--u-ink);font-variant-numeric:tabular-nums}
+.ump-tile span{display:block;margin-top:6px;font-size:12px;font-weight:700;color:var(--u-muted);text-transform:uppercase;letter-spacing:.04em}
+.ump-tile small{display:block;margin-top:3px;font-size:13px;color:var(--u-red);font-weight:750;overflow-wrap:anywhere}
+.ump-section{margin:34px 0}
+.ump-section h2{font-family:'Inter Tight',Inter,sans-serif;color:var(--u-ink);font-size:clamp(24px,3vw,32px);margin:0 0 6px}
+.ump-section>p.lead{margin:0 0 16px;color:var(--u-muted);line-height:1.6;max-width:760px}
+.ump-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:0 0 12px}
+.ump-tools label{display:grid;gap:5px;font-size:12px;font-weight:750;color:var(--u-ink)}
+.ump-tools input,.ump-tools select{font:inherit;font-size:14px;min-height:40px;padding:8px 11px;border:1px solid #b9cfdd;border-radius:9px;background:#fff;color:var(--u-ink)}
+.ump-tools input{width:min(260px,70vw)}
+.ump-count{margin-left:auto;font-size:13px;color:var(--u-muted)}
+.ump-wrap{overflow-x:auto;border:1px solid var(--u-line);border-radius:12px;background:#fff}
+table.ump-table{width:100%;border-collapse:collapse;font-size:14px;color:var(--u-ink)}
+.ump-table th{position:static;background:#f4f9fc;text-align:right;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--u-muted);padding:10px 12px;border-bottom:1px solid var(--u-line);white-space:nowrap}
+.ump-table td{text-align:right;padding:10px 12px;border-bottom:1px solid #e7eff4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ump-table th:first-child,.ump-table td:first-child,.ump-table th.l,.ump-table td.l{text-align:left}
+.ump-table td.rank{color:var(--u-muted);width:34px}
+#dirTable th:first-child,#dirTable td.rank{width:1%;padding-right:4px;min-width:0;position:static}
+#dirTable th:nth-child(2),#umpBody td:nth-child(2){width:auto}
+#dirTable th:nth-child(n+3),#dirTable td:nth-child(n+3){width:1%}
+#plateTable th:nth-child(n+2),#plateTable td:nth-child(n+2){width:1%}
+.ump-row{cursor:pointer}.ump-row:hover td{background:#f7fbfd}
+.ump-row.is-open td{background:var(--u-ice)}
+.ump-name{font-weight:800;color:var(--u-red);background:none;border:0;padding:0;font:inherit;font-weight:800;cursor:pointer;text-align:left}
+.ump-name:hover{text-decoration:underline}
+.ump-num{margin-left:6px;font-size:12px;font-weight:700;color:var(--u-muted)}
+.ump-table td.g{font-weight:800}
+.ump-ej{display:inline-block;min-width:20px;padding:2px 7px;border-radius:99px;background:#f8e7ed;color:var(--u-red);font-weight:800;font-size:12px}
+.ump-detail td{background:#fbfdfe;padding:0;white-space:normal;text-align:left}
+.ump-detail-inner{padding:14px 16px 18px}
+.ump-bio{font-size:13px;color:var(--u-muted);margin:0 0 10px}
+.ump-log{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.ump-log li{display:grid;grid-template-columns:96px 38px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 10px;border:1px solid #e3edf3;border-radius:9px;background:#fff;font-size:13px}
+.ump-log time{color:var(--u-muted);font-variant-numeric:tabular-nums}
+.ump-pos{font-family:'Barlow Condensed',Inter,sans-serif;font-weight:700;font-size:15px;color:var(--u-red);text-align:center;background:var(--u-ice);border-radius:6px;padding:1px 0}
+.ump-log .m{min-width:0;color:var(--u-ink)}.ump-log .m small{display:block;color:var(--u-muted);margin-top:2px}
+.ump-log .m em{font-style:normal;color:var(--u-red);font-weight:700}
+.ump-log a{color:var(--u-red);font-weight:800;text-decoration:none}.ump-log a:hover{text-decoration:underline}
+#plateTable .ump-avg td{background:#f4f9fc;font-weight:750}
+.ump-ejections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ump-ejcard{border:1px solid var(--u-line);border-radius:12px;background:#fff;padding:15px 17px;min-width:0}
+.ump-ejcard time{font-size:12px;font-weight:800;color:var(--u-red);letter-spacing:.03em;text-transform:uppercase}
+.ump-ejcard h3{margin:6px 0 4px;font-size:17px;color:var(--u-ink);line-height:1.3}
+.ump-ejcard p{margin:0;font-size:13px;color:var(--u-muted);line-height:1.55}
+.ump-ejcard .by{margin-top:8px;font-size:14px;color:var(--u-ink)}.ump-ejcard .by button{font-size:14px}
+.ump-ejcard .src{margin-top:8px;font-size:11px}
+.ump-ejcard a{color:var(--u-red);font-weight:800}
+.ump-note{margin-top:28px;padding:15px 18px;border-left:4px solid var(--u-red);background:var(--u-ice);border-radius:0 10px 10px 0;color:#3d5368;font-size:13px;line-height:1.65}
+.ump-note a{color:var(--u-red)}
+@media(max-width:820px){.ump-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ump-ejections{grid-template-columns:1fr}}
+@media(max-width:620px){.ump-table .opt{display:none}.ump-table th,.ump-table td{padding:9px 8px}.ump-count{margin-left:0;width:100%}
+ .ump-log li{grid-template-columns:76px 34px minmax(0,1fr);}.ump-log li a{grid-column:3}}
+</style><link rel="stylesheet" href="./assets/section-refresh.css?v=20261210-1"><link rel="stylesheet" href="../assets/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="../assets/design-2026.css?v=1">
+<script defer src="../assets/nav-2026.js?v=1"></script>
+<link rel="stylesheet" href="../assets/sport-2026.css?v=4">
+<script defer src="../assets/sport-2026.js?v=1"></script>
+<link rel="stylesheet" href="../assets/search-2026.css?v=1">
+<script defer src="../assets/search-2026.js?v=7"></script>
+</head>
+<body class="mlb-refresh"><main><div id="navigation"></div>
+<section class="ump-hero">
+<div class="eyebrow">COURTSIDE ARCHIVE · MLB · THE MEN IN BLUE</div>
+<h1>Umpires.</h1>
+<p>Every umpire who worked an MLB game you attended, taken from the official crew in each box score. Tap a name to see every game he worked in front of you, and where he stood.</p>
+<div class="ump-tiles" id="umpTiles" aria-live="polite"></div>
+</section>
+
+<section class="ump-section" id="directory">
+<h2>The crew directory</h2>
+<p class="lead">Games are counted by position: home plate (HP) and the three bases. Postseason games with six-man crews add left field and right field, shown under Other.</p>
+<div class="ump-tools">
+<label>Find an umpire<input id="umpSearch" type="search" placeholder="Name" autocomplete="off"></label>
+<label>Sort<select id="umpSort"><option value="games">Most games</option><option value="hp">Most plate games</option><option value="recent">Most recently seen</option><option value="first">First seen</option><option value="az">Last name A–Z</option></select></label>
+<span class="ump-count" id="umpCount"></span>
+</div>
+<div class="ump-wrap"><table class="ump-table" id="dirTable"><thead><tr><th class="l">#</th><th class="l">Umpire</th><th>G</th><th>HP</th><th class="opt">1B</th><th class="opt">2B</th><th class="opt">3B</th><th class="opt">Other</th><th>Ejections</th><th class="opt">First seen</th><th class="opt">Last seen</th></tr></thead><tbody id="umpBody"><tr><td colspan="11" class="l">Loading umpires…</td></tr></tbody></table></div>
+</section>
+
+<section class="ump-section" id="plate">
+<h2>Behind the plate</h2>
+<p class="lead">What the games looked like when each umpire called balls and strikes, for umpires who worked the plate at least three times in front of you. Runs, strikeouts and walks are both teams combined. Small samples, so read it for fun, not as a verdict on anyone's strike zone.</p>
+<div class="ump-tools">
+<label>Sort<select id="plateSort"><option value="g">Most plate games</option><option value="r">Most runs per game</option><option value="rl">Fewest runs per game</option><option value="k">Most strikeouts per game</option><option value="bb">Most walks per game</option><option value="t">Quickest games</option></select></label>
+</div>
+<div class="ump-wrap"><table class="ump-table" id="plateTable"><thead><tr><th class="l">Umpire</th><th>HP G</th><th>R/G</th><th>K/G</th><th>BB/G</th><th>Avg time</th></tr></thead><tbody id="plateBody"></tbody></table></div>
+</section>
+
+<section class="ump-section" id="ejections">
+<h2>Ejections you saw</h2>
+<p class="lead">Who threw them out. The full write-ups live on the <a href="../ejections/index.html" style="color:var(--u-red);font-weight:800">Ejections</a> page.</p>
+<div class="ump-ejections" id="ejGrid"></div>
+</section>
+
+<div class="ump-note">Crews come from MLB's official box scores (MLB Stats API), checked against each stored game by game ID and teams. Ejecting umpires come from MLB play-by-play; where MLB's feed leaves the umpire blank, the name comes from <a href="https://www.retrosheet.org/eject.htm" target="_blank" rel="noopener noreferrer">Retrosheet's ejection records</a>. Plate numbers use the archive's own box scores and game lengths.</div>
+</main>
+<script>
+(function(){
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const ord=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:(n%10<4?n%10:0)]);
+const lastName=n=>{const p=n.replace(/\s+(Jr\.?|Sr\.?|II|III|IV)$/,'').split(/\s+/);return p[p.length-1].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
+let U,games,umps=[],open=null;
+
+function build(){
+ const byId={};
+ for(const [aid,c] of Object.entries(U.games)){
+  const g=games[aid]; if(!g)continue;
+  for(const o of c.officials){
+   const u=byId[o.id]||(byId[o.id]={id:o.id,name:o.name,bio:U.umpires[o.id]||{},log:[],pos:{HP:0,'1B':0,'2B':0,'3B':0,Other:0},ej:[]});
+   u.log.push({aid,g,pos:o.position,plate:c.plate});
+   u.pos[['HP','1B','2B','3B'].includes(o.position)?o.position:'Other']++;
+  }
+  for(const e of c.final_ejections||[]){const u=byId[e.umpire_id];if(u)u.ej.push({...e,aid,g});}
+ }
+ umps=Object.values(byId);
+ for(const u of umps){u.log.sort((a,b)=>a.g.date.localeCompare(b.g.date)||a.g.attendance_id-b.g.attendance_id);u.first=u.log[0].g.date;u.last=u.log[u.log.length-1].g.date;u.games=u.log.length;}
+}
+
+function tiles(){
+ const top=[...umps].sort((a,b)=>b.games-a.games||lastName(a.name).localeCompare(lastName(b.name)));
+ const max=top[0].games, leaders=top.filter(u=>u.games===max);
+ const hp=[...umps].sort((a,b)=>b.pos.HP-a.pos.HP)[0];
+ const hpLeaders=umps.filter(u=>u.pos.HP===hp.pos.HP);
+ const tile=(b,s,sm)=>'<div class="ump-tile"><b>'+b+'</b><span>'+s+'</span>'+(sm?'<small>'+sm+'</small>':'')+'</div>';
+ document.getElementById('umpTiles').innerHTML=
+  tile(umps.length,'Umpires seen')+
+  tile(Object.keys(U.games).length,'Games with crews')+
+  tile(max,'Most games',leaders.map(u=>esc(u.name)).join(', '))+
+  tile(hp.pos.HP,'Most plate games',hpLeaders.map(u=>esc(u.name)).join(', '));
+}
+
+function sorter(k){
+ const ln=(a,b)=>lastName(a.name).localeCompare(lastName(b.name));
+ return {games:(a,b)=>b.games-a.games||b.pos.HP-a.pos.HP||ln(a,b),hp:(a,b)=>b.pos.HP-a.pos.HP||b.games-a.games||ln(a,b),recent:(a,b)=>b.last.localeCompare(a.last)||ln(a,b),first:(a,b)=>a.first.localeCompare(b.first)||ln(a,b),az:ln}[k];
+}
+
+function detail(u){
+ const b=u.bio, place=[b.birthCity,b.birthStateProvince,b.birthCountry&&b.birthCountry!=='USA'?b.birthCountry:null].filter(Boolean).join(', ');
+ const bits=[b.primaryNumber?'Uniform #'+esc(b.primaryNumber):'',place?'Born in '+esc(place):''].filter(Boolean).join(' · ');
+ const ejBy=a=>u.ej.filter(e=>e.aid===a);
+ const log=[...u.log].reverse().map(l=>{const g=l.g,ej=ejBy(l.aid);
+  return '<li><time datetime="'+g.date+'">'+fmtDate(g.date)+'</time><span class="ump-pos">'+esc(l.pos)+'</span><span class="m">'+esc(g.away)+' '+g.away_score+', '+esc(g.home)+' '+g.home_score+'<small>'+esc(g.ballpark||g.venue_official||'')+(g.game_type&&g.game_type!=='R'?' · Postseason':'')+'</small>'+ej.map(e=>'<small><em>Ejected '+esc(e.who)+'</em></small>').join('')+'</span><a href="./game.html?id='+encodeURIComponent(g.attendance_id)+'">Box score ↗</a></li>';}).join('');
+ return '<div class="ump-detail-inner">'+(bits?'<p class="ump-bio">'+bits+'</p>':'')+'<ol class="ump-log" aria-label="Games '+esc(u.name)+' worked">'+log+'</ol></div>';
+}
+
+function render(){
+ const q=document.getElementById('umpSearch').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const list=[...umps].sort(sorter(document.getElementById('umpSort').value)).filter(u=>!q||u.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q));
+ document.getElementById('umpCount').textContent=list.length+' of '+umps.length+' umpires';
+ document.getElementById('umpBody').innerHTML=list.map((u,i)=>{
+  const isOpen=open===u.id;
+  return '<tr class="ump-row'+(isOpen?' is-open':'')+'" data-id="'+u.id+'"><td class="rank l">'+(i+1)+'</td><td class="l"><button type="button" class="ump-name" aria-expanded="'+isOpen+'">'+esc(u.name)+'</button>'+(u.bio.primaryNumber?'<span class="ump-num">#'+esc(u.bio.primaryNumber)+'</span>':'')+'</td><td class="g">'+u.games+'</td><td>'+u.pos.HP+'</td><td class="opt">'+u.pos['1B']+'</td><td class="opt">'+u.pos['2B']+'</td><td class="opt">'+u.pos['3B']+'</td><td class="opt">'+(u.pos.Other||'—')+'</td><td>'+(u.ej.length?'<span class="ump-ej">'+u.ej.length+'</span>':'—')+'</td><td class="opt">'+fmtDate(u.first)+'</td><td class="opt">'+fmtDate(u.last)+'</td></tr>'
+   +(isOpen?'<tr class="ump-detail"><td colspan="11">'+detail(u)+'</td></tr>':'');
+ }).join('')||'<tr><td colspan="11" class="l">No umpire matches that name.</td></tr>';
+}
+
+function plate(){
+ const rows=umps.filter(u=>u.pos.HP>=3).map(u=>{const pg=u.log.filter(l=>l.pos==='HP').map(l=>l.plate);return {u,...agg(pg)};});
+ const all=agg(Object.values(U.games).map(c=>c.plate));
+ const k=document.getElementById('plateSort').value;
+ const f={g:(a,b)=>b.n-a.n||b.r-a.r,r:(a,b)=>b.r-a.r,rl:(a,b)=>a.r-b.r,k:(a,b)=>b.k-a.k,bb:(a,b)=>b.bb-a.bb,t:(a,b)=>(a.t??999)-(b.t??999)}[k];
+ rows.sort(f);
+ const one=x=>x==null?'—':x.toFixed(1), time=m=>m==null?'—':Math.floor(m/60)+':'+String(Math.round(m%60)).padStart(2,'0');
+ document.getElementById('plateBody').innerHTML='<tr class="ump-avg"><td class="l">All your MLB games</td><td>'+all.n+'</td><td>'+one(all.r)+'</td><td>'+one(all.k)+'</td><td>'+one(all.bb)+'</td><td>'+time(all.t)+'</td></tr>'+rows.map(x=>'<tr class="ump-row" data-id="'+x.u.id+'" data-jump="1"><td class="l"><button type="button" class="ump-name">'+esc(x.u.name)+'</button></td><td>'+x.n+'</td><td>'+one(x.r)+'</td><td>'+one(x.k)+'</td><td>'+one(x.bb)+'</td><td>'+time(x.t)+'</td></tr>').join('');
+}
+function agg(ps){
+ const avg=key=>{const v=ps.map(p=>p[key]).filter(x=>typeof x==='number');return v.length?v.reduce((s,x)=>s+x,0)/v.length:null;};
+ return {n:ps.length,r:avg('runs'),k:avg('strikeouts'),bb:avg('walks'),t:avg('duration_minutes')};
+}
+
+function ejections(){
+ const list=umps.flatMap(u=>u.ej.map(e=>({...e,u}))).sort((a,b)=>b.g.date.localeCompare(a.g.date));
+ const posName={HP:'home plate',"1B":'first base',"2B":'second base',"3B":'third base'};
+ document.getElementById('ejGrid').innerHTML=list.map(e=>'<article class="ump-ejcard"><time datetime="'+e.g.date+'">'+fmtDate(e.g.date)+'</time><h3>'+esc(e.who)+'</h3><p>'+esc(e.g.away)+' at '+esc(e.g.home)+' · '+(e.half?esc(e.half[0].toUpperCase()+e.half.slice(1))+' ':'')+ord(e.inning)+' inning</p><p class="by">Ejected by <button type="button" class="ump-name" data-id="'+e.u.id+'" data-jump="1">'+esc(e.u.name)+'</button>, '+esc(posName[e.position]||e.position)+' umpire</p><p class="src">'+esc(e.source)+' · <a href="./game.html?id='+encodeURIComponent(e.g.attendance_id)+'">Box score ↗</a></p></article>').join('')||'<p>No ejections recorded.</p>';
+}
+
+function toggle(id,jump){
+ open=(open===id&&!jump)?null:id;
+ if(jump){document.getElementById('umpSearch').value='';}
+ render();
+ const url=new URL(location.href); if(open)url.searchParams.set('u',open); else url.searchParams.delete('u'); history.replaceState(null,'',url);
+ if(jump){const r=document.querySelector('#umpBody tr[data-id="'+id+'"]');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+
+async function init(){
+ const nav=document.getElementById('navigation'); if(window.MLBArchive)nav.innerHTML=window.MLBArchive.nav('umpires');
+ try{
+  const [u,g]=await Promise.all([fetch('./data/umpires.json',{cache:'no-store'}).then(r=>r.json()),fetch('./data/games.json',{cache:'no-store'}).then(r=>r.json())]);
+  U=u; games=Object.fromEntries(g.map(x=>[String(x.attendance_id),x]));
+ }catch(e){document.getElementById('umpBody').innerHTML='<tr><td colspan="11" class="l">Umpire data could not load.</td></tr>';return;}
+ build(); tiles();
+ const want=Number(new URLSearchParams(location.search).get('u'));
+ if(want&&umps.some(u=>u.id===want))open=want;
+ render(); plate(); ejections();
+ if(open){const r=document.querySelector('#umpBody tr[data-id="'+open+'"]');if(r)setTimeout(()=>r.scrollIntoView({block:'start'}),50);}
+ document.getElementById('umpSearch').addEventListener('input',render);
+ document.getElementById('umpSort').addEventListener('change',render);
+ document.getElementById('plateSort').addEventListener('change',plate);
+ document.addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-id]'); if(!t||ev.target.closest('a'))return;
+  if(t.closest('#umpBody,#plateBody,#ejGrid'))toggle(Number(t.dataset.id),!!t.dataset.jump);
+ });
+}
+document.addEventListener('DOMContentLoaded',init);
+})();
+</script></body></html>

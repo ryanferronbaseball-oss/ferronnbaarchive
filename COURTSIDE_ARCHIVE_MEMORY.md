@@ -255,3 +255,11 @@ These players were checked against official rosters and bio pages and have no us
 - New sport: `college-women-soccer/` mirrors `college-soccer/` (same pages, data format and site-wide hooks: homepage bars/menus, calendar, milestones, yearbook, On This Day, colleges, museum, venues, coach history, worst performances, search). The site now has fourteen sports.
 - First match: 2026 Women's College Cup final, Vanderbilt vs. Duke, 2–1 Duke (2OT), First Horizon Stadium at WakeMed Soccer Park (new venue-0148). Duke added to Champions.
 - Portraits, awards, pro careers, nationalities, coaches and rankings still to do.
+
+## MLB Umpires page (2026-12-20)
+- `mlb/umpires.html`, linked as "Umpires" in the MLB section menu (`mlb/assets/archive.js` paths list; `mlb/coaches.html` has its own hardcoded nav, updated too). Deep link: `umpires.html?u=<MLB umpire id>` opens that umpire's game log.
+- Data: `mlb/data/umpires.json`. Crews from the MLB StatsAPI box score `officials` (checked against games.json by game_pk and team ids); 131/131 games, 132 umpires at launch. Ejecting umpires from MLB play-by-play; where the feed leaves the name blank or misattributes (2005 Butterfield → Ron Kulpa, 2016 Chip Hale → Brian Knight, 6th inning) Retrosheet `Ejecdata.txt` is used. 7 MLB ejections, matching `ejections/index.html`.
+- Sections: crew directory (G, HP, 1B, 2B, 3B, Other = LF/RF in six-man postseason crews, ejections, first/last seen), Behind the plate (3+ plate games: R/G, K/G, BB/G both teams from player_stats.json, avg time from game_details_phase3.json), Ejections you saw.
+- After adding MLB games, run the "MLB umpires import" workflow (workflow_dispatch): `mlb/scripts/import_umpires.py` (network) then `mlb/scripts/build_umpire_summary.py` (local data only).
+- MLB pages load `archive.js?v=20261220-umpires`; bump it when the nav changes.
+

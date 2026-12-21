@@ -1,0 +1,5317 @@
+{
+ "meta": {
+  "source": "MLB StatsAPI box score officials",
+  "generated": "2026-12-20",
+  "games": 131,
+  "games_with_crew": 131,
+  "umpires": 132,
+  "missing": [],
+  "ejections": 7
+ },
+ "games": {
+  "1": {
+   "attendance_id": 1,
+   "game_pk": 15785,
+   "source": "https://statsapi.mlb.com/api/v1/game/15785/boxscore",
+   "officials": [
+    {
+     "id": 427139,
+     "name": "Doug Eddings",
+     "position": "HP"
+    },
+    {
+     "id": 427552,
+     "name": "Mike Winters",
+     "position": "1B"
+    },
+    {
+     "id": 427173,
+     "name": "Bruce Froemming",
+     "position": "2B"
+    },
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 1,
+    "strikeouts": 22,
+    "walks": 4,
+    "duration_minutes": 182
+   }
+  },
+  "2": {
+   "attendance_id": 2,
+   "game_pk": 24166,
+   "source": "https://statsapi.mlb.com/api/v1/game/24166/boxscore",
+   "officials": [
+    {
+     "id": 427316,
+     "name": "Randy Marsh",
+     "position": "HP"
+    },
+    {
+     "id": 427520,
+     "name": "Larry Vanover",
+     "position": "1B"
+    },
+    {
+     "id": 427554,
+     "name": "Jim Wolf",
+     "position": "2B"
+    },
+    {
+     "id": 427235,
+     "name": "Sam Holbrook",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 15,
+    "walks": 2,
+    "duration_minutes": 149
+   }
+  },
+  "3": {
+   "attendance_id": 3,
+   "game_pk": 24403,
+   "source": "https://statsapi.mlb.com/api/v1/game/24403/boxscore",
+   "officials": [
+    {
+     "id": 427292,
+     "name": "Ron Kulpa",
+     "position": "HP"
+    },
+    {
+     "id": 427248,
+     "name": "Dan Iassogna",
+     "position": "1B"
+    },
+    {
+     "id": 427457,
+     "name": "Dale Scott",
+     "position": "2B"
+    },
+    {
+     "id": 427514,
+     "name": "Tim Tschida",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "ejections": [
+    {
+     "description": "Blue Jays third base coach Brian Butterfield ejected by HP umpire .",
+     "inning": 7,
+     "half": "bottom"
+    }
+   ],
+   "retrosheet_ejections": [
+    {
+     "ejected": "Brian Butterfield",
+     "role": "Coach",
+     "team": "TOR",
+     "umpire": "Ron Kulpa",
+     "umpire_id": 427292,
+     "inning": "7",
+     "reason": "Call at HP",
+     "retrosheet_game": "ANA200508150"
+    }
+   ],
+   "plate": {
+    "runs": 9,
+    "strikeouts": 9,
+    "walks": 8,
+    "duration_minutes": 229
+   },
+   "final_ejections": [
+    {
+     "who": "Blue Jays third base coach Brian Butterfield",
+     "umpire_id": 427292,
+     "umpire": "Ron Kulpa",
+     "position": "HP",
+     "inning": 7,
+     "half": "bottom",
+     "source": "Retrosheet (MLB feed leaves the umpire blank)"
+    }
+   ]
+  },
+  "4": {
+   "attendance_id": 4,
+   "game_pk": 24759,
+   "source": "https://statsapi.mlb.com/api/v1/game/24759/boxscore",
+   "officials": [
+    {
+     "id": 427113,
+     "name": "Laz Diaz",
+     "position": "HP"
+    },
+    {
+     "id": 427099,
+     "name": "Bob Davidson",
+     "position": "1B"
+    },
+    {
+     "id": 427108,
+     "name": "Dana DeMuth",
+     "position": "2B"
+    },
+    {
+     "id": 427168,
+     "name": "Marty Foster",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 4,
+    "strikeouts": 6,
+    "walks": 5,
+    "duration_minutes": 143
+   }
+  },
+  "5": {
+   "attendance_id": 5,
+   "game_pk": 40485,
+   "source": "https://statsapi.mlb.com/api/v1/game/40485/boxscore",
+   "officials": [
+    {
+     "id": 427269,
+     "name": "Jeff Kellogg",
+     "position": "HP"
+    },
+    {
+     "id": 427339,
+     "name": "Jerry Meals",
+     "position": "1B"
+    },
+    {
+     "id": 427164,
+     "name": "Andy Fletcher",
+     "position": "2B"
+    },
+    {
+     "id": 427419,
+     "name": "Mike Reilly",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 9,
+    "strikeouts": 21,
+    "walks": 5,
+    "duration_minutes": 251
+   }
+  },
+  "6": {
+   "attendance_id": 6,
+   "game_pk": 41109,
+   "source": "https://statsapi.mlb.com/api/v1/game/41109/boxscore",
+   "officials": [
+    {
+     "id": 427316,
+     "name": "Randy Marsh",
+     "position": "HP"
+    },
+    {
+     "id": 427220,
+     "name": "Angel Hernandez",
+     "position": "1B"
+    },
+    {
+     "id": 427537,
+     "name": "Hunter Wendelstedt",
+     "position": "2B"
+    },
+    {
+     "id": 427235,
+     "name": "Sam Holbrook",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 13,
+    "walks": 12,
+    "duration_minutes": 239
+   }
+  },
+  "7": {
+   "attendance_id": 7,
+   "game_pk": 41572,
+   "source": "https://statsapi.mlb.com/api/v1/game/41572/boxscore",
+   "officials": [
+    {
+     "id": 427173,
+     "name": "Bruce Froemming",
+     "position": "HP"
+    },
+    {
+     "id": 427444,
+     "name": "Brian Runge",
+     "position": "1B"
+    },
+    {
+     "id": 427144,
+     "name": "Paul Emmel",
+     "position": "2B"
+    },
+    {
+     "id": 427552,
+     "name": "Mike Winters",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 8,
+    "strikeouts": 9,
+    "walks": 8,
+    "duration_minutes": 181
+   }
+  },
+  "8": {
+   "attendance_id": 8,
+   "game_pk": 41817,
+   "source": "https://statsapi.mlb.com/api/v1/game/41817/boxscore",
+   "officials": [
+    {
+     "id": 427156,
+     "name": "Mike Everitt",
+     "position": "HP"
+    },
+    {
+     "id": 427556,
+     "name": "Larry Young",
+     "position": "1B"
+    },
+    {
+     "id": 427315,
+     "name": "Alfonso Márquez",
+     "position": "2B"
+    },
+    {
+     "id": 427206,
+     "name": "Tom Hallion",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 11,
+    "walks": 7,
+    "duration_minutes": 187
+   }
+  },
+  "9": {
+   "attendance_id": 9,
+   "game_pk": 69076,
+   "source": "https://statsapi.mlb.com/api/v1/game/69076/boxscore",
+   "officials": [
+    {
+     "id": 427556,
+     "name": "Larry Young",
+     "position": "HP"
+    },
+    {
+     "id": 429805,
+     "name": "Todd Tichenor",
+     "position": "1B"
+    },
+    {
+     "id": 427019,
+     "name": "Ted Barrett",
+     "position": "2B"
+    },
+    {
+     "id": 427053,
+     "name": "Mark Carlson",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 16,
+    "strikeouts": 15,
+    "walks": 9,
+    "duration_minutes": 187
+   }
+  },
+  "10": {
+   "attendance_id": 10,
+   "game_pk": 69138,
+   "source": "https://statsapi.mlb.com/api/v1/game/69138/boxscore",
+   "officials": [
+    {
+     "id": 427168,
+     "name": "Marty Foster",
+     "position": "HP"
+    },
+    {
+     "id": 427454,
+     "name": "Paul Schrieber",
+     "position": "1B"
+    },
+    {
+     "id": 427090,
+     "name": "Fieldin Culbreth",
+     "position": "2B"
+    },
+    {
+     "id": 427084,
+     "name": "Derryl Cousins",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 3,
+    "strikeouts": 11,
+    "walks": 10,
+    "duration_minutes": 187
+   }
+  },
+  "11": {
+   "attendance_id": 11,
+   "game_pk": 69356,
+   "source": "https://statsapi.mlb.com/api/v1/game/69356/boxscore",
+   "officials": [
+    {
+     "id": 427206,
+     "name": "Tom Hallion",
+     "position": "HP"
+    },
+    {
+     "id": 428442,
+     "name": "James Hoye",
+     "position": "1B"
+    },
+    {
+     "id": 427366,
+     "name": "Brian O'Nora",
+     "position": "2B"
+    },
+    {
+     "id": 427093,
+     "name": "Phil Cuzzi",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 10,
+    "strikeouts": 15,
+    "walks": 5,
+    "duration_minutes": 183
+   }
+  },
+  "12": {
+   "attendance_id": 12,
+   "game_pk": 69558,
+   "source": "https://statsapi.mlb.com/api/v1/game/69558/boxscore",
+   "officials": [
+    {
+     "id": 427419,
+     "name": "Mike Reilly",
+     "position": "HP"
+    },
+    {
+     "id": 427269,
+     "name": "Jeff Kellogg",
+     "position": "1B"
+    },
+    {
+     "id": 427081,
+     "name": "Eric Cooper",
+     "position": "2B"
+    },
+    {
+     "id": 427164,
+     "name": "Andy Fletcher",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 22,
+    "strikeouts": 7,
+    "walks": 7,
+    "duration_minutes": 220
+   }
+  },
+  "13": {
+   "attendance_id": 13,
+   "game_pk": 69713,
+   "source": "https://statsapi.mlb.com/api/v1/game/69713/boxscore",
+   "officials": [
+    {
+     "id": 427164,
+     "name": "Andy Fletcher",
+     "position": "HP"
+    },
+    {
+     "id": 427419,
+     "name": "Mike Reilly",
+     "position": "1B"
+    },
+    {
+     "id": 427269,
+     "name": "Jeff Kellogg",
+     "position": "2B"
+    },
+    {
+     "id": 427081,
+     "name": "Eric Cooper",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 4,
+    "strikeouts": 21,
+    "walks": 5,
+    "duration_minutes": 147
+   }
+  },
+  "14": {
+   "attendance_id": 14,
+   "game_pk": 69728,
+   "source": "https://statsapi.mlb.com/api/v1/game/69728/boxscore",
+   "officials": [
+    {
+     "id": 427419,
+     "name": "Mike Reilly",
+     "position": "HP"
+    },
+    {
+     "id": 427269,
+     "name": "Jeff Kellogg",
+     "position": "1B"
+    },
+    {
+     "id": 427081,
+     "name": "Eric Cooper",
+     "position": "2B"
+    },
+    {
+     "id": 427164,
+     "name": "Andy Fletcher",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 14,
+    "strikeouts": 19,
+    "walks": 8,
+    "duration_minutes": 224
+   }
+  },
+  "15": {
+   "attendance_id": 15,
+   "game_pk": 69934,
+   "source": "https://statsapi.mlb.com/api/v1/game/69934/boxscore",
+   "officials": [
+    {
+     "id": 427286,
+     "name": "Brian Knight",
+     "position": "HP"
+    },
+    {
+     "id": 427235,
+     "name": "Sam Holbrook",
+     "position": "1B"
+    },
+    {
+     "id": 427316,
+     "name": "Randy Marsh",
+     "position": "2B"
+    },
+    {
+     "id": 427537,
+     "name": "Hunter Wendelstedt",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 16,
+    "strikeouts": 9,
+    "walks": 7,
+    "duration_minutes": 176
+   }
+  },
+  "16": {
+   "attendance_id": 16,
+   "game_pk": 234120,
+   "source": "https://statsapi.mlb.com/api/v1/game/234120/boxscore",
+   "officials": [
+    {
+     "id": 427095,
+     "name": "Kerwin Danley",
+     "position": "HP"
+    },
+    {
+     "id": 482613,
+     "name": "Angel Campos",
+     "position": "1B"
+    },
+    {
+     "id": 427444,
+     "name": "Brian Runge",
+     "position": "2B"
+    },
+    {
+     "id": 427184,
+     "name": "Greg Gibson",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 14,
+    "strikeouts": 7,
+    "walks": 8,
+    "duration_minutes": 165
+   }
+  },
+  "17": {
+   "attendance_id": 17,
+   "game_pk": 234344,
+   "source": "https://statsapi.mlb.com/api/v1/game/234344/boxscore",
+   "officials": [
+    {
+     "id": 427197,
+     "name": "Chris Guccione",
+     "position": "HP"
+    },
+    {
+     "id": 427545,
+     "name": "Tim Welke",
+     "position": "1B"
+    },
+    {
+     "id": 427341,
+     "name": "Chuck Meriwether",
+     "position": "2B"
+    },
+    {
+     "id": 427534,
+     "name": "Bill Welke",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 2,
+    "strikeouts": 16,
+    "walks": 4,
+    "duration_minutes": 160
+   }
+  },
+  "18": {
+   "attendance_id": 18,
+   "game_pk": 234653,
+   "source": "https://statsapi.mlb.com/api/v1/game/234653/boxscore",
+   "officials": [
+    {
+     "id": 427113,
+     "name": "Laz Diaz",
+     "position": "HP"
+    },
+    {
+     "id": 427026,
+     "name": "Wally Bell",
+     "position": "1B"
+    },
+    {
+     "id": 427454,
+     "name": "Paul Schrieber",
+     "position": "2B"
+    },
+    {
+     "id": 427552,
+     "name": "Mike Winters",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 3,
+    "strikeouts": 18,
+    "walks": 5,
+    "duration_minutes": 168
+   }
+  },
+  "19": {
+   "attendance_id": 19,
+   "game_pk": 234941,
+   "source": "https://statsapi.mlb.com/api/v1/game/234941/boxscore",
+   "officials": [
+    {
+     "id": 427093,
+     "name": "Phil Cuzzi",
+     "position": "HP"
+    },
+    {
+     "id": 427346,
+     "name": "Ed Montague",
+     "position": "1B"
+    },
+    {
+     "id": 427554,
+     "name": "Jim Wolf",
+     "position": "2B"
+    },
+    {
+     "id": 427299,
+     "name": "Jerry Layne",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 10,
+    "walks": 4,
+    "duration_minutes": 179
+   }
+  },
+  "20": {
+   "attendance_id": 20,
+   "game_pk": 234959,
+   "source": "https://statsapi.mlb.com/api/v1/game/234959/boxscore",
+   "officials": [
+    {
+     "id": 427013,
+     "name": "Lance Barksdale",
+     "position": "HP"
+    },
+    {
+     "id": 427139,
+     "name": "Doug Eddings",
+     "position": "1B"
+    },
+    {
+     "id": 427019,
+     "name": "Ted Barrett",
+     "position": "2B"
+    },
+    {
+     "id": 427108,
+     "name": "Dana DeMuth",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 10,
+    "walks": 10,
+    "duration_minutes": 188
+   }
+  },
+  "21": {
+   "attendance_id": 21,
+   "game_pk": 234974,
+   "source": "https://statsapi.mlb.com/api/v1/game/234974/boxscore",
+   "officials": [
+    {
+     "id": 427139,
+     "name": "Doug Eddings",
+     "position": "HP"
+    },
+    {
+     "id": 427019,
+     "name": "Ted Barrett",
+     "position": "1B"
+    },
+    {
+     "id": 427108,
+     "name": "Dana DeMuth",
+     "position": "2B"
+    },
+    {
+     "id": 427013,
+     "name": "Lance Barksdale",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 6,
+    "strikeouts": 12,
+    "walks": 1,
+    "duration_minutes": 139
+   }
+  },
+  "22": {
+   "attendance_id": 22,
+   "game_pk": 234989,
+   "source": "https://statsapi.mlb.com/api/v1/game/234989/boxscore",
+   "officials": [
+    {
+     "id": 427019,
+     "name": "Ted Barrett",
+     "position": "HP"
+    },
+    {
+     "id": 427108,
+     "name": "Dana DeMuth",
+     "position": "1B"
+    },
+    {
+     "id": 427013,
+     "name": "Lance Barksdale",
+     "position": "2B"
+    },
+    {
+     "id": 427139,
+     "name": "Doug Eddings",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 11,
+    "strikeouts": 13,
+    "walks": 6,
+    "duration_minutes": 169
+   }
+  },
+  "23": {
+   "attendance_id": 23,
+   "game_pk": 235318,
+   "source": "https://statsapi.mlb.com/api/v1/game/235318/boxscore",
+   "officials": [
+    {
+     "id": 427346,
+     "name": "Ed Montague",
+     "position": "HP"
+    },
+    {
+     "id": 482679,
+     "name": "Chris Tiller",
+     "position": "1B"
+    },
+    {
+     "id": 427093,
+     "name": "Phil Cuzzi",
+     "position": "2B"
+    },
+    {
+     "id": 427299,
+     "name": "Jerry Layne",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 6,
+    "strikeouts": 11,
+    "walks": 2,
+    "duration_minutes": 137
+   }
+  },
+  "24": {
+   "attendance_id": 24,
+   "game_pk": 235601,
+   "source": "https://statsapi.mlb.com/api/v1/game/235601/boxscore",
+   "officials": [
+    {
+     "id": 427129,
+     "name": "Bruce Dreckman",
+     "position": "HP"
+    },
+    {
+     "id": 429805,
+     "name": "Todd Tichenor",
+     "position": "1B"
+    },
+    {
+     "id": 427103,
+     "name": "Gerry Davis",
+     "position": "2B"
+    },
+    {
+     "id": 427192,
+     "name": "Brian Gorman",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 13,
+    "walks": 4,
+    "duration_minutes": 176
+   }
+  },
+  "25": {
+   "attendance_id": 25,
+   "game_pk": 235975,
+   "source": "https://statsapi.mlb.com/api/v1/game/235975/boxscore",
+   "officials": [
+    {
+     "id": 427168,
+     "name": "Marty Foster",
+     "position": "HP"
+    },
+    {
+     "id": 427084,
+     "name": "Derryl Cousins",
+     "position": "1B"
+    },
+    {
+     "id": 427081,
+     "name": "Eric Cooper",
+     "position": "2B"
+    },
+    {
+     "id": 427220,
+     "name": "Angel Hernandez",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 8,
+    "walks": 7,
+    "duration_minutes": 168
+   }
+  },
+  "26": {
+   "attendance_id": 26,
+   "game_pk": 244693,
+   "source": "https://statsapi.mlb.com/api/v1/game/244693/boxscore",
+   "officials": [
+    {
+     "id": 427444,
+     "name": "Brian Runge",
+     "position": "HP"
+    },
+    {
+     "id": 427344,
+     "name": "Bill Miller",
+     "position": "1B"
+    },
+    {
+     "id": 427084,
+     "name": "Derryl Cousins",
+     "position": "2B"
+    },
+    {
+     "id": 427261,
+     "name": "Jim Joyce",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 12,
+    "strikeouts": 11,
+    "walks": 7,
+    "duration_minutes": 146
+   }
+  },
+  "27": {
+   "attendance_id": 27,
+   "game_pk": 245189,
+   "source": "https://statsapi.mlb.com/api/v1/game/245189/boxscore",
+   "officials": [
+    {
+     "id": 427261,
+     "name": "Jim Joyce",
+     "position": "HP"
+    },
+    {
+     "id": 427164,
+     "name": "Andy Fletcher",
+     "position": "1B"
+    },
+    {
+     "id": 427019,
+     "name": "Ted Barrett",
+     "position": "2B"
+    },
+    {
+     "id": 482641,
+     "name": "Adrian Johnson",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 5,
+    "strikeouts": 11,
+    "walks": 7,
+    "duration_minutes": 153
+   }
+  },
+  "28": {
+   "attendance_id": 28,
+   "game_pk": 245566,
+   "source": "https://statsapi.mlb.com/api/v1/game/245566/boxscore",
+   "officials": [
+    {
+     "id": 482631,
+     "name": "Mike Estabrook",
+     "position": "HP"
+    },
+    {
+     "id": 427144,
+     "name": "Paul Emmel",
+     "position": "1B"
+    },
+    {
+     "id": 427097,
+     "name": "Gary Darling",
+     "position": "2B"
+    },
+    {
+     "id": 482666,
+     "name": "D.J. Reyburn",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 14,
+    "strikeouts": 11,
+    "walks": 11,
+    "duration_minutes": 185
+   }
+  },
+  "29": {
+   "attendance_id": 29,
+   "game_pk": 245851,
+   "source": "https://statsapi.mlb.com/api/v1/game/245851/boxscore",
+   "officials": [
+    {
+     "id": 427341,
+     "name": "Chuck Meriwether",
+     "position": "HP"
+    },
+    {
+     "id": 427113,
+     "name": "Laz Diaz",
+     "position": "1B"
+    },
+    {
+     "id": 427081,
+     "name": "Eric Cooper",
+     "position": "2B"
+    },
+    {
+     "id": 427419,
+     "name": "Mike Reilly",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 10,
+    "strikeouts": 12,
+    "walks": 4,
+    "duration_minutes": 173
+   }
+  },
+  "30": {
+   "attendance_id": 30,
+   "game_pk": 264885,
+   "source": "https://statsapi.mlb.com/api/v1/game/264885/boxscore",
+   "officials": [
+    {
+     "id": 427053,
+     "name": "Mark Carlson",
+     "position": "HP"
+    },
+    {
+     "id": 427520,
+     "name": "Larry Vanover",
+     "position": "1B"
+    },
+    {
+     "id": 427269,
+     "name": "Jeff Kellogg",
+     "position": "2B"
+    },
+    {
+     "id": 427362,
+     "name": "Jeff Nelson",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 11,
+    "strikeouts": 17,
+    "walks": 8,
+    "duration_minutes": 205
+   }
+  },
+  "31": {
+   "attendance_id": 31,
+   "game_pk": 265072,
+   "source": "https://statsapi.mlb.com/api/v1/game/265072/boxscore",
+   "officials": [
+    {
+     "id": 427090,
+     "name": "Fieldin Culbreth",
+     "position": "HP"
+    },
+    {
+     "id": 427168,
+     "name": "Marty Foster",
+     "position": "1B"
+    },
+    {
+     "id": 427058,
+     "name": "Gary Cederstrom",
+     "position": "2B"
+    },
+    {
+     "id": 427224,
+     "name": "Ed Hickox",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 4,
+    "strikeouts": 17,
+    "walks": 2,
+    "duration_minutes": 151
+   }
+  },
+  "32": {
+   "attendance_id": 32,
+   "game_pk": 265183,
+   "source": "https://statsapi.mlb.com/api/v1/game/265183/boxscore",
+   "officials": [
+    {
+     "id": 427097,
+     "name": "Gary Darling",
+     "position": "HP"
+    },
+    {
+     "id": 427129,
+     "name": "Bruce Dreckman",
+     "position": "1B"
+    },
+    {
+     "id": 427144,
+     "name": "Paul Emmel",
+     "position": "2B"
+    },
+    {
+     "id": 427234,
+     "name": "Bill Hohn",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 6,
+    "strikeouts": 22,
+    "walks": 9,
+    "duration_minutes": 177
+   }
+  },
+  "33": {
+   "attendance_id": 33,
+   "game_pk": 288464,
+   "source": "https://statsapi.mlb.com/api/v1/game/288464/boxscore",
+   "officials": [
+    {
+     "id": 427095,
+     "name": "Kerwin Danley",
+     "position": "HP"
+    },
+    {
+     "id": 482613,
+     "name": "Angel Campos",
+     "position": "1B"
+    },
+    {
+     "id": 427139,
+     "name": "Doug Eddings",
+     "position": "2B"
+    },
+    {
+     "id": 427108,
+     "name": "Dana DeMuth",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 20,
+    "walks": 8,
+    "duration_minutes": 176
+   }
+  },
+  "34": {
+   "attendance_id": 34,
+   "game_pk": 288480,
+   "source": "https://statsapi.mlb.com/api/v1/game/288480/boxscore",
+   "officials": [
+    {
+     "id": 427552,
+     "name": "Mike Winters",
+     "position": "HP"
+    },
+    {
+     "id": 427156,
+     "name": "Mike Everitt",
+     "position": "1B"
+    },
+    {
+     "id": 427197,
+     "name": "Chris Guccione",
+     "position": "2B"
+    },
+    {
+     "id": 483912,
+     "name": "Mike Muchlinski",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 5,
+    "strikeouts": 15,
+    "walks": 5,
+    "duration_minutes": 182
+   }
+  },
+  "35": {
+   "attendance_id": 35,
+   "game_pk": 288495,
+   "source": "https://statsapi.mlb.com/api/v1/game/288495/boxscore",
+   "officials": [
+    {
+     "id": 427156,
+     "name": "Mike Everitt",
+     "position": "HP"
+    },
+    {
+     "id": 427197,
+     "name": "Chris Guccione",
+     "position": "1B"
+    },
+    {
+     "id": 483912,
+     "name": "Mike Muchlinski",
+     "position": "2B"
+    },
+    {
+     "id": 427552,
+     "name": "Mike Winters",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 16,
+    "strikeouts": 21,
+    "walks": 10,
+    "duration_minutes": 181
+   }
+  },
+  "36": {
+   "attendance_id": 36,
+   "game_pk": 288510,
+   "source": "https://statsapi.mlb.com/api/v1/game/288510/boxscore",
+   "officials": [
+    {
+     "id": 427197,
+     "name": "Chris Guccione",
+     "position": "HP"
+    },
+    {
+     "id": 483912,
+     "name": "Mike Muchlinski",
+     "position": "1B"
+    },
+    {
+     "id": 427552,
+     "name": "Mike Winters",
+     "position": "2B"
+    },
+    {
+     "id": 427156,
+     "name": "Mike Everitt",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 11,
+    "strikeouts": 20,
+    "walks": 7,
+    "duration_minutes": 180
+   }
+  },
+  "37": {
+   "attendance_id": 37,
+   "game_pk": 288526,
+   "source": "https://statsapi.mlb.com/api/v1/game/288526/boxscore",
+   "officials": [
+    {
+     "id": 427206,
+     "name": "Tom Hallion",
+     "position": "HP"
+    },
+    {
+     "id": 427344,
+     "name": "Bill Miller",
+     "position": "1B"
+    },
+    {
+     "id": 482620,
+     "name": "Chris Conroy",
+     "position": "2B"
+    },
+    {
+     "id": 427093,
+     "name": "Phil Cuzzi",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 8,
+    "strikeouts": 8,
+    "walks": 3,
+    "duration_minutes": 147
+   }
+  },
+  "38": {
+   "attendance_id": 38,
+   "game_pk": 317743,
+   "source": "https://statsapi.mlb.com/api/v1/game/317743/boxscore",
+   "officials": [
+    {
+     "id": 427299,
+     "name": "Jerry Layne",
+     "position": "HP"
+    },
+    {
+     "id": 427099,
+     "name": "Bob Davidson",
+     "position": "1B"
+    },
+    {
+     "id": 427537,
+     "name": "Hunter Wendelstedt",
+     "position": "2B"
+    },
+    {
+     "id": 483564,
+     "name": "Dan Bellino",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 5,
+    "strikeouts": 19,
+    "walks": 1,
+    "duration_minutes": 142
+   }
+  },
+  "39": {
+   "attendance_id": 39,
+   "game_pk": 319319,
+   "source": "https://statsapi.mlb.com/api/v1/game/319319/boxscore",
+   "officials": [
+    {
+     "id": 427053,
+     "name": "Mark Carlson",
+     "position": "HP"
+    },
+    {
+     "id": 427220,
+     "name": "Angel Hernandez",
+     "position": "1B"
+    },
+    {
+     "id": 427224,
+     "name": "Ed Hickox",
+     "position": "2B"
+    },
+    {
+     "id": 482620,
+     "name": "Chris Conroy",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 4,
+    "strikeouts": 14,
+    "walks": 5,
+    "duration_minutes": 135
+   }
+  },
+  "40": {
+   "attendance_id": 40,
+   "game_pk": 319334,
+   "source": "https://statsapi.mlb.com/api/v1/game/319334/boxscore",
+   "officials": [
+    {
+     "id": 427220,
+     "name": "Angel Hernandez",
+     "position": "HP"
+    },
+    {
+     "id": 427224,
+     "name": "Ed Hickox",
+     "position": "1B"
+    },
+    {
+     "id": 482620,
+     "name": "Chris Conroy",
+     "position": "2B"
+    },
+    {
+     "id": 427053,
+     "name": "Mark Carlson",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 8,
+    "strikeouts": 12,
+    "walks": 11,
+    "duration_minutes": 188
+   }
+  },
+  "41": {
+   "attendance_id": 41,
+   "game_pk": 319349,
+   "source": "https://statsapi.mlb.com/api/v1/game/319349/boxscore",
+   "officials": [
+    {
+     "id": 427224,
+     "name": "Ed Hickox",
+     "position": "HP"
+    },
+    {
+     "id": 482666,
+     "name": "D.J. Reyburn",
+     "position": "1B"
+    },
+    {
+     "id": 427053,
+     "name": "Mark Carlson",
+     "position": "2B"
+    },
+    {
+     "id": 427220,
+     "name": "Angel Hernandez",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 10,
+    "strikeouts": 13,
+    "walks": 4,
+    "duration_minutes": 147
+   }
+  },
+  "42": {
+   "attendance_id": 42,
+   "game_pk": 319358,
+   "source": "https://statsapi.mlb.com/api/v1/game/319358/boxscore",
+   "officials": [
+    {
+     "id": 427184,
+     "name": "Greg Gibson",
+     "position": "HP"
+    },
+    {
+     "id": 484499,
+     "name": "Manny Gonzalez",
+     "position": "1B"
+    },
+    {
+     "id": 427103,
+     "name": "Gerry Davis",
+     "position": "2B"
+    },
+    {
+     "id": 427093,
+     "name": "Phil Cuzzi",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 2,
+    "strikeouts": 13,
+    "walks": 5,
+    "duration_minutes": 145
+   }
+  },
+  "43": {
+   "attendance_id": 43,
+   "game_pk": 347298,
+   "source": "https://statsapi.mlb.com/api/v1/game/347298/boxscore",
+   "officials": [
+    {
+     "id": 427197,
+     "name": "Chris Guccione",
+     "position": "HP"
+    },
+    {
+     "id": 427093,
+     "name": "Phil Cuzzi",
+     "position": "1B"
+    },
+    {
+     "id": 427206,
+     "name": "Tom Hallion",
+     "position": "2B"
+    },
+    {
+     "id": 427292,
+     "name": "Ron Kulpa",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 8,
+    "strikeouts": 14,
+    "walks": 5,
+    "duration_minutes": 168
+   }
+  },
+  "44": {
+   "attendance_id": 44,
+   "game_pk": 348345,
+   "source": "https://statsapi.mlb.com/api/v1/game/348345/boxscore",
+   "officials": [
+    {
+     "id": 427103,
+     "name": "Gerry Davis",
+     "position": "HP"
+    },
+    {
+     "id": 483630,
+     "name": "John Tumpane",
+     "position": "1B"
+    },
+    {
+     "id": 427286,
+     "name": "Brian Knight",
+     "position": "2B"
+    },
+    {
+     "id": 427053,
+     "name": "Mark Carlson",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 5,
+    "strikeouts": 17,
+    "walks": 2,
+    "duration_minutes": 167
+   }
+  },
+  "45": {
+   "attendance_id": 45,
+   "game_pk": 348373,
+   "source": "https://statsapi.mlb.com/api/v1/game/348373/boxscore",
+   "officials": [
+    {
+     "id": 427115,
+     "name": "Mike DiMuro",
+     "position": "HP"
+    },
+    {
+     "id": 482608,
+     "name": "Scott Barry",
+     "position": "1B"
+    },
+    {
+     "id": 427315,
+     "name": "Alfonso Márquez",
+     "position": "2B"
+    },
+    {
+     "id": 427019,
+     "name": "Ted Barrett",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 9,
+    "strikeouts": 9,
+    "walks": 5,
+    "duration_minutes": 170
+   }
+  },
+  "46": {
+   "attendance_id": 46,
+   "game_pk": 348388,
+   "source": "https://statsapi.mlb.com/api/v1/game/348388/boxscore",
+   "officials": [
+    {
+     "id": 482608,
+     "name": "Scott Barry",
+     "position": "HP"
+    },
+    {
+     "id": 427315,
+     "name": "Alfonso Márquez",
+     "position": "1B"
+    },
+    {
+     "id": 427019,
+     "name": "Ted Barrett",
+     "position": "2B"
+    },
+    {
+     "id": 427115,
+     "name": "Mike DiMuro",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 3,
+    "strikeouts": 20,
+    "walks": 4,
+    "duration_minutes": 155
+   }
+  },
+  "47": {
+   "attendance_id": 47,
+   "game_pk": 348403,
+   "source": "https://statsapi.mlb.com/api/v1/game/348403/boxscore",
+   "officials": [
+    {
+     "id": 427315,
+     "name": "Alfonso Márquez",
+     "position": "HP"
+    },
+    {
+     "id": 427019,
+     "name": "Ted Barrett",
+     "position": "1B"
+    },
+    {
+     "id": 427115,
+     "name": "Mike DiMuro",
+     "position": "2B"
+    },
+    {
+     "id": 482608,
+     "name": "Scott Barry",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 9,
+    "strikeouts": 15,
+    "walks": 11,
+    "duration_minutes": 189
+   }
+  },
+  "48": {
+   "attendance_id": 48,
+   "game_pk": 348422,
+   "source": "https://statsapi.mlb.com/api/v1/game/348422/boxscore",
+   "officials": [
+    {
+     "id": 427139,
+     "name": "Doug Eddings",
+     "position": "HP"
+    },
+    {
+     "id": 427108,
+     "name": "Dana DeMuth",
+     "position": "1B"
+    },
+    {
+     "id": 427220,
+     "name": "Angel Hernandez",
+     "position": "2B"
+    },
+    {
+     "id": 427361,
+     "name": "Paul Nauert",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 5,
+    "strikeouts": 16,
+    "walks": 6,
+    "duration_minutes": 181
+   }
+  },
+  "49": {
+   "attendance_id": 49,
+   "game_pk": 348472,
+   "source": "https://statsapi.mlb.com/api/v1/game/348472/boxscore",
+   "officials": [
+    {
+     "id": 427220,
+     "name": "Angel Hernandez",
+     "position": "HP"
+    },
+    {
+     "id": 427361,
+     "name": "Paul Nauert",
+     "position": "1B"
+    },
+    {
+     "id": 427139,
+     "name": "Doug Eddings",
+     "position": "2B"
+    },
+    {
+     "id": 427108,
+     "name": "Dana DeMuth",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 13,
+    "strikeouts": 12,
+    "walks": 8,
+    "duration_minutes": 235
+   }
+  },
+  "50": {
+   "attendance_id": 50,
+   "game_pk": 382152,
+   "source": "https://statsapi.mlb.com/api/v1/game/382152/boxscore",
+   "officials": [
+    {
+     "id": 482663,
+     "name": "David Rackley",
+     "position": "HP"
+    },
+    {
+     "id": 427192,
+     "name": "Brian Gorman",
+     "position": "1B"
+    },
+    {
+     "id": 427554,
+     "name": "Jim Wolf",
+     "position": "2B"
+    },
+    {
+     "id": 427413,
+     "name": "Tony Randazzo",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 13,
+    "strikeouts": 12,
+    "walks": 6,
+    "duration_minutes": 190
+   }
+  },
+  "51": {
+   "attendance_id": 51,
+   "game_pk": 382164,
+   "source": "https://statsapi.mlb.com/api/v1/game/382164/boxscore",
+   "officials": [
+    {
+     "id": 427192,
+     "name": "Brian Gorman",
+     "position": "HP"
+    },
+    {
+     "id": 427554,
+     "name": "Jim Wolf",
+     "position": "1B"
+    },
+    {
+     "id": 427413,
+     "name": "Tony Randazzo",
+     "position": "2B"
+    },
+    {
+     "id": 482663,
+     "name": "David Rackley",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 8,
+    "strikeouts": 12,
+    "walks": 2,
+    "duration_minutes": 156
+   }
+  },
+  "52": {
+   "attendance_id": 52,
+   "game_pk": 382167,
+   "source": "https://statsapi.mlb.com/api/v1/game/382167/boxscore",
+   "officials": [
+    {
+     "id": 503490,
+     "name": "Chris Segal",
+     "position": "HP"
+    },
+    {
+     "id": 427424,
+     "name": "Jim Reynolds",
+     "position": "1B"
+    },
+    {
+     "id": 427286,
+     "name": "Brian Knight",
+     "position": "2B"
+    },
+    {
+     "id": 427090,
+     "name": "Fieldin Culbreth",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 11,
+    "strikeouts": 9,
+    "walks": 8,
+    "duration_minutes": 189
+   }
+  },
+  "53": {
+   "attendance_id": 53,
+   "game_pk": 382182,
+   "source": "https://statsapi.mlb.com/api/v1/game/382182/boxscore",
+   "officials": [
+    {
+     "id": 427424,
+     "name": "Jim Reynolds",
+     "position": "HP"
+    },
+    {
+     "id": 427286,
+     "name": "Brian Knight",
+     "position": "1B"
+    },
+    {
+     "id": 427090,
+     "name": "Fieldin Culbreth",
+     "position": "2B"
+    },
+    {
+     "id": 503490,
+     "name": "Chris Segal",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 5,
+    "strikeouts": 20,
+    "walks": 16,
+    "duration_minutes": 275
+   }
+  },
+  "54": {
+   "attendance_id": 54,
+   "game_pk": 382197,
+   "source": "https://statsapi.mlb.com/api/v1/game/382197/boxscore",
+   "officials": [
+    {
+     "id": 427286,
+     "name": "Brian Knight",
+     "position": "HP"
+    },
+    {
+     "id": 503490,
+     "name": "Chris Segal",
+     "position": "1B"
+    },
+    {
+     "id": 521889,
+     "name": "Stu Scheurwater",
+     "position": "2B"
+    },
+    {
+     "id": 427424,
+     "name": "Jim Reynolds",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 16,
+    "walks": 11,
+    "duration_minutes": 241
+   }
+  },
+  "55": {
+   "attendance_id": 55,
+   "game_pk": 413700,
+   "source": "https://statsapi.mlb.com/api/v1/game/413700/boxscore",
+   "officials": [
+    {
+     "id": 427344,
+     "name": "Bill Miller",
+     "position": "HP"
+    },
+    {
+     "id": 427139,
+     "name": "Doug Eddings",
+     "position": "1B"
+    },
+    {
+     "id": 427554,
+     "name": "Jim Wolf",
+     "position": "2B"
+    },
+    {
+     "id": 503077,
+     "name": "Adam Hamari",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 6,
+    "strikeouts": 15,
+    "walks": 4,
+    "duration_minutes": 196
+   }
+  },
+  "56": {
+   "attendance_id": 56,
+   "game_pk": 415078,
+   "source": "https://statsapi.mlb.com/api/v1/game/415078/boxscore",
+   "officials": [
+    {
+     "id": 503490,
+     "name": "Chris Segal",
+     "position": "HP"
+    },
+    {
+     "id": 427315,
+     "name": "Alfonso Márquez",
+     "position": "1B"
+    },
+    {
+     "id": 427206,
+     "name": "Tom Hallion",
+     "position": "2B"
+    },
+    {
+     "id": 483564,
+     "name": "Dan Bellino",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 4,
+    "strikeouts": 18,
+    "walks": 5,
+    "duration_minutes": 166
+   }
+  },
+  "57": {
+   "attendance_id": 57,
+   "game_pk": 415091,
+   "source": "https://statsapi.mlb.com/api/v1/game/415091/boxscore",
+   "officials": [
+    {
+     "id": 427315,
+     "name": "Alfonso Márquez",
+     "position": "HP"
+    },
+    {
+     "id": 427206,
+     "name": "Tom Hallion",
+     "position": "1B"
+    },
+    {
+     "id": 483564,
+     "name": "Dan Bellino",
+     "position": "2B"
+    },
+    {
+     "id": 503490,
+     "name": "Chris Segal",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 4,
+    "strikeouts": 12,
+    "walks": 3,
+    "duration_minutes": 156
+   }
+  },
+  "58": {
+   "attendance_id": 58,
+   "game_pk": 415106,
+   "source": "https://statsapi.mlb.com/api/v1/game/415106/boxscore",
+   "officials": [
+    {
+     "id": 427206,
+     "name": "Tom Hallion",
+     "position": "HP"
+    },
+    {
+     "id": 483564,
+     "name": "Dan Bellino",
+     "position": "1B"
+    },
+    {
+     "id": 503490,
+     "name": "Chris Segal",
+     "position": "2B"
+    },
+    {
+     "id": 427315,
+     "name": "Alfonso Márquez",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 4,
+    "strikeouts": 19,
+    "walks": 3,
+    "duration_minutes": 171
+   }
+  },
+  "59": {
+   "attendance_id": 59,
+   "game_pk": 448012,
+   "source": "https://statsapi.mlb.com/api/v1/game/448012/boxscore",
+   "officials": [
+    {
+     "id": 483561,
+     "name": "Lance Barrett",
+     "position": "HP"
+    },
+    {
+     "id": 573596,
+     "name": "Pat Hoberg",
+     "position": "1B"
+    },
+    {
+     "id": 427457,
+     "name": "Dale Scott",
+     "position": "2B"
+    },
+    {
+     "id": 427099,
+     "name": "Bob Davidson",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 8,
+    "strikeouts": 23,
+    "walks": 4,
+    "duration_minutes": 198
+   }
+  },
+  "60": {
+   "attendance_id": 60,
+   "game_pk": 448026,
+   "source": "https://statsapi.mlb.com/api/v1/game/448026/boxscore",
+   "officials": [
+    {
+     "id": 573596,
+     "name": "Pat Hoberg",
+     "position": "HP"
+    },
+    {
+     "id": 427457,
+     "name": "Dale Scott",
+     "position": "1B"
+    },
+    {
+     "id": 427099,
+     "name": "Bob Davidson",
+     "position": "2B"
+    },
+    {
+     "id": 483561,
+     "name": "Lance Barrett",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 21,
+    "walks": 7,
+    "duration_minutes": 214
+   }
+  },
+  "61": {
+   "attendance_id": 61,
+   "game_pk": 448085,
+   "source": "https://statsapi.mlb.com/api/v1/game/448085/boxscore",
+   "officials": [
+    {
+     "id": 427286,
+     "name": "Brian Knight",
+     "position": "HP"
+    },
+    {
+     "id": 427413,
+     "name": "Tony Randazzo",
+     "position": "1B"
+    },
+    {
+     "id": 429805,
+     "name": "Todd Tichenor",
+     "position": "2B"
+    },
+    {
+     "id": 427344,
+     "name": "Bill Miller",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "ejections": [
+    {
+     "description": "Giants ejected by HP umpire .",
+     "inning": 7,
+     "half": "top"
+    }
+   ],
+   "retrosheet_ejections": [
+    {
+     "ejected": "Chip Hale",
+     "role": "Manager",
+     "team": "ARI",
+     "umpire": "Brian Knight",
+     "umpire_id": 427286,
+     "inning": "6",
+     "reason": "Balls and strikes",
+     "retrosheet_game": "ARI201607020"
+    }
+   ],
+   "plate": {
+    "runs": 11,
+    "strikeouts": 13,
+    "walks": 4,
+    "duration_minutes": 175
+   },
+   "final_ejections": [
+    {
+     "who": "Diamondbacks manager Chip Hale",
+     "umpire_id": 427286,
+     "umpire": "Brian Knight",
+     "position": "HP",
+     "inning": 6,
+     "half": null,
+     "source": "Retrosheet (MLB feed leaves the umpire blank)"
+    }
+   ]
+  },
+  "62": {
+   "attendance_id": 62,
+   "game_pk": 490310,
+   "source": "https://statsapi.mlb.com/api/v1/game/490310/boxscore",
+   "officials": [
+    {
+     "id": 427413,
+     "name": "Tony Randazzo",
+     "position": "HP"
+    },
+    {
+     "id": 427103,
+     "name": "Gerry Davis",
+     "position": "1B"
+    },
+    {
+     "id": 573596,
+     "name": "Pat Hoberg",
+     "position": "2B"
+    },
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 1,
+    "strikeouts": 13,
+    "walks": 2,
+    "duration_minutes": 133
+   }
+  },
+  "63": {
+   "attendance_id": 63,
+   "game_pk": 490344,
+   "source": "https://statsapi.mlb.com/api/v1/game/490344/boxscore",
+   "officials": [
+    {
+     "id": 482608,
+     "name": "Scott Barry",
+     "position": "HP"
+    },
+    {
+     "id": 427344,
+     "name": "Bill Miller",
+     "position": "1B"
+    },
+    {
+     "id": 427144,
+     "name": "Paul Emmel",
+     "position": "2B"
+    },
+    {
+     "id": 511890,
+     "name": "Quinn Wolcott",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 8,
+    "strikeouts": 14,
+    "walks": 5,
+    "duration_minutes": 148
+   }
+  },
+  "64": {
+   "attendance_id": 64,
+   "game_pk": 491069,
+   "source": "https://statsapi.mlb.com/api/v1/game/491069/boxscore",
+   "officials": [
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "HP"
+    },
+    {
+     "id": 427103,
+     "name": "Gerry Davis",
+     "position": "1B"
+    },
+    {
+     "id": 573596,
+     "name": "Pat Hoberg",
+     "position": "2B"
+    },
+    {
+     "id": 427413,
+     "name": "Tony Randazzo",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 5,
+    "strikeouts": 23,
+    "walks": 9,
+    "duration_minutes": 254
+   }
+  },
+  "65": {
+   "attendance_id": 65,
+   "game_pk": 491294,
+   "source": "https://statsapi.mlb.com/api/v1/game/491294/boxscore",
+   "officials": [
+    {
+     "id": 573596,
+     "name": "Pat Hoberg",
+     "position": "HP"
+    },
+    {
+     "id": 427103,
+     "name": "Gerry Davis",
+     "position": "1B"
+    },
+    {
+     "id": 427413,
+     "name": "Tony Randazzo",
+     "position": "2B"
+    },
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 11,
+    "strikeouts": 18,
+    "walks": 20,
+    "duration_minutes": 284
+   }
+  },
+  "66": {
+   "attendance_id": 66,
+   "game_pk": 491309,
+   "source": "https://statsapi.mlb.com/api/v1/game/491309/boxscore",
+   "officials": [
+    {
+     "id": 427103,
+     "name": "Gerry Davis",
+     "position": "HP"
+    },
+    {
+     "id": 427413,
+     "name": "Tony Randazzo",
+     "position": "1B"
+    },
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "2B"
+    },
+    {
+     "id": 573596,
+     "name": "Pat Hoberg",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 8,
+    "strikeouts": 21,
+    "walks": 5,
+    "duration_minutes": 174
+   }
+  },
+  "67": {
+   "attendance_id": 67,
+   "game_pk": 491324,
+   "source": "https://statsapi.mlb.com/api/v1/game/491324/boxscore",
+   "officials": [
+    {
+     "id": 427413,
+     "name": "Tony Randazzo",
+     "position": "HP"
+    },
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "1B"
+    },
+    {
+     "id": 573596,
+     "name": "Pat Hoberg",
+     "position": "2B"
+    },
+    {
+     "id": 427103,
+     "name": "Gerry Davis",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 16,
+    "strikeouts": 15,
+    "walks": 7,
+    "duration_minutes": 214
+   }
+  },
+  "68": {
+   "attendance_id": 68,
+   "game_pk": 491554,
+   "source": "https://statsapi.mlb.com/api/v1/game/491554/boxscore",
+   "officials": [
+    {
+     "id": 573596,
+     "name": "Pat Hoberg",
+     "position": "HP"
+    },
+    {
+     "id": 524988,
+     "name": "Tom Woodring",
+     "position": "1B"
+    },
+    {
+     "id": 427103,
+     "name": "Gerry Davis",
+     "position": "2B"
+    },
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 11,
+    "strikeouts": 19,
+    "walks": 4,
+    "duration_minutes": 208
+   }
+  },
+  "69": {
+   "attendance_id": 69,
+   "game_pk": 491569,
+   "source": "https://statsapi.mlb.com/api/v1/game/491569/boxscore",
+   "officials": [
+    {
+     "id": 524988,
+     "name": "Tom Woodring",
+     "position": "HP"
+    },
+    {
+     "id": 427103,
+     "name": "Gerry Davis",
+     "position": "1B"
+    },
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "2B"
+    },
+    {
+     "id": 573596,
+     "name": "Pat Hoberg",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 10,
+    "strikeouts": 17,
+    "walks": 8,
+    "duration_minutes": 193
+   }
+  },
+  "70": {
+   "attendance_id": 70,
+   "game_pk": 491579,
+   "source": "https://statsapi.mlb.com/api/v1/game/491579/boxscore",
+   "officials": [
+    {
+     "id": 547380,
+     "name": "Carlos Torres",
+     "position": "HP"
+    },
+    {
+     "id": 427108,
+     "name": "Dana DeMuth",
+     "position": "1B"
+    },
+    {
+     "id": 427361,
+     "name": "Paul Nauert",
+     "position": "2B"
+    },
+    {
+     "id": 521251,
+     "name": "Ben May",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 4,
+    "strikeouts": 19,
+    "walks": 2,
+    "duration_minutes": 160
+   }
+  },
+  "71": {
+   "attendance_id": 71,
+   "game_pk": 491875,
+   "source": "https://statsapi.mlb.com/api/v1/game/491875/boxscore",
+   "officials": [
+    {
+     "id": 427168,
+     "name": "Marty Foster",
+     "position": "HP"
+    },
+    {
+     "id": 483912,
+     "name": "Mike Muchlinski",
+     "position": "1B"
+    },
+    {
+     "id": 577468,
+     "name": "Roberto Ortiz",
+     "position": "2B"
+    },
+    {
+     "id": 427552,
+     "name": "Mike Winters",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 14,
+    "walks": 7,
+    "duration_minutes": 185
+   }
+  },
+  "72": {
+   "attendance_id": 72,
+   "game_pk": 492125,
+   "source": "https://statsapi.mlb.com/api/v1/game/492125/boxscore",
+   "officials": [
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "HP"
+    },
+    {
+     "id": 503490,
+     "name": "Chris Segal",
+     "position": "1B"
+    },
+    {
+     "id": 427538,
+     "name": "Joe West",
+     "position": "2B"
+    },
+    {
+     "id": 521251,
+     "name": "Ben May",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 9,
+    "strikeouts": 21,
+    "walks": 10,
+    "duration_minutes": 220
+   }
+  },
+  "73": {
+   "attendance_id": 73,
+   "game_pk": 492392,
+   "source": "https://statsapi.mlb.com/api/v1/game/492392/boxscore",
+   "officials": [
+    {
+     "id": 482620,
+     "name": "Chris Conroy",
+     "position": "HP"
+    },
+    {
+     "id": 503502,
+     "name": "Ryan Blakney",
+     "position": "1B"
+    },
+    {
+     "id": 427339,
+     "name": "Jerry Meals",
+     "position": "2B"
+    },
+    {
+     "id": 427292,
+     "name": "Ron Kulpa",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 5,
+    "strikeouts": 21,
+    "walks": 4,
+    "duration_minutes": 171
+   }
+  },
+  "74": {
+   "attendance_id": 74,
+   "game_pk": 529487,
+   "source": "https://statsapi.mlb.com/api/v1/game/529487/boxscore",
+   "officials": [
+    {
+     "id": 431232,
+     "name": "Chad Fairchild",
+     "position": "HP"
+    },
+    {
+     "id": 482631,
+     "name": "Mike Estabrook",
+     "position": "1B"
+    },
+    {
+     "id": 427315,
+     "name": "Alfonso Márquez",
+     "position": "2B"
+    },
+    {
+     "id": 427129,
+     "name": "Bruce Dreckman",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 18,
+    "walks": 5,
+    "duration_minutes": 161
+   }
+  },
+  "75": {
+   "attendance_id": 75,
+   "game_pk": 529501,
+   "source": "https://statsapi.mlb.com/api/v1/game/529501/boxscore",
+   "officials": [
+    {
+     "id": 482631,
+     "name": "Mike Estabrook",
+     "position": "HP"
+    },
+    {
+     "id": 427315,
+     "name": "Alfonso Márquez",
+     "position": "1B"
+    },
+    {
+     "id": 427129,
+     "name": "Bruce Dreckman",
+     "position": "2B"
+    },
+    {
+     "id": 431232,
+     "name": "Chad Fairchild",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 4,
+    "strikeouts": 19,
+    "walks": 7,
+    "duration_minutes": 178
+   }
+  },
+  "76": {
+   "attendance_id": 76,
+   "game_pk": 529608,
+   "source": "https://statsapi.mlb.com/api/v1/game/529608/boxscore",
+   "officials": [
+    {
+     "id": 427509,
+     "name": "Tim Timmons",
+     "position": "HP"
+    },
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "1B"
+    },
+    {
+     "id": 483912,
+     "name": "Mike Muchlinski",
+     "position": "2B"
+    },
+    {
+     "id": 427552,
+     "name": "Mike Winters",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 6,
+    "strikeouts": 14,
+    "walks": 2,
+    "duration_minutes": 152
+   }
+  },
+  "77": {
+   "attendance_id": 77,
+   "game_pk": 529808,
+   "source": "https://statsapi.mlb.com/api/v1/game/529808/boxscore",
+   "officials": [
+    {
+     "id": 427168,
+     "name": "Marty Foster",
+     "position": "HP"
+    },
+    {
+     "id": 483919,
+     "name": "Mark Ripperger",
+     "position": "1B"
+    },
+    {
+     "id": 427538,
+     "name": "Joe West",
+     "position": "2B"
+    },
+    {
+     "id": 427139,
+     "name": "Doug Eddings",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 14,
+    "strikeouts": 19,
+    "walks": 6,
+    "duration_minutes": 170
+   }
+  },
+  "78": {
+   "attendance_id": 78,
+   "game_pk": 529823,
+   "source": "https://statsapi.mlb.com/api/v1/game/529823/boxscore",
+   "officials": [
+    {
+     "id": 483919,
+     "name": "Mark Ripperger",
+     "position": "HP"
+    },
+    {
+     "id": 427538,
+     "name": "Joe West",
+     "position": "1B"
+    },
+    {
+     "id": 427139,
+     "name": "Doug Eddings",
+     "position": "2B"
+    },
+    {
+     "id": 427168,
+     "name": "Marty Foster",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 16,
+    "strikeouts": 19,
+    "walks": 9,
+    "duration_minutes": 209
+   }
+  },
+  "79": {
+   "attendance_id": 79,
+   "game_pk": 531180,
+   "source": "https://statsapi.mlb.com/api/v1/game/531180/boxscore",
+   "officials": [
+    {
+     "id": 427509,
+     "name": "Tim Timmons",
+     "position": "HP"
+    },
+    {
+     "id": 483912,
+     "name": "Mike Muchlinski",
+     "position": "1B"
+    },
+    {
+     "id": 427552,
+     "name": "Mike Winters",
+     "position": "2B"
+    },
+    {
+     "id": 596740,
+     "name": "Jansen Visconti",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 12,
+    "strikeouts": 17,
+    "walks": 11,
+    "duration_minutes": 200
+   }
+  },
+  "80": {
+   "attendance_id": 80,
+   "game_pk": 531189,
+   "source": "https://statsapi.mlb.com/api/v1/game/531189/boxscore",
+   "officials": [
+    {
+     "id": 427554,
+     "name": "Jim Wolf",
+     "position": "HP"
+    },
+    {
+     "id": 427235,
+     "name": "Sam Holbrook",
+     "position": "1B"
+    },
+    {
+     "id": 594151,
+     "name": "Ramon De Jesus",
+     "position": "2B"
+    },
+    {
+     "id": 427315,
+     "name": "Alfonso Márquez",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 9,
+    "strikeouts": 13,
+    "walks": 3,
+    "duration_minutes": 167
+   }
+  },
+  "81": {
+   "attendance_id": 81,
+   "game_pk": 531355,
+   "source": "https://statsapi.mlb.com/api/v1/game/531355/boxscore",
+   "officials": [
+    {
+     "id": 427164,
+     "name": "Andy Fletcher",
+     "position": "HP"
+    },
+    {
+     "id": 596805,
+     "name": "John Libka",
+     "position": "1B"
+    },
+    {
+     "id": 427344,
+     "name": "Bill Miller",
+     "position": "2B"
+    },
+    {
+     "id": 427362,
+     "name": "Jeff Nelson",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 8,
+    "strikeouts": 16,
+    "walks": 8,
+    "duration_minutes": 188
+   }
+  },
+  "82": {
+   "attendance_id": 82,
+   "game_pk": 531452,
+   "source": "https://statsapi.mlb.com/api/v1/game/531452/boxscore",
+   "officials": [
+    {
+     "id": 427533,
+     "name": "Mark Wegner",
+     "position": "HP"
+    },
+    {
+     "id": 483630,
+     "name": "John Tumpane",
+     "position": "1B"
+    },
+    {
+     "id": 427424,
+     "name": "Jim Reynolds",
+     "position": "2B"
+    },
+    {
+     "id": 605672,
+     "name": "Jeremie Rehak",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 10,
+    "strikeouts": 16,
+    "walks": 6,
+    "duration_minutes": 167
+   }
+  },
+  "83": {
+   "attendance_id": 83,
+   "game_pk": 531793,
+   "source": "https://statsapi.mlb.com/api/v1/game/531793/boxscore",
+   "officials": [
+    {
+     "id": 427224,
+     "name": "Ed Hickox",
+     "position": "HP"
+    },
+    {
+     "id": 573597,
+     "name": "Gabe Morales",
+     "position": "1B"
+    },
+    {
+     "id": 575629,
+     "name": "Shane Livensparger",
+     "position": "2B"
+    },
+    {
+     "id": 427339,
+     "name": "Jerry Meals",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 5,
+    "strikeouts": 33,
+    "walks": 14,
+    "duration_minutes": 302
+   }
+  },
+  "84": {
+   "attendance_id": 84,
+   "game_pk": 566287,
+   "source": "https://statsapi.mlb.com/api/v1/game/566287/boxscore",
+   "officials": [
+    {
+     "id": 483561,
+     "name": "Lance Barrett",
+     "position": "HP"
+    },
+    {
+     "id": 427156,
+     "name": "Mike Everitt",
+     "position": "1B"
+    },
+    {
+     "id": 427534,
+     "name": "Bill Welke",
+     "position": "2B"
+    },
+    {
+     "id": 427197,
+     "name": "Chris Guccione",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 19,
+    "walks": 2,
+    "duration_minutes": 170
+   }
+  },
+  "85": {
+   "attendance_id": 85,
+   "game_pk": 564770,
+   "source": "https://statsapi.mlb.com/api/v1/game/564770/boxscore",
+   "officials": [
+    {
+     "id": 544728,
+     "name": "Nic Lentz",
+     "position": "HP"
+    },
+    {
+     "id": 503077,
+     "name": "Adam Hamari",
+     "position": "1B"
+    },
+    {
+     "id": 429805,
+     "name": "Todd Tichenor",
+     "position": "2B"
+    },
+    {
+     "id": 427093,
+     "name": "Phil Cuzzi",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 8,
+    "strikeouts": 19,
+    "walks": 9,
+    "duration_minutes": 231
+   }
+  },
+  "86": {
+   "attendance_id": 86,
+   "game_pk": 565468,
+   "source": "https://statsapi.mlb.com/api/v1/game/565468/boxscore",
+   "officials": [
+    {
+     "id": 503077,
+     "name": "Adam Hamari",
+     "position": "HP"
+    },
+    {
+     "id": 521251,
+     "name": "Ben May",
+     "position": "1B"
+    },
+    {
+     "id": 427093,
+     "name": "Phil Cuzzi",
+     "position": "2B"
+    },
+    {
+     "id": 429805,
+     "name": "Todd Tichenor",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 11,
+    "strikeouts": 17,
+    "walks": 7,
+    "duration_minutes": 222
+   }
+  },
+  "87": {
+   "attendance_id": 87,
+   "game_pk": 566333,
+   "source": "https://statsapi.mlb.com/api/v1/game/566333/boxscore",
+   "officials": [
+    {
+     "id": 427286,
+     "name": "Brian Knight",
+     "position": "HP"
+    },
+    {
+     "id": 573596,
+     "name": "Pat Hoberg",
+     "position": "1B"
+    },
+    {
+     "id": 427184,
+     "name": "Greg Gibson",
+     "position": "2B"
+    },
+    {
+     "id": 427103,
+     "name": "Gerry Davis",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 11,
+    "strikeouts": 20,
+    "walks": 9,
+    "duration_minutes": 183
+   }
+  },
+  "88": {
+   "attendance_id": 88,
+   "game_pk": 566339,
+   "source": "https://statsapi.mlb.com/api/v1/game/566339/boxscore",
+   "officials": [
+    {
+     "id": 521251,
+     "name": "Ben May",
+     "position": "HP"
+    },
+    {
+     "id": 503077,
+     "name": "Adam Hamari",
+     "position": "1B"
+    },
+    {
+     "id": 427206,
+     "name": "Tom Hallion",
+     "position": "2B"
+    },
+    {
+     "id": 429805,
+     "name": "Todd Tichenor",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 4,
+    "strikeouts": 16,
+    "walks": 8,
+    "duration_minutes": 174
+   }
+  },
+  "89": {
+   "attendance_id": 89,
+   "game_pk": 633389,
+   "source": "https://statsapi.mlb.com/api/v1/game/633389/boxscore",
+   "officials": [
+    {
+     "id": 427315,
+     "name": "Alfonso Márquez",
+     "position": "HP"
+    },
+    {
+     "id": 483561,
+     "name": "Lance Barrett",
+     "position": "1B"
+    },
+    {
+     "id": 644760,
+     "name": "Adam Beck",
+     "position": "2B"
+    },
+    {
+     "id": 427509,
+     "name": "Tim Timmons",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 9,
+    "strikeouts": 15,
+    "walks": 9,
+    "duration_minutes": 226
+   }
+  },
+  "90": {
+   "attendance_id": 90,
+   "game_pk": 633157,
+   "source": "https://statsapi.mlb.com/api/v1/game/633157/boxscore",
+   "officials": [
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "HP"
+    },
+    {
+     "id": 427184,
+     "name": "Greg Gibson",
+     "position": "1B"
+    },
+    {
+     "id": 607884,
+     "name": "Paul Clemons",
+     "position": "2B"
+    },
+    {
+     "id": 427103,
+     "name": "Gerry Davis",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 8,
+    "strikeouts": 19,
+    "walks": 1,
+    "duration_minutes": 196
+   }
+  },
+  "91": {
+   "attendance_id": 91,
+   "game_pk": 662223,
+   "source": "https://statsapi.mlb.com/api/v1/game/662223/boxscore",
+   "officials": [
+    {
+     "id": 623946,
+     "name": "Malachi Moore",
+     "position": "HP"
+    },
+    {
+     "id": 427206,
+     "name": "Tom Hallion",
+     "position": "1B"
+    },
+    {
+     "id": 483919,
+     "name": "Mark Ripperger",
+     "position": "2B"
+    },
+    {
+     "id": 427093,
+     "name": "Phil Cuzzi",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 15,
+    "strikeouts": 12,
+    "walks": 7,
+    "duration_minutes": 178
+   }
+  },
+  "92": {
+   "attendance_id": 92,
+   "game_pk": 662256,
+   "source": "https://statsapi.mlb.com/api/v1/game/662256/boxscore",
+   "officials": [
+    {
+     "id": 483569,
+     "name": "Vic Carapazza",
+     "position": "HP"
+    },
+    {
+     "id": 605670,
+     "name": "Dan Merzel",
+     "position": "1B"
+    },
+    {
+     "id": 482641,
+     "name": "Adrian Johnson",
+     "position": "2B"
+    },
+    {
+     "id": 427220,
+     "name": "Angel Hernandez",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 6,
+    "strikeouts": 20,
+    "walks": 3,
+    "duration_minutes": 161
+   }
+  },
+  "93": {
+   "attendance_id": 93,
+   "game_pk": 662221,
+   "source": "https://statsapi.mlb.com/api/v1/game/662221/boxscore",
+   "officials": [
+    {
+     "id": 482641,
+     "name": "Adrian Johnson",
+     "position": "HP"
+    },
+    {
+     "id": 545402,
+     "name": "John Bacon",
+     "position": "1B"
+    },
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "2B"
+    },
+    {
+     "id": 504381,
+     "name": "Will Little",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 5,
+    "strikeouts": 10,
+    "walks": 7,
+    "duration_minutes": 156
+   }
+  },
+  "94": {
+   "attendance_id": 94,
+   "game_pk": 662250,
+   "source": "https://statsapi.mlb.com/api/v1/game/662250/boxscore",
+   "officials": [
+    {
+     "id": 427243,
+     "name": "Marvin Hudson",
+     "position": "HP"
+    },
+    {
+     "id": 605671,
+     "name": "Charlie Ramos",
+     "position": "1B"
+    },
+    {
+     "id": 503502,
+     "name": "Ryan Blakney",
+     "position": "2B"
+    },
+    {
+     "id": 483630,
+     "name": "John Tumpane",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "ejections": [
+    {
+     "description": "Rockies manager Bud Black ejected by 3B umpire John Tumpane.",
+     "inning": 5,
+     "half": "bottom"
+    }
+   ],
+   "retrosheet_ejections": [
+    {
+     "ejected": "Bud Black",
+     "role": "Manager",
+     "team": "COL",
+     "umpire": "John Tumpane",
+     "umpire_id": 483630,
+     "inning": "5",
+     "reason": "Replay review",
+     "retrosheet_game": "SDN202208021"
+    }
+   ],
+   "plate": {
+    "runs": 18,
+    "strikeouts": 16,
+    "walks": 8,
+    "duration_minutes": 215
+   },
+   "final_ejections": [
+    {
+     "who": "Rockies manager Bud Black",
+     "umpire_id": 483630,
+     "umpire": "John Tumpane",
+     "position": "3B",
+     "inning": 5,
+     "half": "bottom",
+     "source": "MLB play-by-play"
+    }
+   ]
+  },
+  "95": {
+   "attendance_id": 95,
+   "game_pk": 662220,
+   "source": "https://statsapi.mlb.com/api/v1/game/662220/boxscore",
+   "officials": [
+    {
+     "id": 482641,
+     "name": "Adrian Johnson",
+     "position": "HP"
+    },
+    {
+     "id": 503502,
+     "name": "Ryan Blakney",
+     "position": "1B"
+    },
+    {
+     "id": 483630,
+     "name": "John Tumpane",
+     "position": "2B"
+    },
+    {
+     "id": 605671,
+     "name": "Charlie Ramos",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 5,
+    "strikeouts": 15,
+    "walks": 7,
+    "duration_minutes": 190
+   }
+  },
+  "96": {
+   "attendance_id": 96,
+   "game_pk": 662182,
+   "source": "https://statsapi.mlb.com/api/v1/game/662182/boxscore",
+   "officials": [
+    {
+     "id": 503586,
+     "name": "Tripp Gibson",
+     "position": "HP"
+    },
+    {
+     "id": 427113,
+     "name": "Laz Diaz",
+     "position": "1B"
+    },
+    {
+     "id": 427366,
+     "name": "Brian O'Nora",
+     "position": "2B"
+    },
+    {
+     "id": 521051,
+     "name": "Nick Mahrley",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 4,
+    "strikeouts": 14,
+    "walks": 8,
+    "duration_minutes": 199
+   }
+  },
+  "97": {
+   "attendance_id": 97,
+   "game_pk": 662216,
+   "source": "https://statsapi.mlb.com/api/v1/game/662216/boxscore",
+   "officials": [
+    {
+     "id": 605674,
+     "name": "Ryan Wills",
+     "position": "HP"
+    },
+    {
+     "id": 490319,
+     "name": "Jordan Baker",
+     "position": "1B"
+    },
+    {
+     "id": 427197,
+     "name": "Chris Guccione",
+     "position": "2B"
+    },
+    {
+     "id": 483919,
+     "name": "Mark Ripperger",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 9,
+    "strikeouts": 13,
+    "walks": 7,
+    "duration_minutes": 183
+   }
+  },
+  "98": {
+   "attendance_id": 98,
+   "game_pk": 662204,
+   "source": "https://statsapi.mlb.com/api/v1/game/662204/boxscore",
+   "officials": [
+    {
+     "id": 427339,
+     "name": "Jerry Meals",
+     "position": "HP"
+    },
+    {
+     "id": 639723,
+     "name": "Brennan Miller",
+     "position": "1B"
+    },
+    {
+     "id": 596740,
+     "name": "Jansen Visconti",
+     "position": "2B"
+    },
+    {
+     "id": 483569,
+     "name": "Vic Carapazza",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 5,
+    "strikeouts": 7,
+    "walks": 4,
+    "duration_minutes": 176
+   }
+  },
+  "99": {
+   "attendance_id": 99,
+   "game_pk": 662203,
+   "source": "https://statsapi.mlb.com/api/v1/game/662203/boxscore",
+   "officials": [
+    {
+     "id": 639723,
+     "name": "Brennan Miller",
+     "position": "HP"
+    },
+    {
+     "id": 596740,
+     "name": "Jansen Visconti",
+     "position": "1B"
+    },
+    {
+     "id": 483569,
+     "name": "Vic Carapazza",
+     "position": "2B"
+    },
+    {
+     "id": 427339,
+     "name": "Jerry Meals",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 1,
+    "strikeouts": 20,
+    "walks": 6,
+    "duration_minutes": 175
+   }
+  },
+  "100": {
+   "attendance_id": 100,
+   "game_pk": 662210,
+   "source": "https://statsapi.mlb.com/api/v1/game/662210/boxscore",
+   "officials": [
+    {
+     "id": 503493,
+     "name": "Sean Barber",
+     "position": "HP"
+    },
+    {
+     "id": 482663,
+     "name": "David Rackley",
+     "position": "1B"
+    },
+    {
+     "id": 554242,
+     "name": "Edwin Moscoso",
+     "position": "2B"
+    },
+    {
+     "id": 427520,
+     "name": "Larry Vanover",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 21,
+    "walks": 13,
+    "duration_minutes": 249
+   }
+  },
+  "101": {
+   "attendance_id": 101,
+   "game_pk": 715731,
+   "source": "https://statsapi.mlb.com/api/v1/game/715731/boxscore",
+   "officials": [
+    {
+     "id": 427286,
+     "name": "Brian Knight",
+     "position": "HP"
+    },
+    {
+     "id": 427019,
+     "name": "Ted Barrett",
+     "position": "1B"
+    },
+    {
+     "id": 503077,
+     "name": "Adam Hamari",
+     "position": "2B"
+    },
+    {
+     "id": 511890,
+     "name": "Quinn Wolcott",
+     "position": "3B"
+    },
+    {
+     "id": 427139,
+     "name": "Doug Eddings",
+     "position": "LF"
+    },
+    {
+     "id": 429805,
+     "name": "Todd Tichenor",
+     "position": "RF"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 2,
+    "strikeouts": 20,
+    "walks": 3,
+    "duration_minutes": 163
+   }
+  },
+  "102": {
+   "attendance_id": 102,
+   "game_pk": 718533,
+   "source": "https://statsapi.mlb.com/api/v1/game/718533/boxscore",
+   "officials": [
+    {
+     "id": 427344,
+     "name": "Bill Miller",
+     "position": "HP"
+    },
+    {
+     "id": 489985,
+     "name": "Chad Whitson",
+     "position": "1B"
+    },
+    {
+     "id": 577468,
+     "name": "Roberto Ortiz",
+     "position": "2B"
+    },
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 2,
+    "strikeouts": 17,
+    "walks": 5,
+    "duration_minutes": 142
+   }
+  },
+  "103": {
+   "attendance_id": 103,
+   "game_pk": 718345,
+   "source": "https://statsapi.mlb.com/api/v1/game/718345/boxscore",
+   "officials": [
+    {
+     "id": 431232,
+     "name": "Chad Fairchild",
+     "position": "HP"
+    },
+    {
+     "id": 544728,
+     "name": "Nic Lentz",
+     "position": "1B"
+    },
+    {
+     "id": 605672,
+     "name": "Jeremie Rehak",
+     "position": "2B"
+    },
+    {
+     "id": 427144,
+     "name": "Paul Emmel",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 11,
+    "strikeouts": 20,
+    "walks": 4,
+    "duration_minutes": 161
+   }
+  },
+  "104": {
+   "attendance_id": 104,
+   "game_pk": 717903,
+   "source": "https://statsapi.mlb.com/api/v1/game/717903/boxscore",
+   "officials": [
+    {
+     "id": 483919,
+     "name": "Mark Ripperger",
+     "position": "HP"
+    },
+    {
+     "id": 575629,
+     "name": "Shane Livensparger",
+     "position": "1B"
+    },
+    {
+     "id": 427093,
+     "name": "Phil Cuzzi",
+     "position": "2B"
+    },
+    {
+     "id": 605674,
+     "name": "Ryan Wills",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 6,
+    "strikeouts": 19,
+    "walks": 7,
+    "duration_minutes": 152
+   }
+  },
+  "105": {
+   "attendance_id": 105,
+   "game_pk": 717861,
+   "source": "https://statsapi.mlb.com/api/v1/game/717861/boxscore",
+   "officials": [
+    {
+     "id": 503077,
+     "name": "Adam Hamari",
+     "position": "HP"
+    },
+    {
+     "id": 521051,
+     "name": "Nick Mahrley",
+     "position": "1B"
+    },
+    {
+     "id": 483569,
+     "name": "Vic Carapazza",
+     "position": "2B"
+    },
+    {
+     "id": 427299,
+     "name": "Jerry Layne",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 11,
+    "strikeouts": 21,
+    "walks": 11,
+    "duration_minutes": 165
+   }
+  },
+  "106": {
+   "attendance_id": 106,
+   "game_pk": 717863,
+   "source": "https://statsapi.mlb.com/api/v1/game/717863/boxscore",
+   "officials": [
+    {
+     "id": 427413,
+     "name": "Tony Randazzo",
+     "position": "HP"
+    },
+    {
+     "id": 573769,
+     "name": "Jeremy Riggs",
+     "position": "1B"
+    },
+    {
+     "id": 427286,
+     "name": "Brian Knight",
+     "position": "2B"
+    },
+    {
+     "id": 605673,
+     "name": "Alex Tosi",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 13,
+    "strikeouts": 16,
+    "walks": 7,
+    "duration_minutes": 166
+   }
+  },
+  "107": {
+   "attendance_id": 107,
+   "game_pk": 717772,
+   "source": "https://statsapi.mlb.com/api/v1/game/717772/boxscore",
+   "officials": [
+    {
+     "id": 503490,
+     "name": "Chris Segal",
+     "position": "HP"
+    },
+    {
+     "id": 482663,
+     "name": "David Rackley",
+     "position": "1B"
+    },
+    {
+     "id": 554242,
+     "name": "Edwin Moscoso",
+     "position": "2B"
+    },
+    {
+     "id": 608158,
+     "name": "Nate Tomlinson",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 9,
+    "strikeouts": 15,
+    "walks": 5,
+    "duration_minutes": 138
+   }
+  },
+  "108": {
+   "attendance_id": 108,
+   "game_pk": 717717,
+   "source": "https://statsapi.mlb.com/api/v1/game/717717/boxscore",
+   "officials": [
+    {
+     "id": 427554,
+     "name": "Jim Wolf",
+     "position": "HP"
+    },
+    {
+     "id": 483912,
+     "name": "Mike Muchlinski",
+     "position": "1B"
+    },
+    {
+     "id": 503493,
+     "name": "Sean Barber",
+     "position": "2B"
+    },
+    {
+     "id": 484198,
+     "name": "Alan Porter",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 2,
+    "strikeouts": 23,
+    "walks": 6,
+    "duration_minutes": 144
+   }
+  },
+  "109": {
+   "attendance_id": 109,
+   "game_pk": 717610,
+   "source": "https://statsapi.mlb.com/api/v1/game/717610/boxscore",
+   "officials": [
+    {
+     "id": 482666,
+     "name": "D.J. Reyburn",
+     "position": "HP"
+    },
+    {
+     "id": 623949,
+     "name": "Clint Vondrak",
+     "position": "1B"
+    },
+    {
+     "id": 596805,
+     "name": "John Libka",
+     "position": "2B"
+    },
+    {
+     "id": 428442,
+     "name": "James Hoye",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 11,
+    "strikeouts": 17,
+    "walks": 7,
+    "duration_minutes": 189
+   }
+  },
+  "110": {
+   "attendance_id": 110,
+   "game_pk": 717518,
+   "source": "https://statsapi.mlb.com/api/v1/game/717518/boxscore",
+   "officials": [
+    {
+     "id": 639723,
+     "name": "Brennan Miller",
+     "position": "HP"
+    },
+    {
+     "id": 658292,
+     "name": "Derek Thomas",
+     "position": "1B"
+    },
+    {
+     "id": 503586,
+     "name": "Tripp Gibson",
+     "position": "2B"
+    },
+    {
+     "id": 427053,
+     "name": "Mark Carlson",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 15,
+    "strikeouts": 18,
+    "walks": 9,
+    "duration_minutes": 176
+   }
+  },
+  "111": {
+   "attendance_id": 111,
+   "game_pk": 717439,
+   "source": "https://statsapi.mlb.com/api/v1/game/717439/boxscore",
+   "officials": [
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "HP"
+    },
+    {
+     "id": 427344,
+     "name": "Bill Miller",
+     "position": "1B"
+    },
+    {
+     "id": 521051,
+     "name": "Nick Mahrley",
+     "position": "2B"
+    },
+    {
+     "id": 503077,
+     "name": "Adam Hamari",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 5,
+    "strikeouts": 21,
+    "walks": 8,
+    "duration_minutes": 154
+   }
+  },
+  "112": {
+   "attendance_id": 112,
+   "game_pk": 717276,
+   "source": "https://statsapi.mlb.com/api/v1/game/717276/boxscore",
+   "officials": [
+    {
+     "id": 427537,
+     "name": "Hunter Wendelstedt",
+     "position": "HP"
+    },
+    {
+     "id": 483630,
+     "name": "John Tumpane",
+     "position": "1B"
+    },
+    {
+     "id": 607884,
+     "name": "Paul Clemons",
+     "position": "2B"
+    },
+    {
+     "id": 427243,
+     "name": "Marvin Hudson",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 12,
+    "strikeouts": 18,
+    "walks": 10,
+    "duration_minutes": 173
+   }
+  },
+  "113": {
+   "attendance_id": 113,
+   "game_pk": 717258,
+   "source": "https://statsapi.mlb.com/api/v1/game/717258/boxscore",
+   "officials": [
+    {
+     "id": 483630,
+     "name": "John Tumpane",
+     "position": "HP"
+    },
+    {
+     "id": 607884,
+     "name": "Paul Clemons",
+     "position": "1B"
+    },
+    {
+     "id": 427243,
+     "name": "Marvin Hudson",
+     "position": "2B"
+    },
+    {
+     "id": 427537,
+     "name": "Hunter Wendelstedt",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "ejections": [
+    {
+     "description": "Pirates pitcher Angel Perdomo ejected by 2B umpire Marvin Hudson.",
+     "inning": 7,
+     "half": "bottom"
+    },
+    {
+     "description": "Pirates manager Derek Shelton ejected by 3B umpire Hunter Wendelstedt.",
+     "inning": 7,
+     "half": "bottom"
+    }
+   ],
+   "plate": {
+    "runs": 6,
+    "strikeouts": 15,
+    "walks": 9,
+    "duration_minutes": 168
+   },
+   "final_ejections": [
+    {
+     "who": "Pirates pitcher Angel Perdomo",
+     "umpire_id": 427243,
+     "umpire": "Marvin Hudson",
+     "position": "2B",
+     "inning": 7,
+     "half": "bottom",
+     "source": "MLB play-by-play"
+    },
+    {
+     "who": "Pirates manager Derek Shelton",
+     "umpire_id": 427537,
+     "umpire": "Hunter Wendelstedt",
+     "position": "3B",
+     "inning": 7,
+     "half": "bottom",
+     "source": "MLB play-by-play"
+    }
+   ]
+  },
+  "114": {
+   "attendance_id": 114,
+   "game_pk": 716980,
+   "source": "https://statsapi.mlb.com/api/v1/game/716980/boxscore",
+   "officials": [
+    {
+     "id": 427113,
+     "name": "Laz Diaz",
+     "position": "HP"
+    },
+    {
+     "id": 482631,
+     "name": "Mike Estabrook",
+     "position": "1B"
+    },
+    {
+     "id": 427164,
+     "name": "Andy Fletcher",
+     "position": "2B"
+    },
+    {
+     "id": 623938,
+     "name": "Erich Bacchus",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 13,
+    "strikeouts": 14,
+    "walks": 6,
+    "duration_minutes": 175
+   }
+  },
+  "115": {
+   "attendance_id": 115,
+   "game_pk": 716919,
+   "source": "https://statsapi.mlb.com/api/v1/game/716919/boxscore",
+   "officials": [
+    {
+     "id": 482663,
+     "name": "David Rackley",
+     "position": "HP"
+    },
+    {
+     "id": 573769,
+     "name": "Jeremy Riggs",
+     "position": "1B"
+    },
+    {
+     "id": 608158,
+     "name": "Nate Tomlinson",
+     "position": "2B"
+    },
+    {
+     "id": 554242,
+     "name": "Edwin Moscoso",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 10,
+    "strikeouts": 18,
+    "walks": 11,
+    "duration_minutes": 202
+   }
+  },
+  "116": {
+   "attendance_id": 116,
+   "game_pk": 716887,
+   "source": "https://statsapi.mlb.com/api/v1/game/716887/boxscore",
+   "officials": [
+    {
+     "id": 621660,
+     "name": "Emil Jimenez",
+     "position": "HP"
+    },
+    {
+     "id": 427197,
+     "name": "Chris Guccione",
+     "position": "1B"
+    },
+    {
+     "id": 429805,
+     "name": "Todd Tichenor",
+     "position": "2B"
+    },
+    {
+     "id": 605673,
+     "name": "Alex Tosi",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 3,
+    "strikeouts": 21,
+    "walks": 5,
+    "duration_minutes": 151
+   }
+  },
+  "117": {
+   "attendance_id": 117,
+   "game_pk": 716720,
+   "source": "https://statsapi.mlb.com/api/v1/game/716720/boxscore",
+   "officials": [
+    {
+     "id": 573596,
+     "name": "Pat Hoberg",
+     "position": "HP"
+    },
+    {
+     "id": 665297,
+     "name": "Tom Hanahan",
+     "position": "1B"
+    },
+    {
+     "id": 598411,
+     "name": "Nestor Ceja",
+     "position": "2B"
+    },
+    {
+     "id": 427366,
+     "name": "Brian O'Nora",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 16,
+    "strikeouts": 17,
+    "walks": 13,
+    "duration_minutes": 211
+   }
+  },
+  "118": {
+   "attendance_id": 118,
+   "game_pk": 716516,
+   "source": "https://statsapi.mlb.com/api/v1/game/716516/boxscore",
+   "officials": [
+    {
+     "id": 665281,
+     "name": "Brian Walsh",
+     "position": "HP"
+    },
+    {
+     "id": 427286,
+     "name": "Brian Knight",
+     "position": "1B"
+    },
+    {
+     "id": 605670,
+     "name": "Dan Merzel",
+     "position": "2B"
+    },
+    {
+     "id": 429805,
+     "name": "Todd Tichenor",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 2,
+    "strikeouts": 22,
+    "walks": 9,
+    "duration_minutes": 163
+   }
+  },
+  "119": {
+   "attendance_id": 119,
+   "game_pk": 745512,
+   "source": "https://statsapi.mlb.com/api/v1/game/745512/boxscore",
+   "officials": [
+    {
+     "id": 665297,
+     "name": "Tom Hanahan",
+     "position": "HP"
+    },
+    {
+     "id": 605672,
+     "name": "Jeremie Rehak",
+     "position": "1B"
+    },
+    {
+     "id": 623949,
+     "name": "Clint Vondrak",
+     "position": "2B"
+    },
+    {
+     "id": 427533,
+     "name": "Mark Wegner",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 12,
+    "strikeouts": 19,
+    "walks": 12,
+    "duration_minutes": 185
+   }
+  },
+  "120": {
+   "attendance_id": 120,
+   "game_pk": 747128,
+   "source": "https://statsapi.mlb.com/api/v1/game/747128/boxscore",
+   "officials": [
+    {
+     "id": 511890,
+     "name": "Quinn Wolcott",
+     "position": "HP"
+    },
+    {
+     "id": 608093,
+     "name": "Junior Valentine",
+     "position": "1B"
+    },
+    {
+     "id": 594151,
+     "name": "Ramon De Jesus",
+     "position": "2B"
+    },
+    {
+     "id": 482641,
+     "name": "Adrian Johnson",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "ejections": [
+    {
+     "description": "Cubs manager Craig Counsell ejected by 1B umpire Junior Valentine.",
+     "inning": 4,
+     "half": "bottom"
+    }
+   ],
+   "plate": {
+    "runs": 2,
+    "strikeouts": 18,
+    "walks": 7,
+    "duration_minutes": 151
+   },
+   "final_ejections": [
+    {
+     "who": "Cubs manager Craig Counsell",
+     "umpire_id": 608093,
+     "umpire": "Junior Valentine",
+     "position": "1B",
+     "inning": 4,
+     "half": "bottom",
+     "source": "MLB play-by-play"
+    }
+   ]
+  },
+  "121": {
+   "attendance_id": 121,
+   "game_pk": 745385,
+   "source": "https://statsapi.mlb.com/api/v1/game/745385/boxscore",
+   "officials": [
+    {
+     "id": 427413,
+     "name": "Tony Randazzo",
+     "position": "HP"
+    },
+    {
+     "id": 605673,
+     "name": "Alex Tosi",
+     "position": "1B"
+    },
+    {
+     "id": 483564,
+     "name": "Dan Bellino",
+     "position": "2B"
+    },
+    {
+     "id": 427093,
+     "name": "Phil Cuzzi",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 9,
+    "strikeouts": 16,
+    "walks": 5,
+    "duration_minutes": 155
+   }
+  },
+  "122": {
+   "attendance_id": 122,
+   "game_pk": 746190,
+   "source": "https://statsapi.mlb.com/api/v1/game/746190/boxscore",
+   "officials": [
+    {
+     "id": 596805,
+     "name": "John Libka",
+     "position": "HP"
+    },
+    {
+     "id": 427128,
+     "name": "Rob Drake",
+     "position": "1B"
+    },
+    {
+     "id": 428442,
+     "name": "James Hoye",
+     "position": "2B"
+    },
+    {
+     "id": 605671,
+     "name": "Charlie Ramos",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 14,
+    "strikeouts": 22,
+    "walks": 6,
+    "duration_minutes": 167
+   }
+  },
+  "123": {
+   "attendance_id": 123,
+   "game_pk": 745378,
+   "source": "https://statsapi.mlb.com/api/v1/game/745378/boxscore",
+   "officials": [
+    {
+     "id": 596740,
+     "name": "Jansen Visconti",
+     "position": "HP"
+    },
+    {
+     "id": 483912,
+     "name": "Mike Muchlinski",
+     "position": "1B"
+    },
+    {
+     "id": 427164,
+     "name": "Andy Fletcher",
+     "position": "2B"
+    },
+    {
+     "id": 658536,
+     "name": "Austin Jones",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 20,
+    "walks": 2,
+    "duration_minutes": 154
+   }
+  },
+  "124": {
+   "attendance_id": 124,
+   "game_pk": 777959,
+   "source": "https://statsapi.mlb.com/api/v1/game/777959/boxscore",
+   "officials": [
+    {
+     "id": 521251,
+     "name": "Ben May",
+     "position": "HP"
+    },
+    {
+     "id": 658536,
+     "name": "Austin Jones",
+     "position": "1B"
+    },
+    {
+     "id": 431232,
+     "name": "Chad Fairchild",
+     "position": "2B"
+    },
+    {
+     "id": 427344,
+     "name": "Bill Miller",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 7,
+    "strikeouts": 12,
+    "walks": 4,
+    "duration_minutes": 141
+   }
+  },
+  "125": {
+   "attendance_id": 125,
+   "game_pk": 777342,
+   "source": "https://statsapi.mlb.com/api/v1/game/777342/boxscore",
+   "officials": [
+    {
+     "id": 639723,
+     "name": "Brennan Miller",
+     "position": "HP"
+    },
+    {
+     "id": 605672,
+     "name": "Jeremie Rehak",
+     "position": "1B"
+    },
+    {
+     "id": 691042,
+     "name": "Willie Traynor",
+     "position": "2B"
+    },
+    {
+     "id": 482620,
+     "name": "Chris Conroy",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 13,
+    "strikeouts": 16,
+    "walks": 10,
+    "duration_minutes": 169
+   }
+  },
+  "126": {
+   "attendance_id": 126,
+   "game_pk": 777185,
+   "source": "https://statsapi.mlb.com/api/v1/game/777185/boxscore",
+   "officials": [
+    {
+     "id": 665281,
+     "name": "Brian Walsh",
+     "position": "HP"
+    },
+    {
+     "id": 503586,
+     "name": "Tripp Gibson",
+     "position": "1B"
+    },
+    {
+     "id": 503502,
+     "name": "Ryan Blakney",
+     "position": "2B"
+    },
+    {
+     "id": 608093,
+     "name": "Junior Valentine",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "ejections": [
+    {
+     "description": "Padres manager Mike Shildt ejected by HP umpire Brian Walsh.",
+     "inning": 6,
+     "half": "top"
+    }
+   ],
+   "plate": {
+    "runs": 1,
+    "strikeouts": 17,
+    "walks": 6,
+    "duration_minutes": 151
+   },
+   "final_ejections": [
+    {
+     "who": "Padres manager Mike Shildt",
+     "umpire_id": 665281,
+     "umpire": "Brian Walsh",
+     "position": "HP",
+     "inning": 6,
+     "half": "top",
+     "source": "MLB play-by-play"
+    }
+   ]
+  },
+  "127": {
+   "attendance_id": 127,
+   "game_pk": 776986,
+   "source": "https://statsapi.mlb.com/api/v1/game/776986/boxscore",
+   "officials": [
+    {
+     "id": 577468,
+     "name": "Roberto Ortiz",
+     "position": "HP"
+    },
+    {
+     "id": 427344,
+     "name": "Bill Miller",
+     "position": "1B"
+    },
+    {
+     "id": 431232,
+     "name": "Chad Fairchild",
+     "position": "2B"
+    },
+    {
+     "id": 521251,
+     "name": "Ben May",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 6,
+    "strikeouts": 17,
+    "walks": 8,
+    "duration_minutes": 137
+   }
+  },
+  "128": {
+   "attendance_id": 128,
+   "game_pk": 776656,
+   "source": "https://statsapi.mlb.com/api/v1/game/776656/boxscore",
+   "officials": [
+    {
+     "id": 482666,
+     "name": "D.J. Reyburn",
+     "position": "HP"
+    },
+    {
+     "id": 503493,
+     "name": "Sean Barber",
+     "position": "1B"
+    },
+    {
+     "id": 428442,
+     "name": "James Hoye",
+     "position": "2B"
+    },
+    {
+     "id": 596805,
+     "name": "John Libka",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 9,
+    "strikeouts": 14,
+    "walks": 6,
+    "duration_minutes": 164
+   }
+  },
+  "129": {
+   "attendance_id": 129,
+   "game_pk": 824236,
+   "source": "https://statsapi.mlb.com/api/v1/game/824236/boxscore",
+   "officials": [
+    {
+     "id": 644760,
+     "name": "Adam Beck",
+     "position": "HP"
+    },
+    {
+     "id": 427248,
+     "name": "Dan Iassogna",
+     "position": "1B"
+    },
+    {
+     "id": 482666,
+     "name": "D.J. Reyburn",
+     "position": "2B"
+    },
+    {
+     "id": 665299,
+     "name": "Louie Krupa",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 12,
+    "strikeouts": 14,
+    "walks": 11,
+    "duration_minutes": 170
+   }
+  },
+  "130": {
+   "attendance_id": 130,
+   "game_pk": 824911,
+   "source": "https://statsapi.mlb.com/api/v1/game/824911/boxscore",
+   "officials": [
+    {
+     "id": 482641,
+     "name": "Adrian Johnson",
+     "position": "HP"
+    },
+    {
+     "id": 594151,
+     "name": "Ramon De Jesus",
+     "position": "1B"
+    },
+    {
+     "id": 665298,
+     "name": "Dexter Kelley",
+     "position": "2B"
+    },
+    {
+     "id": 607884,
+     "name": "Paul Clemons",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 10,
+    "strikeouts": 17,
+    "walks": 4,
+    "duration_minutes": 144
+   }
+  },
+  "131": {
+   "attendance_id": 131,
+   "game_pk": 824465,
+   "source": "https://statsapi.mlb.com/api/v1/game/824465/boxscore",
+   "officials": [
+    {
+     "id": 665297,
+     "name": "Tom Hanahan",
+     "position": "HP"
+    },
+    {
+     "id": 484499,
+     "name": "Manny Gonzalez",
+     "position": "1B"
+    },
+    {
+     "id": 676581,
+     "name": "James Jean",
+     "position": "2B"
+    },
+    {
+     "id": 482608,
+     "name": "Scott Barry",
+     "position": "3B"
+    }
+   ],
+   "verified": true,
+   "plate": {
+    "runs": 5,
+    "strikeouts": 17,
+    "walks": 7,
+    "duration_minutes": 134
+   }
+  }
+ },
+ "umpires": {
+  "427013": {
+   "birthDate": "1967-03-08",
+   "birthCity": "Brookhaven",
+   "birthStateProvince": "MS",
+   "birthCountry": "USA"
+  },
+  "427019": {
+   "birthDate": "1965-07-31",
+   "birthCity": "Pasco",
+   "birthStateProvince": "WA",
+   "birthCountry": "USA"
+  },
+  "427026": {
+   "birthDate": "1965-01-10",
+   "birthCity": "Ravenna",
+   "birthStateProvince": "OH",
+   "birthCountry": "USA"
+  },
+  "427053": {
+   "birthDate": "1969-07-11",
+   "birthCity": "Joliet",
+   "birthStateProvince": "IL",
+   "birthCountry": "USA"
+  },
+  "427058": {
+   "birthDate": "1955-10-04",
+   "birthCity": "Bismark",
+   "birthStateProvince": "ND",
+   "birthCountry": "USA"
+  },
+  "427081": {
+   "birthDate": "1966-12-18",
+   "birthCity": "Des Moines",
+   "birthStateProvince": "IA",
+   "birthCountry": "USA"
+  },
+  "427084": {
+   "birthDate": "1946-08-18",
+   "birthCity": "Fresno",
+   "birthStateProvince": "CA",
+   "birthCountry": "USA"
+  },
+  "427090": {
+   "birthDate": "1963-03-16",
+   "birthCity": "Spartanburg",
+   "birthStateProvince": "SC",
+   "birthCountry": "USA"
+  },
+  "427093": {
+   "birthDate": "1963-08-29",
+   "birthCity": "Newark",
+   "birthStateProvince": "NJ",
+   "birthCountry": "USA"
+  },
+  "427095": {
+   "birthDate": "1961-05-25",
+   "birthCity": "Los Angeles",
+   "birthStateProvince": "CA",
+   "birthCountry": "USA"
+  },
+  "427097": {
+   "birthDate": "1957-10-09",
+   "birthCity": "San Francisco",
+   "birthStateProvince": "CA",
+   "birthCountry": "USA"
+  },
+  "427099": {},
+  "427103": {
+   "birthDate": "1953-05-22",
+   "birthCity": "St. Louis",
+   "birthStateProvince": "MO",
+   "birthCountry": "USA"
+  },
+  "427108": {
+   "birthDate": "1956-05-30",
+   "birthCity": "Fremont",
+   "birthStateProvince": "OH",
+   "birthCountry": "USA"
+  },
+  "427113": {
+   "birthDate": "1963-03-29",
+   "birthCity": "Miami",
+   "birthStateProvince": "FL",
+   "birthCountry": "USA"
+  },
+  "427115": {
+   "birthDate": "1967-10-12",
+   "birthCity": "Dunkirk",
+   "birthStateProvince": "NY",
+   "birthCountry": "USA"
+  },
+  "427128": {
+   "birthDate": "1969-05-24",
+   "birthCity": "Indiana",
+   "birthStateProvince": "PA",
+   "birthCountry": "USA"
+  },
+  "427129": {
+   "birthDate": "1970-08-07",
+   "birthCity": "LeMars",
+   "birthStateProvince": "IA",
+   "birthCountry": "USA"
+  },
+  "427139": {
+   "birthDate": "1968-09-14",
+   "birthCity": "Las Cruces",
+   "birthStateProvince": "NM",
+   "birthCountry": "USA"
+  },
+  "427144": {
+   "birthDate": "1968-05-02",
+   "birthCity": "Midland",
+   "birthStateProvince": "MI",
+   "birthCountry": "USA"
+  },
+  "427156": {
+   "birthDate": "1964-08-22",
+   "birthCity": "Gallup",
+   "birthStateProvince": "NM",
+   "birthCountry": "USA"
+  },
+  "427164": {
+   "birthDate": "1966-11-17",
+   "birthCity": "Memphis",
+   "birthStateProvince": "TN",
+   "birthCountry": "USA"
+  },
+  "427168": {
+   "birthDate": "1963-11-25",
+   "birthCity": "Denver",
+   "birthStateProvince": "CO",
+   "birthCountry": "USA"
+  },
+  "427173": {
+   "birthDate": "1939-09-28",
+   "birthCity": "Milwaukee",
+   "birthStateProvince": "WI",
+   "birthCountry": "USA"
+  },
+  "427184": {
+   "birthDate": "1968-10-02",
+   "birthCity": "Ironton",
+   "birthStateProvince": "OH",
+   "birthCountry": "USA"
+  },
+  "427192": {
+   "birthDate": "1959-06-11",
+   "birthCity": "Whitestone",
+   "birthStateProvince": "NY",
+   "birthCountry": "USA"
+  },
+  "427197": {
+   "birthDate": "1974-06-06",
+   "birthCity": "Salida",
+   "birthStateProvince": "CO",
+   "birthCountry": "USA"
+  },
+  "427206": {
+   "birthDate": "1956-09-05",
+   "birthCity": "Saugerties",
+   "birthStateProvince": "NY",
+   "birthCountry": "USA"
+  },
+  "427220": {
+   "birthDate": "1961-08-26",
+   "birthCity": "Havana",
+   "birthCountry": "Cuba"
+  },
+  "427224": {
+   "birthDate": "1962-07-31",
+   "birthCity": "Deland",
+   "birthStateProvince": "FL",
+   "birthCountry": "USA"
+  },
+  "427234": {
+   "birthDate": "1955-06-29",
+   "birthCity": "Butler",
+   "birthStateProvince": "PA",
+   "birthCountry": "USA"
+  },
+  "427235": {
+   "birthDate": "1965-07-07",
+   "birthCity": "Morehead",
+   "birthStateProvince": "KY",
+   "birthCountry": "USA"
+  },
+  "427243": {
+   "birthDate": "1964-03-03",
+   "birthCity": "Marietta",
+   "birthStateProvince": "GA",
+   "birthCountry": "USA"
+  },
+  "427248": {
+   "birthDate": "1969-05-03",
+   "birthCity": "Bridgeport",
+   "birthStateProvince": "CT",
+   "birthCountry": "USA"
+  },
+  "427261": {
+   "birthDate": "1955-10-03",
+   "birthCity": "Toledo",
+   "birthStateProvince": "OH",
+   "birthCountry": "USA"
+  },
+  "427269": {
+   "birthDate": "1961-08-29",
+   "birthCity": "Coldwater",
+   "birthStateProvince": "MI",
+   "birthCountry": "USA"
+  },
+  "427286": {
+   "birthDate": "1974-10-02",
+   "birthCity": "Helena",
+   "birthStateProvince": "MT",
+   "birthCountry": "USA"
+  },
+  "427292": {
+   "birthDate": "1968-10-05",
+   "birthCity": "St. Louis",
+   "birthStateProvince": "MO",
+   "birthCountry": "USA"
+  },
+  "427299": {
+   "birthDate": "1958-09-28",
+   "birthCity": "Pikeville",
+   "birthStateProvince": "KY",
+   "birthCountry": "USA"
+  },
+  "427315": {
+   "birthDate": "1984-04-12",
+   "birthCity": "Zacatecas",
+   "birthCountry": "Mexico"
+  },
+  "427316": {
+   "birthDate": "1949-04-08",
+   "birthCity": "Covington",
+   "birthStateProvince": "KY",
+   "birthCountry": "USA"
+  },
+  "427339": {
+   "birthDate": "1961-10-20",
+   "birthCity": "Butler",
+   "birthStateProvince": "PA",
+   "birthCountry": "USA"
+  },
+  "427341": {
+   "birthDate": "1956-06-30",
+   "birthCity": "Nashville",
+   "birthStateProvince": "TN",
+   "birthCountry": "USA"
+  },
+  "427344": {
+   "birthDate": "1967-05-31",
+   "birthCity": "Vallejo",
+   "birthStateProvince": "CA",
+   "birthCountry": "USA"
+  },
+  "427346": {
+   "birthDate": "1948-11-03",
+   "birthCity": "San Francisco",
+   "birthStateProvince": "CA",
+   "birthCountry": "USA"
+  },
+  "427361": {
+   "birthDate": "1963-07-07",
+   "birthCity": "Louisville",
+   "birthStateProvince": "KY",
+   "birthCountry": "USA"
+  },
+  "427362": {
+   "birthDate": "1965-06-01",
+   "birthCity": "St. Paul",
+   "birthStateProvince": "MN",
+   "birthCountry": "USA"
+  },
+  "427366": {
+   "birthDate": "1963-02-07",
+   "birthCity": "Youngstown",
+   "birthStateProvince": "OH",
+   "birthCountry": "USA"
+  },
+  "427413": {
+   "birthDate": "1965-01-11",
+   "birthCity": "Chicago",
+   "birthStateProvince": "IL",
+   "birthCountry": "USA"
+  },
+  "427419": {
+   "birthDate": "1949-07-02",
+   "birthCity": "Sioux City",
+   "birthStateProvince": "IA",
+   "birthCountry": "USA"
+  },
+  "427424": {
+   "birthDate": "1968-12-22",
+   "birthCity": "Marlborough",
+   "birthStateProvince": "MA",
+   "birthCountry": "USA"
+  },
+  "427444": {
+   "birthDate": "1970-01-05",
+   "birthCity": "San Diego",
+   "birthStateProvince": "CA",
+   "birthCountry": "USA"
+  },
+  "427454": {
+   "birthDate": "1966-06-30",
+   "birthCity": "Eugene",
+   "birthStateProvince": "OR",
+   "birthCountry": "USA"
+  },
+  "427457": {
+   "birthDate": "1959-08-14",
+   "birthCity": "Eugene",
+   "birthStateProvince": "OR",
+   "birthCountry": "USA"
+  },
+  "427509": {
+   "birthDate": "1967-12-30",
+   "birthCity": "Columbus",
+   "birthStateProvince": "OH",
+   "birthCountry": "USA"
+  },
+  "427514": {
+   "birthDate": "1960-05-04",
+   "birthCity": "Saint Paul",
+   "birthStateProvince": "MN",
+   "birthCountry": "USA"
+  },
+  "427520": {
+   "birthDate": "1955-08-22",
+   "birthCity": "Owensboro",
+   "birthStateProvince": "KY",
+   "birthCountry": "USA"
+  },
+  "427533": {
+   "birthDate": "1972-03-04",
+   "birthCity": "St. Paul",
+   "birthStateProvince": "MN",
+   "birthCountry": "USA"
+  },
+  "427534": {
+   "birthDate": "1967-08-22",
+   "birthCity": "Coldwater",
+   "birthStateProvince": "MI",
+   "birthCountry": "USA"
+  },
+  "427537": {
+   "birthDate": "1971-06-22",
+   "birthCity": "Atlanta",
+   "birthStateProvince": "GA",
+   "birthCountry": "USA"
+  },
+  "427538": {
+   "birthDate": "1952-10-31",
+   "birthCity": "Asheville",
+   "birthStateProvince": "NC",
+   "birthCountry": "USA"
+  },
+  "427545": {},
+  "427552": {
+   "birthDate": "1958-11-19",
+   "birthCity": "Carlsbad",
+   "birthStateProvince": "CA",
+   "birthCountry": "USA"
+  },
+  "427554": {
+   "birthDate": "1969-07-24",
+   "birthCity": "West Hills",
+   "birthStateProvince": "CA",
+   "birthCountry": "USA"
+  },
+  "427556": {
+   "birthDate": "1954-02-06",
+   "birthCity": "Dixon",
+   "birthStateProvince": "IL",
+   "birthCountry": "USA"
+  },
+  "428442": {
+   "birthDate": "1971-02-08",
+   "birthCity": "Parma",
+   "birthStateProvince": "OH",
+   "birthCountry": "USA"
+  },
+  "429805": {
+   "birthDate": "1976-12-15",
+   "birthCity": "Lincoln",
+   "birthStateProvince": "NE",
+   "birthCountry": "USA"
+  },
+  "431232": {
+   "birthDate": "1970-12-30",
+   "birthCity": "Sandusky",
+   "birthStateProvince": "OH",
+   "birthCountry": "USA"
+  },
+  "482608": {
+   "birthDate": "1976-08-03",
+   "birthCity": "Battle Creek",
+   "birthStateProvince": "MI",
+   "birthCountry": "USA"
+  },
+  "482613": {},
+  "482620": {
+   "birthDate": "1974-07-22",
+   "birthCity": "North Adams",
+   "birthStateProvince": "MA",
+   "birthCountry": "USA"
+  },
+  "482631": {
+   "birthDate": "1976-07-28",
+   "birthCity": "Daytona Beach",
+   "birthStateProvince": "FL",
+   "birthCountry": "USA"
+  },
+  "482641": {
+   "birthDate": "1975-05-25",
+   "birthCity": "Houston",
+   "birthStateProvince": "TX",
+   "birthCountry": "USA"
+  },
+  "482663": {
+   "birthDate": "1981-10-11",
+   "birthCity": "Houston",
+   "birthStateProvince": "TX",
+   "birthCountry": "USA"
+  },
+  "482666": {
+   "birthDate": "1976-10-13",
+   "birthCity": "Grand Rapids",
+   "birthStateProvince": "MI",
+   "birthCountry": "USA"
+  },
+  "482679": {},
+  "483561": {
+   "birthDate": "1984-10-03",
+   "birthCity": "Fort Worth",
+   "birthStateProvince": "TX",
+   "birthCountry": "USA"
+  },
+  "483564": {
+   "birthDate": "1978-10-10",
+   "birthCity": "Chicago",
+   "birthStateProvince": "IL",
+   "birthCountry": "USA"
+  },
+  "483569": {
+   "birthDate": "1979-07-06",
+   "birthCity": "Port Jefferson",
+   "birthStateProvince": "NY",
+   "birthCountry": "USA"
+  },
+  "483630": {
+   "birthDate": "1983-05-04",
+   "birthCity": "Evergreen Park",
+   "birthStateProvince": "IL",
+   "birthCountry": "USA"
+  },
+  "483912": {
+   "birthDate": "1977-02-26",
+   "birthCity": "Tacoma",
+   "birthStateProvince": "WA",
+   "birthCountry": "USA"
+  },
+  "483919": {
+   "birthDate": "1980-08-06",
+   "birthCity": "Escondido",
+   "birthStateProvince": "CA",
+   "birthCountry": "USA"
+  },
+  "484198": {
+   "birthDate": "1977-12-18",
+   "birthCity": "Chestnut Hill",
+   "birthStateProvince": "PA",
+   "birthCountry": "USA"
+  },
+  "484499": {
+   "birthDate": "1979-12-04",
+   "birthCity": "Caracas",
+   "birthCountry": "Venezuela"
+  },
+  "489985": {
+   "birthDate": "1981-08-12",
+   "birthCity": "Dublin",
+   "birthStateProvince": "OH",
+   "birthCountry": "USA"
+  },
+  "490319": {
+   "birthDate": "1981-12-23",
+   "birthCity": "Enid",
+   "birthStateProvince": "OK",
+   "birthCountry": "USA"
+  },
+  "503077": {
+   "birthDate": "1983-05-25",
+   "birthCity": "Marquette",
+   "birthStateProvince": "MI",
+   "birthCountry": "USA"
+  },
+  "503490": {
+   "birthDate": "1982-07-13",
+   "birthCity": "Falls Church",
+   "birthStateProvince": "VA",
+   "birthCountry": "USA"
+  },
+  "503493": {
+   "birthDate": "1985-05-22",
+   "birthCity": "Lakeland",
+   "birthStateProvince": "FL",
+   "birthCountry": "USA"
+  },
+  "503502": {
+   "birthDate": "1985-05-24",
+   "birthCity": "Wenatchee",
+   "birthStateProvince": "WA",
+   "birthCountry": "USA"
+  },
+  "503586": {
+   "birthDate": "1981-08-05",
+   "birthCity": "Mayfield",
+   "birthStateProvince": "KY",
+   "birthCountry": "USA"
+  },
+  "504381": {
+   "birthDate": "1984-03-02",
+   "birthCity": "Fall Branch",
+   "birthStateProvince": "TN",
+   "birthCountry": "USA"
+  },
+  "511890": {
+   "birthDate": "1986-06-17",
+   "birthCity": "Puyallup",
+   "birthStateProvince": "WA",
+   "birthCountry": "USA"
+  },
+  "521051": {
+   "birthDate": "1982-09-23",
+   "birthCity": "Bartlett",
+   "birthStateProvince": "IL",
+   "birthCountry": "USA"
+  },
+  "521251": {
+   "birthDate": "1982-01-23",
+   "birthCity": "Racine",
+   "birthStateProvince": "WI",
+   "birthCountry": "USA"
+  },
+  "521889": {
+   "birthDate": "1983-05-06",
+   "birthCity": "Regina",
+   "birthStateProvince": "SK",
+   "birthCountry": "Canada"
+  },
+  "524988": {
+   "birthDate": "1982-08-19",
+   "birthCity": "Las Vegas",
+   "birthStateProvince": "NV",
+   "birthCountry": "USA"
+  },
+  "544728": {
+   "birthDate": "1989-12-28",
+   "birthCity": "Grand Rapids",
+   "birthStateProvince": "MI",
+   "birthCountry": "USA"
+  },
+  "545402": {
+   "birthDate": "1983-09-29",
+   "birthCity": "Sherrodsville",
+   "birthStateProvince": "OH",
+   "birthCountry": "USA"
+  },
+  "547380": {
+   "birthDate": "1978-09-14",
+   "birthCity": "Barquisimeto",
+   "birthCountry": "Venezuela"
+  },
+  "554242": {
+   "birthDate": "1990-05-06",
+   "birthCity": "Palo Negro",
+   "birthCountry": "Venezuela"
+  },
+  "573596": {
+   "birthDate": "1986-09-11",
+   "birthCity": "Des Moines",
+   "birthStateProvince": "IA",
+   "birthCountry": "USA"
+  },
+  "573597": {
+   "birthDate": "1984-06-21",
+   "birthCity": "Santa Clara",
+   "birthStateProvince": "CA",
+   "birthCountry": "USA"
+  },
+  "573769": {},
+  "575629": {
+   "birthDate": "1984-01-13",
+   "birthCity": "Bryan",
+   "birthStateProvince": "OH",
+   "birthCountry": "USA"
+  },
+  "577468": {
+   "birthDate": "1984-12-16",
+   "birthCity": "Caguas",
+   "birthCountry": "Puerto Rico"
+  },
+  "594151": {
+   "birthDate": "1983-08-31",
+   "birthCity": "Santo Domingo",
+   "birthCountry": "Dominican Republic"
+  },
+  "596740": {
+   "birthCity": "Latrobe",
+   "birthStateProvince": "PA",
+   "birthCountry": "USA"
+  },
+  "596805": {
+   "birthDate": "1987-06-13",
+   "birthCity": "Saginaw",
+   "birthStateProvince": "MI",
+   "birthCountry": "USA"
+  },
+  "598411": {},
+  "605670": {
+   "birthCity": "Hopkinton",
+   "birthStateProvince": "MA",
+   "birthCountry": "USA"
+  },
+  "605671": {
+   "primaryNumber": "110",
+   "birthCity": "Battle Creek",
+   "birthStateProvince": "MI",
+   "birthCountry": "USA"
+  },
+  "605672": {
+   "birthCity": "Murrysville",
+   "birthStateProvince": "PA",
+   "birthCountry": "USA"
+  },
+  "605673": {
+   "birthDate": "1988-03-07",
+   "birthCity": "Peoria",
+   "birthStateProvince": "IL",
+   "birthCountry": "USA"
+  },
+  "605674": {
+   "birthCity": "Herdon",
+   "birthStateProvince": "VA",
+   "birthCountry": "USA"
+  },
+  "607884": {},
+  "608093": {},
+  "608158": {},
+  "621660": {},
+  "623938": {
+   "birthDate": "1990-11-02",
+   "birthCity": "Germantown",
+   "birthStateProvince": "MD",
+   "birthCountry": "USA"
+  },
+  "623946": {},
+  "623949": {},
+  "639723": {
+   "birthCity": "Fairfax Station",
+   "birthStateProvince": "VA",
+   "birthCountry": "USA"
+  },
+  "644760": {
+   "birthDate": "1988-09-04",
+   "birthCity": "Altamonte Springs",
+   "birthStateProvince": "FL",
+   "birthCountry": "USA"
+  },
+  "658292": {},
+  "658536": {},
+  "665281": {},
+  "665297": {},
+  "665298": {},
+  "665299": {},
+  "676581": {},
+  "691042": {}
+ }
+}

@@ -1,0 +1,40 @@
+name: MLB umpires import
+# Run by hand after new MLB games are added to mlb/data/games.json.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mlb-umpires-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Import official umpire crews and ejections
+        run: python mlb/scripts/import_umpires.py
+      - name: Build page fields (plate summaries, final ejections)
+        run: python mlb/scripts/build_umpire_summary.py
+      - name: Check coverage
+        run: |
+          python - <<'PY'
+          import json
+          u=json.load(open("mlb/data/umpires.json")); g=json.load(open("mlb/data/games.json"))
+          assert set(u["games"])=={str(x["attendance_id"]) for x in g}
+          print(u["meta"])
+          PY
+      - name: Commit umpire data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mlb/data/umpires.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh MLB umpire crews"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin HEAD:"${GITHUB_REF_NAME}"
+          fi

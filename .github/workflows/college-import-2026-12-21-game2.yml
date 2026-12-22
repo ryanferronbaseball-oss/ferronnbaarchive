@@ -1,0 +1,87 @@
+name: Import confirmed Oregon State vs New Mexico
+on:
+  push:
+    branches: [college-import-2026-12-21-game2]
+    paths: ['.github/workflows/college-import-2026-12-21-game2.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Find ESPN event, fetch final summary and validate
+        run: |
+          base='https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball'
+          curl --fail --silent --show-error --retry 2 --max-time 30 "$base/scoreboard?dates=20261221&groups=50&limit=400" -o /tmp/board.json
+          python3 - <<'PY'
+          import json
+          b=json.load(open('/tmp/board.json'))
+          ev=[e for e in b['events'] if {str(c['team']['id']) for c in e['competitions'][0]['competitors']}=={'204','167'}]
+          assert len(ev)==1, [e['name'] for e in b['events']][:50]
+          open('/tmp/event','w').write(str(ev[0]['id']))
+          print('ESPN event',ev[0]['id'],ev[0]['name'])
+          PY
+          curl --fail --silent --show-error --retry 2 --max-time 30 "$base/summary?event=$(cat /tmp/event)" -o /tmp/espn.json
+          python3 - <<'PY'
+          import json
+          s=json.load(open('/tmp/espn.json')); c=s['header']['competitions'][0]
+          assert c['status']['type']['completed'] is True
+          sc={str(x['team']['id']):int(x['score']) for x in c['competitors']}
+          print('FINAL',sc)
+          side={x['homeAway']:x['team']['displayName'] for x in c['competitors']}
+          names={'Oregon State Beavers':'Oregon State','New Mexico Lobos':'New Mexico'}
+          venue=s['gameInfo']['venue']['fullName']
+          print('ESPN sides',side,'neutral',c.get('neutralSite'),'venue',venue,'periods',c['status'].get('period'))
+          open('/tmp/args','w').write('\n'.join([names[side['away']],names[side['home']],venue]))
+          PY
+          away=$(sed -n 1p /tmp/args); home=$(sed -n 2p /tmp/args); arena=$(sed -n 3p /tmp/args)
+          node college/scripts/import_confirmed_game.mjs --summary=/tmp/espn.json --id=106 --date=2026-12-21 --away="$away" --home="$home" --arena="$arena" --venue-source=https://www.teamrankings.com/ncaa-basketball/matchup/lobos-beavers-2026-12-21/stats --attendance-confirmed
+      - name: Neutral site, AP poll, verified starters
+        run: |
+          python3 - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,'college/scripts')
+          from audit_starters import starters_from_bucket
+          d=Path('college/data'); s=json.load(open('/tmp/espn.json')); event=open('/tmp/event').read().strip()
+          p=d/'games.csv'; lines=p.read_text().splitlines()
+          assert lines[-1].startswith('106,2026-12-21,') and len(lines[-1].split(','))==12 and lines[-1].endswith(',complete,home')
+          lines[-1]=lines[-1][:-len('home')]+'neutral,,,https://www.collegepollarchive.com/basketball/men/ap/seasons.cfm?appollid=1329,verified_ap_top25'
+          p.write_text('\n'.join(lines)+'\n')
+          p=d/'verified_venues.csv'; lines=p.read_text().splitlines()
+          f=lines[-1].split(','); assert f[0]=='106' and f[3]=='home'; f[3]='neutral'; f[5]='Capistrano Invitational neutral-site game (AP preview and ESPN)'
+          lines[-1]=','.join(f); p.write_text('\n'.join(lines)+'\n')
+          rows=json.loads((d/'player_boxscores_espn.json').read_text()); new=[r for r in rows if str(r['game_id'])=='106']
+          audit=json.loads((d/'starter_audit.json').read_text()); src='https://www.espn.com/mens-college-basketball/boxscore/_/gameId/'+event
+          for bucket in s['boxscore']['players']:
+              tid=str(bucket['team']['id']); team=[r for r in new if str(r['team_id'])==tid]
+              sel=starters_from_bucket(bucket); assert len(sel)==5 and set(sel)<={r['player_id'] for r in team}
+              ids=list(sel); prior=team[:5]; key='106|'+tid; assert key not in audit['lineups']
+              audit['lineups'][key]={'game_id':'106','event_id':event,'date':'2026-12-21','team':team[0]['team'],'opponent':team[0]['opponent'],'team_id':tid,'status':'verified','previous_first_five':[r['player'] for r in prior],'source':src,'starter_ids':ids,'starter_names':[next(r['player'] for r in team if r['player_id']==i) for i in ids],'source_starters':sel,'changed':set(ids)!={r['player_id'] for r in prior},'removed':[r['player'] for r in prior if r['player_id'] not in ids],'added':[r['player'] for r in team if r['player_id'] in ids and r not in prior],'evidence':'ESPN explicit starter flag or explicitly labeled starting group'}
+          L=list(audit['lineups'].values())
+          audit['summary']={'games':len({x['game_id'] for x in L}),'team_lineups':len(L),'verified':sum(x['status']=='verified' for x in L),'corrected':sum(bool(x.get('changed')) for x in L if x['status']=='verified'),'unresolved':sum(x['status']!='verified' for x in L),'unresolved_games':len({x['game_id'] for x in L if x['status']!='verified'})}
+          (d/'starter_audit.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n')
+          prev={}
+          for r in rows:
+              if str(r['game_id'])!='106': prev.setdefault(r['player_id'],set()).add(r['team'])
+          for r in sorted(new,key=lambda r:(r['team'],-r['pts'])):
+              print(r['team'],'|',r['player'],r['player_id'],'|',r['minutes'],'min',r['pts'],'pts',r['reb'],'reb',r['ast'],'ast',r['stl'],'stl',r['blk'],'blk',str(r['fgm'])+'-'+str(r['fga']),str(r['fg3m'])+'-'+str(r['fg3a']),str(r['ftm'])+'-'+str(r['fta']),'| seen before:',sorted(prev.get(r['player_id'],[])))
+          c=s['header']['competitions'][0]
+          print('linescores',[(x['team']['abbreviation'],[l.get('displayValue') for l in x.get('linescores',[])]) for x in c['competitors']])
+          print('attendance',s['gameInfo'].get('attendance'),'officials',[o.get('displayName') for o in s['gameInfo'].get('officials',[])])
+          print('team stats',json.dumps([{t['team']['abbreviation']:{x['name']:x['displayValue'] for x in t['statistics']}} for t in s['boxscore']['teams']]))
+          PY
+      - name: Commit verified data to branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add college/data/attendance.csv college/data/games.csv college/data/verified_venues.csv college/data/player_boxscores_espn.json college/data/team_names.json college/data/starter_audit.json
+          git diff --cached --check
+          git commit -m 'Add attended Oregon State vs New Mexico with validated ESPN box score and starters'
+          git push origin HEAD:${GITHUB_REF_NAME}

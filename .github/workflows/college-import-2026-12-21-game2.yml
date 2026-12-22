@@ -40,6 +40,27 @@ jobs:
           print('ESPN sides',side,'neutral',c.get('neutralSite'),'venue',venue,'periods',c['status'].get('period'))
           open('/tmp/args','w').write('\n'.join([names[side['away']],names[side['home']],venue]))
           PY
+          python3 - <<'PY'
+          # ESPN rounds minutes; reconcile to the official Oregon State box score (200 per team)
+          import json,re,unicodedata
+          N=lambda x:re.sub(r'[^a-z]','',unicodedata.normalize('NFKD',x).encode('ascii','ignore').decode().lower())
+          OFFICIAL='https://osubeavers.com/sports/mens-basketball/stats/2026-27/university-of-new-mexico/boxscore/22940'
+          off=json.load(open('college/reports/game106/official_box.json'))[OFFICIAL]
+          offmin={}
+          for r in off:
+              if len(r)>4 and r[1] not in ('#','Totals','TM') and ',' in r[2]:
+                  last,first=[x.strip() for x in r[2].split(',',1)]; offmin[N(first+last)]=(int(r[4]),int(r[-1]))
+          s=json.load(open('/tmp/espn.json')); fixes=[]
+          for bucket in s['boxscore']['players']:
+              st=bucket['statistics'][0]; keys=st['keys']; mi=keys.index('minutes'); pi=keys.index('points')
+              for a in st['athletes']:
+                  if not a.get('stats'): continue
+                  k=N(a['athlete']['displayName']); m,pts=offmin[k]
+                  assert int(a['stats'][pi])==pts,(k,pts)
+                  if int(a['stats'][mi])!=m: fixes.append([a['athlete']['id'],a['athlete']['displayName'],bucket['team']['id'],a['stats'][mi],m]); a['stats'][mi]=str(m)
+          assert len(fixes)==5,fixes
+          json.dump(s,open('/tmp/espn.json','w')); json.dump(fixes,open('/tmp/fixes.json','w')); print('minute fixes',fixes)
+          PY
           away=$(sed -n 1p /tmp/args); home=$(sed -n 2p /tmp/args); arena=$(sed -n 3p /tmp/args)
           node college/scripts/import_confirmed_game.mjs --summary=/tmp/espn.json --id=106 --date=2026-12-21 --away="$away" --home="$home" --arena="$arena" --venue-source=https://www.teamrankings.com/ncaa-basketball/matchup/lobos-beavers-2026-12-21/stats --attendance-confirmed
       - name: Neutral site, AP poll, verified starters
@@ -67,6 +88,16 @@ jobs:
           L=list(audit['lineups'].values())
           audit['summary']={'games':len({x['game_id'] for x in L}),'team_lineups':len(L),'verified':sum(x['status']=='verified' for x in L),'corrected':sum(bool(x.get('changed')) for x in L if x['status']=='verified'),'unresolved':sum(x['status']!='verified' for x in L),'unresolved_games':len({x['game_id'] for x in L if x['status']!='verified'})}
           (d/'starter_audit.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n')
+          fixes=json.load(open('/tmp/fixes.json')); op=d/'official_boxscore_overrides.csv'; ol=op.read_text().rstrip('\n').split('\n')
+          for pid,name,tid,_,m in fixes:
+              r=next(x for x in rows if x['player_id']=='espn:'+pid and str(x['game_id'])=='106')
+              assert int(float(r['minutes']))==m,(name,r['minutes'])
+              ol.append(','.join(map(str,['106',event,'espn:'+pid,name,tid,m,r['pts'],f"{r['fgm']}-{r['fga']}",f"{r['fg3m']}-{r['fg3a']}",f"{r['ftm']}-{r['fta']}",r['reb'],r['ast'],r['tov'],r['stl'],r['blk'],r['oreb'],r['dreb'],r['pf'],'Oregon State official box score','https://osubeavers.com/sports/mens-basketball/stats/2026-27/university-of-new-mexico/boxscore/22940'])))
+          op.write_text('\n'.join(ol)+'\n')
+          fixed={'espn:'+f[0] for f in fixes}
+          for r in rows:
+              if str(r['game_id'])=='106' and r['player_id'] in fixed: r['official_override_source']='https://osubeavers.com/sports/mens-basketball/stats/2026-27/university-of-new-mexico/boxscore/22940'
+          (d/'player_boxscores_espn.json').write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':'))+'\n')
           prev={}
           for r in rows:
               if str(r['game_id'])!='106': prev.setdefault(r['player_id'],set()).add(r['team'])
@@ -81,7 +112,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add college/data/attendance.csv college/data/games.csv college/data/verified_venues.csv college/data/player_boxscores_espn.json college/data/team_names.json college/data/starter_audit.json
+          git add college/data/official_boxscore_overrides.csv college/data/attendance.csv college/data/games.csv college/data/verified_venues.csv college/data/player_boxscores_espn.json college/data/team_names.json college/data/starter_audit.json
           git diff --cached --check
           git commit -m 'Add attended Oregon State vs New Mexico with validated ESPN box score and starters'
           git push origin HEAD:${GITHUB_REF_NAME}

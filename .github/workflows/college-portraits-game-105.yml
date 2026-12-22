@@ -1,0 +1,54 @@
+name: College portraits for game 105 (Boise State @ Santa Clara)
+on:
+  push:
+    branches: [college-portraits-game-105]
+    paths: ['.github/workflows/college-portraits-game-105.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  portraits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pillow beautifulsoup4
+      - name: Probe ESPN headshots, target school roster photos for the rest
+        working-directory: scripts
+        run: |
+          python - <<'PY'
+          import json,sys
+          sys.path.insert(0,'.')
+          from audit_player_portraits import probe,espn_image
+          rows=[r for r in json.load(open('../college/data/player_boxscores_espn.json')) if str(r['game_id'])=='105']
+          reg=json.load(open('../college/data/player_headshots.json'))['players']
+          results={r['player_id']:probe(espn_image('mens-college-basketball',r['player_id'].split(':')[1])) for r in rows}
+          hashes={}
+          for pid,(s,h) in results.items():
+              if s=='image': hashes.setdefault(h,[]).append(pid)
+          rosters={'Santa Clara':('https://santaclarabroncos.com/sports/mens-basketball/roster/2026-27','santaclarabroncos.com'),'Boise State':('https://broncosports.com/sports/mens-basketball/roster/2026-27','broncosports.com')}
+          tp='../college/data/school_portrait_targets.json'; targets=json.load(open(tp)); need=[]
+          for r in rows:
+              s,h=results[r['player_id']]
+              ok=s=='image' and len(hashes[h])==1
+              print(('ESPN OK   ' if ok else 'NO ESPN   ')+r['team']+' | '+r['player']+' | '+r['player_id']+(' | already in registry' if r['player_id'] in reg else ''))
+              if not ok and r['player_id'] not in reg:
+                  roster,host=rosters[r['team']]
+                  targets[r['player_id']]={'names':[r['player']],'roster':roster,'host':host}
+                  need.append(r['player'])
+          json.dump(targets,open(tp,'w'),ensure_ascii=False,indent=2); open(tp,'a').write('\n')
+          print('School photo targets:',need)
+          PY
+      - name: Find official school roster portraits
+        run: python scripts/audit_college_school_portraits.py
+      - name: Commit to branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add college/data/player_headshots.json college/data/school_portrait_targets.json college/reports/school_portrait_audit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Add official school portraits for game 105 players without ESPN headshots"
+          git push origin HEAD:${GITHUB_REF_NAME}

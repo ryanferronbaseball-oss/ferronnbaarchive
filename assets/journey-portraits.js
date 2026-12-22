@@ -10,7 +10,7 @@ const espn=(league,id)=>id?"https://a.espncdn.com/i/headshots/"+league+"/players
 function collegeCandidates(id){
  const mapped=headshots[id]||{},mappedId=mapped.espn_athlete_id;
  const photoId=espnId(id)||(typeof mappedId==="string"&&/^\d+$/.test(mappedId)?mappedId:null);
- const schoolPhoto=(()=>{try{const u=new URL(mapped.image_url),s=new URL(mapped.source_url);const schools=["cubuffs.com","gohofstra.com","emueagles.com","santaclarabroncos.com","usdtoreros.com","fullertontitans.com","gopoly.com","utahstateaggies.com","denverpioneers.com","siuecougars.com","fightingirish.com"];const host=h=>h.replace(/^www\./,'');if(u.protocol!=='https:'||s.protocol!=='https:'||!schools.includes(host(s.hostname)))return null;const h=host(u.hostname);return (schools.includes(h)||/(^|\.)(sidearmsports\.com|sidearmdev\.com|sidearmnextgen\.com|und\.com|cloudfront\.net|amazonaws\.com)$/.test(h))?u.href:null}catch{return null}})()
+ const schoolPhoto=(()=>{try{const u=new URL(mapped.image_url),s=new URL(mapped.source_url);const schools=["cubuffs.com","gohofstra.com","emueagles.com","santaclarabroncos.com","broncosports.com","usdtoreros.com","fullertontitans.com","gopoly.com","utahstateaggies.com","denverpioneers.com","siuecougars.com","fightingirish.com"];const host=h=>h.replace(/^www\./,'');if(u.protocol!=='https:'||s.protocol!=='https:'||!schools.includes(host(s.hostname)))return null;const h=host(u.hostname);return (schools.includes(h)||/(^|\.)(sidearmsports\.com|sidearmdev\.com|sidearmnextgen\.com|und\.com|cloudfront\.net|amazonaws\.com)$/.test(h))?u.href:null}catch{return null}})()
  return [schoolPhoto,espn("mens-college-basketball",photoId)].filter(Boolean);
 }
 function mlbPortrait(id){

@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 jobs:
-  portraits:
+  live:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -15,53 +15,36 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install requests pillow beautifulsoup4
-      - name: Contact sheet of ESPN headshots and school roster photos
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Check the live game page portraits
         run: |
+          mkdir -p college/reports/live105
           python - <<'PY'
-          import json,io,re,requests
-          from PIL import Image,ImageDraw
-          from bs4 import BeautifulSoup
-          from urllib.parse import urljoin
-          H={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36'}
-          rows=[r for r in json.load(open('college/data/player_boxscores_espn.json')) if str(r['game_id'])=='105']
-          rosters={'Santa Clara':'https://santaclarabroncos.com/sports/mens-basketball/roster/2026-27','Boise State':'https://broncosports.com/sports/mens-basketball/roster/2026-27'}
-          pages={}
-          for t,u in rosters.items():
-              try:
-                  r=requests.get(u,headers=H,timeout=25); print(t,r.status_code,r.url,len(r.text)); pages[t]=BeautifulSoup(r.text,'html.parser'),r.url
-              except Exception as e: print(t,'ERR',e)
-          norm=lambda s:re.sub(r'[^a-z0-9]','',s.lower())
-          W=180; sheet=Image.new('RGB',(W*2+300,len(rows)*W),'white'); d=ImageDraw.Draw(sheet); out={}
-          for i,r in enumerate(rows):
-              eid=r['player_id'].split(':')[1]; info={}
-              u='https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/'+eid+'.png'
-              try:
-                  x=requests.get(u,headers=H,timeout=20); info['espn']=[x.status_code,x.headers.get('Content-Type'),len(x.content),x.headers.get('Last-Modified')]
-                  im=Image.open(io.BytesIO(x.content)).convert('RGBA'); info['espn'].append(im.size)
-                  bg=Image.new('RGB',im.size,(200,200,200)); bg.paste(im,mask=im.split()[3]); bg.thumbnail((W,W)); sheet.paste(bg,(0,i*W))
-              except Exception as e: info['espn_err']=str(e)
-              sc=None
-              if r['team'] in pages:
-                  soup,page=pages[r['team']]
-                  for img in soup.find_all('img'):
-                      if norm(img.get('alt',''))==norm(r['player']) or norm(r['player']) in norm(img.get('alt','')):
-                          for k in ('data-src','src'):
-                              if img.get(k) and not img[k].startswith('data:'): sc=urljoin(page,img[k]); break
-                      if sc: break
-              info['school']=sc
-              if sc:
-                  try:
-                      x=requests.get(sc,headers=H,timeout=20); im=Image.open(io.BytesIO(x.content)).convert('RGB'); im.thumbnail((W,W)); sheet.paste(im,(W,i*W))
-                  except Exception as e: info['school_err']=str(e)
-              d.text((2*W+8,i*W+8),r['team']+'\n'+r['player']+'\n'+eid+'\n'+json.dumps(info.get('espn'))[:60],fill='black')
-              out[r['player_id']]=info; print(r['player'],json.dumps(info))
-          sheet.save('college/reports/game105_portraits.jpg',quality=80)
-          json.dump(out,open('college/reports/game105_portraits.json','w'),indent=1)
+          from playwright.sync_api import sync_playwright
+          url='https://ryanferronbaseball-oss.github.io/ferronnbaarchive/college/game.html?id=105'
+          with sync_playwright() as p:
+              b=p.chromium.launch()
+              for name,vp,ua in [('desktop',{'width':1280,'height':900},None),('iphone',{'width':390,'height':844},'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1')]:
+                  ctx=b.new_context(viewport=vp,user_agent=ua) if ua else b.new_context(viewport=vp)
+                  pg=ctx.new_page(); fails=[]
+                  pg.on('response',lambda r:fails.append((r.status,r.url)) if ('headshot' in r.url or 'images' in r.url) and r.status>=400 else None)
+                  pg.on('requestfailed',lambda r:fails.append(('failed',r.url,r.failure)))
+                  pg.goto(url,wait_until='networkidle'); pg.wait_for_timeout(2500)
+                  pg.screenshot(path=f'college/reports/live105/{name}-top.png')
+                  for t in pg.query_selector_all('[role=tab]'):
+                      if 'Leader' in (t.text_content() or ''): t.click(); break
+                  pg.wait_for_timeout(1500)
+                  for i in range(8): pg.mouse.wheel(0,500); pg.wait_for_timeout(400)
+                  pg.wait_for_timeout(2500)
+                  res=pg.evaluate("""()=>[...document.querySelectorAll('.ca-potg-portrait')].map(e=>{const i=e.querySelector('img');return (e.getAttribute('aria-label')||'')+' | '+(e.classList.contains('has-portrait')?'OK':'MISSING')+' | '+(i?i.currentSrc||i.src:'no img')+' | '+(i?i.naturalWidth:'')})""")
+                  print(name); [print('  ',x) for x in res]; print('  failures',fails)
+                  pg.screenshot(path=f'college/reports/live105/{name}-leaders.png',full_page=True)
+                  ctx.close()
+              b.close()
           PY
-      - name: Commit to branch
+      - name: Commit screenshots to branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add college/reports/game105_portraits.jpg college/reports/game105_portraits.json
-          git commit -m "Game 105 portrait contact sheet" && git push origin HEAD:${GITHUB_REF_NAME}
+          git add college/reports/live105
+          git commit -m "Live game 105 portrait check" && git push origin HEAD:${GITHUB_REF_NAME}

@@ -1,8 +1,8 @@
 {
   "summary": {
-    "games": 104,
-    "team_lineups": 208,
-    "verified": 208,
+    "games": 105,
+    "team_lineups": 210,
+    "verified": 210,
     "corrected": 180,
     "unresolved": 0,
     "unresolved_games": 0
@@ -9631,6 +9631,90 @@
       "removed": [],
       "added": [],
       "evidence": "Official PDF GS asterisks on all five starters"
+    },
+    "105|68": {
+      "game_id": "105",
+      "event_id": "401917583",
+      "date": "2026-12-21",
+      "team": "Boise State",
+      "opponent": "Santa Clara",
+      "team_id": "68",
+      "status": "verified",
+      "previous_first_five": [
+        "Dovydas Butka",
+        "Spencer Ahrens",
+        "Aginaldo Neto",
+        "Julian Bowie",
+        "Damari Wheeler-Thomas"
+      ],
+      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401917583",
+      "starter_ids": [
+        "espn:5240935",
+        "espn:5185444",
+        "espn:5313902",
+        "espn:5241229",
+        "espn:5107273"
+      ],
+      "starter_names": [
+        "Dovydas Butka",
+        "Spencer Ahrens",
+        "Aginaldo Neto",
+        "Julian Bowie",
+        "Damari Wheeler-Thomas"
+      ],
+      "source_starters": {
+        "espn:5240935": "Dovydas Butka",
+        "espn:5185444": "Spencer Ahrens",
+        "espn:5313902": "Aginaldo Neto",
+        "espn:5241229": "Julian Bowie",
+        "espn:5107273": "Damari Wheeler-Thomas"
+      },
+      "changed": false,
+      "removed": [],
+      "added": [],
+      "evidence": "ESPN explicit starter flag or explicitly labeled starting group"
+    },
+    "105|2541": {
+      "game_id": "105",
+      "event_id": "401917583",
+      "date": "2026-12-21",
+      "team": "Santa Clara",
+      "opponent": "Boise State",
+      "team_id": "2541",
+      "status": "verified",
+      "previous_first_five": [
+        "Elijah Mahi",
+        "Sidi Gueye",
+        "Brad Longcor III",
+        "Jake Ensminger",
+        "Fedor Zugic"
+      ],
+      "source": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401917583",
+      "starter_ids": [
+        "espn:5241069",
+        "espn:5311897",
+        "espn:5313100",
+        "espn:5109789",
+        "espn:5075230"
+      ],
+      "starter_names": [
+        "Elijah Mahi",
+        "Sidi Gueye",
+        "Brad Longcor III",
+        "Jake Ensminger",
+        "Fedor Zugic"
+      ],
+      "source_starters": {
+        "espn:5241069": "Elijah Mahi",
+        "espn:5311897": "Sidi Gueye",
+        "espn:5313100": "Brad Longcor III",
+        "espn:5109789": "Jake Ensminger",
+        "espn:5075230": "Fedor Zugic"
+      },
+      "changed": false,
+      "removed": [],
+      "added": [],
+      "evidence": "ESPN explicit starter flag or explicitly labeled starting group"
     }
   }
 }

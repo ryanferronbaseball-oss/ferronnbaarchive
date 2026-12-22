@@ -16,39 +16,52 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests pillow beautifulsoup4
-      - name: Probe ESPN headshots, target school roster photos for the rest
-        working-directory: scripts
+      - name: Contact sheet of ESPN headshots and school roster photos
         run: |
           python - <<'PY'
-          import json,sys
-          sys.path.insert(0,'.')
-          from audit_player_portraits import probe,espn_image
-          rows=[r for r in json.load(open('../college/data/player_boxscores_espn.json')) if str(r['game_id'])=='105']
-          reg=json.load(open('../college/data/player_headshots.json'))['players']
-          results={r['player_id']:probe(espn_image('mens-college-basketball',r['player_id'].split(':')[1])) for r in rows}
-          hashes={}
-          for pid,(s,h) in results.items():
-              if s=='image': hashes.setdefault(h,[]).append(pid)
-          rosters={'Santa Clara':('https://santaclarabroncos.com/sports/mens-basketball/roster/2026-27','santaclarabroncos.com'),'Boise State':('https://broncosports.com/sports/mens-basketball/roster/2026-27','broncosports.com')}
-          tp='../college/data/school_portrait_targets.json'; targets=json.load(open(tp)); need=[]
-          for r in rows:
-              s,h=results[r['player_id']]
-              ok=s=='image' and len(hashes[h])==1
-              print(('ESPN OK   ' if ok else 'NO ESPN   ')+r['team']+' | '+r['player']+' | '+r['player_id']+(' | already in registry' if r['player_id'] in reg else ''))
-              if not ok and r['player_id'] not in reg:
-                  roster,host=rosters[r['team']]
-                  targets[r['player_id']]={'names':[r['player']],'roster':roster,'host':host}
-                  need.append(r['player'])
-          json.dump(targets,open(tp,'w'),ensure_ascii=False,indent=2); open(tp,'a').write('\n')
-          print('School photo targets:',need)
+          import json,io,re,requests
+          from PIL import Image,ImageDraw
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+          H={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36'}
+          rows=[r for r in json.load(open('college/data/player_boxscores_espn.json')) if str(r['game_id'])=='105']
+          rosters={'Santa Clara':'https://santaclarabroncos.com/sports/mens-basketball/roster/2026-27','Boise State':'https://broncosports.com/sports/mens-basketball/roster/2026-27'}
+          pages={}
+          for t,u in rosters.items():
+              try:
+                  r=requests.get(u,headers=H,timeout=25); print(t,r.status_code,r.url,len(r.text)); pages[t]=BeautifulSoup(r.text,'html.parser'),r.url
+              except Exception as e: print(t,'ERR',e)
+          norm=lambda s:re.sub(r'[^a-z0-9]','',s.lower())
+          W=180; sheet=Image.new('RGB',(W*2+300,len(rows)*W),'white'); d=ImageDraw.Draw(sheet); out={}
+          for i,r in enumerate(rows):
+              eid=r['player_id'].split(':')[1]; info={}
+              u='https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/'+eid+'.png'
+              try:
+                  x=requests.get(u,headers=H,timeout=20); info['espn']=[x.status_code,x.headers.get('Content-Type'),len(x.content),x.headers.get('Last-Modified')]
+                  im=Image.open(io.BytesIO(x.content)).convert('RGBA'); info['espn'].append(im.size)
+                  bg=Image.new('RGB',im.size,(200,200,200)); bg.paste(im,mask=im.split()[3]); bg.thumbnail((W,W)); sheet.paste(bg,(0,i*W))
+              except Exception as e: info['espn_err']=str(e)
+              sc=None
+              if r['team'] in pages:
+                  soup,page=pages[r['team']]
+                  for img in soup.find_all('img'):
+                      if norm(img.get('alt',''))==norm(r['player']) or norm(r['player']) in norm(img.get('alt','')):
+                          for k in ('data-src','src'):
+                              if img.get(k) and not img[k].startswith('data:'): sc=urljoin(page,img[k]); break
+                      if sc: break
+              info['school']=sc
+              if sc:
+                  try:
+                      x=requests.get(sc,headers=H,timeout=20); im=Image.open(io.BytesIO(x.content)).convert('RGB'); im.thumbnail((W,W)); sheet.paste(im,(W,i*W))
+                  except Exception as e: info['school_err']=str(e)
+              d.text((2*W+8,i*W+8),r['team']+'\n'+r['player']+'\n'+eid+'\n'+json.dumps(info.get('espn'))[:60],fill='black')
+              out[r['player_id']]=info; print(r['player'],json.dumps(info))
+          sheet.save('college/reports/game105_portraits.jpg',quality=80)
+          json.dump(out,open('college/reports/game105_portraits.json','w'),indent=1)
           PY
-      - name: Find official school roster portraits
-        run: python scripts/audit_college_school_portraits.py
       - name: Commit to branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add college/data/player_headshots.json college/data/school_portrait_targets.json college/reports/school_portrait_audit.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Add official school portraits for game 105 players without ESPN headshots"
-          git push origin HEAD:${GITHUB_REF_NAME}
+          git add college/reports/game105_portraits.jpg college/reports/game105_portraits.json
+          git commit -m "Game 105 portrait contact sheet" && git push origin HEAD:${GITHUB_REF_NAME}

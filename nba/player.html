@@ -199,7 +199,7 @@ function draw(data,allLogs,bio={}){entries=data.filter(valid);if(!entries.length
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(t=>t.classList.toggle('active',t===b));for(const id of ['overview','advanced','games','milestones'])$(id+'Panel').classList.toggle('hidden',id!==b.dataset.tab)}));
 const id=new URLSearchParams(location.search).get('id');
-const hallOfFameYears={"662":2021,"110":2020,"136":2024,"885":2021,"261":2020,"592":2018,"336":2018,"215":2020,"1015":2023,"272":2022,"1987":2023,"614":2016,"996":2023,"1975":2025,"2384":2025,"1722":2016};const hallBadge=document.getElementById("hofBadge");if(hallBadge&&id&&hallOfFameYears[String(id).replace(/^espn:/,"")]){hallBadge.classList.add("visible");document.querySelector(".accolade-row").classList.add("visible")}
+const hallOfFameYears={"662":2021,"110":2020,"136":2024,"885":2021,"261":2020,"592":2018,"336":2018,"215":2020,"1015":2023,"272":2022,"1987":2023,"614":2016,"996":2023,"1975":2025,"2384":2025,"1722":2016,"1727":2026};const hallBadge=document.getElementById("hofBadge");if(hallBadge&&id&&hallOfFameYears[String(id).replace(/^espn:/,"")]){hallBadge.classList.add("visible");document.querySelector(".accolade-row").classList.add("visible")}
 function renderCareerHonors(awards,yearDetails={},olympic=null,olympicCountries={},hofYear=null){
  if(!awards)return;
  const awardCount=key=>Array.isArray(awards[key])?awards[key].length:0;
@@ -247,7 +247,7 @@ function renderCareerHonors(awards,yearDetails={},olympic=null,olympicCountries=
   if(Array.isArray(awards[key]))return '<p>'+count+' career '+esc(title)+(count===1?' award or selection':' awards or selections')+'.</p><ul>'+awards[key].map(r=>'<li>'+esc(r.season)+(r.selection?' · '+esc(r.selection):'')+'</li>').join('')+'</ul>';
   const years=verifiedYears(key);
   if(years.length){
-   const label=key==="championships"?"NBA championship"+(count===1?"":"s"):key==="all_star"?"NBA All-Star selections":key==="mvp"?"NBA regular-season MVP award"+(years.length===1?"":"s"):"All-NBA selections";
+   const label=key==="championships"?"NBA championship"+(count===1?"":"s"):key==="all_star"?"NBA All-Star selection"+(years.length===1?"":"s"):key==="mvp"?"NBA regular-season MVP award"+(years.length===1?"":"s"):"All-NBA selections";
    return '<p>'+years.length+' career '+label+'.</p><ul>'+years.map(y=>'<li>'+esc(typeof y==="number"?y:y.season)+(y.selection?' · '+esc(y.selection):'')+'</li>').join('')+'</ul>'+(key==="all_star"?'<p class="note">These are selection years, including seasons when the selected player did not play in the All-Star Game.</p>':key==="championships"?'<p class="note">NBA Finals championships only; NBA Cup titles are excluded.</p>':'');
   }
   return '<p>'+(Number.isInteger(count)&&count>0?esc(count)+' career '+(key==="championships"?"NBA championship"+(count===1?"":"s"):key==="all_star"?"All-Star selections":title+" selections or awards")+'.':'Career recognition verified; exact career total has not yet been confirmed.')+'</p>'+(key==="championships"?'<p class="note">Includes titles outside attended games; NBA Cup titles are excluded.</p>':key==="all_star"?'<p class="note">Selections count even when an injured player did not appear in the game.</p>':'');
@@ -259,7 +259,7 @@ function renderCareerHonors(awards,yearDetails={},olympic=null,olympicCountries=
 }
 if(id){
  const readHonors=url=>fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).catch(err=>{console.warn("Career honor data unavailable:",err);return null});
- Promise.all([readHonors("../data/nba_career_awards.json?v=allnba-years-20261101"),readHonors("../data/nba_championships.json?v=champions-20261031"),readHonors("../data/nba_legacy_honors.json?v=legacy-20261101"),readHonors("../data/nba_award_years.json?v=years-20261101"),readHonors("../data/nba_olympic_representation.json?v=olympics-20261101")]).then(([awards,titles,legacy,years,olympics])=>{
+ Promise.all([readHonors("../data/nba_career_awards.json?v=all-stars-20261226"),readHonors("../data/nba_championships.json?v=champions-20261031"),readHonors("../data/nba_legacy_honors.json?v=legacy-20261101"),readHonors("../data/nba_award_years.json?v=all-stars-20261226"),readHonors("../data/nba_olympic_representation.json?v=olympics-20261101")]).then(([awards,titles,legacy,years,olympics])=>{
   const key=String(id).replace(/^espn:/,""),existing=awards?.players?.[key]||{},championships=titles?.players?.[key]?.championships||0,legacyHonors=legacy?.players?.[key]||{},olympic=olympics?.players?.[key];
   if(Object.keys(existing).length||championships>0||Object.keys(legacyHonors).length||olympic||hallOfFameYears[key])renderCareerHonors({...existing,championships,...legacyHonors},years?.players?.[key]||{},olympic,olympics?.countries||{},hallOfFameYears[key]);
  });

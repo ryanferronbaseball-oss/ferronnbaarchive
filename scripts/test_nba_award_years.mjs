@@ -49,6 +49,13 @@ assert(years.players["3992"].all_nba.some(r=>r.season==="2024-25"));
 assert.equal(years.players["110"].all_star.length,18,"Kobe All-Star selections including missed games");
 assert.deepEqual(years.players["25"].all_star,[2004],"Ron Artest/Metta World Peace identity");
 
+// All-Stars who never made an All-NBA team were skipped until 2026-12-26.
+const allStarOnly={"3015":[2014,2015,2016,2017],"1705":[2007,2008],"2429":[2012,2013],"242":[2000,2001],"3436":[2012,2014],"362":[2003,2005],"385":[2005,2008],"556":[2003,2004],"2177":[2008,2009],"3":[2002],"2382":[2009],"4249":[2017],"1982":[2010],"434":[2004],"2011":[2015],"498":[2004],"515":[2004],"3936299":[2026],"2439":[2009],"1014":[2007],"3136776":[2019],"831":[2002],"4015":[2015],"1026":[2010],"2178":[2009]};
+for(const [id,selected] of Object.entries(allStarOnly)){
+  assert.equal(awards.players[id]?.all_star,selected.length,`All-Star badge missing for ${id}`);
+  assert.deepEqual(years.players[id]?.all_star,selected,`All-Star years for ${id}`);
+}
+
 const page=fs.readFileSync(path.join(root,"nba/player.html"),"utf8");
 const hallPage=fs.readFileSync(path.join(root,"nba/hall-of-fame.html"),"utf8");
 const hallRoster=JSON.parse(hallPage.match(/const members=(\[[^;]+\]);/)?.[1]||"[]");
@@ -56,7 +63,7 @@ for(const [id,name,year] of hallRoster)assert(page.includes(`"${id}":${year}`),`
 const inline=page.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert(inline);
 new vm.Script(inline,{filename:"nba/player.html"});
-assert(page.includes("nba_award_years.json?v=years-20261101"));
+assert(page.includes("nba_award_years.json?v=all-stars-20261226"));
 
 const begin=page.indexOf("function renderCareerHonors("),end=page.indexOf("\nif(id){",begin);
 assert(begin>0&&end>begin);

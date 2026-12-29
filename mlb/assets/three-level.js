@@ -45,9 +45,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
     +'<div><small>First seen · MiLB</small><strong>'+esc(firstDate(pro.first_attended_milb))+'</strong></div>'
     +'<div><small>First seen · MLB</small><strong>'+esc(firstDate(firstMLB))+'</strong></div></div>'
     +'<p class="triple-player-meta">'+esc((link.college_schools||[]).join(" / ")||"Verified college attendee")+' · '+A.fmt(p.game_count)+' MLB game'+(p.game_count===1?'':'s')+' attended</p>'
-    +'<div class="triple-player-links"><a href="../college-baseball/player.html?id='+encodeURIComponent(link.college_player_id)+'">College profile ↗</a>'
-    +'<a href="../milb/player.html?id='+encodeURIComponent(link.milb_id)+'">MiLB profile ↗</a>'
-    +'<a href="./player.html?id='+encodeURIComponent(pro.mlb_id)+'">MLB profile ↗</a></div></article>';
+    +'<div class="triple-player-links"><a href="./player.html?id='+encodeURIComponent(pro.mlb_id)+'">Full profile ↗</a></div></article>';
   }).join("");
   app.innerHTML='<section class="triple-hero"><div class="triple-eyebrow">COURTSIDE ARCHIVE · MLB</div>'
    +'<h1>The Three-Level Club.</h1>'

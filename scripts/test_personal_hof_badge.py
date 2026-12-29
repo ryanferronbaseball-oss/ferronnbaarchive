@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify all registered Museum player profiles at desktop and mobile widths."""
+import json
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -23,12 +24,18 @@ try:
         cases=[(sport,pid,m["slug"]) for m in members for sport,pid in m["profileIds"].items()]
         assert len({(sport,pid) for sport,pid,_ in cases})==len(cases)
         assert all(m["profileIds"] for m in members)
+        combined={(l["sport"],l["id"]) for p in json.loads((ROOT/"players/data/combined.json").read_text())["players"] for l in p["levels"]}
         failures=[]
         for width in (1330,390):
             page=browser.new_page(viewport={"width":width,"height":900})
             for sport,pid,slug in cases:
                 try:
                     page.goto(base+sport+"/player.html?id="+quote(pid,safe=""),wait_until="domcontentloaded")
+                    if page.evaluate("location.pathname").endswith("/players/index.html") or (sport,pid) in combined:
+                        # Combined profile (seen at several levels): the badge sits with the header tags.
+                        page.locator('.cp-hero .cp-badges a[href="../museum/index.html?player='+slug+'#exhibit"]').wait_for(state="visible",timeout=30000)
+                        print(f"PASS {sport} {pid} {width}: combined profile Hall of Fame badge",flush=True)
+                        continue
                     badge=page.locator("#personalHofBadge")
                     badge.wait_for(state="visible",timeout=30000)
                     assert badge.count()==1

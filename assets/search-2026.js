@@ -15,9 +15,11 @@
  function load(){
   if(data)return Promise.resolve(data);
   if(loading)return loading;
-  loading=fetch(ROOT+"assets/search-index.json?v=7",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(ix=>{
+  loading=fetch(ROOT+"assets/search-index.json?v=8",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(ix=>{
    const S=ix.sports.map(s=>s[0]);
-   const players=ix.players.map(([n,s,u,g])=>({type:"player",name:n,sport:S[s],url:u,n:g,h:norm(n+" "+S[s])}));
+   // A player seen at several levels is one row: s and g are lists (highest level first), one entry per level.
+   const players=ix.players.map(([n,s,u,g])=>{const many=Array.isArray(s),sport=many?s.map(i=>S[i]).join(" + "):S[s];
+    return {type:"player",name:n,sport,url:u,n:many?g.reduce((a,b)=>a+b,0):g,levels:many?s.map((i,k)=>S[i]+" "+g[k]).join(" · "):"",h:norm(n+" "+sport)}});
    const games=ix.games.map(([d,s,a,h,sc,v,u])=>({type:"game",date:d,sport:S[s],away:a,home:h,score:sc,venue:v,url:u,h:norm([a,h,v,S[s],d,d.slice(0,4)].join(" "))}));
    const tm=new Map();
    for(const g of games)for(const t of [g.away,g.home]){if(!t)continue;const k=g.sport+"|"+t;const e=tm.get(k)||{type:"team",name:t,sport:g.sport,n:0,h:norm(t+" "+g.sport)};e.n++;tm.set(k,e)}
@@ -49,7 +51,7 @@
  function mark(text,q){const t=esc(text);const toks=norm(q).split(" ").filter(x=>x.length>1);if(!toks.length)return t;
   return t.replace(new RegExp("("+toks.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gi"),"<mark>$1</mark>")}
  function row(it,q){
-  if(it.type==="player")return '<a class="cs-row" href="'+esc(ROOT+it.url)+'"><span class="cs-ava">'+esc(it.name.split(/\s+/).map(w=>w[0]).slice(0,2).join(""))+'</span><span class="cs-txt"><b>'+mark(it.name,q)+'</b><small>'+esc(it.sport)+" · "+plural(it.n,"game")+' you saw</small></span></a>';
+  if(it.type==="player")return '<a class="cs-row" href="'+esc(ROOT+it.url)+'"><span class="cs-ava">'+esc(it.name.split(/\s+/).map(w=>w[0]).slice(0,2).join(""))+'</span><span class="cs-txt"><b>'+mark(it.name,q)+'</b><small>'+(it.levels?"Games you saw: "+esc(it.levels):esc(it.sport)+" · "+plural(it.n,"game")+" you saw")+'</small></span></a>';
   if(it.type==="team")return '<button type="button" class="cs-row" data-team="'+esc(it.name)+'"><span class="cs-ava cs-team">'+esc(it.name.replace(/^#\d+\s*/,"").slice(0,3).toUpperCase())+'</span><span class="cs-txt"><b>'+mark(it.name,q)+'</b><small>'+esc(it.sport)+" · "+plural(it.n,"game")+'</small></span><span class="cs-go">Games →</span></button>';
   if(it.type==="game")return '<a class="cs-row" href="'+esc(ROOT+it.url)+'"><span class="cs-txt"><b>'+mark(it.away+" at "+it.home,q)+'</b><small>'+esc(pretty(it.date))+" · "+esc(it.sport)+(it.venue?" · "+mark(it.venue,q):"")+'</small></span><span class="cs-score">'+esc(it.score)+'</span></a>';
   if(it.type==="venue")return '<a class="cs-row" href="'+esc(ROOT+it.url)+'"><span class="cs-ava cs-pin" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 18s6-5.2 6-10A6 6 0 0 0 4 8c0 4.8 6 10 6 10z"/><circle cx="10" cy="8" r="2"/></svg></span><span class="cs-txt"><b>'+mark(it.name,q)+'</b><small>'+(it.aliases.length?"Also "+mark(it.aliases.slice(0,2).join(", "),q)+" · ":"")+esc(it.city)+" · "+plural(it.n,"visit")+'</small></span></a>';

@@ -1,0 +1,55 @@
+/* Combined player profile (burgundy and ice blue, 2026 design) */
+*{box-sizing:border-box}
+body.cp-page{margin:0;background:#fff;color:#192E43;font-family:Inter,system-ui,sans-serif}
+.cp-page main{max-width:1200px;margin:auto;padding:20px 20px 90px}
+.cp-page a{color:#831738}
+.cp-top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #D4E1E9;padding-bottom:14px;margin-bottom:22px}
+.cp-brand{font-weight:700;font-size:17px;letter-spacing:.05em;text-decoration:none}
+.cp-brand small{display:block;margin-top:3px;font-size:11px;letter-spacing:.12em;color:#566879}
+.cp-all{font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.cp-hero{display:flex;gap:28px;align-items:center;border:1px solid #cfe3ee;border-radius:18px;padding:28px}
+.cp-photo{flex:none;width:148px;height:184px;border-radius:12px;background:#EAF6FC;border:1px solid #D4E1E9;overflow:hidden;display:grid;place-items:center;color:#566879;font-size:36px;font-weight:700}
+.cp-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.cp-id{min-width:0}
+.cp-team{margin:0;color:#831738;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cp-id h1{margin:6px 0 12px;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.03em;color:#13263a}
+.cp-badges{display:flex;flex-wrap:wrap;gap:7px}
+.cp-badges>*{background:#EAF1F5;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;line-height:1.35;color:#192E43;text-decoration:none}
+.cp-counts{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;color:#566879}
+.cp-counts b{color:#192E43}
+.cp-tabs{display:flex;gap:8px;margin:18px 0;padding:6px;border:1px solid #cfe3ee;border-radius:14px;scroll-margin-top:12px}
+.cp-tabs button{flex:1;min-height:44px;padding:8px 10px;border:1px solid #cfe3ee;border-radius:9px;background:#EAF6FC;color:#831738;font:700 14px Inter,sans-serif;cursor:pointer}
+.cp-tabs button:hover{background:#D9F0FA}
+.cp-tabs button[aria-selected=true]{background:#831738;border-color:#831738;color:#fff}
+.cp-page :is(button,a):focus-visible{outline:3px solid #6fb3d6;outline-offset:2px}
+.cp-level{border:1px solid #cfe3ee;border-radius:16px;padding:22px 24px;margin-bottom:16px}
+.cp-level-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:12px}
+.cp-level h2{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-size:23px;letter-spacing:-.02em;color:#831738}
+.cp-level-head p{margin:3px 0 0;font-size:14px;font-weight:600}
+.cp-seen{font-size:14px;color:#566879;text-align:right}
+.cp-level h3{margin:18px 0 8px;font-size:14px;color:#192E43}
+.cp-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:1px;background:#D4E1E9;border:1px solid #D4E1E9;border-radius:10px;overflow:hidden}
+.cp-stats div{background:#F8FBFD;padding:9px 11px;box-shadow:0 0 0 1px #D4E1E9}
+.cp-stats{background:#F8FBFD}
+.cp-stats small{display:block;font-size:11.5px;font-weight:600;color:#566879}
+.cp-stats strong{font-family:"Barlow Condensed",Inter,sans-serif;font-size:25px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
+.cp-best{margin:14px 0 0;font-size:14px;line-height:1.5}
+.cp-open{margin-top:16px;min-height:44px;padding:0 16px;border:1px solid #c9d7e1;border-radius:8px;background:#fff;color:#831738;font:600 14px Inter,sans-serif;cursor:pointer}
+.cp-open:hover{background:#EAF6FC}
+.cp-frame{height:0;overflow:hidden;visibility:hidden}
+.cp-frame.is-open{height:auto;overflow:visible;visibility:visible}
+.cp-frame iframe{display:block;width:100%;border:0;min-height:300px}
+.cp-msg{padding:26px;color:#566879;text-align:center}
+.cp-page footer{margin-top:26px;font-size:12.5px;line-height:1.5;color:#566879}
+[hidden]{display:none!important}
+@media(max-width:640px){
+ .cp-page main{padding:14px 12px 90px}
+ .cp-hero{gap:16px;padding:16px;align-items:flex-start}
+ .cp-photo{width:96px;height:122px;font-size:26px}
+ .cp-id h1{font-size:28px;margin:4px 0 9px}
+ .cp-counts{flex-direction:column}
+ .cp-tabs{flex-wrap:wrap}.cp-tabs button{flex:1 1 40%;font-size:13.5px}
+ .cp-level{padding:16px}.cp-level-head{flex-direction:column;gap:4px}.cp-seen{text-align:left}
+ .cp-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.cp-stats div{padding:8px}
+ .cp-open{width:100%}
+}

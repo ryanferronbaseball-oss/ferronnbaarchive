@@ -16,6 +16,9 @@ What it indexes
 - Venues: venues/data/venues.json (canonical names and historic aliases).
 - Sports and collections: fixed list.
 
+Players seen at more than one level are then folded into one result by scripts/build_combined_players.py,
+which this script runs at the end.
+
 Nothing is invented: a player appears only if a rendered box score links to them.
 """
 import asyncio, csv, json, os, re, socket, subprocess, sys, threading, time, datetime
@@ -201,6 +204,7 @@ def main():
         json.dump(index, f, ensure_ascii=False, separators=(',', ':'))
     print(f'wrote {OUT}: {len(players)} players, {len(games)} games, {len(venues)} venues '
           f'({os.path.getsize(OUT)//1024} KB) in {time.time()-t0:.0f}s', file=sys.stderr)
+    subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'build_combined_players.py')], check=True)
 
 
 if __name__ == '__main__':

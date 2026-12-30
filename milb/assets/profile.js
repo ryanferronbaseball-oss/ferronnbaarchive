@@ -105,10 +105,7 @@ function renderProfile(playerId,rows,games,links,collegeLinks,bananaRegistry){
  const collegeLink=collegeLinks.find(x=>String(x.milb_id)===String(playerId)&&x.verified===true&&x.college_player_id);
  const tripleLevel=Boolean(linked&&linked.mlb_seen===true&&collegeLink);
  const tags=[
-  ...(tripleLevel?[badge("★ SEEN IN COLLEGE + MiLB + MLB","../college-baseball/player.html?id="+urlId(collegeLink.college_player_id),"milb-triple-level")]:[]),
   ...(linked?[badge("★ REACHED MLB","https://www.mlb.com/player/"+urlId(linked.mlb_id))]:[]),
-  ...(linked&&linked.mlb_seen===true?[badge("★ SEEN IN MiLB + MLB","../mlb/player.html?id="+urlId(linked.mlb_id))]:[]),
-  ...(collegeLink?[badge("★ SEEN IN COLLEGE + MiLB","../college-baseball/player.html?id="+urlId(collegeLink.college_player_id))]:[]),
   ...(bananaPlayer?['<a class="milb-crossover-badge banana-ball-badge" href="'+esc(bananaPlayer.evidence_url)+'" target="_blank" rel="noopener noreferrer" title="Verified regular Banana Ball playing career">★ BANANA BALL PLAYER ↗</a>']:[])
  ];
  const linksHtml=tags.length?'<div class="mlb-profile-achievements" aria-label="Verified baseball pathways">'+tags.join("")+'</div>':"";

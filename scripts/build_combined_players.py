@@ -102,6 +102,8 @@ async def capture(groups):
                 s, i = k = todo.pop()
                 await page.goto(f'{base}{s}/player.html?id={urllib.parse.quote(i)}&embed=1')
                 await page.wait_for_selector('#profile-overview', timeout=60000)
+                if s == 'mlb':
+                    await page.wait_for_function("document.querySelector('#mlbBioDetails .mlb-profile-total')", timeout=30000)
                 await page.wait_for_timeout(500)
                 await page.add_script_tag(content=extract)
                 result[k] = await page.evaluate('CAReadProfile(document)')

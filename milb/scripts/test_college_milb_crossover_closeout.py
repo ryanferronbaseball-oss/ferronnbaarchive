@@ -45,12 +45,9 @@ mi_profile = (ROOT / "milb/assets/profile.js").read_text(encoding="utf8")
 college_profile = (ROOT / "college-baseball/assets/archive.js").read_text(encoding="utf8")
 mlb_profile = (ROOT / "mlb/assets/pages.js").read_text(encoding="utf8")
 for source in (mi_profile, college_profile, mlb_profile):
-    assert "SEEN IN COLLEGE + MiLB + MLB" in source
-    assert "SEEN IN COLLEGE + MiLB" in source
+    assert "SEEN IN" not in source  # retired 2026-12-29: combined player profiles replaced these tags
 assert "linked.mlb_seen===true&&collegeLink" in mi_profile
 assert "String(cross.mlb_player_id)===String(matchedMiLB.milb_id)" in college_profile
-assert '"milb-triple-level"' in mi_profile
-assert 'class="mlb-profile-badge cb-triple-level"' in college_profile
 assert "#171717" in (ROOT / "milb/assets/profile.css").read_text(encoding="utf8")
 assert "#F4CC70" in (ROOT / "college-baseball/assets/archive.css").read_text(encoding="utf8")
 assert "verifiedCollegeMiLB.has(String(collegeId)+\"|\"+String(milbId))" in mlb_profile

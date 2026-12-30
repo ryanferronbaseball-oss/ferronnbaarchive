@@ -12,7 +12,7 @@ if(q.get("embed")!=="1"){
 }
 window.__caSearch=1;
 const css=document.createElement("style");
-css.textContent="html,body{background:#fff!important;min-height:0!important;height:auto!important}body{overflow:hidden!important;margin:0!important}body main{max-width:none!important;width:auto!important;margin:0!important;padding:0 0 4px!important;min-height:0!important}#navigation,#nav,.mlb-player-back,main>footer,#app>.eyebrow,.mlb-profile-head,.cs-trigger{display:none!important}";
+css.textContent="html,body{background:#fff!important;min-height:0!important;height:auto!important}body{overflow:hidden!important;margin:0!important}body main{max-width:none!important;width:auto!important;margin:0!important;padding:0 0 4px!important;min-height:0!important}#navigation,#nav,.mlb-player-back,main>footer,#app>.eyebrow,.mlb-profile-masthead,.ca-player-masthead,.cs-trigger{display:none!important}";
 document.head.append(css);
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[href]");if(a&&!a.target&&!a.getAttribute("href").startsWith("#"))a.target="_top"},true);
 })();

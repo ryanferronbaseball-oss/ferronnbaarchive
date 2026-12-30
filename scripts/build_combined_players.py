@@ -118,7 +118,7 @@ def main():
     rows = expand(index['players'])
     seen, groups = group(rows)
     data = asyncio.run(capture(groups))
-    backups = read('players/data/photo_backups.json', {})  # MLB id -> ESPN headshot, used while MLB shows a placeholder
+    espn_ids = json.loads(re.search(r'const ESPN=(\{.*?\});', open(os.path.join(ROOT, 'assets/mlb-photos.js'), encoding='utf-8').read())[1])
     people, links, combined, used = [], {}, [], set()
     folders = [u.split('/')[0] for _, u in index['sports']]
     for ks in groups:
@@ -133,10 +133,10 @@ def main():
             d = data[(s, i)]
             if not d or not d['groups']:
                 raise SystemExit(f'No statistics could be read for {s} {i}')
-            if s == 'milb':  # minor leaguers' photos live at a different MLB address than big leaguers'
-                d['photos'].insert(0, f'https://img.mlbstatic.com/mlb-photos/image/upload/w_213,q_85/v1/people/{i}/headshot/milb/current')
-            if s in ('mlb', 'milb') and (s, i) == ks[0] and i in backups:
-                d['photos'].append(backups[i]['url'])
+            if s in ('mlb', 'milb'):  # photo order: ESPN, MLB, MLB's minor-league address
+                mlb = 'https://img.mlbstatic.com/mlb-photos/image/upload/w_213,q_85/v1/people/%s/headshot/%s/current'
+                espn = [f'https://a.espncdn.com/i/headshots/mlb/players/full/{espn_ids[i]}.png'] if i in espn_ids else []
+                d['photos'] = espn + [mlb % (i, '67'), mlb % (i, 'milb')]
             _, label, short = LEVELS[RANK[s]]
             levels.append({'sport': s, 'id': i, 'label': label, 'short': short, **{k: v for k, v in d.items() if k != 'name'}})
             links.setdefault(s, {})[i] = slug

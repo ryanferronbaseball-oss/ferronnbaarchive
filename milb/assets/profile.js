@@ -169,9 +169,7 @@ function renderProfile(playerId,rows,games,links,collegeLinks,bananaRegistry){
  document.querySelectorAll("[data-side]").forEach(b=>b.addEventListener("click",()=>logs(b.dataset.side)));
  logs(rolePitcher?"pitching":"batting");
  const portrait=$("playerPortrait");
- const image=new Image();image.alt="";image.loading="eager";
- image.src="https://img.mlbstatic.com/mlb-photos/image/upload/w_213,q_85/v1/people/"+urlId(playerId)+"/headshot/67/current";
- image.onload=()=>{if(image.naturalWidth>5){portrait.textContent="";portrait.append(image);}};
+ window.CAMlbPhotos?.first(String(playerId),image=>{portrait.textContent="";portrait.append(image)});
  document.title=name+" | MiLB Courtside Archive";
 }
 async function load(){

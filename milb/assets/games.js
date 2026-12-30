@@ -165,10 +165,8 @@ function show(g,all,rows,innings,plays,decisions,recaps){
  $("scoreboard").innerHTML=scoreboard+lineScore(g,innings)+decisionPanel(g,decisions)+perf.html;
  $("gameExtras").innerHTML=window.CABaseballHomeRuns.render(selected,{hr:r=>r.batting?.hr,name:r=>r.name,href:playerUrl,portraits:r=>/^\d+$/.test(String(r.player_id))?["https://img.mlbstatic.com/mlb-photos/image/upload/w_213,q_85/v1/people/"+encode(r.player_id)+"/headshot/67/current"]:[]})+recapPanel(g,recaps);
  if(perf.best){
-  const best=perf.best.row,pic=$("potgPortrait"),img=new Image();
-  img.alt="";img.loading="lazy";
-  img.src="https://img.mlbstatic.com/mlb-photos/image/upload/w_213,q_85/v1/people/"+encode(best.player_id)+"/headshot/67/current";
-  img.onload=()=>{if(pic&&img.naturalWidth>5){pic.textContent="";pic.append(img);}};
+  const best=perf.best.row,pic=$("potgPortrait");
+  if(pic)window.CAMlbPhotos?.first(String(best.player_id),img=>{pic.textContent="";pic.append(img)});
  }
  $("gameStats").innerHTML='<div class="mlb-nav-tabs" role="tablist" aria-label="Box score category">'
   +[["batting","Batting"],["pitching","Pitching"],["fielding","Fielding"]].map(([type,name],index)=>'<button type="button" role="tab" data-cat="'+type+'" aria-selected="'+(index===0)+'">'+name+'</button>').join("")+'</div>'

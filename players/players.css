@@ -20,3 +20,8 @@ html body.cp-page:not(#c26):not(#c27):not(#c28) #app .cp-strip .mlb-profile-head
 html body.cp-page:not(#c26):not(#c27):not(#c28) #app .cp-strip .mlb-profile-stat{grid-column:auto!important;border-bottom:0!important;padding-bottom:4px!important}
 @media(max-width:600px){html body.cp-page:not(#c26):not(#c27):not(#c28) #app .cp-strip .mlb-profile-headline-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
  html body.cp-page:not(#c26):not(#c27):not(#c28) #app .cp-strip .mlb-profile-stat{padding:7px 0!important}html body.cp-page:not(#c26):not(#c27):not(#c28) #app .cp-strip .mlb-profile-stat strong{font-size:24px!important}}
+.cp-page .cp-tag-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:baseline;margin:8px 0}
+.cp-page .cp-tag-row+.cp-tag-row{border-top:1px solid #dfe8ee;padding-top:8px}
+.cp-page .cp-tag-row>b{font-size:13px;font-weight:700;color:#831738}
+.cp-page .cp-tag-row .mlb-profile-achievements{margin:0!important}
+@media(max-width:600px){.cp-page .cp-tag-row{grid-template-columns:minmax(0,1fr);gap:5px}}

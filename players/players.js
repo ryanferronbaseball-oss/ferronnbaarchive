@@ -19,13 +19,22 @@ function strip(l){
   +show.map(g=>{const s=new Map(g.stats);return (show.length>1?'<p class="cp-role">'+esc(g.title)+'</p>':"")
    +'<div class="mlb-profile-headline-stats">'+COLS[g.title].map(([k,t])=>'<div class="mlb-profile-stat"><small>'+t+'</small><strong>'+esc(s.get(k)??"—")+'</strong></div>').join("")+'</div>'}).join("");
 }
+/* Awards and career tags, one row per level they were earned at. */
 function tags(){
- const out=[],L=person.levels;
- for(const l of L)for(const b of l.badges)if(!out.some(x=>x.text===b.text))out.push(b);
- // "MLB Alumnus" (college page) and "Reached MLB" (minor-league page) say the same thing: keep one, after the awards.
- const career=out.filter(b=>/MLB ALUMNUS|REACHED MLB/i.test(b.text)).sort((x,y)=>/REACHED/i.test(x.text)-/REACHED/i.test(y.text)),rest=out.filter(b=>!career.includes(b));
- return [...rest,...career.slice(0,1)].map(b=>{const c='class="mlb-profile-badge ca-standard-award '+esc(b.cls)+'"'+(b.title?' title="'+esc(b.title)+'"':"");
-  return b.href?'<a '+c+' href="'+esc(b.href)+'" target="_blank" rel="noopener noreferrer">'+esc(b.text)+' ↗</a>':'<span '+c+'>'+esc(b.text)+'</span>'}).join("");
+ const seen=new Set(),row={pro:[],milb:[],college:[]},career=[];
+ for(const l of person.levels)for(const b of l.badges){
+  if(seen.has(b.text))continue;seen.add(b.text);
+  // The college and minor-league pages also carry pro facts: reaching MLB, and playing in the World Baseball Classic.
+  if(/MLB ALUMNUS|REACHED MLB/i.test(b.text))career.push(b);
+  else if(l.sport==="mlb"||/\bWBC\b|WORLD BASEBALL CLASSIC/i.test(b.text))row.pro.push(b);
+  else row[l.sport==="milb"?"milb":"college"].push(b);
+ }
+ // "MLB Alumnus" and "Reached MLB" say the same thing: keep one, after the pro awards.
+ career.sort((x,y)=>/REACHED/i.test(x.text)-/REACHED/i.test(y.text));row.pro.push(...career.slice(0,1));
+ const chip=b=>{const c='class="mlb-profile-badge ca-standard-award '+esc(b.cls)+'"'+(b.title?' title="'+esc(b.title)+'"':"");
+  return b.href?'<a '+c+' href="'+esc(b.href)+'" target="_blank" rel="noopener noreferrer">'+esc(b.text)+' ↗</a>':'<span '+c+'>'+esc(b.text)+'</span>'};
+ return [["pro","Pro"],["milb","Minors"],["college","College"]].filter(([k])=>row[k].length)
+  .map(([k,t])=>'<div class="cp-tag-row" role="group" aria-label="'+t+' awards and career tags"><b>'+t+'</b><div class="mlb-profile-achievements">'+row[k].map(chip).join("")+'</div></div>').join("");
 }
 function overview(){
  const bio=person.levels[0].bio||[];
@@ -56,7 +65,7 @@ function render(){
   +'<div class="mlb-profile-identity"><div class="mlb-profile-team-name">'+esc(top.team)+'</div>'
   +'<div class="mlb-player-name-row"><h1>'+esc(person.name)+'</h1><span class="mlb-player-country-slot">'+(top.flags||[]).map(([f,a])=>'<span class="mlb-player-country-flag" role="img" aria-label="'+esc(a)+'" title="'+esc(a)+'">'+esc(f)+'</span>').join("")+'</span></div>'
   +(top.position?'<p class="mlb-note" id="mlbCareerPosition">'+esc(top.position)+'</p>':"")
-  +'<div class="mlb-profile-achievements" id="cpTags" aria-label="Awards and career tags">'+tags()+'</div>'
+  +'<div id="cpTags">'+tags()+'</div>'
   +'<p class="mlb-profile-seen">First seen '+years[0]+' · Last seen '+years.at(-1)+'</p></div></section>'
   +'<div class="mlb-profile-summary"><div class="mlb-profile-summary-heading"><span>WITNESSED STATISTICS BY LEVEL</span><small>Attended games only</small></div>'
   +L.map(l=>'<div class="cp-strip" data-level="'+esc(l.sport)+'">'+strip(l)+'</div>').join("")+'</div></div>'

@@ -582,9 +582,6 @@ function profilePage(){
  const milbId=milbCrossover.get(String(p.player_id));
  const tripleLevel=Boolean(collegeId&&milbId&&verifiedCollegeMiLB.has(String(collegeId)+"|"+String(milbId)));
  const crossoverBadge=(collegeId||milbId)?'<div class="mlb-profile-achievements" aria-label="Attended baseball archive crossovers">'
-  +(tripleLevel?'<a class="mlb-profile-badge mlb-triple-level" href="../college-baseball/player.html?id='+encodeURIComponent(collegeId)+'" title="You attended this player’s college, minor-league, and MLB games">★ SEEN IN COLLEGE + MiLB + MLB ↗</a>':"")
-  +(collegeId?'<a class="mlb-profile-badge college-crossover" href="../college-baseball/player.html?id='+encodeURIComponent(collegeId)+'" title="You attended this player’s college and MLB games">★ SEEN IN COLLEGE + MLB ↗</a>':"")
-  +(milbId?'<a class="mlb-profile-badge college-crossover" href="../milb/player.html?id='+encodeURIComponent(milbId)+'" title="You attended this player’s Minor League and Major League Baseball games">★ SEEN IN MiLB + MLB ↗</a>':"")
   +'</div>':"";
  const badges=crossoverBadge+(bananaPlayer?'<div class="mlb-profile-achievements" aria-label="Verified regular Banana Ball participation"><a class="mlb-profile-badge banana-ball-badge" href="'+esc(bananaPlayer.evidence_url)+'" target="_blank" rel="noopener noreferrer" title="Verified regular Banana Ball playing career">★ BANANA BALL PLAYER ↗</a></div>':"")+(hasHonors?'<div class="mlb-profile-achievements" aria-label="Career accomplishments">'
   +(hof?'<a class="mlb-profile-badge hof" href="./hall-of-fame.html" title="National Baseball Hall of Fame, inducted '+hof.year+'">★ HALL OF FAME ↗</a>':"")

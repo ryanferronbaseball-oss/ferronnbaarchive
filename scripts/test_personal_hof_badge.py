@@ -33,7 +33,7 @@ try:
                     page.goto(base+sport+"/player.html?id="+quote(pid,safe=""),wait_until="domcontentloaded")
                     if page.evaluate("location.pathname").endswith("/players/index.html") or (sport,pid) in combined:
                         # Combined profile (seen at several levels): the badge sits with the header tags.
-                        page.locator('.cp-hero .cp-badges a[href="../museum/index.html?player='+slug+'#exhibit"]').wait_for(state="visible",timeout=30000)
+                        page.locator('.mlb-profile-masthead a.ca-personal-hof[href="../museum/index.html?player='+slug+'#exhibit"]').wait_for(state="visible",timeout=30000)
                         print(f"PASS {sport} {pid} {width}: combined profile Hall of Fame badge",flush=True)
                         continue
                     badge=page.locator("#personalHofBadge")

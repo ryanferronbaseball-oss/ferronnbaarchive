@@ -9,12 +9,33 @@ const id=new URLSearchParams(location.search).get("id");
 const el=x=>document.getElementById(x);
 let person,frames={};
 
-function levelCard(l){
- return '<div class="cp-level-head"><div><h2>'+esc(l.label)+'</h2><p>'+esc(l.team)+'</p></div><span class="cp-seen">'+esc(l.seen)+'</span></div>'
-  +(l.badges.length?'<div class="cp-badges">'+l.badges.map(b=>'<span>'+esc(b)+'</span>').join("")+'</div>':"")
-  +l.groups.map(g=>'<h3>'+esc(g.title)+'</h3><div class="cp-stats">'+g.stats.map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>').join("")+'</div>').join("")
-  +(l.best?'<p class="cp-best"><b>Best performance:</b> '+esc(l.best.score)+' · '+esc(l.best.line)+(l.best.game?' <a href="../'+esc(l.best.game)+'">View game ↗</a>':"")+'</p>':"")
-  +'<button type="button" class="cp-open" data-open="'+esc(l.sport)+'">Full '+esc(l.label)+' profile and game log →</button>';
+/* Header strip: the same columns at every level, so the lines compare at a glance. Full totals are on each level's tab. */
+const COLS={Batting:[["G","Games"],["PA","PA"],["H","Hits"],["HR","HR"],["RBI","RBI"],["BA","AVG"],["OPS","OPS"]],
+ Pitching:[["G","Games"],["IP","IP"],["H","Hits"],["BB","BB"],["K","K"],["ERA","ERA"],["WHIP","WHIP"]]};
+function strip(l){
+ // Primary role first (each level's own rule); also the role he has at his highest level, so the levels can be compared.
+ const main=person.levels[0].groups[0].title,show=l.groups.filter((g,i)=>i===0||g.title===main);
+ return '<div class="cp-strip-head"><p><b>'+esc(l.label)+'</b> '+esc(l.team)+'</p><span>'+esc(l.seen)+'</span></div>'
+  +show.map(g=>{const s=new Map(g.stats);return (show.length>1?'<p class="cp-role">'+esc(g.title)+'</p>':"")
+   +'<div class="mlb-profile-headline-stats">'+COLS[g.title].map(([k,t])=>'<div class="mlb-profile-stat"><small>'+t+'</small><strong>'+esc(s.get(k)??"—")+'</strong></div>').join("")+'</div>'}).join("");
+}
+function tags(){
+ const out=[],L=person.levels;
+ for(const l of L)for(const b of l.badges)if(!out.some(x=>x.text===b.text))out.push(b);
+ // "MLB Alumnus" (college page) and "Reached MLB" (minor-league page) say the same thing: keep one, after the awards.
+ const career=out.filter(b=>/MLB ALUMNUS|REACHED MLB/i.test(b.text)).sort((x,y)=>/REACHED/i.test(x.text)-/REACHED/i.test(y.text)),rest=out.filter(b=>!career.includes(b));
+ return [...rest,...career.slice(0,1)].map(b=>{const c='class="mlb-profile-badge ca-standard-award '+esc(b.cls)+'"'+(b.title?' title="'+esc(b.title)+'"':"");
+  return b.href?'<a '+c+' href="'+esc(b.href)+'" target="_blank" rel="noopener noreferrer">'+esc(b.text)+' ↗</a>':'<span '+c+'>'+esc(b.text)+'</span>'}).join("");
+}
+function overview(){
+ const bio=person.levels[0].bio||[];
+ return '<h2>Player overview</h2>'+person.levels.map(l=>{
+   const b=l.best,r=!b&&l.recent;
+   return '<div class="mlb-profile-signature"><small>'+esc(l.label.toUpperCase())+' · '+(b?"BEST WITNESSED PERFORMANCE":"MOST RECENT GAME WITNESSED")+'</small>'
+    +(b?'<strong>'+esc(b.score)+'</strong><span>'+esc(b.line)+'</span>':r?'<span>'+esc(r.line)+'</span>':"")
+    +((b||r)?.game?'<a href="../'+esc((b||r).game)+'">View game ↗</a>':"")
+    +'<button type="button" class="cp-open" data-open="'+esc(l.sport)+'">Full '+esc(l.label)+' profile →</button></div>'}).join("")
+  +(bio.length?'<div class="mlb-profile-bio"><h2>Player biography</h2><div class="mlb-profile-total-grid">'+bio.map(([k,v])=>'<div class="mlb-profile-total"><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>').join("")+'</div></div>':"");
 }
 function photo(){
  const box=el("cpPhoto"),list=person.levels.flatMap(l=>l.photos.map(u=>[u,l.label])).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i);
@@ -27,18 +48,24 @@ function photo(){
 }
 function render(){
  const L=person.levels,top=L[0],hof=(window.CAMuseumMembers||[]).find(m=>L.some(l=>m.profileIds?.[l.sport]===l.id));
+ const years=L.flatMap(l=>l.seen.match(/\b(?:19|20)\d\d\b/g)||[]).sort();
  document.title=person.name+" | Courtside Archive";
- app.innerHTML='<section class="cp-hero"><div class="cp-photo" id="cpPhoto"><span aria-hidden="true">'+esc(person.name.split(/\s+/).map(w=>w[0]).slice(0,2).join(""))+'</span></div>'
-  +'<div class="cp-id"><p class="cp-team">'+esc(top.team)+'</p><h1>'+esc(person.name)+'</h1>'
-  +'<div class="cp-badges"><span class="cp-path">★ Seen in '+esc(L.slice().reverse().map(l=>l.short).join(" + "))+'</span>'
-  +(hof?'<a href="../museum/index.html?player='+encodeURIComponent(hof.slug)+'#exhibit">★ Courtside Archive Hall of Fame ↗</a>':"")+'</div>'
-  +'<ul class="cp-counts">'+L.map(l=>'<li><b>'+esc(l.label)+'</b> <span data-count="'+esc(l.sport)+'">'+esc(l.seen)+'</span></li>').join("")+'</ul></div></section>'
-  +'<div class="cp-tabs" role="tablist" aria-label="Levels">'+[["all","All levels"],...L.map(l=>[l.sport,l.label])].map(([k,t])=>'<button type="button" role="tab" id="tab-'+k+'" data-tab="'+k+'" aria-controls="panel-'+k+'">'+esc(t)+'</button>').join("")+'</div>'
-  +'<div id="panel-all" role="tabpanel" aria-labelledby="tab-all">'+L.map(l=>'<section class="cp-level" data-level="'+esc(l.sport)+'">'+levelCard(l)+'</section>').join("")+'</div>'
-  +L.map(l=>'<div class="cp-frame" id="panel-'+l.sport+'" role="tabpanel" aria-labelledby="tab-'+l.sport+'"><p class="cp-msg">Loading '+esc(l.label)+' profile…</p></div>').join("");
+ app.innerHTML='<div class="mlb-profile-masthead"><section class="mlb-profile-hero mlb-profile-head'+(hof?" ca-personal-hof-member":"")+'">'
+  +(hof?'<a class="ca-personal-hof" href="../museum/index.html?player='+encodeURIComponent(hof.slug)+'#exhibit" aria-label="Courtside Archive personal Hall of Fame exhibit"><span aria-hidden="true" class="ca-personal-hof-star">★</span><span><small>COURTSIDE ARCHIVE</small><strong>HALL OF FAME</strong></span><span aria-hidden="true">↗</span></a>':"")
+  +'<div class="mlb-profile-photo" id="cpPhoto">'+esc(person.name.split(/\s+/).map(w=>w[0]).slice(0,2).join(""))+'</div>'
+  +'<div class="mlb-profile-identity"><div class="mlb-profile-team-name">'+esc(top.team)+'</div>'
+  +'<div class="mlb-player-name-row"><h1>'+esc(person.name)+'</h1><span class="mlb-player-country-slot">'+(top.flags||[]).map(([f,a])=>'<span class="mlb-player-country-flag" role="img" aria-label="'+esc(a)+'" title="'+esc(a)+'">'+esc(f)+'</span>').join("")+'</span></div>'
+  +(top.position?'<p class="mlb-note" id="mlbCareerPosition">'+esc(top.position)+'</p>':"")
+  +'<div class="mlb-profile-achievements" id="cpTags" aria-label="Awards and career tags">'+tags()+'</div>'
+  +'<p class="mlb-profile-seen">First seen '+years[0]+' · Last seen '+years.at(-1)+'</p></div></section>'
+  +'<div class="mlb-profile-summary"><div class="mlb-profile-summary-heading"><span>WITNESSED STATISTICS BY LEVEL</span><small>Attended games only</small></div>'
+  +L.map(l=>'<div class="cp-strip" data-level="'+esc(l.sport)+'">'+strip(l)+'</div>').join("")+'</div></div>'
+  +'<div class="mlb-profile-tabs" id="profileTabs" role="tablist" aria-label="Player profile levels">'+[["all","Overview"],...L.map(l=>[l.sport,l.label])].map(([k,t])=>'<button type="button" class="mlb-profile-tab ca-standard-tab" role="tab" id="tab-'+k+'" data-tab="'+k+'" aria-controls="panel-'+k+'">'+esc(t)+'</button>').join("")+'</div>'
+  +'<section class="panel mlb-profile-panel" id="panel-all" role="tabpanel" aria-labelledby="tab-all">'+overview()+'</section>'
+  +L.map(l=>'<div class="cp-frame" id="panel-'+l.sport+'" role="tabpanel" aria-labelledby="tab-'+l.sport+'"><p class="empty cp-msg">Loading '+esc(l.label)+' profile…</p></div>').join("");
  app.addEventListener("click",e=>{const b=e.target.closest("[data-tab],[data-open]");if(!b)return;show(b.dataset.tab||b.dataset.open);
-  if(b.dataset.open){el("tab-"+b.dataset.open).focus({preventScroll:true});document.querySelector(".cp-tabs").scrollIntoView({block:"start"})}});
- document.querySelector(".cp-tabs").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;
+  if(b.dataset.open){el("tab-"+b.dataset.open).focus({preventScroll:true});el("profileTabs").scrollIntoView({block:"start"})}});
+ el("profileTabs").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;
   const t=[...document.querySelectorAll("[data-tab]")],n=t[(t.indexOf(document.activeElement)+d+t.length)%t.length];e.preventDefault();n.focus();show(n.dataset.tab)});
  photo();show("all");
 }
@@ -66,16 +93,16 @@ function frame(l){
  });
 }
 function refresh(l,live){
- const pick=x=>JSON.stringify([x.team,x.seen,x.badges,x.groups,x.best]);
+ const KEYS=["team","seen","badges","flags","position","groups","best","recent"],pick=x=>JSON.stringify(KEYS.map(k=>x[k]??null));
  if(pick(live)===pick(l))return;
- Object.assign(l,{team:live.team,seen:live.seen,badges:live.badges,groups:live.groups,best:live.best});
- document.querySelector('[data-level="'+l.sport+'"]').innerHTML=levelCard(l);
- document.querySelector('[data-count="'+l.sport+'"]').textContent=l.seen;
+ for(const k of KEYS)l[k]=live[k];
+ document.querySelector('[data-level="'+l.sport+'"]').innerHTML=strip(l);
+ el("cpTags").innerHTML=tags();el("panel-all").innerHTML=overview();
 }
 fetch("./data/combined.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(async d=>{
  person=d.players.find(p=>p.slug===id);
- if(!person){app.innerHTML='<p class="cp-msg">No combined profile was found for this link. Use Search to find the player.</p>';return}
+ if(!person){app.innerHTML='<p class="empty">No combined profile was found for this link. Use Search to find the player.</p>';return}
  render();
  for(const l of person.levels)await frame(l);
-}).catch(()=>{app.innerHTML='<p class="cp-msg">This profile could not be loaded. Please refresh the page.</p>'});
+}).catch(()=>{app.innerHTML='<p class="empty">This profile could not be loaded. Please refresh the page.</p>'});
 })();

@@ -20,7 +20,9 @@ function photo(){
  const box=el("cpPhoto"),list=person.levels.flatMap(l=>l.photos.map(u=>[u,l.label])).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i);
  const next=()=>{const c=list.shift();if(!c)return;
   const im=new Image();im.alt=person.name+", "+c[1]+" photo";
-  im.onload=()=>{if(im.naturalWidth>5)box.replaceChildren(im);else next()};im.onerror=next;im.src=c[0]};
+  // MLB serves a home-plate graphic (213x318; real headshots are 213x320) when a photo is withdrawn, e.g. the 2026-27 lockout.
+  const blank=()=>/img\.mlbstatic\.com/.test(c[0])&&im.naturalWidth===213&&im.naturalHeight===318;
+  im.onload=()=>{if(im.naturalWidth>5&&!blank())box.replaceChildren(im);else next()};im.onerror=next;im.src=c[0]};
  next();
 }
 function render(){

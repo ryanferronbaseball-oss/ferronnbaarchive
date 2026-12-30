@@ -3,9 +3,9 @@
    Data: assets/search-index.json, built by scripts/build_search_index.py (loaded on first open).
    Open with the Search button or the "/" key; Esc closes. */
 (()=>{"use strict";
- // This file is on every page, so it also brings in the stand-ins for MLB headshots withdrawn during the lockout.
+ // This file is on every page, so it also brings in the photo order for MLB players (ESPN, MLB, other).
  const self=document.currentScript?.src;
- if(self&&!window.__caMlbPhotos){const s=document.createElement("script");s.src=new URL("mlb-photo-standins.js?v=1",self).href;document.head.append(s)}
+ if(self&&!window.CAMlbPhotos){const s=document.createElement("script");s.src=new URL("mlb-photos.js?v=1",self).href;document.head.append(s)}
  if(window.__caSearch)return;window.__caSearch=1;
  const me=document.currentScript?.src||[...document.scripts].map(s=>s.src).find(s=>/assets\/search-2026\.js/.test(s))||"";
  const ROOT=me?me.replace(/assets\/search-2026\.js.*$/,""):"./";

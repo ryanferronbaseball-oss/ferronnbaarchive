@@ -46,7 +46,7 @@ SPORTS = [  # label, folder, data file, kind
 ]
 COLLECTIONS = [
     ('On This Day', 'on-this-day/index.html'), ('Yearbook', 'yearbook/index.html'), ('Museum', 'museum/index.html'), ('Hall of Famers', 'hall-of-fame/index.html'),
-    ('Champions', 'champions/index.html'), ('Stadium Passport', 'venues/index.html'), ('Colleges', 'colleges/index.html'),
+    ('Champions', 'champions/index.html'), ('Stadium Passport', 'venues/index.html'), ('Stadium Rankings', 'venues/rankings.html'), ('Colleges', 'colleges/index.html'),
     ('Coach History', 'coach-history/index.html'), ('Worst Performances', 'worst/index.html'), ('Cardio Hall', 'cardio/index.html'),
     ('Ejections', 'ejections/index.html'), ('FOMO Files', 'fomo/index.html'),
     ('Uniform Matchups', 'uniforms/index.html'),

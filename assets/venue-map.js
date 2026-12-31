@@ -79,7 +79,7 @@
     refresh(false);
     const bounds=L.latLngBounds(venues.map(v=>[v.lat,v.lon]));map.fitBounds(bounds.pad(.07),{maxZoom:6});
     if(fallback)fallback.hidden=true;
-    const target=new URLSearchParams(location.search).get('venue');
+    const asked=new URLSearchParams(location.search).get('venue'),target=asked==='venue-0137'?'venue-0131':asked;
     if(target){const found=venues.find(v=>v.id===target);if(found)setTimeout(()=>showVenue(found),250);}
   }).catch(err=>{
     if(fallback){fallback.hidden=false;fallback.innerHTML='<div>The interactive map could not load right now. <a href="./venues/">Browse all venue profiles instead.</a></div>';}

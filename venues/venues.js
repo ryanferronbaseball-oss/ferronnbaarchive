@@ -12,10 +12,13 @@
   const page=document.body.dataset.venuePage;
   const venuesRequest=fetch('./data/venues.json').then(r=>{if(!r.ok)throw Error('venue data unavailable');return r.json()});
   const photosRequest=fetch('./data/photos.json').then(r=>r.ok?r.json():{photos:{}}).catch(()=>({photos:{}}));
-  Promise.all([venuesRequest,photosRequest]).then(([data,photoData])=>{
+  const rankingsRequest=page==='profile'?fetch('./data/rankings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})):Promise.resolve({});
+  // Combined venue records: old profile links open the surviving profile.
+  const mergedVenues={'venue-0137':'venue-0131'};
+  Promise.all([venuesRequest,photosRequest,rankingsRequest]).then(([data,photoData,rankings])=>{
     if(!Array.isArray(data.venues)||data.venues.length===0||data.venueCount!==data.venues.length)throw Error('venue inventory incomplete');
     if(page==='directory'){renderDirectory(data.venues,photoData.photos||{});renderLeagueGoals(data.venues);}
-    else if(page==='profile')renderProfile(data.venues,photoData.photos||{});
+    else if(page==='profile')renderProfile(data.venues,photoData.photos||{},rankings);
   }).catch(err=>{
     const target=page==='directory'?$('venueDirectory'):$('venueProfile');
     if(target)target.innerHTML=`<div class="vp-empty">Venue information is temporarily unavailable. <a href="../">Return to Courtside Archive</a>.</div>`;
@@ -71,13 +74,15 @@
   }
   function dataGameTotal(venues){return venues.reduce((n,v)=>n+v.visits,0);}
 
-  function renderProfile(venues,photos){
-    const id=new URLSearchParams(window.location.search).get('id');
+  function renderProfile(venues,photos,rankings){
+    const asked=new URLSearchParams(window.location.search).get('id'),id=mergedVenues[asked]||asked;
     const v=venues.find(x=>x.id===id),target=$('venueProfile');
     if(!v){target.innerHTML='<div class="vp-intro"><h1>Venue not found.</h1><p>Try the <a href="./">complete venue directory</a> or the <a href="../#venues">interactive map</a>.</p></div>';return;}
     document.title=`${v.name} | Courtside Archive`;
     $('venueCrumb').textContent=v.name;
     const first=v.games[0],activeSports=venueSports(v),years=new Set(v.games.map(g=>g.date.slice(0,4))).size;
+    const ranked=(rankings.tiers||[]).flatMap(t=>t.venues.map(x=>({id:x.id,tier:t.name}))),rank=ranked.findIndex(x=>x.id===v.id);
+    const rankMarkup=rank<0?'':`<a class="vp-sport" style="margin-left:8px;text-decoration:none" href="./rankings.html">Ranked #${rank+1} of ${ranked.length} · ${esc(ranked[rank].tier)}</a>`;
     const photoLabel=v.name;
     const photo=photos[v.id];
     const photoFile=photo?`./photos/${encodeURIComponent(photo.file)}?v=2`:'';
@@ -86,7 +91,7 @@
     target.innerHTML=`
       <section class="vp-profile-head">
         <div>
-          <span class="vp-sport">${esc(activeSports.join(" + "))}</span><span class="vp-profile-stamp">✓ PASSPORT STAMP · ${esc(fmtShort(v.firstVisit))}</span>
+          <span class="vp-sport">${esc(activeSports.join(" + "))}</span><span class="vp-profile-stamp">✓ PASSPORT STAMP · ${esc(fmtShort(v.firstVisit))}</span>${rankMarkup}
           <h1>${esc(v.name)}</h1>
           <p class="vp-place">📍 ${esc(v.city)}</p>
           <p style="font-size:15px;color:#657467;line-height:1.7;max-width:620px">The first recorded Courtside Archive visit was ${fmtDate(v.firstVisit)}. Explore the venue's history, key facts, and all ${v.visits} attended ${v.visits===1?'game':'games'}.</p>

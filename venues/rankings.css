@@ -1,0 +1,27 @@
+/* Stadium Rankings: tiers in order, one overall list. Data: data/rankings.json */
+.sr-intro{padding:34px 0 10px}
+.sr-intro h1{margin:0 0 10px;font-size:clamp(38px,4.6vw,56px);line-height:1.03;font-weight:800;color:#13263a}
+.sr-intro p{margin:0;font-size:17px;color:#4a5f73;max-width:640px}
+.sr-tier{margin:0 0 38px}
+.sr-tier>h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;padding:0 0 10px;border-bottom:3px solid #831738;font-size:27px;font-weight:800;color:#13263a}
+.sr-tier>h2 small{font-family:Inter,sans-serif;font-size:14px;font-weight:500;letter-spacing:0;color:#4a5f73}
+.sr-tier ol{list-style:none;margin:0;padding:0}
+html body a.sr-row{display:grid;grid-template-columns:58px 132px minmax(0,1fr) auto;gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid #dfe8ee;text-decoration:none;color:#13263a}
+html body a.sr-row:hover{background:#f4f8fb}
+.sr-rank{font-family:"Barlow Condensed",sans-serif;font-size:38px;font-weight:700;line-height:1;text-align:center;color:#831738;font-variant-numeric:tabular-nums}
+.sr-pic{width:132px;height:84px;border-radius:8px;background:#e4f1f8;display:grid;place-items:center;overflow:hidden;font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700;color:#831738}
+.sr-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.sr-text strong{display:block;font-size:18px;line-height:1.25}
+.sr-text span{display:block;font-size:14px;color:#4a5f73}
+.sr-text p{margin:5px 0 0;font-size:15px;line-height:1.45;color:#13263a}
+.sr-text .sr-tags{margin-top:5px;font-weight:600;color:#831738}
+.sr-visits{text-align:right;font-size:14px;white-space:nowrap;color:#4a5f73}
+.sr-first .sr-pic{width:auto;height:auto;aspect-ratio:16/10}
+html body .sr-first a.sr-row{grid-template-columns:58px minmax(0,340px) minmax(0,1fr) auto}
+.sr-first .sr-text strong{font-size:26px;font-weight:800}
+@media(max-width:700px){
+ html body a.sr-row{grid-template-columns:38px minmax(0,1fr) 84px;gap:10px}
+ .sr-rank{font-size:28px}.sr-pic{width:84px;height:60px;order:3;font-size:22px}.sr-visits{display:none}.sr-text strong{font-size:16px}
+ html body .sr-first a.sr-row{grid-template-columns:38px minmax(0,1fr)}.sr-first .sr-pic{order:0;grid-column:1/-1;width:100%}
+}
+body[data-venue-page=rankings] .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

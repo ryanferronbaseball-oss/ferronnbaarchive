@@ -281,3 +281,10 @@ These players were checked against official rosters and bio pages and have no us
 - The file holds 1658 MLB id -> ESPN id pairs, each with a working ESPN photo and matched on name and birth date. A new player needs an entry there (check the birth date); without one he gets MLB's photo.
 - During the 2026-27 lockout MLB returns a home-plate graphic for active players; the script recognises it by shape and treats it as no photo.
 - Code that needs a photo before placing it uses `CAMlbPhotos.first(id, done)`. The combined-profile builder reads the same list, so rerun `scripts/build_combined_players.py` after changing it.
+
+## Stadium Rankings (started 2026-12-31)
+- **Owner decisions:** one overall list of every venue; sort into tiers first, then order within each tier. What counts: atmosphere, architecture and views, seats and sightlines, food, history, uniqueness, parking/access, surrounding area. The order is Ryan's opinion: never fill in or guess a rank.
+- Ryan ranks in his private "Stadium sorter" artifact (tiers, order, optional tags and a note, saved in its database, collection `rankings`). Page: `venues/rankings.html` + `rankings.js`/`rankings.css`; data: `venues/data/rankings.json`.
+- **To publish or update:** save the artifact's `rankings` collection to a file, run `python3 scripts/build_venue_rankings.py EXPORT DATE`, then check the page. On the first publish also link the page: homepage Venues/Collections menus, the Stadium Passport header, the venue profile, and the page list in `scripts/build_search_index.py`. Until then the page is unlinked and shows a "being put together" line.
+- `venue-0137` (LoanMart Field) and `venue-0131` (Morongo Field at The Epicenter) are the same ballpark, so they share one rank (`sameVenue`). The two venue profiles are not merged; ask Ryan first.
+- A new venue must also be added to the sorter's `venues.json`.
